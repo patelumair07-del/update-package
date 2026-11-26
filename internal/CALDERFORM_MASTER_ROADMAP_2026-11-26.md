@@ -313,3 +313,14 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Existing Z Detailing and Daz Valeting outreach is excluded from duplicate contact; wait several working days before follow-up.
 - Public listings are prospecting evidence only, not evidence of a pricing problem or product demand. No outreach was sent from the new list.
 - Next: validate the public calculator and feedback route on mobile, prepare one simple visual demonstration, then publish only after the user confirms the social account and final creative.
+
+
+## Business development update — Metricool connection and compliance triage — 26 November 2026
+
+- Rechecked Metricool brand 4557047 after user reported connecting accounts. Confirmed connected networks: Instagram, Facebook, LinkedIn, TikTok and YouTube. Brand timezone is Europe/London.
+- Checked scheduled posts for 26 November–3 December 2026: none found. No posts created or published in this session.
+- Created internal compliance triage: `internal/CALDERFORM_UK_COMPLIANCE_OPERATING_READINESS_2026-11-26.md` on `research/calderform-product-range`, commit `e3d3c35ac085c19d0d4a9a835199399dcc9fd0ca`. It covers ICO fee assessment, privacy notice dependencies, sole-trader records, Self Assessment/MTD awareness, commercial readiness and account security.
+- Official guidance checked: GOV.UK/ICO says fee liability depends on processing purposes and exemptions; fee exemption does not remove data-protection duties. GOV.UK says sole traders generally need Self Assessment where gross trading income exceeds £1,000 in a tax year, and MTD for Income Tax began 6 April 2026 for qualifying income over £50,000, with further phased thresholds. See internal triage for official links.
+- No legal identity, public address, tax status or turnover assumptions were made. No ICO registration/payment, tax filing, bank/payment changes, deployment or public legal disclosure performed.
+- Netlify and Metricool DPA/privacy replies remain outstanding; avoid duplicate requests.
+- Mettle application remains untouched until user-requested 28 November 2026 status check.
