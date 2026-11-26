@@ -44,12 +44,14 @@ The tracker JavaScript currently referenced by the proposed site branch was insp
 
 Metricool's current public Legal Terms (updated 3 November 2026) identify METRICOOL SOFTWARE, S.L. in Madrid as the provider and set out Website Tracker processing in section 16.2. The terms state that this processing is performed on the customer's behalf; the DPA forms part of the terms, and a signed copy can be requested from Metricool. The published subprocessor list for Website Tracker requests names Amazon Web Services EMEA, S.à r.l. in Luxembourg (hosting, storage, networking and related infrastructure) and STR Sistemas y Desarrollos en Internet, S.L. in Spain (server management and technical infrastructure). The terms say processing outside the EEA requires prior written customer approval and appropriate safeguards; the separate Cloudflare US transfer applies to a Customer-Owned Domain used for Metricool White Label/Integration, not the ordinary Website Tracker configuration described here. Obtain the signed DPA and confirm that these terms and locations apply to Calderform's actual Metricool account before activation.
 
+**Working PECR / UK GDPR assessment — conservative position:** The tracker is a JavaScript tag that reads the current page URL, referrer and viewport dimensions. The ICO's current guidance says PECR Regulation 6 applies when scripts or tags access or store information on a user's device; the absence of cookies does not, by itself, settle the question. The Data (Use and Access) Act 2025 introduced a narrow statistical-purposes exception for analytics that is solely for aggregate statistics and service improvement, with clear information and a simple, free means to object. That exception does not cover tracking or profiling individual visitors, including tracking based on IP addresses or pages visited. Metricool's published terms say its Website Tracker processes IP address, page URL, referrer and viewport dimensions, and uses IP information to avoid counting the same visitor more than once in a reporting day. This creates a material question about whether the tracker distinguishes or tracks individual visitors for unique-visitor measurement. Until Metricool confirms the exact aggregation process and the exception is assessed against the current implementation, Calderform should **keep analytics opt-in and not rely on the statistical-purposes exception**.
+
 **[CONFIRM BEFORE PUBLICATION]**
-- Whether the final lawful basis for this analytics processing is consent, legitimate interests, or another applicable basis. If relying on legitimate interests, complete and retain a legitimate interests assessment; do not simply assume analytics is compatible.
-- Whether the precise browser reads and image request are within the scope of PECR's storage/access rules under the ICO's current guidance. Keeping the opt-in gate is the conservative interim approach.
-- Whether the actual tracker/network behaviour matches the inspected script and Metricool's current documentation.
-- Metricool's retention period for aggregated analytics and how long Calderform will retain reports in its Metricool account.
-- The exact Metricool legal entity, DPA, subprocessors and any applicable international-transfer safeguards.
+- Adopt and document the lawful basis for the tracker under UK GDPR. The conservative working option is valid consent, provided it is freely given, specific, informed, unambiguous, recorded and as easy to withdraw as to give. Do not switch to legitimate interests merely to avoid the PECR consent question.
+- Confirm the PECR analysis against the exact tracker behaviour and current ICO guidance; obtain provider clarification if the unique-visitor/IP processing is unclear.
+- Confirm the actual tracker/network behaviour matches the inspected script and Metricool's current documentation.
+- Confirm Metricool's retention period for aggregated analytics and how long Calderform will retain reports in its Metricool account.
+- Obtain/review the signed Metricool DPA and confirm the legal entity, subprocessors and applicable international-transfer safeguards.
 
 ## 4. Cookie and local storage choices
 
@@ -144,6 +146,9 @@ A local Node-based mocked-DOM test harness passed 10 state-flow and accessibilit
 
 - ICO, What are storage and access technologies?: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/
 - ICO, What are the PECR rules?: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules
+- ICO, What are storage and access technologies? (scripts and tags): https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/
+- ICO, What are the exceptions? (statistical purposes exception): https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/
+- ICO, Legitimate interests (updated 23 March 2026): https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/legitimate-interests
 - ICO, Right to be informed: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
 - ICO, Data protection advice for small organisations (DPO criteria): https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-advice-on-common-topics/
 - Metricool, Privacy Policy (updated 3 November 2026): https://metricool.com/privacy-policy/
