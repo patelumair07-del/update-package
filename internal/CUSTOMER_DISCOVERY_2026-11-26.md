@@ -159,3 +159,65 @@ The most plausible differentiator worth testing is not another quote calculator.
 - help owners identify repeat jobs or contracts that consistently underperform.
 
 This feature hypothesis is unvalidated and may overlap with competitors' financial reporting. Do not implement until owner interviews confirm that this comparison is difficult, repeated, valuable and poorly served by existing tools.
+
+
+## Facebook group inspection — 26 November 2026
+
+Facebook was connected to the research browser for read-only inspection. Two separate groups linked from DCBN's official pages were checked while signed in. No membership request, group join, post, comment, reaction or private message was made.
+
+### 1. UK Cleaning Business Chat
+
+URL: https://www.facebook.com/groups/ukcleaningbusinesschat
+
+- DCBN-linked group; page states it is powered by DCBN.
+- Approximately 5.0K members; private group, membership required to view posts.
+- Description is explicitly for cleaning business owners and discusses pricing, staff, systems, marketing, clients and profitability.
+- Seven visible rules:
+  1. Be kind, respectful and helpful.
+  2. No advertising; only DCBN directors and recommended suppliers may advertise services, groups or events.
+  3. No recommendations for personal gain.
+  4. No sharing unapproved documents or templates.
+  5. Respect member privacy; copying/pasting group content outside the group is prohibited.
+  6. No hate speech or bullying.
+  7. Unsolicited private messaging is forbidden.
+- Research questions, surveys and market research are not explicitly mentioned in the visible rules. The no-advertising rule means no product pitch, promotional link, or implicit advertisement should be included.
+
+### 2. Cleaners support U.K.
+
+URL: https://www.facebook.com/groups/cleanerssupportuk
+
+- Linked from DCBN's official free-resources page.
+- Approximately 35.5K members; private group, membership required.
+- Description welcomes cleaners and cleaning business owners to ask questions and share experiences.
+- Six visible rules:
+  1. Be kind, respectful and helpful.
+  2. No advertising, promotions or spam; irrelevant links are not allowed.
+  3. No recommendations for personal gain.
+  4. No sharing unapproved documents or templates, including via private message.
+  5. No hate speech or bullying.
+  6. Unsolicited private messaging is forbidden.
+- Research questions, surveys and market research are not explicitly mentioned in the visible rules. No promotional links or solicitation should be used.
+
+### Channel decision
+
+Prefer **UK Cleaning Business Chat** for the first research request because its membership is explicitly business-owner focused and the visible description names pricing and profitability. The larger Cleaners support U.K. group is a useful secondary option but has a broader cleaner audience.
+
+The current DCBN email asks permission to post in its free Facebook group. It has not yet been answered. Because neither group's visible rules clearly permit market research, do not publish a question until DCBN or a group admin confirms it is acceptable.
+
+Joining/requesting to join a private group is also a separate account action and has not been done. No member data has been collected. Respect the group's privacy rule and do not copy any member content outside the group.
+
+## Proposed post — hold pending admin permission
+
+**Question for independent cleaning business owners**
+
+I'm researching how independent cleaning businesses understand whether individual jobs are actually profitable.
+
+When a job takes longer than expected or uses more supplies than planned, how do you work out what that did to the profit?
+
+Do you compare the original quote with the actual time and costs afterwards, or do you use another method?
+
+I'm interested in how owners currently handle this in practice. I'm not sharing a product, asking anyone to buy anything, or collecting private client information.
+
+Thank you for any experience you're willing to share.
+
+This wording deliberately avoids a product link, sales language, incentive, document/template attachment or request for private messages. It must still be held until permission is confirmed.
