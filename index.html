@@ -71,13 +71,18 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
     if (moveFocus) accept.focus();
   }
 
+  function hideBanner() {
+    banner.hidden = true;
+    if (settings) settings.focus();
+  }
+
   accept.addEventListener('click', function () {
     if (!saveChoice('accepted')) {
       withdrawnThisPage = true;
       banner.querySelector('p').textContent = 'Your browser is blocking storage, so your choice could not be saved. This page will not start analytics; if you previously allowed it, a request may already have been sent during this visit.';
       return;
     }
-    banner.hidden = true;
+    hideBanner();
     loadMetricool();
   });
 
@@ -87,7 +92,7 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
       banner.querySelector('p').textContent = 'Your browser is blocking storage, so your rejection could not be saved. This page will not initiate another analytics call; a request may already have been sent during this visit. Clear this site’s stored data before a future visit if you cannot save a new choice.';
       return;
     }
-    banner.hidden = true;
+    hideBanner();
     if (trackerStarted) window.location.reload();
   });
 
