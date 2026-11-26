@@ -61,15 +61,29 @@ The necessity case is modest, not absolute. Reassess if a less intrusive, reason
 
 Visitors can contact Calderform at patelumair07@gmail.com to ask questions or object to analytics processing. An objection must be assessed promptly. Because the tracker does not assign persistent visitor IDs, it may not be possible to isolate an individual retrospectively in historic aggregate reports. If a valid objection cannot be honoured through a reliable individual exclusion, disable the tracker rather than claim an unsupported opt-out mechanism.
 
-## 8. Open items before activation
+## 8. Controller-identity clarification research (26 November 2026)
 
-- [ ] Confirm whether the proprietor's legal name can be published alongside the Calderform trading name, or obtain advice on an adequate controller-identity disclosure that does not expose a home address.
+The official ICO material reviewed gives a useful but not completely conclusive distinction:
+
+- The ICO's small-organisation transparency checklist expressly applies to sole traders and says a privacy notice must include the **name and contact details for the business**. It does not expressly say in that checklist that a sole trader must publish their full personal legal name: https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/are-you-transparent-about-how-you-use-peoples-data/
+- UK GDPR Article 13 requires the **identity and contact details of the controller** when personal data is collected: https://www.legislation.gov.uk/eur/2016/679/body/2025-08-20?view=extent
+- The ICO confirms that an individual sole trader can be a data controller: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/controllers-and-processors/controllers-and-processors/what-are-controllers-and-processors/
+- Separately, the ICO's data-protection-fee registration process asks for a sole trader's full name, treats trading names as an additional field, and says controller details are published on its register: https://ico.org.uk/for-organisations/data-protection-fee/register/new-registration/
+
+**Assessment:** these sources do not conclusively answer whether a public website privacy notice can identify this controller as “Calderform (sole trader)” with the approved business contact email, without publishing the proprietor's full legal name. The ICO checklist supports naming the business; Article 13 requires identification of the actual controller; the fee-register process is a separate transparency mechanism and should not automatically be treated as the rule for website privacy notices.
+
+Do not describe the trading-name-only approach as legally confirmed. If the founder wants to keep their personal name private, seek clarification from the ICO's small-organisation advice service before activating the tracker, or leave tracking disabled. Do not publish a home address as a workaround.
+
+## 9. Open items before activation
+
+- [ ] Resolve the controller-identity question: either obtain ICO clarification that “Calderform (sole trader)” plus the approved contact email is an adequate privacy-notice identity, or obtain the founder's explicit permission to publish the exact legal name.
 - [ ] Confirm whether UK GDPR alone applies or whether EU GDPR obligations also apply based on the controller's establishment and targeting.
 - [ ] Review the current Metricool DPA, subprocessor list, international-transfer terms and retention for aggregate analytics; request a signed DPA if appropriate.
+- [ ] Check whether Calderform must pay the ICO data protection fee or qualifies for an exemption.
 - [ ] Confirm the privacy notice is live and the tag is installed exactly once.
 - [ ] After installation, complete Metricool's Verify connection flow and exclude the founder's own visits where possible.
 
-## 9. Review record
+## 10. Review record
 
 - Assessment prepared: 26 November 2026.
 - Founder approval: approved the proposed use of legitimate interests for aggregate website traffic measurement on 26 November 2026.
