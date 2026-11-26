@@ -365,3 +365,27 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 ### Metricool account correction
 - User subsequently connected five social networks to Metricool brand 4557047: Facebook, Instagram, LinkedIn, TikTok and YouTube. The earlier historical note saying no network was connected is superseded by this later check.
 - Scheduled-post query for 26 November–3 December 2026 returned no scheduled posts. No posts have been published or scheduled. Account connection alone does not authorise publishing.
+
+
+## Website and free-resource development update — 26 November 2026
+
+- Continued development on `feature/calderform-professional-redesign`; branch now contains five commits ahead of `main`, zero behind. Two files differ from main: `index.html` and new `job-cost-review.html`. No merge or deployment.
+- Homepage now links to a separate Job Cost Review Sheet prototype from the collapsible product roadmap. Link is visible only in the private development branch; live website remains unchanged.
+- Built the Job Cost Review Sheet as a responsive, standalone browser tool. Inputs cover job reference/date, quoted revenue, planned and actual labour hours/rate, materials/products, travel, overhead allocation and other costs.
+- Outputs include planned/actual total costs, cost variance, surplus after entered costs, estimated margin, planned surplus, labour-time variance, percentage cost variance and per-category breakdown.
+- Actions: CSV export, copy summary, print review and reset sample figures. It explicitly says figures stay in the browser session and are not uploaded or saved; no cloud sync or server collection.
+- Prototype QA (isolated browser): default example planned £88.00, actual £101.00, variance +£13.00, surplus £49.00, margin 32.67%, labour variance +0.50 hours. Raising actual labour hours to 4 changed actual cost to £111.00, variance +£23.00 and surplus £39.00. Quoted price £90.00 produced -£21.00 surplus / -23.33% margin. Zero revenue correctly returns margin N/A. Reset restored examples. Five cost rows rendered. At 375px viewport, document/body widths were 360px vs 375px viewport, so no horizontal overflow observed. No JavaScript errors observed in that test.
+- After initial QA, hardened invalid-input handling so old metrics are cleared rather than leaving stale values visible. This last change still needs a repeat invalid-input test. CSV, copy and print actions have not yet been exercised end-to-end; CSV formula-injection protection is also still to be reviewed.
+- Homepage regression QA after linking resource: 1440px desktop and 390px mobile; default £125.00, cleaning preset £96.80, proposed quote comparison responded, changed hours recalculated to £123.20, mobile navigation expanded, no JS errors observed.
+- Removed obsolete hidden guide-example hook from the homepage because it referenced a missing section target; confirmed the hidden element is absent and no dead guide listener remains.
+- Draft PR #3: https://github.com/patelumair07-del/update-package/pull/3. Updated description records scope and QA. Still draft, not merged or deployed.
+- New product source: https://github.com/patelumair07-del/update-package/blob/feature/calderform-professional-redesign/job-cost-review.html
+- Homepage draft source: https://github.com/patelumair07-del/update-package/blob/feature/calderform-professional-redesign/index.html
+- Live website remains https://update-package.netlify.app/ and is unchanged. No public release, product sale, social post or ad spend occurred.
+
+### Updated product catalogue/status
+- Free Job Pricing Calculator — live.
+- Calderform JobDesk — private testing, not for sale.
+- Quote Scope & Change Pack — internal research prototype, not for sale.
+- Quote Follow-up Mini Tracker — concept; demand unvalidated, not for sale.
+- Job Cost Review Sheet — working private prototype; not published/live yet; intended as a free resource pending QA.
