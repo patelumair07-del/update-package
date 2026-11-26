@@ -578,3 +578,31 @@ Sources:
 The report confirms a substantial population of small cleaning businesses, but it does not demonstrate demand for another quoting or profitability tool. The broad sector headline of 78,915 businesses materially overstates the relevant target population. The 13,545 general-building-cleaning enterprise count is a better rough sector boundary, but still includes businesses with employees and differing service models; it is not an addressable market estimate. Customer interviews and product-level willingness-to-pay evidence remain necessary.
 
 The report PDF was opened and its executive summary and business-count page were visually checked. Text was also reviewed for the cleaning subsector, vehicle-valeting occupation and technology section. No interview or purchase-intent evidence was obtained from this report.
+
+
+## r/DetailingUK moderator-permission attempt — 26 November 2026
+
+A signed-in Reddit browser session was used to inspect https://www.reddit.com/r/DetailingUK/.
+
+### Confirmed community rules
+The visible rules are:
+1. Posts must be on topic.
+2. Posts must have a flair.
+3. No uncivil posts or comments.
+4. No direct advertising.
+5. Be helpful.
+
+The moderator-mail compose route is available and correctly pre-addresses the message to /r/DetailingUK:
+https://www.reddit.com/message/compose/?to=%2Fr%2FDetailingUK
+
+### Contact attempt outcome
+The modern Reddit composer opened, but its dynamically generated React/faceplate form fields could not be reliably targeted; the subject and message fields remained empty. A second attempt through old.reddit.com was started but was cancelled before completion. **No modmail was sent.** No post, comment, vote, group join, or user message was made.
+
+The prepared permission request remains:
+- Subject: Permission request: single non-promotional research question
+- Ask whether the single quoted-vs-actual time/cost profitability question is permitted.
+- Disclose that Calderform's founder is a software founder, not a detailing operator.
+- State there will be no link, pitch, survey, incentive or private outreach, and no public post without explicit approval.
+
+### Next action
+A human must submit the permission request through the direct modmail compose URL above, or the form can be retried only if the user explicitly requests another attempt and a stable compose method is available. Do not create a public post until moderators reply with approval.
