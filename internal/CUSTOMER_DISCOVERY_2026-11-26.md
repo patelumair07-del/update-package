@@ -552,3 +552,29 @@ No inbound threads were returned for any of the seven addresses in the last thre
 Google's automated account notification confirms that Sign in with Google was used for Reddit on 26 November 2026 at 15:26 UTC. The notification says Reddit received only the basic Google profile information shown in that email (name/profile picture and email address). The TinyFish browser-profile listing, however, did not record reddit.com as a saved signed-in site at the time of this audit.
 
 A fresh Reddit sign-in handoff was opened to allow the user to save the browser session. **No Reddit moderator page was contacted, no modmail was sent, and no subreddit post/comment was made.** Do not run authenticated Reddit automation until the user signs in through the handoff page and clicks Save profile, and the saved session is confirmed.
+
+
+## British Cleaning Council 2026 research report — public copy located
+
+A copy of the British Cleaning Council's 2026 Research Report was found publicly accessible through the BICSc website and the Cleaning Show's report page. The earlier request to compsec@britishcleaningcouncil.org remains sent and unanswered, but receiving a reply is no longer necessary to read the report.
+
+Sources:
+- BICSc-hosted report PDF: https://www.bics.org.uk/wp-content/uploads/2026/02/BCC-Research-Document-2026-Final.pdf
+- The Cleaning Show report page: https://cleaningshow.co.uk/london/bcc-2026-research-report
+- BCC announcement describing the free report as available on request: https://britishcleaningcouncil.org/2026/02/17/research-shows-steady-growth-in-the-cleaning-hygiene-and-waste-industry-available-on-request/
+
+### Findings relevant to Calderform
+
+- The report's broad cleaning, hygiene and waste sector figure is 78,915 businesses operating in 2025; this includes facilities management, waste/resource management and landscape services, so it is not the JobDesk market size.
+- The narrower cleaning-and-hygiene activities subsector reports 26,315 businesses and more than 83% micro-businesses (fewer than 10 people).
+- The annex business-count table lists 13,545 general-cleaning-of-buildings enterprises (SIC 81.21) in 2025; separate counts are 5,275 for other building/industrial cleaning (SIC 81.22) and 7,495 for other cleaning activities (SIC 81.29).
+- Cleaning-and-hygiene activities contributed over £13bn to the economy in 2023; general cleaning of buildings represented £8.75bn of turnover in 2023. These are industry turnover statistics, not the revenue pool available to a small pricing application.
+- The subsector recorded 3,785 business openings and 3,065 closures in 2024 and a reported 47.5% five-year survival rate, compared with 38.4% for all businesses.
+- The report identifies 505,000 workers in cleaning-and-hygiene activities; 79% work in general cleaning of buildings. Worker totals must not be used as business/customer counts.
+- A separate occupational section estimates 13,000 vehicle valeting/car-cleaning and hygiene operatives nationally, with 33% self-employed. This occupation includes cleaning vehicles and other transport modes and is not a count of mobile-detailing businesses; do not use it as the number of prospective CalMov/JobDesk customers.
+
+### Commercial interpretation
+
+The report confirms a substantial population of small cleaning businesses, but it does not demonstrate demand for another quoting or profitability tool. The broad sector headline of 78,915 businesses materially overstates the relevant target population. The 13,545 general-building-cleaning enterprise count is a better rough sector boundary, but still includes businesses with employees and differing service models; it is not an addressable market estimate. Customer interviews and product-level willingness-to-pay evidence remain necessary.
+
+The report PDF was opened and its executive summary and business-count page were visually checked. Text was also reviewed for the cleaning subsector, vehicle-valeting occupation and technology section. No interview or purchase-intent evidence was obtained from this report.
