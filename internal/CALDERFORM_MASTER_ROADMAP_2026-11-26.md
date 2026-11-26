@@ -324,3 +324,16 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - No legal identity, public address, tax status or turnover assumptions were made. No ICO registration/payment, tax filing, bank/payment changes, deployment or public legal disclosure performed.
 - Netlify and Metricool DPA/privacy replies remain outstanding; avoid duplicate requests.
 - Mettle application remains untouched until user-requested 28 November 2026 status check.
+
+
+## Website QA and mobile navigation update — 26 Nov 2026
+
+- Live site: https://update-package.netlify.app/ — unchanged; no deployment or publication performed.
+- Draft PR #2: https://github.com/patelumair07-del/update-package/pull/2 — open, draft, not merged; branch `feature/calderform-product-roadmap` is 2 commits ahead of main and 0 behind.
+- Website branch now includes a transparent roadmap for Quote Scope & Change Pack (internal research prototype), Quote Follow-up Mini Tracker (unvalidated concept), and Job Cost Review Sheet (planned free resource). All are clearly marked unavailable for purchase.
+- Read-only browser QA of live calculator verified navigation targets, calculation maths, quote comparison, cleaning/detailing/freelance presets, guide example, copy-estimate and FAQ accordion. Freelance and detailing presets are distinct: £224.00 vs £110.00 under their illustrative values.
+- Mobile viewport review at approximately 390 CSS px found no horizontal overflow, clipped text or overlapping controls. Main usability opportunity: navigation wraps across multiple lines.
+- Draft branch now adds an accessible mobile menu toggle using a native button with `aria-expanded` and `aria-controls`, and closes the menu after a link is selected. Source-level checks passed for presence of the toggle, mobile open state, close-on-navigation behavior, calculator, roadmap and feedback disclosure.
+- Remaining QA: test the updated branch in a real browser on desktop/mobile, verify keyboard and screen-reader behavior, and exercise print output in an actual browser. No GitHub Actions workflow runs were associated with the branch commit at the time checked.
+- Feedback section is intentionally not a submission form; it states that no feedback is sent or stored by the website.
+- No merge, deployment, public post, paid ad or purchase activation.
