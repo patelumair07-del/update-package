@@ -80,6 +80,8 @@ Do not describe the trading-name-only approach as legally confirmed. If the foun
 - [ ] Confirm whether UK GDPR alone applies or whether EU GDPR obligations also apply based on the controller's establishment and targeting.
 - [ ] Review the current Metricool DPA, subprocessor list, international-transfer terms and retention for aggregate analytics; request a signed DPA if appropriate.
 - [ ] Check whether Calderform must pay the ICO data protection fee or qualifies for an exemption.
+
+**Fee-exemption research (26 November 2026):** the ICO self-assessment lists advertising, marketing and public relations for your own business, and accounts/records for your own business, among the exempt purposes. It says the exemption applies only where personal information is used or stored solely for the listed purposes; use for any other purpose means answering “no” to that question. Calderform's aggregate website measurement may be related to its own marketing, but this has not been confirmed by the ICO and the founder's other business processing must be considered. Complete the official self-assessment rather than assuming exemption: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/shared/questions/q12/
 - [ ] Confirm the privacy notice is live and the tag is installed exactly once.
 - [ ] After installation, complete Metricool's Verify connection flow and exclude the founder's own visits where possible.
 
