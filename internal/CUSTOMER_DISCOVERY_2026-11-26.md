@@ -532,3 +532,23 @@ Retrieved all nine Calderform outreach threads in Gmail:
 - PVD no-cost mobile-detailer access enquiry
 
 All nine threads still contain exactly one message, sent from patelumair07@gmail.com. No reply had arrived in any of them at 15:20 UTC. Nothing has been accepted, permissioned, published, or arranged.
+
+
+## Follow-up audit — 26 November 2026, 15:27 UTC
+
+### Organisation replies
+A fresh sender-specific Gmail search was run for all seven outreach organisation addresses:
+- info@dcbn.org.uk
+- info@cleanbow.co.uk
+- contact@domesticcleaningalliance.co.uk
+- info@britishcleaningcouncil.org
+- compsec@britishcleaningcouncil.org
+- admin@cssa-uk.co.uk
+- info@pro-valets.co.uk
+
+No inbound threads were returned for any of the seven addresses in the last three days. This is a timestamped inbox search; it does not imply a reply cannot arrive later. All requests remain pending. No permission, event approval, report delivery or interview is confirmed.
+
+### Reddit sign-in handoff
+Google's automated account notification confirms that Sign in with Google was used for Reddit on 26 November 2026 at 15:26 UTC. The notification says Reddit received only the basic Google profile information shown in that email (name/profile picture and email address). The TinyFish browser-profile listing, however, did not record reddit.com as a saved signed-in site at the time of this audit.
+
+A fresh Reddit sign-in handoff was opened to allow the user to save the browser session. **No Reddit moderator page was contacted, no modmail was sent, and no subreddit post/comment was made.** Do not run authenticated Reddit automation until the user signs in through the handoff page and clicks Save profile, and the saved session is confirmed.
