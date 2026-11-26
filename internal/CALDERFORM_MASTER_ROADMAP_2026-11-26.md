@@ -389,3 +389,12 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Quote Scope & Change Pack — internal research prototype, not for sale.
 - Quote Follow-up Mini Tracker — concept; demand unvalidated, not for sale.
 - Job Cost Review Sheet — working private prototype; not published/live yet; intended as a free resource pending QA.
+
+
+### QA follow-up — worksheet validation and export hardening
+- Retested the worksheet after invalid-input handling was hardened: blank planned labour hours clear all headline metrics to em dashes, remove stale cost breakdown rows, and show a validation message. Restoring the value recalculates correctly.
+- Added CSV text-cell neutralisation for leading spreadsheet formula characters (=, +, -, @, tab and carriage return), plus delayed Blob URL revocation after the download click. This is a defensive mitigation, not a guarantee against every spreadsheet application's import behaviour.
+- Isolated browser checks: worksheet print emulation hides navigation/actions but retains content; 320px viewport shows no horizontal overflow; no runtime errors observed.
+- CSV click handler executed and status reported "CSV export prepared"; full downloaded-file inspection remains unverified in the browser harness. Clipboard copy and real print preview also remain outstanding.
+- PR #3 description updated to reflect this verification boundary. Current comparison to main: 7 commits ahead, 0 behind, 2 files changed. No merge/deploy.
+
