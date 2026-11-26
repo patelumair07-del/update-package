@@ -15,6 +15,8 @@ Privacy contact: **patel.umair07@gmail.com**.
 
 A trading name is not a separate legal person. The controller's identity must be stated accurately. Do not publish this notice with the placeholder still present. No home address or personal name is to be published without the proprietor's explicit approval.
 
+**Public-register and address planning:** The ICO states that its fee-payer register publishes the controller's name and address, plus any other trading names. It also says sole traders and small organisations can provide a PO Box or alternative address instead of a domestic address if they do not want their home address published. An alternative address can therefore protect the home address, but it does not remove the need to identify the controller accurately. Confirm the correct controller name and a suitable business correspondence address before registration or publication. Sources: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee/information-we-will-collect-and-publish/ and https://ico.org.uk/global/privacy-notice/pay-a-data-protection-fee/.
+
 **[CONFIRM]** Whether a Data Protection Officer or representative has been appointed. Do not list one unless this is true.
 
 ## 2. What this website does and what information it handles
@@ -128,6 +130,15 @@ This notice will be reviewed when the website, analytics configuration, provider
 - [ ] Confirm the published wording accurately describes the final deployed code.
 - [ ] Re-run accessibility and regression checks after any changes.
 - [ ] Obtain appropriate legal review if uncertain about PECR/UK GDPR interpretation.
+
+## Implementation QA checkpoint — 26 November 2026
+
+The private consent-gate branch received a further hardening change for browser-storage failures:
+- Removed a direct window.localStorage property check that could throw in restricted browsers; the guarded read helper is now the single path for checking the saved choice.
+- Added an in-memory withdrawal guard so a failed attempt to save a changed choice prevents a pending tracker script from making its initial tracking call.
+- Updated failure messaging so it does not falsely claim that no request could already have been sent during a visit where analytics had previously been enabled.
+
+A local Node-based mocked-DOM test harness passed 8 state-flow checks: first visit, saved rejection, saved acceptance, accepted tracker invocation, blocked-storage opt-in failure, successful withdrawal/reload, failed withdrawal while tracker load is pending, and a throwing storage getter. This is **not** a real-browser test and does not verify actual network requests, cookies, storage panels, mobile behaviour, or Metricool's live runtime. Those checks remain outstanding. The public main branch was confirmed unchanged; the consent work remains isolated on its private feature branch and is not deployed.
 
 ## Source references reviewed on 26 November 2026
 
