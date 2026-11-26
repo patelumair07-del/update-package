@@ -79,7 +79,7 @@ The exact customer ZIP `JobDesk_v0.10_Private_RC.zip` was not present in the ret
 
 ## Calderform public website review
 
-The source retrieved from the private repository is the public beta 0.11 HTML (28,477? No: public index source is separate and substantially larger). The live Netlify URL could not be retrieved through the available web reader, so this is a source review, not a live browser visual audit.
+The source retrieved from the private repository is the public beta 0.11 `index.html`. The live Netlify URL could not be retrieved through the available web reader, so this is a source review, not a live browser visual audit.
 
 ### What is working
 
