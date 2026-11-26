@@ -25,7 +25,7 @@ The public website provides a browser-based job-pricing calculator and informati
 
 - Calculator values (such as hours, hourly labour value, costs, margin and contingency) are processed in the visitor's browser. The calculator code does not submit those values to Calderform or save them as website records.
 - The site does not currently provide a contact form, account registration, checkout or feedback submission form.
-- The site is hosted by Netlify. As the infrastructure provider, Netlify may process technical information associated with delivering, securing and operating the site, such as IP address, device/browser information and request or usage data. The exact data fields, controller/processor roles, retention and transfer arrangements applicable to this site's Netlify plan must be confirmed against the account terms and current DPA before publication.
+- The site is hosted by Netlify. The current Self-Serve Subscription Agreement (4 November 2026) defines Customer Content to include logs of requests that end users make to hosted sites and applications. It says the DPA applies to personal data Netlify processes on the customer's behalf. Netlify's DPA expressly includes visitors to customer websites hosted by Netlify and IP addresses in its processing description. On that basis, Netlify is expected to act as a processor for relevant visitor request data, subject to confirming the account is governed by the current Self-Serve Agreement and checking the actual service configuration. The DPA's Exhibit II states that system logs are retained online for 90 days and offline for one year; confirm whether this applies to the exact visitor-request records relevant to this site. The DPA provides for the UK Extension to the EU-US Data Privacy Framework where applicable, and otherwise an IDTA for restricted UK transfers. Do not describe all processing as UK-only.
 - Do not send customer records, sensitive information or payment details through the calculator; it is not designed to collect them.
 
 ## 3. Optional website analytics — Metricool
@@ -42,7 +42,7 @@ Metricool states that the Website Tracker does not install, read or use cookies,
 
 The tracker JavaScript currently referenced by the proposed site branch was inspected on 26 November 2026. Its visible code reads the current page URL, viewport width and height, and document referrer, then sends these values and the configured site hash to Metricool using an image request to `tracker.metricool.com/c3po.jpg`. The inspected script does not itself call cookie, localStorage or sessionStorage APIs. This is source inspection only; a live browser/network test has not yet been completed.
 
-Metricool describes itself as processing Website Tracker visitor data on behalf of the customer/website operator. Calderform must confirm the applicable Data Processing Agreement and any subprocessor/transfer details before launch.
+Metricool's current public Legal Terms (updated 3 November 2026) identify METRICOOL SOFTWARE, S.L. in Madrid as the provider and set out Website Tracker processing in section 16.2. The terms state that this processing is performed on the customer's behalf; the DPA forms part of the terms, and a signed copy can be requested from Metricool. The published subprocessor list for Website Tracker requests names Amazon Web Services EMEA, S.à r.l. in Luxembourg (hosting, storage, networking and related infrastructure) and STR Sistemas y Desarrollos en Internet, S.L. in Spain (server management and technical infrastructure). The terms say processing outside the EEA requires prior written customer approval and appropriate safeguards; the separate Cloudflare US transfer applies to a Customer-Owned Domain used for Metricool White Label/Integration, not the ordinary Website Tracker configuration described here. Obtain the signed DPA and confirm that these terms and locations apply to Calderform's actual Metricool account before activation.
 
 **[CONFIRM BEFORE PUBLICATION]**
 - Whether the final lawful basis for this analytics processing is consent, legitimate interests, or another applicable basis. If relying on legitimate interests, complete and retain a legitimate interests assessment; do not simply assume analytics is compatible.
@@ -75,8 +75,8 @@ No advertising profiling, sale of visitor data, automated decisions with legal o
 
 ## 6. Who receives information?
 
-- **Netlify** provides website hosting and related infrastructure.
-- **Metricool** receives analytics data only if the visitor opts in and the tracker is enabled.
+- **Netlify** provides website hosting and is expected to process hosted-site visitor request data as a processor under the applicable Self-Serve Agreement and DPA; its subprocessor list and transfer safeguards must be checked against the account configuration.
+- **Metricool Software, S.L.** receives Website Tracker data only if the visitor opts in and the tracker is enabled. Its published Website Tracker subprocessors are AWS EMEA in Luxembourg and STR Sistemas y Desarrollos en Internet, S.L. in Spain, subject to confirmation against the signed DPA.
 - Information may also be disclosed where required by law or to protect the website, business or individuals.
 
 **[CONFIRM]** Check the actual Netlify service agreement/DPA and Metricool DPA, including subprocessors and any international transfers. Do not make a blanket statement that all data remains in the UK or EEA.
@@ -87,7 +87,7 @@ No advertising profiling, sale of visitor data, automated decisions with legal o
 - Analytics preference: until changed or cleared by the visitor.
 - Metricool identifiable IP address: Metricool states a maximum of 36 hours before deletion or irreversible anonymisation.
 - Aggregated Metricool reports: **[CONFIRM retention period and account deletion policy]**.
-- Netlify infrastructure/request data: **[CONFIRM applicable retention for this site's plan and service configuration]**.
+- Netlify system logs: the current DPA's Exhibit II states 90 days online and one year offline. **[CONFIRM whether the exact visitor-request data for this site is covered by this retention and whether the current account terms apply.]**
 
 ## 8. Your data protection rights
 
@@ -113,8 +113,8 @@ This notice will be reviewed when the website, analytics configuration, provider
 - [ ] Confirm a suitable public contact route and whether a postal address is needed.
 - [ ] Retain the provisional DPO assessment; reassess if processing scale or nature changes.
 - [ ] Complete a data map for Netlify, Metricool and any future services.
-- [ ] Review the Netlify agreement/DPA for roles, categories, locations, subprocessors, transfer safeguards and relevant retention.
-- [ ] Obtain/review Metricool DPA and confirm subprocessors, transfers, retention of aggregated analytics and controller/processor roles.
+- [ ] Confirm the account is governed by the current Netlify Self-Serve Subscription Agreement; retain the DPA and check its subprocessor list, UK transfer mechanism, and whether the stated system-log retention applies to this site's visitor request logs.
+- [ ] Request and review a signed copy of Metricool's DPA; confirm the published Website Tracker subprocessors, transfer safeguards, 36-hour identifiable-IP limit, aggregated analytics retention and controller/processor roles.
 - [ ] Decide and document the lawful basis for Metricool analytics; complete a legitimate interests assessment if that basis is selected.
 - [ ] Assess the exact tracker against the ICO's current PECR storage/access technology guidance.
 - [ ] Test the actual website in a real browser with DevTools Network and Application/Storage panels:
@@ -147,6 +147,8 @@ A local Node-based mocked-DOM test harness passed 10 state-flow and accessibilit
 - ICO, Right to be informed: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
 - ICO, Data protection advice for small organisations (DPO criteria): https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-advice-on-common-topics/
 - Metricool, Privacy Policy (updated 3 November 2026): https://metricool.com/privacy-policy/
+- Metricool, Legal Terms & Conditions (updated 3 November 2026), section 16.2: https://metricool.com/legal-terms/
+- Netlify, Self-Serve Subscription Agreement (updated 4 November 2026): https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf
 - Metricool, Website Tracker help article: https://help.metricool.com/why-dont-the-numbers-match-between-metricool-and-google-analytics-d89hl
 - Netlify, Privacy Statement (updated 4 November 2026): https://www.netlify.com/privacy/
 - Netlify, Data Processing Agreement: https://www.netlify.com/pdf/netlify-dpa.pdf
