@@ -413,3 +413,14 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Draft homepage updated on `feature/calderform-professional-redesign`; current index.html commit: `36267e71b17932b9cb2adab6c7e3f5f0e2b5f88e`. Source: https://github.com/patelumair07-del/update-package/blob/feature/calderform-professional-redesign/index.html
 - PR #3 remains draft and not merged/deployed: https://github.com/patelumair07-del/update-package/pull/3. Live website remains unchanged: https://update-package.netlify.app/.
 - This is a source/content update only. Full browser/device regression, keyboard/screen-reader review, visual review and content/link checks remain required before any release. No products activated for sale.
+
+
+## Website follow-up — accessibility and navigation pass (26 Nov 2026, 22:12 UTC)
+
+- Updated `feature/calderform-professional-redesign/index.html` with a keyboard-visible skip-to-main-content link and a focusable main landmark.
+- Mobile navigation toggle now has an explicit accessible label that changes between open and close states.
+- Fixed the footer Products link, which previously pointed to the About section; it now points to `#products`.
+- Updated the meta description to explain Calderform's identity as an independent UK digital-tools business and identify the free calculator.
+- Static checks on latest source: 26 IDs; no duplicate IDs; no missing in-page anchors; About, Products, Calculator and How it works sections present; all five catalogue products still present.
+- Commit: `72382f1b2494e2727c354e4fdd54009b32c5d4a5` on `feature/calderform-professional-redesign`.
+- Remaining: full browser visual regression, keyboard/screen-reader review, Android/Chromebook check, and actual CSV/clipboard/print tests. No merge or deployment. Live site remains unchanged.
