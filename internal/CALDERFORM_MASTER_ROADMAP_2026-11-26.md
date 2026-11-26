@@ -1,0 +1,100 @@
+# CALDERFORM — Master Roadmap & Operating Log
+
+**Last updated:** 26 November 2026  
+**Status:** Pre-launch; JobDesk is in private release-candidate testing.  
+**Purpose:** Single source of truth for priorities, blockers and decisions. Update this file instead of creating parallel plans.
+
+## Executive status
+
+Calderform is an early-stage UK sole-trader software business. Its first product, Calderform JobDesk, is a local browser-based job estimate and profitability tracker for small service businesses.
+
+**Current stage: Stage 3 — privacy, analytics and release governance.**  
+The product exists, but there is no validated demand, no confirmed sale, no live checkout and no approved commercial launch.
+
+## Stage gates
+
+| Stage | Workstream | Status | Exit condition |
+|---|---|---|---|
+| 1 | Business foundations | Mostly complete | Business direction, website, private repository and first product established |
+| 2 | JobDesk product | Private RC; testing incomplete | Real Chromebook browser tests pass and compatibility limits are documented |
+| 3 | Privacy and analytics | In progress — current priority | Controller/contact details, lawful basis, provider terms and consent behaviour verified; privacy notice accurate |
+| 4 | Customer validation | In progress / evidence insufficient | Five genuine UK owner conversations; evidence of a real problem and willingness to pay |
+| 5 | Banking and payments | Waiting | Mettle decision, then payment-provider setup and end-to-end test |
+| 6 | Commercial readiness | Not started | Product, legal, pricing, checkout, delivery, refund and support gates all pass |
+| 7 | Launch and growth | Not started | Explicit approval to launch; monitor real usage and feedback |
+
+Do not skip a gate because another task looks more interesting. Do not create new workstreams unless they remove a blocker or materially improve the current gate.
+
+## Current priority: Stage 3 — privacy and analytics
+
+### Completed
+- Private feature branch: `feature/metricool-consent-gate`.
+- Draft PR #1: https://github.com/patelumair07-del/update-package/pull/1.
+- Consent UI defaults to off; Metricool loads only after a saved affirmative choice.
+- Storage-failure handling hardened; pending tracker load is suppressed after a failed change-of-choice attempt.
+- Keyboard focus returns to the Cookie settings control after a successful choice.
+- Local Node mocked-DOM harness: 10 state-flow/accessibility checks passed.
+- Source inspection of the Metricool tracker completed.
+- Internal privacy notice draft exists on `docs/privacy-notice-draft`.
+- ICO public-register guidance recorded: a PO Box or alternative address can be used instead of a home address for the register; controller identity still needs to be accurate.
+- Provisional DPO assessment recorded. Current small-business scope appears unlikely to require a DPO, but reassess if the scale or nature of processing changes.
+
+### Still blocked / outstanding
+1. Confirm the controller identity and a suitable public/business correspondence address. Do not publish the proprietor's full legal name or home address without explicit approval.
+2. Review the applicable Metricool DPA, legal entity, subprocessors, transfer safeguards and analytics retention.
+3. Confirm Netlify's applicable DPA, service roles, logs, retention and transfer arrangements for this site.
+4. Decide and document the UK GDPR lawful basis and PECR analysis for the actual tracker.
+5. Run real-browser tests in desktop and mobile browsers using Network and Storage/Applications panels.
+6. Add a public privacy-notice link only after the notice and implementation are accurate and approved.
+7. Re-run accessibility and regression checks after any final change.
+
+**Important test boundary:** The 10 passing checks are mocked-DOM state-flow tests. They are not real-browser, network, cookie, storage-panel or mobile tests. No live deployment has been made.
+
+## JobDesk product
+
+- Candidate: v0.10 Private RC.
+- ZIP: `JobDesk_v0.10_Private_RC.zip`.
+- ZIP SHA-256: `aa40fc6f7ee8d04de86c86a76430bcbbd624f26069d2cfd548f08e54061c0455`.
+- HTML SHA-256: `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`.
+- Archive integrity, byte identity and static JavaScript syntax checks passed.
+- Headless Chromium test attempts timed out; this is an environment limitation, not a product pass or confirmed product defect.
+- User-side Chromebook test still required: extract ZIP, open `jobdesk.html`, save and reopen a job, CSV export, JSON backup/delete/restore, print preview, then delete sample data.
+- Do not change features or upload a new commercial build until this test is complete and demand evidence justifies changes.
+- Proposed £9.99 one-time price is unvalidated. Payhip listing remains private/invisible; v0.10 upload is not confirmed.
+
+## Customer validation
+
+- Target: five genuine conversations with UK cleaning, mobile valeting/detailing or similar service-business owners.
+- Outreach has been sent; no replies are confirmed as of the latest check.
+- Daz Valeting thread: https://mail.google.com/mail/u/0/#all/thread-f:1882938468068599344
+- Do not send further outreach or follow-ups without explicit approval. Wait several working days before considering one polite follow-up to Daz.
+- Do not present JobDesk as validated or available to buy.
+- Ask about recent real jobs, quote overruns, actual labour/material/travel costs, current tracking methods and existing spend. Do not lead with a product pitch.
+
+## Banking and payments
+
+- Mettle application submitted 25 November 2026.
+- User instruction: wait until **28 November 2026** before checking status. Do not restart or interfere with the application before then.
+- Once approved, evaluate Mettle → Stripe → Payhip connection and test payment/delivery before sales.
+- Do not use the user's personal Monzo account as the business primary account.
+- No spending or paid subscriptions without explicit approval.
+
+## Commercial release gates
+
+Before any paid launch, verify all of the following:
+- Product works on supported devices and browsers.
+- Product description, screenshots and compatibility claims are accurate.
+- Sole-trader identity and usable contact route are settled.
+- Privacy notice, analytics configuration and provider terms are accurate.
+- Pricing, checkout, payment fees, delivery, support and refund terms are ready.
+- Consumer statutory rights are preserved.
+- Test purchase, download, extraction and first-run instructions work.
+- User explicitly approves publication and launch.
+
+## Operating rules
+
+- Keep one active priority at a time; do not jump between marketing, product features, banking and outreach.
+- Distinguish **done**, **tested**, **blocked** and **not started**. Never call an untested feature verified.
+- Private source changes and draft documentation are permitted. No merging, deployment, public posts, external outreach, spending, purchases, account changes or public disclosure of full legal name without explicit approval.
+- No claims of halal certification. Keep business conduct transparent and avoid interest-based finance or deceptive sales.
+- Update this roadmap at the end of each substantial work session.
