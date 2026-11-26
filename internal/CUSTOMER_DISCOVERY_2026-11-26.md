@@ -394,3 +394,85 @@ All available relevant outreach threads were retrieved after sending. Each conta
 - BCC 2026 report request
 
 No replies had arrived at the time of this check. Do not mark any permission granted, report received, event approved, or interview arranged.
+
+
+## Product-level competitive teardown — 26 November 2026
+
+This section compares public vendor claims with the actual Calderform JobDesk v0.10 source stored in the Library. Competitor marketing claims have not been independently validated by product trials or customer references.
+
+### What JobDesk v0.10 actually contains
+
+Read-only review of the stored jobdesk.html release candidate confirms:
+- A quote/pricing planner using estimated work hours, hourly labour value, materials, travel/other costs, contingency percentage and target margin.
+- Print-friendly customer estimate with optional business name, scope/exclusions and validity date. The internal costs and margin do not appear on the customer estimate.
+- Saved estimates/jobs, edit/reuse, a job-history view and summary of recorded actual revenue, actual costs and actual surplus.
+- Actuals are entered as only **two values per job**: actual revenue and actual total cost. The UI instructs owners to include the value of labour consistently.
+- Search/filter, CSV export, JSON backup, merge/replace restore, browser-storage probe and raw-data rescue.
+- No client CRM, schedule, online booking, payment processing, mileage routing, photo quote, expense receipts, actual cost-category breakdown, invoice/collection flow or payroll integration.
+- Browser-local data; records depend on the browser and file location. It is not a cloud-sync product.
+
+Source artifact in Library: jobdesk.html, current candidate v0.10, last modified 26 Nov 2026. This is a source review, not a full end-to-end browser retest of release candidate 0.10.
+
+### Direct and adjacent competitor comparison
+
+| Competitor | Publicly advertised offer | Price / access | Overlap with JobDesk |
+|---|---|---|---|
+| Opso (UK cleaning) | Job/client gross-margin reporting, quote builder, schedules, cleaner hours/pay preparation; free "True Cost of a Cleaner" and job/client margin calculators | Free tier (1 cleaner, 10 active clients, 20 jobs/month; current-month margin only); Starter £49/month, Pro £129/month | Strong overlap with cost calculation, actual job/client profitability, target margin and exports. Free public calculators are a direct substitute for JobDesk's estimate calculator. |
+| CalMov (mobile detailers and other mobile service businesses) | Free mobile detailing pricing calculator estimates whole occupied time, round-trip travel, vehicle cost, materials, overhead entered, earnings/hour and target package price; separate free service-area profitability calculator. Booking software also protects travel time, supports travel charges, job timers and visit records. | Lite free after 14-day Plus trial; Plus founder price £22/month (founder offer shown until 31 Dec 2026), Pro £32/month on GB page | Very strong overlap with pricing, travel, direct costs, overhead entry, hourly earnings and service-area profitability; adjacent booking and actual job-time capture. |
+| DetailBook (UK car detailing) | Online booking, postcode service areas, pre-job condition reports, photo-based/tiered proposals, deposits/payments, invoices, CRM, vehicle history, expenses with receipts and Excel export, analytics | Essentials £25/month, Pro £50/month; 14-day free trial with no card | Covers actual expense/receipt logging, quotations, client records and analytics. More operationally comprehensive, though subscription-based. |
+| Cadi (UK cleaning) | Cleaning-business calculator, quotes, client/income/expense management and financial reporting | Publicly advertised free tier; details should be checked directly before price comparison | Direct overlap with general pricing/admin and financial visibility. |
+| CleanQuote UK (cleaning) | Offline HTML toolkit advertised for quote/cost/profit-margin calculation and local data portability | £29 one-off on the marketplace listing | Closest positioning overlap: offline, standalone, no subscription. The listing's actual sales and usage are unknown. |
+
+Sources:
+- Opso official UK pricing and features: https://opsohq.com/uk/pricing
+- Opso free tools: https://opsohq.com/tools
+- Opso job/client margin calculator: https://opsohq.com/tools/job-and-client-margin-calculator
+- CalMov mobile detailing pricing calculator: https://www.calmov.com/tools/mobile-car-detailing-pricing-calculator
+- CalMov service-area profit calculator: https://www.calmov.com/tools/mobile-service-area-profit-calculator
+- CalMov mobile detailing product page: https://www.calmov.com/solutions/mobile-car-detailers
+- CalMov plans: https://www.calmov.com/
+- DetailBook official pricing: https://detailbook.co.uk/pricing.html
+- DetailBook feature list: https://detailbook.co.uk/features.html
+- Cadi: https://www.cadi.cleaning/
+- CleanQuote UK marketplace listing: https://hotmart.com/en/marketplace/products/hagsxd-cleanquote-z3rdi/V108352492L
+
+### Revised assessment
+
+JobDesk is a simpler, one-off, browser-local alternative. That may appeal to some owners who dislike accounts, subscriptions and broad booking suites. However:
+1. Free pricing/margin calculators already cover most of its calculator function.
+2. Some competitors combine financial tracking with client records, scheduling, quoting and expense receipts.
+3. Another offline one-off toolkit is already advertised for cleaning businesses.
+4. JobDesk's actuals capture is currently very shallow: total revenue and total cost only; no split for labour, materials, travel, fees, ads or overhead.
+5. The £9.99 price is not validated. A lower price alone does not establish a reason to buy.
+
+**Strategic recommendation:** keep JobDesk frozen and keep the Payhip listing private. Do not spend on features, ads, subscriptions or paid access to trade associations. The current product should not be launched broadly until a distinct, recurring, costly workflow is validated with target customers.
+
+### Candidate differentiator to test (not a build commitment)
+
+A narrow, offline, quote-vs-actual reconciliation tool might still have a place if interviews demonstrate that operators want:
+- actual time compared with quoted time;
+- actual consumables/travel/fees broken down by category rather than one total;
+- the variance and reason for each job;
+- a simple way to identify recurring services or contracts that consistently underperform;
+- exportable, local records without creating a SaaS account.
+
+This is not yet a defensible moat, and some ingredients overlap with competitor products. The test is whether a small defined segment values the workflow enough to pay despite available free alternatives.
+
+### Better validation questions
+
+For cleaners:
+- Show me the last job that took longer or cost more than expected. What did you quote, what happened, and how did you record the difference?
+- Do you currently compare estimated time with actual time across jobs? Show me how, if comfortable.
+- How do you split actual labour, travel, materials, customer-acquisition cost and overhead?
+- What happens when a recurring client or contract consistently underperforms?
+- Which current tool or spreadsheet already covers this? What does it fail to do?
+- Have you tried or paid for a job-margin tool? What made you keep or abandon it?
+
+For mobile detailers:
+- How do you quote when the vehicle's condition is uncertain?
+- How do you record additional time and product use after the job?
+- Do you compare actual occupied time (setup, detailing, pack-down, travel) with your estimate?
+- What is the bigger problem: pricing the job, travel/service-area profitability, or getting/organising bookings?
+- Does current software already handle it? What would justify a separate one-off tool?
+
+Do not lead with the JobDesk concept. Ask for recent real examples and existing workarounds first.
