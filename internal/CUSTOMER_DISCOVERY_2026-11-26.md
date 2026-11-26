@@ -147,7 +147,6 @@ Sources:
 - Reddit r/cleaningbusiness discussion dated 10 November 2026: https://www.reddit.com/r/cleaningbusiness/comments/1xsn4m4/i_feel_like_being_fully_booked_doesnt_always_mean/
 
 These posts are self-selected and vary in date, geography and business model; some older CleanTalk posts are over a decade old. They reveal candidate topics for interviews, not their current prevalence or willingness to pay.
-
 ### Emerging product hypothesis — do not build yet
 
 The most plausible differentiator worth testing is not another quote calculator. It is a low-friction **quoted-vs-actual job profitability review**:
@@ -297,7 +296,6 @@ Important caveats:
 - Do not use Reddit commenters' usernames or contact them privately; no outreach has been performed.
 
 ### Immediate next step
-
 Continue collecting public, permission-respecting evidence and wait for DCBN/CleanBow replies. If approaching a subreddit with direct questions, first obtain moderator approval. Do not develop JobDesk further until a UK owner confirms that this specific quoted-vs-actual workflow is frequent, costly and not adequately handled by their existing tools.
 
 
@@ -448,7 +446,6 @@ JobDesk is a simpler, one-off, browser-local alternative. That may appeal to som
 **Strategic recommendation:** keep JobDesk frozen and keep the Payhip listing private. Do not spend on features, ads, subscriptions or paid access to trade associations. The current product should not be launched broadly until a distinct, recurring, costly workflow is validated with target customers.
 
 ### Candidate differentiator to test (not a build commitment)
-
 A narrow, offline, quote-vs-actual reconciliation tool might still have a place if interviews demonstrate that operators want:
 - actual time compared with quoted time;
 - actual consumables/travel/fees broken down by category rather than one total;
@@ -597,7 +594,6 @@ https://www.reddit.com/message/compose/?to=%2Fr%2FDetailingUK
 
 ### Contact attempt outcome
 The modern Reddit composer opened, but its dynamically generated React/faceplate form fields could not be reliably targeted; the subject and message fields remained empty. A second attempt through old.reddit.com was started but was cancelled before completion. **No modmail was sent.** No post, comment, vote, group join, or user message was made.
-
 The prepared permission request remains:
 - Subject: Permission request: single non-promotional research question
 - Ask whether the single quoted-vs-actual time/cost profitability question is permitted.
@@ -637,3 +633,18 @@ A local business search was run for Huddersfield / Kirklees. These are public bu
 
 ### Source and limitations
 The business search returned structured public listings for the named Huddersfield-area businesses, including address/category/phone/rating where available. Search results are discovery evidence only. Ratings do not measure operational pain or product demand. No business owner has been interviewed yet.
+
+## First direct operator outreach — 26 November 2026
+
+### Daz Valeting (Huddersfield)
+A single individually addressed research invitation was sent to the business's publicly listed email address, daz@dazvaleting.com, after checking the business's own contact page.
+
+- Recipient: Daz Valeting
+- Subject: Quick research conversation about running a mobile valeting business
+- Message: disclosed that the sender is a software founder, not a valeter; explained the research topic (pricing jobs and tracking time/costs); asked for a voluntary 10–15 minute conversation; asked about estimates, overruns and actual time/product/travel costs; explicitly said no customer details or commercially sensitive information were needed; included an easy refusal.
+- Gmail thread ID: 1a218a8f7b25a630
+- Status: sent; no response or interview confirmed.
+
+Sources: https://dazvaleting.com/contact-me (business's own contact page lists daz@dazvaleting.com and +44 7775 682185); https://www.yell.com/biz/daz-valeting-huddersfield-10268050/ (independent directory listing).
+
+This is one invitation only. Do not send a follow-up for at least several working days; if there is no response after one polite follow-up, stop. No product link or sales pitch was included.
