@@ -273,3 +273,13 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Product decision remains feature freeze. No new feature work justified by competitor feature lists alone.
 - Current GitHub check: consent PR #1 remains four commits ahead of main, zero behind, one changed file; no submitted reviews or inline review threads. Both inline scripts still require real browser/network testing. Do not merge or deploy.
 - Current OpenSEO audit remains a one-page live-main Lighthouse snapshot. It is not a test of the unmerged consent branch and is not a complete product audit.
+
+
+### Targeted local discovery outreach — 26 November 2026
+- Sent one direct, non-promotional research invitation to **Z Detailing**, Dewsbury, using the business's published contact email `contact@zdetailing.co.uk`.
+- Gmail sent message ID: `1a2199cf4b1aafab`.
+- Subject: "Quick research question about pricing detailing jobs".
+- Asked for a voluntary 10–15 minute conversation next week about estimating jobs, actual time/cost overruns and judging job profitability. Explicitly stated this is research, not a sales pitch; no product link or personal legal details included.
+- Z Detailing is a locally listed mobile/drop-off detailing operator with public service information and contact details; this is a qualified research prospect, not a confirmed participant or customer. Public business sources: https://www.zdetailing.co.uk/ and https://www.zdetailing.co.uk/contact.
+- Do not send repeated follow-ups immediately. Wait for a response; if none after several working days, consider one polite follow-up, then close the lead.
+- This is the first targeted local invitation in this outreach batch. Keep outreach selective and personalised; do not mass-email every directory listing.
