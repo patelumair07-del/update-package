@@ -17,7 +17,7 @@ A trading name is not a separate legal person. The controller's identity must be
 
 **Public-register and address planning:** The ICO states that its fee-payer register publishes the controller's name and address, plus any other trading names. It also says sole traders and small organisations can provide a PO Box or alternative address instead of a domestic address if they do not want their home address published. An alternative address can therefore protect the home address, but it does not remove the need to identify the controller accurately. Confirm the correct controller name and a suitable business correspondence address before registration or publication. Sources: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee/information-we-will-collect-and-publish/ and https://ico.org.uk/global/privacy-notice/pay-a-data-protection-fee/.
 
-**[CONFIRM]** Whether a Data Protection Officer or representative has been appointed. Do not list one unless this is true.
+**DPO assessment (internal):** Based on the current small sole-trader scope, ordinary website analytics and absence of large-scale special-category processing, Calderform appears unlikely to meet the mandatory UK GDPR DPO appointment criteria. This is a provisional assessment, not a formal legal determination. Record the assessment internally and revisit if the scale or nature of monitoring or data processing changes. Do not publish DPO details unless a DPO is actually appointed or the law requires one. ICO guidance: https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-advice-on-common-topics/.
 
 ## 2. What this website does and what information it handles
 
@@ -111,7 +111,7 @@ This notice will be reviewed when the website, analytics configuration, provider
 
 - [ ] Confirm and approve the proprietor/controller name to be displayed publicly.
 - [ ] Confirm a suitable public contact route and whether a postal address is needed.
-- [ ] Confirm whether a DPO/representative exists; omit if not applicable.
+- [ ] Retain the provisional DPO assessment; reassess if processing scale or nature changes.
 - [ ] Complete a data map for Netlify, Metricool and any future services.
 - [ ] Review the Netlify agreement/DPA for roles, categories, locations, subprocessors, transfer safeguards and relevant retention.
 - [ ] Obtain/review Metricool DPA and confirm subprocessors, transfers, retention of aggregated analytics and controller/processor roles.
@@ -145,6 +145,7 @@ A local Node-based mocked-DOM test harness passed 8 state-flow checks: first vis
 - ICO, What are storage and access technologies?: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/
 - ICO, What are the PECR rules?: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules
 - ICO, Right to be informed: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
+- ICO, Data protection advice for small organisations (DPO criteria): https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-advice-on-common-topics/
 - Metricool, Privacy Policy (updated 3 November 2026): https://metricool.com/privacy-policy/
 - Metricool, Website Tracker help article: https://help.metricool.com/why-dont-the-numbers-match-between-metricool-and-google-analytics-d89hl
 - Netlify, Privacy Statement (updated 4 November 2026): https://www.netlify.com/privacy/
