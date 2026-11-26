@@ -102,6 +102,7 @@ These checks were run alongside the Stage 3 privacy work; they do not change the
 - Rechecked PR #1: still open as a draft, with no submitted reviews or inline review threads.
 - Feature branch is 4 commits ahead of `main`, 0 behind; one file changed (`index.html`, +93/-3).
 - Re-fetched the exact feature-branch HTML and parsed both inline JavaScript blocks with the JavaScript engine: both passed syntax parsing.
+- No new PR reviews or inline review threads were present at the latest check.
 - Confirmed the public `main` HTML blob remains `6c46f8ec78749a101e003a8d4efab92c8dcf6acc`; no deployment or merge occurred.
 - Static checks confirm the Metricool hash, opt-in guard, in-memory withdrawal guard and keyboard focus return are present.
 - These checks do not replace the 10 mocked-DOM tests or the outstanding real-browser/network tests.
@@ -119,6 +120,11 @@ These checks were run alongside the Stage 3 privacy work; they do not change the
 - Metricool brand ID `4557047` still has no social network connected. Brand settings retrieval is blocked until a network is connected.
 - Do not connect a social account or publish/schedule content without the user's explicit approval.
 - The absence of a connected social network does not block source-code consent work, but it limits connected-account analytics and scheduling.
+
+### Provider clarification drafts (not sent)
+- Created a Gmail draft to `legal@metricool.com` requesting the current Website Tracker DPA, confirmation of Free Plan eligibility, and confirmation of the published subprocessor/processing details. Draft ID `r6858667624082005056`.
+- Created a Gmail draft to `privacy@netlify.com` asking which Self-Serve Agreement governs the existing Free Usage Tier account, whether the 9 June 2026 DPA applies, whether its log-retention schedule covers site visitor request records, and which subprocessors/UK transfer mechanism apply. Draft ID `r-4910625167356223541`.
+- Neither message has been sent. Sending either remains subject to explicit user approval.
 
 ### Current work limits
 - No customer replies, no validated demand, no completed Chromebook QA, no confirmed Mettle approval, no signed Metricool DPA and no confirmed Netlify account-specific DPA status.
