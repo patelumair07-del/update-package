@@ -398,3 +398,18 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - CSV click handler executed and status reported "CSV export prepared"; full downloaded-file inspection remains unverified in the browser harness. Clipboard copy and real print preview also remain outstanding.
 - PR #3 description updated to reflect this verification boundary. Current comparison to main: 7 commits ahead, 0 behind, 2 files changed. No merge/deploy.
 
+
+
+### Website company and product catalogue explanation — 26 November 2026
+- Expanded the private homepage so Calderform is clearly described as an independent UK digital-tools business creating straightforward browser-based tools for sole traders and small service businesses, initially focused on job pricing, quoting and cost review.
+- Added a visible company-purpose and working-principles section. Copy explicitly avoids unearned customer-result, endorsement or traction claims.
+- Replaced the hidden/collapsed roadmap as the only product explanation with a visible product catalogue. Each of five products now has a target user, plain-language purpose, included capabilities and an explicit availability status.
+- Job Pricing Calculator: public and free; estimate using hours, labour value, other costs, target margin and contingency; compare, copy and print.
+- Calderform JobDesk: private testing; explains job estimates, locally saved records, actual revenue/cost review and export/backup; clearly states it is not cloud sync, CRM, booking, payment, accounting, VAT or tax software.
+- Job Cost Review Sheet: private browser prototype; explains planned-versus-actual costs, variance, job-level surplus/margin estimates and CSV/copy/print; no upload/persistent save; not accounting/tax software.
+- Quote Scope & Change Pack: research prototype; explains job brief, inclusions/exclusions, assumptions and change record; explicitly not a contract/legal document or enforceable terms pack.
+- Quote Follow-up Mini Tracker: concept only; explains quote status and follow-up date tracking; clearly states no product has been built and demand is unvalidated.
+- Added clear catalogue-level notice: only the calculator is public; no orders or payments accepted. Navigation now points directly to About Calderform and Products.
+- Draft homepage updated on `feature/calderform-professional-redesign`; current index.html commit: `36267e71b17932b9cb2adab6c7e3f5f0e2b5f88e`. Source: https://github.com/patelumair07-del/update-package/blob/feature/calderform-professional-redesign/index.html
+- PR #3 remains draft and not merged/deployed: https://github.com/patelumair07-del/update-package/pull/3. Live website remains unchanged: https://update-package.netlify.app/.
+- This is a source/content update only. Full browser/device regression, keyboard/screen-reader review, visual review and content/link checks remain required before any release. No products activated for sale.
