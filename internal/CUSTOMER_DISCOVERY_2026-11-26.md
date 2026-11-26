@@ -221,3 +221,12 @@ I'm interested in how owners currently handle this in practice. I'm not sharing 
 Thank you for any experience you're willing to share.
 
 This wording deliberately avoids a product link, sales language, incentive, document/template attachment or request for private messages. It must still be held until permission is confirmed.
+
+
+### Follow-up permission clarification sent to DCBN — 26 November 2026
+
+A second email was sent to info@dcbn.org.uk after the two groups were inspected. It identifies both groups by name, notes that their visible rules prohibit advertising/promotions and unsolicited messages, and asks which group is appropriate and whether the exact neutral quoted-vs-actual profitability question is permitted.
+
+The message explicitly states that Calderform will not join or post until DCBN provides guidance.
+
+Status: sent; awaiting reply. Email subject: **Clarifying the correct DCBN group for a non-promotional research question**. No reply was present at the time of sending.
