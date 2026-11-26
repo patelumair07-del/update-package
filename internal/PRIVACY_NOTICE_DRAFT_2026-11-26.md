@@ -25,7 +25,7 @@ The public website provides a browser-based job-pricing calculator and informati
 
 - Calculator values (such as hours, hourly labour value, costs, margin and contingency) are processed in the visitor's browser. The calculator code does not submit those values to Calderform or save them as website records.
 - The site does not currently provide a contact form, account registration, checkout or feedback submission form.
-- The site is hosted by Netlify. The current Self-Serve Subscription Agreement (4 November 2026) defines Customer Content to include logs of requests that end users make to hosted sites and applications. It says the DPA applies to personal data Netlify processes on the customer's behalf. Netlify's DPA expressly includes visitors to customer websites hosted by Netlify and IP addresses in its processing description. On that basis, Netlify is expected to act as a processor for relevant visitor request data, subject to confirming the account is governed by the current Self-Serve Agreement and checking the actual service configuration. The DPA's Exhibit II states that system logs are retained online for 90 days and offline for one year; confirm whether this applies to the exact visitor-request records relevant to this site. The DPA provides for the UK Extension to the EU-US Data Privacy Framework where applicable, and otherwise an IDTA for restricted UK transfers. Do not describe all processing as UK-only.
+- The site is hosted by Netlify. Netlify's older published Self-Serve Subscription Agreement (1 October 2025), which may still govern this account on 26 November 2026, defines Customer Content broadly as data transmitted and processed through the customer's account and says the DPA applies if applicable. The current published Netlify DPA (9 June 2026) expressly lists visitors to customer websites hosted by Netlify and IP addresses in its processing description. However, the exact agreement accepted by this account and whether that DPA applies to this Free Usage Tier account must be confirmed before publication. Netlify published an updated Self-Serve Agreement on 4 November 2026, but its changelog says the changes take effect on 4 December 2026; do not treat its revised wording as already governing this account. From 4 December, if the updated agreement applies, it expressly includes end-user request logs in Customer Content and says the DPA applies to personal data Netlify processes on the customer's behalf. The DPA's Exhibit II states that system logs are retained online for 90 days and offline for one year; confirm whether this applies to the exact visitor-request records relevant to this site. The DPA provides for the UK Extension to the EU-US Data Privacy Framework where applicable, and otherwise an IDTA for restricted UK transfers. Do not describe all processing as UK-only.
 - Do not send customer records, sensitive information or payment details through the calculator; it is not designed to collect them.
 
 ## 3. Optional website analytics — Metricool
@@ -77,7 +77,7 @@ No advertising profiling, sale of visitor data, automated decisions with legal o
 
 ## 6. Who receives information?
 
-- **Netlify** provides website hosting and is expected to process hosted-site visitor request data as a processor under the applicable Self-Serve Agreement and DPA; its subprocessor list and transfer safeguards must be checked against the account configuration.
+- **Netlify** provides website hosting and may process hosted-site visitor request data. Confirm which Self-Serve Agreement and DPA govern the account before stating its precise processor role, subprocessor arrangements or transfer safeguards.
 - **Metricool Software, S.L.** receives Website Tracker data only if the visitor opts in and the tracker is enabled. Its published Website Tracker subprocessors are AWS EMEA in Luxembourg and STR Sistemas y Desarrollos en Internet, S.L. in Spain, subject to confirmation against the signed DPA.
 - Information may also be disclosed where required by law or to protect the website, business or individuals.
 
@@ -115,7 +115,7 @@ This notice will be reviewed when the website, analytics configuration, provider
 - [ ] Confirm a suitable public contact route and whether a postal address is needed.
 - [ ] Retain the provisional DPO assessment; reassess if processing scale or nature changes.
 - [ ] Complete a data map for Netlify, Metricool and any future services.
-- [ ] Confirm the account is governed by the current Netlify Self-Serve Subscription Agreement; retain the DPA and check its subprocessor list, UK transfer mechanism, and whether the stated system-log retention applies to this site's visitor request logs.
+- [ ] Confirm which Netlify Self-Serve Agreement currently governs the account (the 2026 update is stated to take effect on 4 December 2026); confirm whether the 9 June 2026 DPA applies to this Free Usage Tier account, then check subprocessors, UK transfer mechanisms and whether stated system-log retention applies to this site's visitor request logs.
 - [ ] Request and review a signed copy of Metricool's DPA; confirm the published Website Tracker subprocessors, transfer safeguards, 36-hour identifiable-IP limit, aggregated analytics retention and controller/processor roles.
 - [ ] Decide and document the lawful basis for Metricool analytics; complete a legitimate interests assessment if that basis is selected.
 - [ ] Assess the exact tracker against the ICO's current PECR storage/access technology guidance.
@@ -153,6 +153,8 @@ A local Node-based mocked-DOM test harness passed 10 state-flow and accessibilit
 - ICO, Data protection advice for small organisations (DPO criteria): https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-advice-on-common-topics/
 - Metricool, Privacy Policy (updated 3 November 2026): https://metricool.com/privacy-policy/
 - Metricool, Legal Terms & Conditions (updated 3 November 2026), section 16.2: https://metricool.com/legal-terms/
+- Netlify, Self-Serve Subscription Agreement (1 October 2025): https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf
+- Netlify, November 4, 2026 terms update notice (effective December 4, 2026): https://www.netlify.com/changelog/updates-to-our-terms-and-privacy-statement/
 - Netlify, Self-Serve Subscription Agreement (updated 4 November 2026): https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf
 - Metricool, Website Tracker help article: https://help.metricool.com/why-dont-the-numbers-match-between-metricool-and-google-analytics-d89hl
 - Netlify, Privacy Statement (updated 4 November 2026): https://www.netlify.com/privacy/
