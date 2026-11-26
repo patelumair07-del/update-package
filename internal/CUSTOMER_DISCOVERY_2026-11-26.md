@@ -476,3 +476,43 @@ For mobile detailers:
 - Does current software already handle it? What would justify a separate one-off tool?
 
 Do not lead with the JobDesk concept. Ask for recent real examples and existing workarounds first.
+
+
+## Mobile detailing research extension — 26 November 2026
+
+### Public UK operator discussions
+
+- r/DetailingUK, "Pricing a job" (May 2026): a new detailer was uncertain how to price a heavily soiled family vehicle; replies focused on estimated hours, job scope, products/materials and avoiding underpricing. One commenter suggested timing sections/jobs to improve future quoting. Another noted customer enquiries can disappear once a price is quoted.  
+  https://www.reddit.com/r/DetailingUK/comments/1tfydsl/pricing_a_job/
+- r/DetailingUK, "Advice wanted from business owners" (July 2025): a mobile detailer describes price competition, local variation, bulk-purchase economics and service mix; the thread also discusses customer acquisition and the difficulty of getting the right clients.  
+  https://www.reddit.com/r/DetailingUK/comments/1lted77/
+- r/smallbusinessuk, "Starting a small detailing business in the UK, how do you handle product costs?" (March 2026): poster reports that retail detailing products can consume margin before volume discounts and asks how small operators source products.  
+  https://www.reddit.com/r/smallbusinessuk/comments/1rzrmc1/starting_a_small_detailing_business_in_the_uk_how/
+- r/DetailingUK rules and JSON endpoints could not be retrieved in this pass because Reddit returned HTTP 403. No post, comment, or private message was made. Do not treat this community as an approved research channel until its rules can be checked or moderators grant permission.
+
+These public discussions are self-selected and are not interviews. They suggest possible pains: uncertain job duration, variable vehicle condition, materials/product costs, local competition, quoting time and conversion to repeat work.
+
+### Competitor coverage in mobile detailing
+
+- **CalMov** publishes a free mobile-car-detailing pricing calculator. It includes occupied time (including preparation/pack-down and journeys), direct costs/materials, round-trip vehicle costs, overhead entered by the operator, customer travel fee, earnings per occupied hour and a target package price. It also publishes a free mobile travel/service-area profitability calculator, and its product includes a booking-time timer and visit records. This is almost a direct substitute for the proposed JobDesk pricing and travel model.
+- **DetailBook** advertises £25/month Essentials and £50/month Pro, with a 14-day free trial and no card. Features include photo-based/tiered proposals, deposits/payments, invoices, CRM, pre-job condition reports, expense/receipt logging, Excel exports, analytics and customer/vehicle history.
+
+The mobile-detailing market therefore is not an obvious refuge from cleaning software competition. JobDesk currently lacks CalMov's job-specific travel and pricing calculators and DetailBook's booking, photo quotes and receipt capture.
+
+### Mobile detailing channel enquiry sent
+
+**Professional Valeters & Detailers (PVD)** — info@pro-valets.co.uk  
+Subject: "Enquiry: no-cost route to speak with independent UK valeters and detailers"  
+Asked whether a software founder can access a no-cost public discussion, open event, newsletter question or permission-based route to voluntary non-promotional feedback. Explicitly did not request member contact details and stated no private member outreach would occur without permission.
+Status: sent 26 Nov 2026; no reply in the 15:20 UTC inbox check.
+
+PVD Supportership is advertised at £250/year and provides access to its private group; it requires direct technical support to members and an exclusive discount. Do not purchase this as a research shortcut.
+Sources:
+- PVD supportership: https://pro-valets.co.uk/product/pvd-supporter/
+- PVD member forum benefits: https://pro-valets.co.uk/benefitsofmembership/
+
+### Strategic conclusion
+
+Neither cleaning nor mobile detailing currently offers a proven underserved gap for a general quote-and-margin calculator. Both segments have free calculators or established tools. JobDesk's local/offline/no-subscription approach may appeal to a subset, but the same offline positioning already appears in CleanQuote UK and local spreadsheets remain adequate for some operators.
+
+Keep the product and Payhip listing private. Do not proceed with broad launch or new features until the customer discovery evidence identifies a frequent problem that competitors do not solve adequately and owners show willingness to pay.
