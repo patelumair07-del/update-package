@@ -230,3 +230,72 @@ A second email was sent to info@dcbn.org.uk after the two groups were inspected.
 The message explicitly states that Calderform will not join or post until DCBN provides guidance.
 
 Status: sent; awaiting reply. Email subject: **Clarifying the correct DCBN group for a non-promotional research question**. No reply was present at the time of sending.
+
+
+## Membership screening outcome and Reddit desk research — 26 November 2026
+
+### DCBN-linked Facebook group eligibility
+
+Facebook membership screening was inspected using the connected account. No screening answers were entered and no membership request was submitted.
+
+**UK Cleaning Business Chat** (https://www.facebook.com/groups/ukcleaningbusinesschat) asks:
+1. Do you have a UK-based cleaning business? Options: Yes / No / I want to learn how to start a UK-based cleaning business.
+2. What county / area is your business in?
+3. Your email address?
+4. Required agreement to group rules.
+
+This is aimed at cleaning-business operators or prospective operators. Calderform is a software project, not a cleaning operator or a person seeking to start a cleaning business. Do not select an untruthful answer or invent a cleaning-business location.
+
+**Cleaners support U.K.** (https://www.facebook.com/groups/cleanerssupportuk) asks:
+1. Do you have a UK cleaning business? Options: Yes / No but looking to start one.
+2. Where in the UK are you based?
+3. What is your email address?
+4. Required agreement to group rules.
+
+The form states only admins and moderators see answers. That does not change the eligibility issue. No answers were entered, no checkbox was selected, and no membership request was submitted.
+
+**Conclusion:** neither group is presently an appropriate route for Calderform's founder account. Wait for DCBN's written response about whether a non-operator software founder may participate as a researcher; do not misrepresent eligibility.
+
+### r/cleaningbusiness — primary-source review
+
+Subreddit: https://www.reddit.com/r/cleaningbusiness/
+
+The community's own 2026 welcome post says users can post anything interesting/helpful/inspiring and invites questions about cleaning business operations. It does not expressly authorize market research or surveys, and the formal rules page could not be fully retrieved in this research pass. Do not post market research without moderator approval.
+
+Primary source: https://www.reddit.com/r/cleaningbusiness/comments/1q80j64/welcome_to_rcleaningbusiness_2026_read_first/
+
+### Public discussion examples (qualitative, US-heavy)
+
+1. **Pricing / undercharging / customer acquisition** — thread posted 21 Nov 2026: https://www.reddit.com/r/cleaningbusiness/comments/1y217bs/pricing/
+   - New residential cleaning business has one part-time cleaner at $22/hour and says leads largely come from paid ads.
+   - Follow-up comments discuss loaded labour cost beyond nominal hourly pay (payroll taxes, supplies, travel, insurance), discounted first cleans, acquisition cost, recurring-client retention, and recording actual hours.
+   - The owner later says they had spent $400 on ads and obtained three recurring biweekly clients at that stage.
+   - This is a useful, specific illustration of how quoted revenue can conceal labour, travel, consumables, discount and customer-acquisition costs. It is one US business' experience, not UK market evidence.
+
+2. **Software stack / simplicity** — thread posted 19 Nov 2026: https://www.reddit.com/r/cleaningbusiness/comments/1y0nroc/were_starting_a_cleaning_biz_what_apps_are_we/
+   - A two-person startup asks which apps to use for booking, scheduling, invoicing and time tracking, and explicitly wants to avoid too many apps.
+   - Replies describe Google Sheets/Calendar, free invoicing tools, dedicated field-service systems, and combining multiple apps. One solo cleaner says a free invoicing tool plus memory is enough for their current operation.
+   - The thread shows that a simple paid calculator may not be compelling where free tools already suffice; it also shows the risk of overbuilding an all-in-one product.
+
+3. **AI / operations** — thread posted 26 Nov 2026: https://www.reddit.com/r/cleaningbusiness/comments/1y5x1k3/how_do_you_use_ai_to_help_with_cleaning_business/
+   - Responses focus on repetitive writing, quote follow-ups, late payment messages, shift handoffs, customer inquiry follow-up and reminders. This suggests adjacent workflow pain, but it does not validate JobDesk's profitability feature.
+
+4. **Broader current demand themes** — public subreddit analytics index reported pricing/cost discussions as 13.4% of recent thread topics and tools/software as 11.4%. This is a third-party categorisation, not official Reddit analytics; use only as a directional discovery clue.
+   Source: https://shovelscout.com/reddit/r/cleaningbusiness
+
+### Research interpretation
+
+There is evidence that operators discuss pricing, actual labour/time costs, acquisition cost, and fragmented software. There is also evidence that very small operators manage with free spreadsheets or general-purpose tools. This supports investigating a narrow reconciliation workflow, but it does not establish a willingness to pay £9.99.
+
+The sharper hypothesis to validate is:
+"Small cleaning businesses quote a job using estimated time and price but often do not systematically compare the quote with actual labour, travel, consumables and customer-acquisition costs afterwards. A low-friction job-level variance review may reveal which job types or recurring clients underperform."
+
+Important caveats:
+- Current Reddit examples are mostly North American, so rates, payroll rules, terminology and cost structure cannot be transferred directly to UK operators.
+- Public posts are self-selected and can include marketing/affiliate claims. Do not treat them as representative.
+- No direct interview has yet been conducted and no market-research permission has been granted.
+- Do not use Reddit commenters' usernames or contact them privately; no outreach has been performed.
+
+### Immediate next step
+
+Continue collecting public, permission-respecting evidence and wait for DCBN/CleanBow replies. If approaching a subreddit with direct questions, first obtain moderator approval. Do not develop JobDesk further until a UK owner confirms that this specific quoted-vs-actual workflow is frequent, costly and not adequately handled by their existing tools.
