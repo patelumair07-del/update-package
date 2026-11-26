@@ -316,3 +316,8 @@ A single non-promotional submission attempt was made using:
 The form returned the exact error: "Please tick the box so we can publish it." This means the form did not accept the suggestion without public attribution. The attribution box was not ticked because public publication was not authorised. No content was published. Do not retry with the box checked without explicit user consent to publish the business name and role.
 
 A prior email to info@cleanbow.co.uk asking the editor to consider the same question remains sent and awaiting reply; this failed form attempt does not replace that email.
+
+
+### CleanBow attribution clarification — email sent 26 November 2026
+
+A follow-up email was sent to info@cleanbow.co.uk after the form rejected an un-attributed suggestion. It explains the form's error, confirms that no public attribution has been authorised, asks whether editors can consider suggestions without public attribution, and repeats the proposed question. Status: sent; awaiting reply. No publication has been authorised.
