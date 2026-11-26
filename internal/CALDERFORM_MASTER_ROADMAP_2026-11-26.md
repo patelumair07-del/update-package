@@ -137,3 +137,70 @@ These checks were run alongside the Stage 3 privacy work; they do not change the
 - Private source changes and draft documentation are permitted. No merging, deployment, public posts, external outreach, spending, purchases, account changes or public disclosure of full legal name without explicit approval.
 - No claims of halal certification. Keep business conduct transparent and avoid interest-based finance or deceptive sales.
 - Update this roadmap at the end of each substantial work session.
+
+
+## Latest execution update — 26 November 2026
+
+### Stage 3 review results
+- Re-read the current ICO guidance on the statistical-purposes exception, third-party analytics and PECR design requirements.
+- Confirmed the exception is narrow: it is for aggregate statistical information used to improve the website/service. It does not cover individual visitor logs, identifiable visitor tracking or profiling. Third-party analytics must act only on the operator's behalf for the permitted purpose, and visitors must be told what the provider does.
+- Decision unchanged: retain the opt-in consent gate. Do not switch to analytics-on-by-default or claim that the absence of cookies makes the tracker exempt.
+- Re-inspected the current consent-gate implementation in `feature/metricool-consent-gate`. The choice is read/written through guarded helpers; Metricool is injected only after a saved affirmative choice; a failed storage write fails closed; a failed withdrawal while a tracker load is pending suppresses the pending callback; and the banner does not steal focus on first load.
+- Confirmed the PR remains open and draft, 4 commits ahead / 0 behind `main`, with only `index.html` changed (+93/-3). No new review feedback was found. Main remains untouched.
+- Review scope remains source inspection plus the previously recorded 10 mocked-DOM tests and JavaScript syntax checks. No real desktop/mobile browser, Network-panel, Storage-panel or live tracker request test has been completed.
+- No code change was justified by this review. Do not add cosmetic commits merely to create activity.
+
+### Stage 3 remaining gates — no change in release decision
+1. Obtain the user's approval before sending either prepared provider clarification email.
+2. Obtain and review Metricool's current DPA and confirm account-specific processing, subprocessors, transfer safeguards and retention.
+3. Obtain Netlify's account-specific confirmation of governing terms and Free Usage Tier DPA coverage.
+4. Resolve controller identity and an approved public correspondence address before publication; no legal name or home address is to be disclosed without approval.
+5. Complete the actual browser/network/storage tests on desktop and mobile.
+6. Finalise the privacy notice and lawful-basis/PECR assessment only after the above evidence is available.
+7. Re-run regression/accessibility checks, then seek explicit approval before any merge or deployment.
+
+### Stage 4 — customer validation preparation (next active commercial stage)
+This preparation can be done privately while Stage 3 blockers are pending. It does not authorise outreach.
+
+**Milestones**
+- [ ] Prepare a neutral 10–15 minute owner interview guide that starts with the last real job, not a JobDesk pitch.
+- [ ] Prepare a consistent evidence log: business type, job workflow, current records/tools, frequency and cost of quote overruns, time spent reconciling costs, existing software spend, workaround, severity and exact customer language.
+- [ ] Define the five-interview target as five distinct UK owner/operators, not email replies, online comments or people who merely say the idea sounds good.
+- [ ] Separate observed behaviour from opinions. Strong evidence includes recent examples, repeated pain, existing workarounds, money/time already spent and willingness to trial or pay.
+- [ ] Record disconfirming evidence and alternatives, including spreadsheets, paper, calculators, existing vertical software and doing nothing.
+- [ ] Do not present £9.99 as validated. Test willingness to pay without anchoring every interview to that figure.
+- [ ] Ask permission before recording or retaining identifiable interview notes; keep notes minimal and securely stored.
+- [ ] Obtain explicit approval before any new email, follow-up, forum post, group post, direct message or public research request.
+
+**Stage 4 exit criteria**
+- Five completed conversations with genuine UK owner/operators.
+- At least three independent, specific examples of the same costly or recurring problem before considering a product change.
+- Clear evidence of the current workaround and what the owner already spends in money or time.
+- At least two owners willing to take a concrete next step (for example, test a build or discuss a paid pilot); verbal encouragement alone does not count.
+- A short evidence-based decision: continue, narrow the target segment, change the problem, or stop. No feature expansion without this decision.
+
+### Stage 5 — banking and payments: expanded milestones
+- [ ] Respect the user's instruction to wait until 28 November 2026 before checking Mettle.
+- [ ] If approved, inspect account capabilities and fees before connecting anything.
+- [ ] Confirm Stripe eligibility and current UK fees from official sources.
+- [ ] Map the payment and refund journey before connecting Stripe to Payhip.
+- [ ] Run a controlled end-to-end test purchase, delivery, refund and customer-support test before accepting public orders.
+- [ ] Do not connect accounts, change payout settings or spend money without explicit approval.
+
+### Stage 6 — commercial readiness: expanded milestones
+- [ ] Confirm the supported device/browser matrix from actual tests; do not imply Android/iOS support unless tested.
+- [ ] Finalise product scope and exclusions: local browser storage, manual backups, no cloud sync, CRM, booking, payment processing, accounting or tax filing.
+- [ ] Validate the one-off price against owner evidence and alternatives; do not assume £9.99.
+- [ ] Finalise trader identity, contact route, privacy notice, terms, delivery instructions, support process and refund wording.
+- [ ] Check digital-content consumer rights and checkout disclosures.
+- [ ] Verify Payhip listing content, delivery ZIP, file integrity, install/first-run instructions and support route.
+- [ ] Complete a full test purchase/refund using a controlled test process before any launch.
+- [ ] Require explicit launch approval. No public launch is implied by completion of preparation work.
+
+### Work completed in this session
+- Rechecked the consent PR and its branch comparison.
+- Reviewed the live source for the consent gate without changing the live website or source branch.
+- Checked current ICO analytics-exception guidance and updated the compliance decision.
+- Expanded this master roadmap with measurable Stage 4, Stage 5 and Stage 6 milestones.
+- No provider emails sent, no new customer outreach, no public posts, no merge, no deployment, no purchase and no account changes.
+
