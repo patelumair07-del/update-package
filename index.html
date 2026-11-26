@@ -65,9 +65,9 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
     document.head.appendChild(script);
   }
 
-  function showBanner() {
+  function showBanner(moveFocus) {
     banner.hidden = false;
-    accept.focus();
+    if (moveFocus) accept.focus();
   }
 
   accept.addEventListener('click', function () {
@@ -88,11 +88,11 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
     if (trackerStarted) window.location.reload();
   });
 
-  if (settings) settings.addEventListener('click', showBanner);
+  if (settings) settings.addEventListener('click', function () { showBanner(true); });
 
   var choice = readChoice();
   if (choice === 'accepted') loadMetricool();
-  else if (choice !== 'rejected') showBanner();
+  else if (choice !== 'rejected') showBanner(false);
 })();
 </script>
 </body></html>
