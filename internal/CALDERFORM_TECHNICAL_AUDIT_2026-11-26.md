@@ -21,7 +21,7 @@ Important limits in that report:
 
 A further attempt to launch local headless Chromium in this environment timed out. It is not counted as a pass or fail for JobDesk behaviour.
 
-The exact customer ZIP `JobDesk_v0.10_Private_RC.zip` was not present in the retrieved Library search results. The audit therefore cannot verify the package's contents, ZIP integrity, SHA-256, or that the delivered ZIP exactly matches the reviewed HTML. Do not claim the package has been independently re-tested.
+At the time of the initial audit, the exact ZIP had not been located. It was subsequently recovered from the Library on 26 November 2026 and verified; see the dated addendum below. Interactive browser testing remains blocked in this environment.
 
 ## JobDesk source review
 
@@ -129,3 +129,26 @@ The source retrieved from the private repository is the public beta 0.11 `index.
 The current evidence supports continuing QA and customer discovery. It does not support opening paid sales or claiming full cross-browser/physical-device compatibility.
 
 Last updated: 26 November 2026.
+
+
+## Addendum — recovered v0.10 archive verification (26 November 2026)
+
+The exact original Library artifact `JobDesk_v0.10_Private_RC.zip` was recovered; no replacement archive was created.
+
+- Archive size: 11,801 bytes.
+- ZIP integrity: `unzip -t` passed; no corrupt members reported.
+- SHA-256: `aa40fc6f7ee8d04de86c86a76430bcbbd624f26069d2cfd548f08e54061c0455`.
+- Inventory: `jobdesk.html` (28,477 bytes) and `START_HERE.txt` (3,733 bytes); two files only.
+- Extracted `jobdesk.html` compared byte-for-byte equal to the separately stored reviewed source.
+- Extracted HTML SHA-256: `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`.
+- One inline JavaScript block extracted; `node --check` passed.
+- Static scan found zero `replaceChildren(` and zero `replaceAll(` occurrences.
+- The included `START_HERE.txt` correctly labels the package a pre-sale test candidate and documents local-storage, backup, restore and compatibility limitations.
+
+A fresh attempt to run the local headless Chromium binary against the extracted file timed out after 25 seconds without producing a DOM dump. This is an environment/browser-launch failure, not a JobDesk pass or a demonstrated application defect. Do not count it as a functional test.
+
+### Updated release gate
+
+**Archive identity/integrity: PASS. Static source checks: PASS. Interactive browser and real-storage tests: NOT RUN / BLOCKED. Commercial release: HOLD.**
+
+Next action is to obtain a functioning browser test environment or perform the documented manual test on the user's Chromebook. Do not modify the v0.10 source or upload it to Payhip until that test is complete. No production files or public website were changed by this addendum.
