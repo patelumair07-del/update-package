@@ -252,3 +252,13 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - A no, an existing satisfactory tool, or no willingness to change is useful evidence and must be recorded.
 - No contact is to be made until the user approves the exact outreach action.
 
+
+
+### Standing execution permission and provider requests — 26 November 2026
+- User has instructed that routine project approvals should no longer be escalated repeatedly and that the assistant should continue working around blockers and failures. Apply this to low-risk, reversible, in-scope project work and routine communications already prepared for this project.
+- This is not permission to disclose the proprietor's full legal name or home address, accept paid services, spend money, enter new legal/financial commitments, publish public content, or launch/deploy untested work. Continue to use a risk boundary for irreversible or materially consequential actions.
+- Sent the existing Metricool DPA request draft to `legal@metricool.com` on 26 November 2026. Gmail returned message ID `1a21904597cc73ae` with SENT label. No fiscal domicile, TIN or legal representative details were disclosed.
+- Sent the existing Netlify Free Usage Tier/DPA clarification draft to `privacy@netlify.com` on 26 November 2026. Gmail returned message ID `1a21904602e93df1` with SENT label. No account changes were requested.
+- Metricool's current DPA help article confirms that a PDF copy and/or signed copy can be requested by email; the signed Adobe Acrobat Sign process requests contracting-party identity, fiscal domicile, TIN and legal representative details. Those sensitive details were deliberately not supplied. Await the PDF response first and do not invent or send those details.
+- Official Metricool terms continue to state that Website Tracker IP addresses are processed in identifiable form for up to 36 hours and that IP is used to avoid duplicate counting within the reporting day. This reinforces retaining the conservative opt-in gate pending assessment.
+- Both provider requests are now sent; await responses. Do not send repeated chasers immediately. If a response is not received after a reasonable business interval, use the provider's official support/help channel as an alternative route.
