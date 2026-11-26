@@ -38,6 +38,7 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
   var reject = document.getElementById('consent-reject');
   var settings = document.getElementById('cookie-settings');
   var trackerStarted = false;
+  var withdrawnThisPage = false;
 
   function readChoice() {
     try { return window.localStorage.getItem(consentKey); }
@@ -50,14 +51,14 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
   }
 
   function loadMetricool() {
-    if (trackerStarted || !window.localStorage || readChoice() !== 'accepted') return;
+    if (trackerStarted || withdrawnThisPage || readChoice() !== 'accepted') return;
     trackerStarted = true;
     var script = document.createElement('script');
     script.type = 'text/javascript';
     script.src = 'https://tracker.metricool.com/resources/be.js';
     script.async = true;
     script.onload = function () {
-      if (readChoice() === 'accepted' && window.beTracker && typeof window.beTracker.t === 'function') {
+      if (!withdrawnThisPage && readChoice() === 'accepted' && window.beTracker && typeof window.beTracker.t === 'function') {
         window.beTracker.t({ hash: '61ec097822bb400e170e8d6f600627e3' });
       }
     };
@@ -72,7 +73,8 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
 
   accept.addEventListener('click', function () {
     if (!saveChoice('accepted')) {
-      banner.querySelector('p').textContent = 'Your browser is blocking storage, so this site cannot remember your choice. Analytics has not been enabled.';
+      withdrawnThisPage = true;
+      banner.querySelector('p').textContent = 'Your browser is blocking storage, so your choice could not be saved. This page will not start analytics; if you previously allowed it, a request may already have been sent during this visit.';
       return;
     }
     banner.hidden = true;
@@ -81,7 +83,8 @@ f.addEventListener('input',stale);f.addEventListener('submit',e=>{e.preventDefau
 
   reject.addEventListener('click', function () {
     if (!saveChoice('rejected')) {
-      banner.querySelector('p').textContent = 'Your browser is blocking storage, so this site cannot remember your choice. Analytics has not been enabled.';
+      withdrawnThisPage = true;
+      banner.querySelector('p').textContent = 'Your browser is blocking storage, so your rejection could not be saved. This page will not initiate another analytics call; a request may already have been sent during this visit. Clear this site’s stored data before a future visit if you cannot save a new choice.';
       return;
     }
     banner.hidden = true;
