@@ -337,3 +337,31 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Remaining QA: test the updated branch in a real browser on desktop/mobile, verify keyboard and screen-reader behavior, and exercise print output in an actual browser. No GitHub Actions workflow runs were associated with the branch commit at the time checked.
 - Feedback section is intentionally not a submission form; it states that no feedback is sent or stored by the website.
 - No merge, deployment, public post, paid ad or purchase activation.
+
+
+## Website redesign execution update — 26 November 2026
+
+- User requested a simpler, more professional website comparable in clarity to established small-business sites.
+- Inspected the current live homepage and private draft. The existing page had too many competing sections, repeated product messaging, a dense feature comparison table, and a long-scroll structure resembling a project brief rather than a focused business homepage.
+- Created a separate private redesign branch: `feature/calderform-professional-redesign`, based on the existing roadmap/mobile-navigation draft. This preserves the previous PR #2 work and avoids overwriting it.
+- New draft homepage establishes a clearer hierarchy: concise value proposition, free-calculator CTA, restrained calculator preview, three-step explanation, calculator, target customer segments, a compact JobDesk status panel, collapsible roadmap and concise FAQ.
+- Simplified visual system: restrained dark green/ivory palette, consistent typography and spacing, fewer card styles, clear primary action, responsive navigation and reduced decorative clutter.
+- Removed the unvalidated proposed £9.99 price from the main homepage presentation. JobDesk remains explicitly private testing / not for sale. No purchase CTA, false availability or unvalidated claims were added.
+- Preserved the existing calculator JavaScript rather than rebuilding it: presets, margin calculation, contingency, quote comparison, copy summary and print summary remain present.
+- Draft source: https://github.com/patelumair07-del/update-package/blob/feature/calderform-professional-redesign/index.html
+- Draft PR #3: https://github.com/patelumair07-del/update-package/pull/3 — open, draft, not merged, not deployed. PR base is `main`; branch was created from the prior roadmap draft so review must account for inherited changes. GitHub initially reported `mergeable: false`; investigate base comparison/conflict status before any merge consideration.
+- Initial isolated browser QA: 1440px desktop and 390px mobile layouts; calculator default estimate loaded; detailing preset populated 2.5 hours / £22 / £15 and returned £110.00; proposed quote comparison responded; editing labour hours and recalculating changed result to £127.29; mobile nav opened and closed after clicking a link; no page errors observed.
+- Narrow 320px viewport test reported no positive horizontal overflow. Print emulation hid site header and hero while retaining calculator/result. Keyboard sequence identified brand then menu toggle in tab order; full keyboard activation and screen-reader review remain outstanding.
+- This is a private draft preview tested in an isolated browser, not the live website. Real Chromebook/Android and cross-browser tests remain outstanding.
+- Live website remains https://update-package.netlify.app/ and is unchanged. No merge, deployment, public posting, ad spend or product activation occurred.
+
+### Current website product presentation
+- Free Job Pricing Calculator — live.
+- Calderform JobDesk — private testing, not for sale.
+- Quote Scope & Change Pack — internal research prototype, not for sale.
+- Quote Follow-up Mini Tracker — concept, demand unvalidated, not for sale.
+- Job Cost Review Sheet — planned free resource, not published.
+
+### Metricool account correction
+- User subsequently connected five social networks to Metricool brand 4557047: Facebook, Instagram, LinkedIn, TikTok and YouTube. The earlier historical note saying no network was connected is superseded by this later check.
+- Scheduled-post query for 26 November–3 December 2026 returned no scheduled posts. No posts have been published or scheduled. Account connection alone does not authorise publishing.
