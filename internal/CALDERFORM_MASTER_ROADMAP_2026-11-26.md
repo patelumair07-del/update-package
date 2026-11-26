@@ -202,7 +202,7 @@ This preparation can be done privately while Stage 3 blockers are pending. It do
 - Reviewed the live source for the consent gate without changing the live website or source branch.
 - Checked current ICO analytics-exception guidance and updated the compliance decision.
 - Expanded this master roadmap with measurable Stage 4, Stage 5 and Stage 6 milestones.
-- No provider emails sent, no new customer outreach, no public posts, no merge, no deployment, no purchase and no account changes.
+- At the time of this earlier checkpoint, no provider emails had yet been sent. The Metricool and Netlify requests were subsequently sent as recorded in the standing-permission section below. No new customer outreach, public posts, merge, deployment, purchase or account changes were made.
 
 
 
@@ -262,3 +262,14 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Metricool's current DPA help article confirms that a PDF copy and/or signed copy can be requested by email; the signed Adobe Acrobat Sign process requests contracting-party identity, fiscal domicile, TIN and legal representative details. Those sensitive details were deliberately not supplied. Await the PDF response first and do not invent or send those details.
 - Official Metricool terms continue to state that Website Tracker IP addresses are processed in identifiable form for up to 36 hours and that IP is used to avoid duplicate counting within the reporting day. This reinforces retaining the conservative opt-in gate pending assessment.
 - Both provider requests are now sent; await responses. Do not send repeated chasers immediately. If a response is not received after a reasonable business interval, use the provider's official support/help channel as an alternative route.
+
+
+### Business development checkpoint — 26 November 2026, evening
+- Checked the inbox after the provider requests. Netlify acknowledged receipt and opened support ticket **#1210754** at 18:00:52 UTC; this is an acknowledgement only, not a substantive answer. Await the support response in the existing thread.
+- No substantive Metricool DPA reply was visible in the inbox at this check. Continue waiting; do not send duplicate requests.
+- Fresh competitor scan reinforces that JobDesk should not compete as a broad CRM: UK cleaning and valeting products already bundle bookings, schedules, quotes, invoices, customer records and payments. Positioning hypothesis to validate: a lightweight, offline-first job-cost/quote-vs-actual tool for owner-operators who do not want a full operations platform.
+- Local desk-research prospect pool identified around Dewsbury/Savile Town: mobile/detailing operators and small cleaning operators. These are research candidates only, not confirmed interview participants or endorsements. No outreach was sent as part of this scan.
+- Keep the five-interview discovery target and interview guide unchanged. Prioritise mobile valeting/detailing first because the product examples and existing prospect context are already closest to that segment; test cleaning separately rather than mixing evidence.
+- Product decision remains feature freeze. No new feature work justified by competitor feature lists alone.
+- Current GitHub check: consent PR #1 remains four commits ahead of main, zero behind, one changed file; no submitted reviews or inline review threads. Both inline scripts still require real browser/network testing. Do not merge or deploy.
+- Current OpenSEO audit remains a one-page live-main Lighthouse snapshot. It is not a test of the unmerged consent branch and is not a complete product audit.
