@@ -360,3 +360,37 @@ Sources: https://cleanbow.co.uk/contribute/ ; https://cleanbow.co.uk/community/a
 ### Current response status
 
 On checking seven relevant Gmail threads after outreach, each thread contained only the original outbound Calderform message. No reply had arrived from DCBN, CleanBow, DCA, BCC or CSSA at that check. This is a timestamped inbox check, not a claim that no reply can arrive later.
+
+
+### UK Business Forums contact enquiry — 26 November 2026
+
+Inspected the UKBF current terms and public moderator guidance. Current terms prohibit unsolicited/unauthorised advertising and solicitation, while an older moderator discussion says survey and user-research posts were limited to full members at that time. A separate moderator discussion said to ask first and that surveys may be allowed after approval; rules are old and not sufficient to determine current policy.
+
+Official contact form: https://www.ukbusinessforums.co.uk/misc/contact
+
+The form was filled with:
+- Name: Calderform
+- Email: patelumair07@gmail.com
+- Subject: Permission enquiry: non-promotional cleaning business research question
+- Message asking whether a non-member software founder may ask one disclosed, non-promotional question about UK cleaning pricing and actual labour/travel/material costs, with an explicit promise not to post before approval.
+
+The form presented a Cloudflare "Verify you are human" CAPTCHA. The task was stopped without solving or bypassing the challenge. **The enquiry has not been submitted.** A human must complete the verification and send it, or use another official contact route. No account was created and no forum post or member message was made.
+
+Sources:
+- Current terms: https://www.ukbusinessforums.co.uk/help/terms-conditions/
+- Moderator thread on external links and self-promotion: https://www.ukbusinessforums.co.uk/threads/ukbf-rules-linking-to-external-content.234545/
+- Historical moderator guidance about user research and surveys: https://www.ukbusinessforums.co.uk/members/chrisgoodfellow.232310/
+- Contact form: https://www.ukbusinessforums.co.uk/misc/contact
+
+### Follow-up state at 26 November 2026
+
+All available relevant outreach threads were retrieved after sending. Each contained only the original outbound message:
+- DCBN initial permission request
+- CleanBow question suggestion email and attribution clarification follow-up
+- DCA research request
+- DCBN group selection/permission follow-up
+- BCC channel guidance enquiry
+- CSSA guest event enquiry
+- BCC 2026 report request
+
+No replies had arrived at the time of this check. Do not mark any permission granted, report received, event approved, or interview arranged.
