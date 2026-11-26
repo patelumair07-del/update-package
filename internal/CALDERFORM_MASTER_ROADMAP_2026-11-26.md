@@ -293,3 +293,13 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Verification: fetched the committed file back from GitHub; content length 7,381 characters; all required sections and unpublished status checks passed. This is a content-structure check, not usability testing with owners.
 - The prototype remains private, unpriced and not for sale. No website changes, public posts, paid advertising or customer data collection were made.
 - Next action: use the existing owner discovery conversations to test the problem first, then ask a participant to walk through a recent anonymised job using a blank copy. Do not lead with the template or interpret compliments as demand. Wait for current invitations to receive replies; no duplicate outreach is due now.
+
+
+### Organic marketing campaign prepared — 26 November 2026
+- Created private campaign pack: `internal/CALDERFORM_ORGANIC_CAMPAIGN_2026-11-26.md` on `research/calderform-product-range`.
+- Link: https://github.com/patelumair07-del/update-package/blob/research/calderform-product-range/internal/CALDERFORM_ORGANIC_CAMPAIGN_2026-11-26.md
+- Promotes only the existing free job-pricing calculator; clearly distinguishes JobDesk as private testing / not for sale.
+- Includes four social post drafts, a 20–25 second short-form video script, a seven-day organic schedule, platform/community safeguards, measurement plan and pre-post checklist.
+- Verified the committed file by fetching it back; 7,552 characters; all core campaign sections present.
+- No post was published or scheduled. No social account is connected to Metricool, and the user has not specified an advertising platform/account. No paid ads or spending.
+- Next: select the first social channel/account, confirm destination and feedback form usability on mobile, then publish the first organic post through a user-controlled account. Do not post to third-party groups without checking rules and moderator permission.
