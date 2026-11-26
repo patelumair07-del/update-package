@@ -9,13 +9,13 @@ const source = fs.readFileSync(sourcePath, 'utf8');
 
 function extract(start, end) {
   const a = source.indexOf(start);
-  assert.notEqual(a, -1, `Missing source anchor: ${start}`);
+  assert.notEqual(a, -1, 'Missing source anchor: ' + start);
   const b = source.indexOf(end, a + start.length);
-  assert.notEqual(b, -1, `Missing source end anchor: ${end}`);
+  assert.notEqual(b, -1, 'Missing source end anchor: ' + end);
   return source.slice(a, b) + ' }';
 }
 function evaluate(parts, expression) {
-  return vm.runInNewContext(`${parts.join('\\n')}\\n${expression}`, {Intl, BigInt, Math, Number, String, Array, Map, Set});
+  return vm.runInNewContext(parts.join('\n') + '\n' + expression, {Intl, BigInt, Math, Number, String, Array, Map, Set});
 }
 const constants = 'const limits=[10000,10000,1000000,1000000,100,95]; const steps=[.25,.01,.01,.01,.1,.1];';
 const calc = extract('function calc(v){', '}function values');
@@ -30,7 +30,7 @@ assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
 const csv = source.slice(csvStart, csvEnd);
 const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv], '({calc,valid,validJob,validList,planMerge,csv})');
 let passed = 0;
-function test(name, fn) { fn(); passed++; process.stdout.write(`PASS ${name}\\n`); }
+function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
 
 const baseline = [4,20,15,5,10,20];
 test('baseline quote uses margin, not markup', () => {
@@ -77,12 +77,12 @@ test('merge recognises identical records', () => {
   assert.equal(r.added,0); assert.equal(r.identical,1); assert.equal(r.conflicts,0);
 });
 test('CSV escapes commas, quotes and newlines', () => {
-  const cell=core.csv('Detail, "premium"\\nsecond line');
-  assert.equal(cell, '"Detail, ""premium""\\nsecond line"');
+  const cell=core.csv('Detail, "premium"\nsecond line');
+  assert.equal(cell, '"Detail, ""premium""\nsecond line"');
 });
 test('CSV prefixes formula-like text', () => {
-  assert.equal(core.csv('=1+1'), '"\\'=1+1"');
-  assert.equal(core.csv('  @SUM(A1:A2)'), '"\\'  @SUM(A1:A2)"');
-  assert.equal(core.csv('\\t=cmd'), '"\\'\\t=cmd"');
+  assert.equal(core.csv('=1+1'), '"\'=1+1"');
+  assert.equal(core.csv('  @SUM(A1:A2)'), '"\'  @SUM(A1:A2)"');
+  assert.equal(core.csv('\t=cmd'), '"\'\t=cmd"');
 });
-process.stdout.write(`\\n${passed} tests passed.\\n`);
+process.stdout.write('\n' + passed + ' tests passed.\n');
