@@ -303,3 +303,13 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Verified the committed file by fetching it back; 7,552 characters; all core campaign sections present.
 - No post was published or scheduled. No social account is connected to Metricool, and the user has not specified an advertising platform/account. No paid ads or spending.
 - Next: select the first social channel/account, confirm destination and feedback form usability on mobile, then publish the first organic post through a user-controlled account. Do not post to third-party groups without checking rules and moderator permission.
+
+
+## Business development update — 26 November 2026
+
+- Selected Instagram as the recommended first organic channel; the user authorised choosing any platform but has not authorised publishing from a specific account.
+- Rechecked Metricool: no social network is connected to Calderform brand 4557047. No post has been published or scheduled. Connection requires the user to complete the account connection at https://app.metricool.com/brands/connections?blogId=4557047.
+- Created internal prospect research map: `internal/WEST_YORKSHIRE_CUSTOMER_DISCOVERY_PROSPECT_MAP_2026-11-26.md` on branch `research/calderform-product-range`, commit `13cfcfe452a4c76ef0e1906b6f2e63b4fdeac9bb`. It identifies eight local/regional valeting/detailing prospects and records the sources, research fit and no-contact status.
+- Existing Z Detailing and Daz Valeting outreach is excluded from duplicate contact; wait several working days before follow-up.
+- Public listings are prospecting evidence only, not evidence of a pricing problem or product demand. No outreach was sent from the new list.
+- Next: validate the public calculator and feedback route on mobile, prepare one simple visual demonstration, then publish only after the user confirms the social account and final creative.
