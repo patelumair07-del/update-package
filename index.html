@@ -20,6 +20,7 @@ a{color:inherit}
 button,input{font:inherit}
 button,a,input{touch-action:manipulation}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.skip-link{position:absolute;z-index:50;top:-60px;left:14px;padding:10px 14px;border-radius:8px;background:var(--lime);color:var(--ink);font-weight:850;text-decoration:none}.skip-link:focus{top:12px}
 .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#627a68}
 .eyebrow:before{content:"";width:19px;height:2px;background:var(--orange)}
@@ -196,6 +197,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
  <div class="wrap header-inner">
   <a class="brand" href="#" aria-label="Calderform home"><span class="brand-mark">c.</span><span>calderform</span></a>
@@ -204,7 +206,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </nav>
  </div>
 </header>
-<main>
+<main id="main-content">
 <section class="hero">
  <div class="wrap hero-grid">
   <div>
