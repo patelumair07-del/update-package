@@ -1,0 +1,140 @@
+# Calderform privacy notice — working draft (NOT FOR PUBLICATION)
+
+**Status:** Internal draft only. Do not publish or link from the live website until every `[CONFIRM]` item is resolved and the controller identity is approved.
+**Prepared:** 26 November 2026
+**Website:** https://update-package.netlify.app/
+**Business:** Calderform (sole-trader business)
+
+> This is a practical drafting aid, not legal advice. It deliberately contains unresolved items rather than inventing facts.
+
+## 1. Who is responsible for your information?
+
+**[CONFIRM AND APPROVE BEFORE PUBLICATION]** Calderform is a trading name operated by **[SOLE TRADER'S FULL LEGAL NAME]**, a sole trader in the United Kingdom. The data controller is the sole trader operating Calderform.
+
+Privacy contact: **patel.umair07@gmail.com**.
+
+A trading name is not a separate legal person. The controller's identity must be stated accurately. Do not publish this notice with the placeholder still present. No home address or personal name is to be published without the proprietor's explicit approval.
+
+**[CONFIRM]** Whether a Data Protection Officer or representative has been appointed. Do not list one unless this is true.
+
+## 2. What this website does and what information it handles
+
+The public website provides a browser-based job-pricing calculator and information about Calderform and JobDesk.
+
+- Calculator values (such as hours, hourly labour value, costs, margin and contingency) are processed in the visitor's browser. The calculator code does not submit those values to Calderform or save them as website records.
+- The site does not currently provide a contact form, account registration, checkout or feedback submission form.
+- The site is hosted by Netlify. As the infrastructure provider, Netlify may process technical information associated with delivering, securing and operating the site, such as IP address, device/browser information and request or usage data. The exact data fields, controller/processor roles, retention and transfer arrangements applicable to this site's Netlify plan must be confirmed against the account terms and current DPA before publication.
+- Do not send customer records, sensitive information or payment details through the calculator; it is not designed to collect them.
+
+## 3. Optional website analytics — Metricool
+
+**Current proposed configuration:** Metricool Website Tracker is loaded only after a visitor affirmatively selects **Allow analytics** in the consent panel. It is not loaded for a visitor who rejects or has not yet chosen. The visitor can reopen **Cookie settings** and reject analytics later.
+
+Metricool's published privacy policy says its Website Tracker may process:
+- IP address;
+- requested page URL;
+- referrer information, where available; and
+- browser viewport dimensions.
+
+Metricool states that the Website Tracker does not install, read or use cookies, localStorage or sessionStorage, and does not assign persistent visitor identifiers. It states that IP addresses are processed in identifiable form for a maximum of 36 hours, after which they are deleted or irreversibly anonymised.
+
+The tracker JavaScript currently referenced by the proposed site branch was inspected on 26 November 2026. Its visible code reads the current page URL, viewport width and height, and document referrer, then sends these values and the configured site hash to Metricool using an image request to `tracker.metricool.com/c3po.jpg`. The inspected script does not itself call cookie, localStorage or sessionStorage APIs. This is source inspection only; a live browser/network test has not yet been completed.
+
+Metricool describes itself as processing Website Tracker visitor data on behalf of the customer/website operator. Calderform must confirm the applicable Data Processing Agreement and any subprocessor/transfer details before launch.
+
+**[CONFIRM BEFORE PUBLICATION]**
+- Whether the final lawful basis for this analytics processing is consent, legitimate interests, or another applicable basis. If relying on legitimate interests, complete and retain a legitimate interests assessment; do not simply assume analytics is compatible.
+- Whether the precise browser reads and image request are within the scope of PECR's storage/access rules under the ICO's current guidance. Keeping the opt-in gate is the conservative interim approach.
+- Whether the actual tracker/network behaviour matches the inspected script and Metricool's current documentation.
+- Metricool's retention period for aggregated analytics and how long Calderform will retain reports in its Metricool account.
+- The exact Metricool legal entity, DPA, subprocessors and any applicable international-transfer safeguards.
+
+## 4. Cookie and local storage choices
+
+The proposed consent interface stores one first-party preference in browser local storage under the key `calderformAnalyticsConsent`, with the value `accepted` or `rejected`. It is used only to remember the visitor's analytics choice and to prevent the optional tracker from loading without an affirmative choice.
+
+This preference remains until the visitor changes it or clears browser storage. If browser storage is unavailable, the proposed code fails closed and does not enable analytics.
+
+Metricool's Website Tracker itself is documented as not using cookies, localStorage or sessionStorage. The consent preference described above is Calderform's own local storage entry, not a Metricool cookie.
+
+Visitors can change their choice using the **Cookie settings** control. On withdrawal, the page reloads so that future page loads do not start the tracker. The implementation does not erase historical requests already received by Metricool; requests already sent cannot be recalled by the website.
+
+**[CONFIRM]** Browser testing must establish that acceptance, rejection, withdrawal, reloads, repeat visits and blocked storage all behave as described. Inspect cookies and browser storage before and after each test.
+
+## 5. Why we use information and our lawful bases
+
+| Purpose | Information | Proposed basis — must be confirmed |
+|---|---|---|
+| Deliver and secure the website | Technical request and device information handled by Netlify | Legitimate interests in operating and securing the website, subject to confirming the actual processing and completing an assessment where required |
+| Remember analytics preference | The `accepted` / `rejected` value in first-party local storage | Necessary to remember and apply the visitor's choice; confirm the applicable PECR exception and document the purpose |
+| Optional traffic measurement | IP address, page URL, referrer (if available), viewport dimensions | Consent is the conservative proposed basis while the tracker is gated; confirm the UK GDPR/PECR analysis before release |
+
+No advertising profiling, sale of visitor data, automated decisions with legal or similarly significant effects, or user account profiling is intended by this website.
+
+## 6. Who receives information?
+
+- **Netlify** provides website hosting and related infrastructure.
+- **Metricool** receives analytics data only if the visitor opts in and the tracker is enabled.
+- Information may also be disclosed where required by law or to protect the website, business or individuals.
+
+**[CONFIRM]** Check the actual Netlify service agreement/DPA and Metricool DPA, including subprocessors and any international transfers. Do not make a blanket statement that all data remains in the UK or EEA.
+
+## 7. How long information is kept
+
+- Calculator inputs: not transmitted to Calderform and not stored by the website calculator.
+- Analytics preference: until changed or cleared by the visitor.
+- Metricool identifiable IP address: Metricool states a maximum of 36 hours before deletion or irreversible anonymisation.
+- Aggregated Metricool reports: **[CONFIRM retention period and account deletion policy]**.
+- Netlify infrastructure/request data: **[CONFIRM applicable retention for this site's plan and service configuration]**.
+
+## 8. Your data protection rights
+
+Depending on the circumstances and applicable law, you may have rights to request access to, correction of or deletion of your personal information, restriction of processing, objection to processing, and data portability. Where processing relies on consent, you can withdraw consent at any time; withdrawal does not make earlier processing unlawful.
+
+To make a request, contact **patel.umair07@gmail.com**. We may need to verify your identity before acting.
+
+You can also complain to the UK Information Commissioner's Office (ICO): https://ico.org.uk/make-a-complaint/
+
+## 9. Security
+
+Reasonable technical and organisational measures will be used to protect information processed for Calderform. No internet transmission or storage system can be guaranteed completely secure.
+
+## 10. Changes
+
+This notice will be reviewed when the website, analytics configuration, providers or data practices change. Material changes will be brought to visitors' attention before new processing begins where required.
+
+---
+
+# Internal release checklist — do not publish until complete
+
+- [ ] Confirm and approve the proprietor/controller name to be displayed publicly.
+- [ ] Confirm a suitable public contact route and whether a postal address is needed.
+- [ ] Confirm whether a DPO/representative exists; omit if not applicable.
+- [ ] Complete a data map for Netlify, Metricool and any future services.
+- [ ] Review the Netlify agreement/DPA for roles, categories, locations, subprocessors, transfer safeguards and relevant retention.
+- [ ] Obtain/review Metricool DPA and confirm subprocessors, transfers, retention of aggregated analytics and controller/processor roles.
+- [ ] Decide and document the lawful basis for Metricool analytics; complete a legitimate interests assessment if that basis is selected.
+- [ ] Assess the exact tracker against the ICO's current PECR storage/access technology guidance.
+- [ ] Test the actual website in a real browser with DevTools Network and Application/Storage panels:
+  - [ ] First visit: no request to `tracker.metricool.com` before opt-in.
+  - [ ] Reject: no tracker request on the current or subsequent visit.
+  - [ ] Accept: tracker script and image request occur only after the affirmative choice.
+  - [ ] Inspect all cookies, local storage, session storage and IndexedDB before/after.
+  - [ ] Withdraw via Cookie settings: future requests stop after reload.
+  - [ ] Repeat visits preserve the selected preference.
+  - [ ] Storage blocked: analytics remains off.
+  - [ ] Verify mobile and desktop.
+- [ ] Add a visible Privacy notice link and keep Cookie settings available.
+- [ ] Confirm the published wording accurately describes the final deployed code.
+- [ ] Re-run accessibility and regression checks after any changes.
+- [ ] Obtain appropriate legal review if uncertain about PECR/UK GDPR interpretation.
+
+## Source references reviewed on 26 November 2026
+
+- ICO, What are storage and access technologies?: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/
+- ICO, What are the PECR rules?: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules
+- ICO, Right to be informed: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
+- Metricool, Privacy Policy (updated 3 November 2026): https://metricool.com/privacy-policy/
+- Metricool, Website Tracker help article: https://help.metricool.com/why-dont-the-numbers-match-between-metricool-and-google-analytics-d89hl
+- Netlify, Privacy Statement (updated 4 November 2026): https://www.netlify.com/privacy/
+- Netlify, Data Processing Agreement: https://www.netlify.com/pdf/netlify-dpa.pdf
