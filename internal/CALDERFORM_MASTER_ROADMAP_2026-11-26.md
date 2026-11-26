@@ -37,6 +37,7 @@ Do not skip a gate because another task looks more interesting. Do not create ne
 - Source inspection of the Metricool tracker completed.
 - Reviewed Metricool's current public Legal Terms (3 November 2026): Website Tracker processor role, data categories, 36-hour identifiable-IP limit, no cookies/local/session storage or persistent visitor IDs, and published AWS EMEA Luxembourg / STR Spain subprocessors. Signed DPA still needs to be requested and checked.
 - Reviewed Netlify's Self-Serve Subscription Agreement (4 November 2026) and DPA (9 June 2026): hosted-site request logs are included in Customer Content; the DPA includes hosted-site visitors and IP addresses, states 90-day online / one-year offline system-log retention, and provides UK transfer mechanisms (UK Extension to EU-US DPF or IDTA as applicable). Exact account applicability and site-log retention still need confirmation.
+- Reviewed current ICO PECR guidance, including the new statistical-purposes exception. Working decision: keep Metricool analytics opt-in because its tracker processes IP and page information to deduplicate visitors; do not rely on the analytics exception unless the provider's aggregation process is confirmed and the exception is properly assessed.
 - Internal privacy notice draft exists on `docs/privacy-notice-draft`.
 - ICO public-register guidance recorded: a PO Box or alternative address can be used instead of a home address for the register; controller identity still needs to be accurate.
 - Provisional DPO assessment recorded. Current small-business scope appears unlikely to require a DPO, but reassess if the scale or nature of processing changes.
@@ -45,7 +46,7 @@ Do not skip a gate because another task looks more interesting. Do not create ne
 1. Confirm the controller identity and a suitable public/business correspondence address. Do not publish the proprietor's full legal name or home address without explicit approval.
 2. Request and review Metricool's signed DPA; confirm the published subprocessor list, transfer safeguards and aggregated analytics retention apply to the account.
 3. Confirm the account is governed by Netlify's current Self-Serve Agreement; verify its subprocessor list and whether the DPA's stated system-log retention applies to this site's visitor-request records.
-4. Decide and document the UK GDPR lawful basis and PECR analysis for the actual tracker.
+4. Finalise the UK GDPR lawful basis (working option: valid consent) and the PECR assessment for the actual tracker; retain opt-in until confirmed.
 5. Run real-browser tests in desktop and mobile browsers using Network and Storage/Applications panels.
 6. Add a public privacy-notice link only after the notice and implementation are accurate and approved.
 7. Re-run accessibility and regression checks after any final change.
