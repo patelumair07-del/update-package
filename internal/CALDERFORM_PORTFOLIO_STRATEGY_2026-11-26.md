@@ -186,3 +186,23 @@ These are internal decision thresholds, not statistical proof of market demand.
 Competitor feature/pricing claims are taken from public vendor pages and can change. Recheck them before any customer-facing comparison. Vendor testimonials, waitlist counts and claimed customer numbers are not independently verified here. Market statistics describe broad populations and do not estimate JobDesk's addressable market.
 
 Last reviewed: 26 November 2026.
+
+
+### Competitor pressure: mobile valeting and detailing — expanded scan
+
+A second scan found several established or emerging products with substantial overlap:
+- **Buff CRM** advertises a UK-detailer-focused CRM with customer/vehicle records, jobs, diary, quotes, invoices and reminders. Its published Lite price is £12.50/month plus VAT; Pro £25/month plus VAT; Max £50/month plus VAT. https://buffcrm.co.uk/ and https://buffcrm.co.uk/pricing/
+- **AutoBook** advertises a free tier (limited quotes/jobs/clients), a Solo tier at £25/month and Business at £75/month, including quoting, bookings, deposits, invoicing and accounting features. https://www.autobook.pro/
+- **HiveSuite** advertises a mobile-valeting platform with quotes, scheduling, invoicing, payments, routes, customer portal and reporting; published Solo price is £34.99/month including VAT. https://www.hivesuite.co.uk/mobile-valeting-software
+- **ValetOS** advertises booking/diary, CRM, quotes and payment status from £39/month, with higher tiers at £49 and £64/month. https://www.valetos.co.uk/mobile-valeting-software
+- **DetailPro** advertises booking, CRM, email reminders and invoices from £22.99/month; Pro is £44.99/month. https://www.mydetailpro.app/
+- **Detailer Setup** publishes a free mobile-detailing job-profit calculator with price, labour, chemical, fuel/travel, card-fee and other-cost inputs. https://detailersetup.com/calculators/job-profit
+
+Implication: a dedicated "DetailDesk" that simply quotes jobs, records customers, schedules bookings or calculates job profit would enter a crowded category. A cheaper one-off/offline approach might appeal to a narrow group, but this is unproven and not enough to justify a separate product.
+
+### Updated portfolio decision
+
+Do not currently split JobDesk into CleanDesk and DetailDesk. First identify one specific user group and one recurring workflow that competitors do not handle well. If the same core need appears in both cleaning and detailing, a configurable JobDesk may be more efficient than two separate products. If the needs differ materially, separate products may make sense later.
+
+A credible potential wedge to test is not "another calculator" but **offline-first, exportable, low-admin job cost variance analysis for solo operators**. However, Detailer Setup already offers a free profit calculator and the all-in-one vendors advertise reporting. The proposed wedge therefore needs evidence of a concrete gap (for example, transparent actual-vs-quoted variance without subscriptions, account creation or a full CRM). Do not claim this gap exists until owners confirm it.
+
