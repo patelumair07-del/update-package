@@ -424,3 +424,72 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Static checks on latest source: 26 IDs; no duplicate IDs; no missing in-page anchors; About, Products, Calculator and How it works sections present; all five catalogue products still present.
 - Commit: `72382f1b2494e2727c354e4fdd54009b32c5d4a5` on `feature/calderform-professional-redesign`.
 - Remaining: full browser visual regression, keyboard/screen-reader review, Android/Chromebook check, and actual CSV/clipboard/print tests. No merge or deployment. Live site remains unchanged.
+
+
+## Business development stage gates — operating plan (26 Nov 2026)
+
+This is the active operating sequence. Stages are gates, not calendar promises. Do not advance because a document or prototype exists; advance only when the evidence requirement is met.
+
+### Stage 1 — Foundation and public trust (in progress)
+**Objective:** make the business understandable, credible and safe to engage with.
+- Company positioning: independent UK digital-tools business building practical browser-based tools for sole traders and small service businesses.
+- Initial customer segment: mobile valeting/detailing owner-operators. Cleaning remains a secondary comparison segment until evidence supports prioritisation.
+- Public offer: free Job Pricing Calculator only.
+- Website must explain the company, target audience, each product, what it does, its limits and availability.
+- Keep legal identity, privacy notice, provider terms/DPA and contact disclosures accurate before any paid launch.
+**Exit criteria:** website content and navigation pass desktop/mobile, keyboard and accessibility review; privacy and provider obligations are resolved; no misleading availability, results or endorsements.
+
+### Stage 2 — Problem validation (active; evidence insufficient)
+**Objective:** verify that the target customer has a recurring, costly problem that Calderform can solve.
+- Five distinct owner/operator conversations remain the initial discovery target.
+- Require at least three independent examples of the same recurring problem, evidence of a current workaround and a concrete time/money consequence.
+- Require at least two specific next steps such as testing a prototype on a real workflow.
+- Record negative evidence and reasons not to build. Compliments, likes and polite replies do not count as demand.
+- Existing outreach to Daz Valeting and Z Detailing was sent on 26 Nov; do not duplicate or follow up immediately. Reddit posting remains permission-gated.
+**Exit criteria:** evidence threshold met for one specific problem and one initial segment. If not met, revise or stop the product concept.
+
+### Stage 3 — Product validation and release quality (in progress)
+**Objective:** release one genuinely useful, reliable product rather than a broad unfinished catalogue.
+- Priority order: finish JobDesk release testing; complete Job Cost Review Sheet QA; validate Quote Scope & Change Pack with owners; leave Quote Follow-up Mini Tracker at concept stage until there is evidence.
+- Required QA: actual browser testing, Android/Chromebook, 320–390px and desktop layouts, keyboard and screen-reader checks, invalid input and edge cases, export file inspection, clipboard, print preview, regression and data backup/restore where applicable.
+- No product is commercially ready solely because static checks pass.
+**Exit criteria:** repeatable tests pass on supported devices; known limitations are documented; product workflow is understood by target owners; support and delivery are defined.
+
+### Stage 4 — Commercial and compliance readiness (blocked / not yet complete)
+**Objective:** ensure a customer can buy, receive and get support for a product transparently.
+- Resolve sole-trader identity disclosure, privacy notice and applicable ICO fee/exemption assessment.
+- Resolve Netlify and Metricool processor/DPA questions and document actual data flows.
+- Prepare accurate terms, refund/cancellation information, customer support route, delivery process, pricing and payment/payout setup.
+- Confirm tax and recordkeeping obligations with current official guidance; do not market JobDesk as accounting, VAT or MTD software.
+- Mettle application status is not to be checked before 28 Nov 2026, per user's instruction.
+**Exit criteria:** all legal, privacy, payment, delivery and customer-support checks complete. No checkout or paid listing before this gate.
+
+### Stage 5 — Controlled launch (not authorised / not ready)
+**Objective:** test one validated offer with a small, measurable audience.
+- Start with the free calculator and educational content. Paid product launch only after Stage 4 and a product's Stage 3 gate.
+- Use connected Metricool accounts for review and reporting; no public posts or scheduled publication without the required user approval.
+- No paid advertising, boosting or subscriptions without explicit spend approval.
+- Track reach, visits, calculator starts/completions where privacy-compliant, feedback submissions, qualified conversations, prototype trials, conversion and support issues. Establish real baselines before targets.
+**Exit criteria:** genuine usage and customer evidence, no unresolved critical defects, and support burden is manageable.
+
+### Stage 6 — Improve and scale (future)
+**Objective:** expand only after a repeatable problem/solution and sustainable acquisition channel exist.
+- Improve retention and product usefulness before adding products.
+- Validate pricing with actual behaviour, not hypothetical willingness-to-pay.
+- Expand from detailing/valeting to cleaning only where discovery shows transferable needs.
+- Consider bundles or paid acquisition only after unit economics and conversion data are credible.
+
+### Weekly operating scorecard — baseline as of 26 Nov 2026
+| Measure | Verified baseline | Interpretation |
+|---|---:|---|
+| Public products available | 1 | Free Job Pricing Calculator |
+| Paid products available | 0 | No orders/payments open |
+| Owner interviews completed | 0 confirmed substantive interviews | Outreach is not an interview |
+| Substantive replies from current discovery outreach | 0 confirmed | Do not infer demand |
+| Social posts published via current Metricool setup | 0 | Accounts connected, no posts scheduled |
+| Website redesign | 1 open draft PR | Not merged or deployed |
+| JobDesk | Private release candidate | Full real-device QA outstanding |
+| Job Cost Review Sheet | Private prototype | Export/clipboard/print and assistive-tech tests outstanding |
+| Compliance and payment readiness | Incomplete | Paid launch blocked |
+
+**Operating rule:** update this scorecard only from verified events. Do not convert intentions, drafts, connections or page views into customer traction. The public website remains https://update-package.netlify.app/ until a separately authorised deployment.
