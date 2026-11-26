@@ -299,3 +299,20 @@ Important caveats:
 ### Immediate next step
 
 Continue collecting public, permission-respecting evidence and wait for DCBN/CleanBow replies. If approaching a subreddit with direct questions, first obtain moderator approval. Do not develop JobDesk further until a UK owner confirms that this specific quoted-vs-actual workflow is frequent, costly and not adequately handled by their existing tools.
+
+
+### CleanBow question-form test — 26 November 2026
+
+Inspected the official Ask the Industry question suggestion form. Fields: suggested question (optional), Name (required), Role (optional), Email (required). The public-attribution checkbox is initially unchecked and says: "Publish this with my name and role once it is checked. My email stays private." The page says the question is editor-checked, usually live within two working days.
+
+A single non-promotional submission attempt was made using:
+- Question: "When a cleaning job takes longer than expected or uses more supplies than planned, how do you work out what that did to the profit? Do you compare the original quote with the actual time and costs afterwards, or use another method?"
+- Name: Calderform
+- Role: Software business founder
+- Email: patelumair07@gmail.com
+- Public attribution: left unchecked
+- Hidden website_url honeypot: left empty
+
+The form returned the exact error: "Please tick the box so we can publish it." This means the form did not accept the suggestion without public attribution. The attribution box was not ticked because public publication was not authorised. No content was published. Do not retry with the box checked without explicit user consent to publish the business name and role.
+
+A prior email to info@cleanbow.co.uk asking the editor to consider the same question remains sent and awaiting reply; this failed form attempt does not replace that email.
