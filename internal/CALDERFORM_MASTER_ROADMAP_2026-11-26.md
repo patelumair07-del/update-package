@@ -283,3 +283,13 @@ Only after understanding the current workflow, ask: "Would you be willing to loo
 - Z Detailing is a locally listed mobile/drop-off detailing operator with public service information and contact details; this is a qualified research prospect, not a confirmed participant or customer. Public business sources: https://www.zdetailing.co.uk/ and https://www.zdetailing.co.uk/contact.
 - Do not send repeated follow-ups immediately. Wait for a response; if none after several working days, consider one polite follow-up, then close the lead.
 - This is the first targeted local invitation in this outreach batch. Keep outreach selective and personalised; do not mass-email every directory listing.
+
+
+### Product research prototype — 26 November 2026, 20:51 UTC
+- Created private research prototype: `internal/QUOTE_SCOPE_CHANGE_PACK_PROTOTYPE_v0.1.md` on branch `research/calderform-product-range`.
+- Prototype link: https://github.com/patelumair07-del/update-package/blob/research/calderform-product-range/internal/QUOTE_SCOPE_CHANGE_PACK_PROTOTYPE_v0.1.md
+- Includes a job brief, defined work scope, exclusions/assumptions, optional quote breakdown, additional-work change log, completion review, neutral customer explanation, interview prompts and an evidence/decision gate.
+- Scope is deliberately operational, not legal: no contract clauses, cancellation policy, liability exclusion or claim of enforceability. It explicitly warns that it is not a contract or legal advice.
+- Verification: fetched the committed file back from GitHub; content length 7,381 characters; all required sections and unpublished status checks passed. This is a content-structure check, not usability testing with owners.
+- The prototype remains private, unpriced and not for sale. No website changes, public posts, paid advertising or customer data collection were made.
+- Next action: use the existing owner discovery conversations to test the problem first, then ask a participant to walk through a recent anonymised job using a blank copy. Do not lead with the template or interpret compliments as demand. Wait for current invitations to receive replies; no duplicate outreach is due now.
