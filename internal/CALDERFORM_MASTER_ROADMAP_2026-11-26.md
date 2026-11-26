@@ -1,6 +1,6 @@
 # CALDERFORM — Master Roadmap & Operating Log
 
-**Last updated:** 26 November 2026  
+**Last updated:** 26 November 2026 — operational recheck  
 **Status:** Pre-launch; JobDesk is in private release-candidate testing.  
 **Purpose:** Single source of truth for priorities, blockers and decisions. Update this file instead of creating parallel plans.
 
@@ -93,6 +93,36 @@ Before any paid launch, verify all of the following:
 - Consumer statutory rights are preserved.
 - Test purchase, download, extraction and first-run instructions work.
 - User explicitly approves publication and launch.
+
+## Parallel operational checks — 26 November 2026
+
+These checks were run alongside the Stage 3 privacy work; they do not change the stage order.
+
+### GitHub / consent implementation
+- Rechecked PR #1: still open as a draft, with no submitted reviews or inline review threads.
+- Feature branch is 4 commits ahead of `main`, 0 behind; one file changed (`index.html`, +93/-3).
+- Re-fetched the exact feature-branch HTML and parsed both inline JavaScript blocks with the JavaScript engine: both passed syntax parsing.
+- Confirmed the public `main` HTML blob remains `6c46f8ec78749a101e003a8d4efab92c8dcf6acc`; no deployment or merge occurred.
+- Static checks confirm the Metricool hash, opt-in guard, in-memory withdrawal guard and keyboard focus return are present.
+- These checks do not replace the 10 mocked-DOM tests or the outstanding real-browser/network tests.
+
+### Customer discovery / inbox
+- Rechecked Gmail inbox after 25 November: no replies from the business research contacts or Daz Valeting were present in the returned results.
+- Daz Valeting's research email was sent on 26 November at 16:20 UTC. No follow-up is due yet; wait several working days and do not send another message without explicit approval.
+- Five completed owner conversations remain the validation target; current confirmed count remains zero.
+
+### Mettle
+- Latest visible Mettle email remains the 25 November email-verification message.
+- User's instruction remains to wait until **28 November 2026** before checking the application. Do not restart, reapply or take further verification action before that date.
+
+### Metricool account
+- Metricool brand ID `4557047` still has no social network connected. Brand settings retrieval is blocked until a network is connected.
+- Do not connect a social account or publish/schedule content without the user's explicit approval.
+- The absence of a connected social network does not block source-code consent work, but it limits connected-account analytics and scheduling.
+
+### Current work limits
+- No customer replies, no validated demand, no completed Chromebook QA, no confirmed Mettle approval, no signed Metricool DPA and no confirmed Netlify account-specific DPA status.
+- No public post, outreach follow-up, email to Metricool, merge, deployment, purchase or account change was made during this recheck.
 
 ## Operating rules
 
