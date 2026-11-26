@@ -606,3 +606,34 @@ The prepared permission request remains:
 
 ### Next action
 A human must submit the permission request through the direct modmail compose URL above, or the form can be retried only if the user explicitly requests another attempt and a stable compose method is available. Do not create a public post until moderators reply with approval.
+
+
+## West Yorkshire direct-operator prospect shortlist — 26 November 2026
+
+A local business search was run for Huddersfield / Kirklees. These are public business listings suitable for building a carefully targeted interview prospect list. No calls, emails, WhatsApp messages or enquiries were sent. Public listing details are leads, not verified owner identities or consent to contact.
+
+### Vehicle valeting / detailing
+- Daz Valeting — mobile detailing/valeting, Lindley, Huddersfield; public listing phone +44 7775 682185; listing describes time-intensive deep work and mobile service.
+- TPH Details — mobile valeting/detailing, Skelmanthorpe; public listing phone +44 7506 403677; listing describes a West Yorkshire operating radius and founded in 2020.
+- StreetShine — mobile valeting/detailing, Huddersfield; public listing phone +44 7396 982142; alternate landline also advertised as 01484 706707.
+- Showroom Clean — mobile valeting/detailing, Linthwaite; public listing phone +44 7488 252496; serves West Yorkshire.
+- CJS Valeting & Detailing — Meltham / Holme Valley; public listing phone +44 7725 415319.
+- Valiant Detailing — appointment-only detailing studio, Lockwood, Huddersfield; public listing phone +44 1484 309016.
+- Dr Jet Detailing Clinic — Huddersfield; public listing phone +44 7908 450405.
+
+### Cleaning businesses
+- OCD Services Kirklees Ltd — domestic cleaning/organising, Huddersfield; public listing phone +44 7804 045062.
+- We Freshen — domestic/commercial cleaning, Huddersfield; public listing phone +44 7352 335537.
+- Time For You Cleaning Huddersfield — managed domestic cleaning service; public listing phone +44 7720 653787.
+- Carespark Solutions Ltd — domestic/commercial and specialist cleaning, Huddersfield; public listing phone +44 7709 078334.
+- EBcleans LTD — residential cleaning, Huddersfield area; public listing phone +44 7731 888690.
+
+### Use and safeguards
+- These businesses have not been contacted and are not customers, interview participants, endorsers or leads who have expressed interest.
+- Before any direct approach, use a transparent, brief research invitation; do not imply a customer relationship or ask for sensitive operational data.
+- Prioritise owner-operated mobile detailers and small independent cleaners; larger managed/franchise operations may have different workflows and buying authority.
+- Do not send bulk messages. Contact a small number individually, respect any refusal, and stop after one unanswered follow-up.
+- Public business contact details were returned by the local business search on 26 November 2026; confirm the details with the business before relying on them.
+
+### Source and limitations
+The business search returned structured public listings for the named Huddersfield-area businesses, including address/category/phone/rating where available. Search results are discovery evidence only. Ratings do not measure operational pain or product demand. No business owner has been interviewed yet.
