@@ -204,3 +204,51 @@ This preparation can be done privately while Stage 3 blockers are pending. It do
 - Expanded this master roadmap with measurable Stage 4, Stage 5 and Stage 6 milestones.
 - No provider emails sent, no new customer outreach, no public posts, no merge, no deployment, no purchase and no account changes.
 
+
+
+### Stage 4 fieldwork pack — ready for approval, not outreach
+
+**Target segments to test separately**
+- Mobile valeting/detailing owner-operators.
+- Independent domestic/commercial cleaning owner-operators.
+- Other appointment/job-based solo service businesses only if the first two segments do not show a repeatable problem.
+
+Do not combine all segments into one conclusion. Record the segment for every conversation.
+
+**10–15 minute interview script**
+1. "Talk me through the last job you completed, from the first enquiry to getting paid."
+2. "How did you decide what to quote?"
+3. "What did you expect the job to cost in time, materials and travel?"
+4. "What did it actually cost or take?"
+5. "When did you notice the difference?"
+6. "How do you record quotes, job costs and what you actually made?"
+7. "What do you use now — paper, spreadsheets, calculator, accounting software or a specialist app?"
+8. "What is frustrating or slow about that process?"
+9. "Have you tried to fix it? What did you try, and did you pay for anything?"
+10. "If you could change one part of that process, what would it be?"
+
+Only after understanding the current workflow, ask: "Would you be willing to look at a simple offline job-costing tool and tell me where it falls short?" Do not pitch, promise savings or ask leading questions about a £9.99 price.
+
+**Evidence record for each conversation**
+- Date and segment; owner/operator role; permission to retain notes.
+- One recent job example, using rounded/non-identifying figures only.
+- Quote vs actual difference and what caused it.
+- Existing tracking method and named alternatives.
+- Frequency of the problem and practical consequence.
+- Current workaround and money/time already spent.
+- Exact customer wording for the problem.
+- Concrete next step offered/accepted or declined.
+- Contradictory evidence and unresolved questions.
+
+**Evidence strength**
+- Strong: recent specific example, repeated frequency, measurable cost/time consequence, current workaround, and evidence the owner already spends effort or money to manage it.
+- Medium: specific pain but unclear frequency, consequence or existing effort.
+- Weak: hypothetical interest, compliments, "sounds useful", survey clicks or a willingness-to-pay answer without a real use case.
+
+**Decision discipline**
+- Five interviews are a discovery sample, not statistical proof of market size.
+- Do not infer demand from a single enthusiastic owner.
+- Do not change JobDesk scope based on feature requests unless the underlying problem repeats across independent owners.
+- A no, an existing satisfactory tool, or no willingness to change is useful evidence and must be recorded.
+- No contact is to be made until the user approves the exact outreach action.
+
