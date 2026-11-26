@@ -321,3 +321,42 @@ A prior email to info@cleanbow.co.uk asking the editor to consider the same ques
 ### CleanBow attribution clarification — email sent 26 November 2026
 
 A follow-up email was sent to info@cleanbow.co.uk after the form rejected an un-attributed suggestion. It explains the form's error, confirms that no public attribution has been authorised, asks whether editors can consider suggestions without public attribution, and repeats the proposed question. Status: sent; awaiting reply. No publication has been authorised.
+
+
+## Additional institutional outreach — 26 November 2026
+
+Three further organisation-level emails were sent from the connected Gmail account. No replies were present when the relevant threads were checked later on 26 November.
+
+1. **British Cleaning Council** — info@britishcleaningcouncil.org  
+   Subject: "Enquiry: appropriate route for small-business cleaning industry research"  
+   Asked for an appropriate public forum, member association, event or network for voluntary, non-promotional conversations with small UK cleaning businesses. Explicitly did not request member lists or private contact details.  
+   Status: sent; one-message thread; awaiting reply.
+
+2. **Cleaning & Support Services Association (CSSA)** — admin@cssa-uk.co.uk  
+   Subject: "Guest access enquiry: cleaning business community events"  
+   Asked whether an independent software founder doing non-promotional customer discovery may attend a relevant networking or Question Time event as a guest. CSSA says non-members can attend up to three community events before joining, but actual guest eligibility and a suitable upcoming event remain to be confirmed.  
+   Status: sent; one-message thread; awaiting reply.  
+   Source: https://www.cssa-uk.co.uk/community
+
+3. **British Cleaning Council annual research report** — compsec@britishcleaningcouncil.org  
+   Subject: "Request for the British Cleaning Council 2026 research report"  
+   Requested the free digital 2026 industry report, as the BCC announced it is available on request.  
+   Status: sent; one-message thread; awaiting reply.  
+   Source: https://britishcleaningcouncil.org/2026/02/17/research-shows-steady-growth-in-the-cleaning-hygiene-and-waste-industry-available-on-request/
+
+### Updated official industry context
+
+The BCC's February 2026 release states the 2026 annual report's latest figures include 78,915 businesses operating in 2025, and that 83% of the sector's businesses are micro-businesses employing fewer than ten people. Sector-wide figures include waste management, facilities management, cleaning activities and landscape services; they must not be presented as the addressable market for JobDesk.  
+Source: https://britishcleaningcouncil.org/2026/02/17/research-shows-steady-growth-in-the-cleaning-hygiene-and-waste-industry-available-on-request/
+
+### CleanBow editorial policy checked
+
+CleanBow's community rules were reviewed. It accepts practical experience, useful questions and answers, and factual contributions with sources; rejects advertising presented as editorial, misleading claims, spam and bulk contact-harvesting. New contributions are reviewed by editors.  
+Source: https://cleanbow.co.uk/community-rules/
+
+CleanBow's published process states that nothing is published until the contributor approves final text and grants written consent. However, the actual question-suggestion form returned "Please tick the box so we can publish it" when public attribution was left unchecked. We did not tick it. A clarification email was sent and no question has been accepted or published.  
+Sources: https://cleanbow.co.uk/contribute/ ; https://cleanbow.co.uk/community/ask-the-industry/
+
+### Current response status
+
+On checking seven relevant Gmail threads after outreach, each thread contained only the original outbound Calderform message. No reply had arrived from DCBN, CleanBow, DCA, BCC or CSSA at that check. This is a timestamped inbox check, not a claim that no reply can arrive later.
