@@ -1,0 +1,88 @@
+'use strict';
+// Dependency-free regression tests against the actual functions in jobdesk.html.
+// Usage: node tests/jobdesk-core.test.cjs [path/to/jobdesk.html]
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const sourcePath = process.argv[2] || process.env.JOBDESK_HTML || require('node:path').join(__dirname, '..', 'jobdesk.html');
+const source = fs.readFileSync(sourcePath, 'utf8');
+
+function extract(start, end) {
+  const a = source.indexOf(start);
+  assert.notEqual(a, -1, `Missing source anchor: ${start}`);
+  const b = source.indexOf(end, a + start.length);
+  assert.notEqual(b, -1, `Missing source end anchor: ${end}`);
+  return source.slice(a, b) + ' }';
+}
+function evaluate(parts, expression) {
+  return vm.runInNewContext(`${parts.join('\\n')}\\n${expression}`, {Intl, BigInt, Math, Number, String, Array, Map, Set});
+}
+const constants = 'const limits=[10000,10000,1000000,1000000,100,95]; const steps=[.25,.01,.01,.01,.1,.1];';
+const calc = extract('function calc(v){', '}function values');
+const valid = extract('function valid(v){', '}function renderEstimate');
+const validJob = extract('function validJob(j){', '}function validList');
+const validList = extract('function validList(x){', '}function cleanJobs');
+const sameJob = extract('function sameJob(a,b){', '}function planMerge');
+const planMerge = extract('function planMerge(current,incoming){', '}let importEpoch');
+const csvStart = source.indexOf('function csv(x){');
+const csvEnd = source.indexOf("$('export')", csvStart);
+assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
+const csv = source.slice(csvStart, csvEnd);
+const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv], '({calc,valid,validJob,validList,planMerge,csv})');
+let passed = 0;
+function test(name, fn) { fn(); passed++; process.stdout.write(`PASS ${name}\\n`); }
+
+const baseline = [4,20,15,5,10,20];
+test('baseline quote uses margin, not markup', () => {
+  const r = core.calc(baseline);
+  assert.equal(r.lab, 8000); assert.equal(r.cont, 1000); assert.equal(r.cost, 11000);
+  assert.equal(r.price, 13750); assert.equal(r.profit, 2750);
+  assert.equal((r.profit / r.price) * 100, 20);
+});
+test('zero margin returns cost as price', () => {
+  const r = core.calc([1,10,0,0,0,0]); assert.equal(r.cost, 1000); assert.equal(r.price, 1000);
+});
+test('maximum supported margin remains finite', () => {
+  const r = core.calc([1,10,0,0,0,95]); assert.equal(r.price, 20000);
+});
+test('quarter-hour labour is rounded to whole pence', () => {
+  const r = core.calc([0.25,0.01,0,0,0,0]); assert.equal(r.lab, 0);
+});
+test('half-penny labour rounding is half up', () => {
+  const r = core.calc([0.25,0.02,0,0,0,0]); assert.equal(r.lab, 1);
+});
+test('contingency rounds to nearest penny', () => {
+  const r = core.calc([0,0,0.05,0,10,0]); assert.equal(r.cost, 6);
+});
+test('valid baseline inputs accepted', () => assert.equal(core.valid(baseline), true));
+test('negative input rejected', () => assert.equal(core.valid([4,-1,15,5,10,20]), false));
+test('input above documented maximum rejected', () => assert.equal(core.valid([10001,20,15,5,10,20]), false));
+test('unsupported precision rejected', () => assert.equal(core.valid([4.1,20,15,5,10,20]), false));
+test('NaN and Infinity rejected', () => { assert.equal(core.valid([NaN,20,15,5,10,20]), false); assert.equal(core.valid([Infinity,20,15,5,10,20]), false); });
+const jobA = {id:'job-1',name:'Driveway detail',v:baseline,actual:null};
+const jobB = {id:'job-2',name:'Interior clean',v:[2,20,5,3,10,20],actual:{revenue:10000,cost:7000}};
+test('valid estimate-only job accepted', () => assert.equal(core.validJob(jobA), true));
+test('valid job with actuals accepted', () => assert.equal(core.validJob(jobB), true));
+test('invalid job ID rejected', () => assert.equal(core.validJob({...jobA,id:'../bad'}), false));
+test('negative actual cost rejected', () => assert.equal(core.validJob({...jobA,actual:{revenue:100,cost:-1}}), false));
+test('duplicate IDs rejected in a job list', () => assert.equal(core.validList([jobA,{...jobA,name:'Duplicate'}]), false));
+test('empty job list accepted', () => assert.equal(core.validList([]), true));
+test('merge adds new records without replacing conflicting IDs', () => {
+  const changed={...jobA,name:'Edited elsewhere'}; const r=core.planMerge([jobA],[changed,jobB]);
+  assert.equal(r.added,1); assert.equal(r.identical,0); assert.equal(r.conflicts,1);
+  assert.equal(r.next.length,2); assert.equal(r.next[0].name,jobA.name); assert.equal(r.next[1].id,jobB.id);
+});
+test('merge recognises identical records', () => {
+  const r=core.planMerge([jobA],[{...jobA,v:[...jobA.v]}]);
+  assert.equal(r.added,0); assert.equal(r.identical,1); assert.equal(r.conflicts,0);
+});
+test('CSV escapes commas, quotes and newlines', () => {
+  const cell=core.csv('Detail, "premium"\\nsecond line');
+  assert.equal(cell, '"Detail, ""premium""\\nsecond line"');
+});
+test('CSV prefixes formula-like text', () => {
+  assert.equal(core.csv('=1+1'), '"\\'=1+1"');
+  assert.equal(core.csv('  @SUM(A1:A2)'), '"\\'  @SUM(A1:A2)"');
+  assert.equal(core.csv('\\t=cmd'), '"\\'\\t=cmd"');
+});
+process.stdout.write(`\\n${passed} tests passed.\\n`);
