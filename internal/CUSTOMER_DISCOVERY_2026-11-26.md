@@ -114,3 +114,48 @@ Use the owner interviews to find a specific, unresolved workflow. Ask what owner
 - CleanQuote UK Hotmart listing: https://hotmart.com/en/marketplace/products/hagsxd-cleanquote-z3rdi/V108352492L
 - Etsy cleaning quote calculator results: https://www.etsy.com/market/cleaning_business_quote_calculator
 - Etsy mobile detailing pricing template examples: https://www.etsy.com/uk/listing/4538256171/mobile-detailing-pricing-calculator
+
+
+## Additional channel assessment and public problem evidence — 26 November 2026
+
+### Channel viability
+
+- **CleanTalk UK**: free registration is not practical for the current Calderform contact setup. Its rules require first and last names, an ISP- or website-based email address (ordinary Hotmail-style webmail not accepted), and a landline number. The rules also prohibit advertisements, solicitations and links to other forums. Do not try to use it as an outreach channel unless the account legitimately meets its verification conditions and the question is permitted. The public forum remains useful for reading existing discussions.
+  Source: https://www.cleantalk.co.uk/help/terms/
+- **CHC Club / Cleaners Helping Cleaners**: although it advertises a free Basic membership, its eligibility table explicitly excludes sole traders and accepts Ltd, LLP and PLC entities. Calderform is currently a sole-trader trading name, so it is not eligible. Do not register on a false business-entity basis.
+  Source: https://cleanersclub.co.uk/
+- **DCBN free Facebook group**: DCBN's official website confirms a free Facebook group for cleaning business owners and describes it as active peer support. This is presently the strongest direct community route. Its members-only paid network is distinct from the free Facebook group. We have already emailed DCBN asking permission to post a research question; no response yet.
+  Sources: https://dcbn.org.uk/freebies/ ; https://dcbn.org.uk/
+- **CleanBow Ask the Industry**: the platform runs a fortnightly industry question and explicitly invites suggestions from anyone in the industry. Contributors approve text before publication. We have emailed a question suggestion; no response yet.
+  Source: https://cleanbow.co.uk/community/
+
+### Themes visible in public discussions (directional, not validated interviews)
+
+Recent and historic public discussions on CleanTalk and Reddit repeatedly mention:
+1. **Actual labour time vs quoted time**: jobs take longer than estimated; owner needs to compare expected hours with actual hours.
+2. **Hidden variable costs**: travel/fuel, supplies/consumables, parking, card fees and rework/callbacks.
+3. **People costs and owner pay**: holiday pay, sick leave, employer costs, pension/payroll, training, recruitment, supervision and cover.
+4. **Fixed overhead allocation**: insurance, vehicles, equipment, marketing, software, phones and administration.
+5. **Contract economics and cash flow**: recurring clients/contract margin, payment terms, and whether invoice timing leaves funds to meet wages.
+6. **Price method differences**: hourly, per-job and fixed contract pricing are all used; a generic calculator must handle more than one model.
+
+Sources:
+- CleanTalk “2025 commercial rates”: https://www.cleantalk.co.uk/threads/2025-commercial-rates.40739/
+- CleanTalk “Starting Out”: https://www.cleantalk.co.uk/threads/starting-out.19113/
+- CleanTalk “Contracts and Pricing”: https://www.cleantalk.co.uk/threads/19791/
+- CleanTalk “Start up tips and advice”: https://www.cleantalk.co.uk/threads/start-up-tips-and-advice.38757/
+- Reddit r/cleaningbusiness discussion dated 10 November 2026: https://www.reddit.com/r/cleaningbusiness/comments/1xsn4m4/i_feel_like_being_fully_booked_doesnt_always_mean/
+
+These posts are self-selected and vary in date, geography and business model; some older CleanTalk posts are over a decade old. They reveal candidate topics for interviews, not their current prevalence or willingness to pay.
+
+### Emerging product hypothesis — do not build yet
+
+The most plausible differentiator worth testing is not another quote calculator. It is a low-friction **quoted-vs-actual job profitability review**:
+
+- capture original quoted price and estimated labour time;
+- record actual labour time, travel and materials after completion;
+- allocate a simple share of overheads where the owner can provide a basis;
+- show estimated vs actual gross contribution/profit and the main variance drivers;
+- help owners identify repeat jobs or contracts that consistently underperform.
+
+This feature hypothesis is unvalidated and may overlap with competitors' financial reporting. Do not implement until owner interviews confirm that this comparison is difficult, repeated, valuable and poorly served by existing tools.
