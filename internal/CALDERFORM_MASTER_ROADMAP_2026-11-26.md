@@ -493,3 +493,39 @@ This is the active operating sequence. Stages are gates, not calendar promises. 
 | Compliance and payment readiness | Incomplete | Paid launch blocked |
 
 **Operating rule:** update this scorecard only from verified events. Do not convert intentions, drafts, connections or page views into customer traction. The public website remains https://update-package.netlify.app/ until a separately authorised deployment.
+
+
+## Provider and preview QA update — 27 November 2026
+
+### Metricool Website Tracker DPA — received and reviewed
+- Metricool Legal replied on 26 November 2026 and supplied the current English DPA PDF, filename `[EN] 2026.10.30 DPA Metricool.pdf`, including Annex 1 and its subprocessor information.
+- Metricool confirmed in writing that the signed DPA is available to Free Plan customers using Website Tracker. A signature process through Adobe Acrobat Sign is available after review; Metricool would then require contracting-party details and signatory information.
+- **No DPA has been signed and no legal or identity details have been submitted.** Signing remains a separate legal commitment and requires the proprietor's explicit approval.
+- Metricool confirmed that standard Website Tracker processing covers IP address, requested page URL, referrer (if present) and viewport dimensions, solely to provide audience measurement. Metricool says it does not use this data for its own purposes.
+- Metricool confirmed no cookies, localStorage, sessionStorage or persistent identifiers are used by standard Website Tracker. Identifiable IP is retained for a maximum of 36 hours, then deleted or irreversibly anonymised.
+- Metricool confirmed the only subprocessors for standard Website Tracker are AWS EMEA SARL and STR Sistemas y Desarrollos en Internet, S.L. Cloudflare applies only to Customer-Owned Domain White Label/Integration configurations, not the standard Website Tracker.
+- DPA obligations include: determine and document the legal basis; provide visitor information before use; prevent URLs/query parameters from containing directly identifying, special-category or criminal-conviction data; review future subprocessor notices (30-day objection period); and retain the ability to respond to data-subject requests and incidents.
+- Decision: keep analytics disabled until the actual PECR/UK GDPR assessment, privacy information, URL hygiene and browser/network verification are complete. The DPA does not itself establish that consent is or is not required.
+
+### Netlify privacy request — account-specific response blocked
+- Netlify support ticket #1210754 replied that Trust Center compliance documentation requests must be made from a company email address; the request from the current personal email address cannot be actioned.
+- No Netlify account change, upgrade or new email/domain setup was made.
+- Existing questions remain unresolved: governing Self-Serve Agreement for this account, Free Usage Tier DPA coverage, visitor-request log retention, subprocessors and UK transfer mechanism.
+- Do not create a paid email/domain service or disclose additional identity information without approval.
+
+### Beta 0.20 preview QA
+- Read-only Netlify dashboard check confirmed Deploy Preview #7 is completed at `https://6b08b8f03de0df1a464c02ad--update-package.netlify.app`, commit `47c6607`, branch `feature/calderform-website-revamp-v1`. It is private and is not the production deployment.
+- The latest `main` homepage source remains beta 0.20, blob SHA `2e42d035006bccf1a21856263d2cf1f4187233d9`, with the same five-product catalogue and explicit availability wording. Main and preview commit refs have diverged; the preview is not proof that the exact latest main commit is live.
+- Read-only browser interaction on the private preview verified the Cleaning preset at £96.80 and Car detailing preset at £110.00. A £100 detailing quote showed £23 estimated surplus / 23% margin. Editing hours cleared the prior result and displayed a recalculate warning; recalculation returned £300.15 for the edited scenario. Reset restored the default example.
+- Navigation anchors resolved; no browser errors were observed during the interactions.
+- A separate browser pass did not expose reliable 320px/390px viewport dimensions. Responsive layout, keyboard/screen-reader, copy/clipboard and actual print-preview testing remain outstanding.
+- Static source checks on current `main/index.html`: one inline script parses successfully; no duplicate IDs; no broken in-page hash links; no missing label targets; all buttons have explicit types; skip link and reduced-motion handling present; no third-party scripts or Metricool tracker in current main; five product cards and availability labels present.
+- Production remains blocked by Netlify credit exhaustion. No deployment, publish, upgrade, settings change or spending occurred.
+
+### Current status corrections
+- Metricool DPA: **received for review; not signed**.
+- Netlify DPA/account-specific terms: **unresolved; Trust Center request requires company email**.
+- Website beta 0.20: **source committed; private preview tested partially; production still stale**.
+- Public products: **one free calculator only**.
+- No customer interviews or substantive owner replies confirmed in the latest inbox check.
+- No new outreach, provider reply, public post, purchase, merge, deployment or account change was made.
