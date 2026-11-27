@@ -159,3 +159,22 @@ A local Node-based mocked-DOM test harness passed 10 state-flow and accessibilit
 - Metricool, Website Tracker help article: https://help.metricool.com/why-dont-the-numbers-match-between-metricool-and-google-analytics-d89hl
 - Netlify, Privacy Statement (updated 4 November 2026): https://www.netlify.com/privacy/
 - Netlify, Data Processing Agreement: https://www.netlify.com/pdf/netlify-dpa.pdf
+
+
+## Internal provider update — 27 November 2026 (not public notice text)
+
+Metricool Legal supplied the English Website Tracker DPA PDF on 26 November 2026 and confirmed in writing that the signed DPA is available to Free Plan customers. The signed process is not completed. Do not describe Calderform as having an executed DPA until it has been reviewed, approved and signed by the authorised controller.
+
+Metricool confirmed for standard Website Tracker:
+- Data: IP address, requested URL/page, referrer where present, and viewport dimensions.
+- Purpose: audience measurement service only; Metricool says it does not use the data for its own purposes.
+- Identifiable IP: maximum 36 hours, then deleted or irreversibly anonymised.
+- No cookies, localStorage, sessionStorage or persistent visitor identifiers.
+- Standard Tracker subprocessors: AWS EMEA SARL and STR Sistemas y Desarrollos en Internet, S.L.
+- Cloudflare is only relevant to Customer-Owned Domain White Label/Integration configurations, not standard Website Tracker.
+
+The DPA requires the controller to determine the legal basis, provide required information before use, and prevent identifying/special-category/criminal-conviction data from appearing in URLs or query parameters. It also sets out processor assistance, breach notification, audit and subprocessor-change provisions.
+
+**Implementation decision remains unchanged:** do not enable the tracker until the PECR/UK GDPR analysis is complete, the privacy notice is accurate and approved, URL hygiene is checked, and real browser/network behaviour is verified. The DPA alone does not determine whether consent is required. Keep the existing conservative opt-in design as the working approach.
+
+Netlify support has not confirmed account-specific DPA coverage. Support stated its Trust Center compliance documents must be requested from a company email address; the request from the current personal email was not actioned. No paid email/domain service has been created and no additional identity details have been shared.
