@@ -1,6 +1,5 @@
 [build]
-  publish = "public"
-  command = "cp index.html public/index.html"
+  publish = "preview"
 
 [[headers]]
   for = "/*"
