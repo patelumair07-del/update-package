@@ -166,3 +166,14 @@ The initial repository-only inventory has been extended to the current Calderfor
 
 ### Search limitation
 The Library search is broad but not a forensic guarantee that no artifact exists in another folder, device, repository, Payhip account or external storage. The three complementary products remain **artifact not located**, not proof of non-existence. No files were recreated or overwritten during this audit.
+
+
+
+
+## 11. Follow-up portfolio artifact and prototype check — 29 November 2026
+
+A recursive Git tree inspection of the current default branch confirmed that the repository contains no tracked implementation/source artifacts for Quote Follow-up Tracker, Job Scope & Change Pack or Job Cost Review Sheet. GitHub code searches for their exact product names and related phrases returned no matching files. This is repository evidence only; it does not establish absence from every external storage location. No replacements were created.
+
+A TaxDesk MTD Readiness Planner paper prototype has now been added at [TAXDESK_MTD_READINESS_PLANNER_PAPER_PROTOTYPE_v0.1_2026-11-29.md](TAXDESK_MTD_READINESS_PLANNER_PAPER_PROTOTYPE_v0.1_2026-11-29.md). It includes six conceptual screens, four fictional scenarios, a neutral moderated script, scorecard and explicit discovery decision gate. It is internal research material only; no code, customer outreach or public deployment has occurred.
+
+Current TaxDesk status: discovery brief + paper prototype ready for internal review; customer validation not started; implementation not authorised.
