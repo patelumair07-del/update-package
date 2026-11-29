@@ -315,3 +315,8 @@ The Job Reality Review protocol now includes neutral probes for these topics. Do
 The mandatory cross-portfolio release process is now documented in [Calderform Shared Product Quality Standard v1.0](CALDERFORM_SHARED_PRODUCT_QUALITY_STANDARD_v1.0_2026-11-29.md).
 
 It formalises stage gates, universal and product-specific test profiles, evidence provenance, P0–P3 severity, release manifests and go/no-go criteria. It applies to interactive apps and non-interactive digital products, with non-applicable checks explicitly justified. Simulated tests cannot substitute for real-browser, physical-device or operational evidence. This standard does not itself certify any existing product or change any release decision; JobDesk v0.10 remains HOLD.
+
+
+## Release QA execution board — 29 November 2026
+
+[Calderform Release QA Execution Board](CALDERFORM_RELEASE_QA_EXECUTION_BOARD_2026-11-29.md) now tracks 20 JobDesk v0.10 test cases and 14 Free Job Pricing Calculator test cases with explicit evidence states. This is an execution register, not test completion. The managed browser remains policy-blocked, the remote device is offline, and the JobDesk commercial HOLD remains unchanged. No production or payment settings were modified.
