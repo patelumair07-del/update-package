@@ -125,3 +125,11 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - These are self-selected anecdotes, not prevalence data, customer interviews or willingness-to-pay evidence. The note explicitly records what remains unproven.
 - Added neutral probes to the Job Reality Review validation protocol, including forgotten costs, unpaid admin/travel time, overrun decisions and existing spreadsheet workflows.
 - No recruitment, outreach, product code changes or customer validation occurred. JobDesk remains HOLD.
+
+
+### TaxDesk MTD Readiness Planner opportunity review — 29 November 2026
+- Added [TaxDesk MTD Readiness Planner Opportunity & Requirements v0.1](TAXDESK_MTD_READINESS_PLANNER_OPPORTUNITY_AND_REQUIREMENTS_v0.1_2026-11-29.md), grounded in current HMRC guidance.
+- Recorded staged qualifying-income thresholds: above £50,000 from 6 April 2026, above £30,000 from 6 April 2027, and above £20,000 from 6 April 2028. Qualifying income is gross self-employment/property income before expenses, not profit.
+- Proposed a free, no-account readiness checklist and accountant/software-provider question planner. Explicitly excludes digital statutory record keeping, HMRC submissions, tax calculations and claims of compatibility.
+- Set a five-conversation discovery gate and public-release legal, accessibility, privacy and source-freshness gates.
+- Brief fetched from GitHub after commit and checked for thresholds and exclusions. This is discovery only: no code, outreach, analytics, promotion or production changes.
