@@ -1,0 +1,185 @@
+# Calderform — Master Portfolio & Delivery Register
+**Prepared:** 29 November 2026  
+**Repository:** `patelumair07-del/update-package`  
+**Status:** Internal operating register. This is a planning and evidence-control document, not a public product catalogue, release promise, legal opinion or approval to launch.
+
+## 1. Operating position
+
+Calderform is being developed as a sole-trader software business. The intended portfolio is a family of practical, fairly priced tools for independent operators, small businesses and people who need focused admin workflows. The business must not become a pile of disconnected prototypes: each product needs a defined user, recurring problem, clear outcome, support boundary and evidence-based go/no-go decision.
+
+**Current commercial truth**
+- JobDesk is the first paid-product candidate. Its £9.99 Payhip listing remains private/invisible; public sales are not authorised.
+- No confirmed paying customers, validated willingness to pay or completed owner interviews are evidenced in the source records reviewed for this register.
+- One individually addressed research invitation was sent to Daz Valeting on 26 November 2026. No reply or interview is confirmed.
+- JobDesk v0.10 archive identity and static checks passed, but interactive browser and real-storage tests remain blocked/not run. Commercial release remains HOLD.
+- The public website source reviewed in the repository advertises the free pricing calculator and marks paid tools as private testing/research concepts. Source content is not proof of the currently deployed live state.
+- Do not spend money, enable public sales, change Payhip settings, change banking details, activate analytics, or deploy production changes without the appropriate explicit approval.
+
+## 2. Portfolio register
+
+Status labels: **Existing** = a real artifact or source exists; **Private test** = not commercially released; **Concept** = idea only; **Research** = investigate before committing to build; **Blocked** = a named prerequisite prevents progress.
+
+| Product / workstream | Intended user | Job to be done / problem hypothesis | Current status | Next evidence or deliverable | Priority |
+|---|---|---|---|---|---|
+| Free Job Pricing Calculator | Sole traders and service operators | Estimate a defensible job price from time and costs | Existing public-site feature in source; live deployment needs separate verification | Browser/phone QA, clarity review, source-vs-live check | P1 |
+| **JobDesk** | Solo service operators, initially cleaners/detailers or another validated segment | Keep an estimate and completed-job actuals together; understand recorded surplus and cost outcomes | Existing private RC v0.10; archive/static checks PASS; interactive QA BLOCKED; Payhip invisible | Exact-package browser/storage/export/restore/print test; release evidence pack | **P0** |
+| Quote Follow-up Tracker | Small businesses that issue quotes | Track sent quotes, next follow-up date, response and outcome without a full CRM | Concept listed on website | Interview users about current follow-up process; define a narrow offline-first workflow | P2 |
+| Job Scope & Change Pack | Trades and service businesses | Record agreed scope, exclusions, variations and customer sign-off context | Research prototype / document concept; not a legal document | Test common variation scenarios; plain-language review; legal-boundary review | P2 |
+| Job Cost Review Sheet | Service businesses | Review estimated vs recorded job costs and identify overruns | Private testing label on website; actual artifact/test status must be re-confirmed | Locate exact artifact, verify formulas and test with fictional cases | P1 |
+| **TaxDesk** (working name) | UK sole traders and microbusinesses | Organise income/expense evidence, mileage, working-from-home records and year-end handover for an accountant | New product hypothesis; not built or validated | Official HMRC requirements map; user interviews; data model and explicit exclusions | P1 research |
+| **ParcelDesk** (working name) | Small online sellers using Royal Mail and other carriers | Track dispatch evidence, postage spend, returns, parcel issues and shipping cost per order | New product hypothesis; not built or validated | Map current Royal Mail Click & Drop workflow; identify gaps without duplicating carrier tools | P1 research |
+| **HomeDesk** (working name) | People working from home; separate self-employed and employee use cases | Organise work blocks, tasks, focus, time and workload without intrusive monitoring | New product hypothesis; not built or validated | Split employee vs self-employed jobs-to-be-done; privacy-first scope and interview plan | P2 research |
+| Business Admin / Document Pack | Microbusinesses and independent operators | Produce repeatable checklists, handover notes, job summaries and simple admin records | Broad concept; overlaps Job Scope & Change Pack | Consolidate rather than create a generic template shop; test willingness to pay | P3 |
+| Shared Calderform product foundation | All Calderform product users | Consistent accessibility, local-first storage, backups, exports, help and release quality | Existing patterns in JobDesk; no formal shared component package confirmed | Define reusable standards and a versioned starter architecture | P1 |
+
+**Portfolio rule:** These are not simultaneous build commitments. JobDesk quality and real customer evidence come first. TaxDesk, ParcelDesk and HomeDesk remain active research tracks so the original wider Calderform ambition is preserved, but none should be marketed as HMRC-approved, Royal Mail-endorsed, tax-compliant, legally sufficient or employer-approved without direct evidence and appropriate review.
+
+## 3. Product boundaries and differentiation
+
+### JobDesk
+- Current product is a local browser tool, not cloud accounting, CRM, scheduling, payments or tax software.
+- Existing model records estimated values and actual total revenue/cost; it does not provide a detailed actual labour/material/travel variance breakdown.
+- Use careful labels such as estimated cost, actual cost recorded and recorded surplus. Do not imply complete net profit where overheads, tax, owner pay or other costs may be missing.
+- Candidate quoted-vs-actual variance workflow is not approved for implementation until interviews support it.
+
+### TaxDesk
+Potential modules to investigate:
+1. Income and expense log with evidence/reference fields.
+2. Mileage log with journey purpose and business-mileage records.
+3. Working-from-home record area, clearly separating simplified-expenses eligibility from actual-cost methods.
+4. Tax-year summary and accountant export.
+5. Source-document checklist and reminders.
+
+Hard boundaries:
+- No tax advice or automatic tax liability promise.
+- No claim of HMRC approval, Making Tax Digital compliance or direct HMRC integration unless requirements are independently met and verified.
+- HMRC rules, thresholds and record-keeping requirements must be checked against current official guidance before design decisions.
+- Avoid storing unnecessary sensitive personal or customer information; make backup, deletion and export behaviour explicit.
+
+### ParcelDesk
+Potential modules to investigate:
+1. Order/parcel reference and dispatch status.
+2. Carrier, service and postage-cost record.
+3. Proof-of-postage / tracking-reference storage (reference only unless a verified integration exists).
+4. Returns and lost/delayed parcel case log.
+5. Postage cost and contribution per order.
+
+Hard boundaries:
+- Do not recreate Royal Mail Click & Drop label purchasing, postage accounts or order-import functions without a clear unmet need.
+- No claim of Royal Mail partnership, endorsement or live tracking integration.
+- Start with user-entered records and export; investigate APIs only after workflow validation.
+
+### HomeDesk
+Potential modules to investigate:
+1. Daily/weekly work planning and focus blocks.
+2. Task and project tracking.
+3. Work-hour and workload reflection.
+4. Personal boundaries and break planning.
+5. Optional records useful to self-employed users, kept separate from employee wellbeing use cases.
+
+Hard boundaries:
+- Do not build employee surveillance, keystroke tracking, screenshots or covert productivity scoring.
+- Do not imply legal proof of working hours or employment compliance.
+- Employee and self-employed use cases must be researched separately.
+
+## 4. Evidence ledger
+
+| Claim / activity | Evidence currently recorded | What it does not prove |
+|---|---|---|
+| JobDesk archive integrity | Exact v0.10 ZIP recovered; 11,801 bytes; SHA-256 `aa40fc6f7ee8d04de86c86a76430bcbbd624f26069d2cfd548f08e54061c0455`; ZIP integrity passed; two expected files | Real-browser behaviour, storage persistence, or commercial readiness |
+| JobDesk static source | Extracted HTML matches reviewed source; HTML SHA-256 `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`; `node --check` passed; zero `replaceChildren(` and `replaceAll(` occurrences | Compatibility with an actual Chromium 83 browser |
+| JobDesk prior test report | 41 assertions passed in Chromium 144 with selected APIs disabled; localStorage simulated | Real browser restart, real filesystem download, actual old-browser installation or physical device |
+| Customer discovery | One research invitation sent to Daz Valeting on 26 Nov 2026; no response/interview confirmed | Customer interest, product validation or willingness to pay |
+| Prospect research | Public West Yorkshire operator shortlist compiled; no other contacts sent | Consent, owner identity, interview availability or customer status |
+| Website | Repository source reviewed; public page says paid toolkit is not yet available | That current Netlify production is identical to repository source |
+| Metricool privacy | Draft LIA exists; legitimate-interests approach provisionally approved in chat | Completed compliance, confirmed controller identity, fee exemption, DPA/transfer review or permission to activate tracking |
+
+Evidence must always be labelled **verified**, **reported but not independently reproduced**, **not run**, **blocked**, or **unknown**. Do not turn a proposal, source-code comment, test simulation, prospect listing or public competitor claim into a verified customer outcome.
+
+## 5. Current blockers and controls
+
+### P0 — JobDesk commercial release
+- [ ] Run the exact v0.10 ZIP in a functioning real browser.
+- [ ] Verify save, edit, delete, rendering and persistence after a genuine browser restart.
+- [ ] Verify CSV download and inspect actual file contents in a spreadsheet application.
+- [ ] Verify JSON backup, restore, malformed-file rejection and preservation of existing data after failed restore.
+- [ ] Verify print preview/output.
+- [ ] Record browser version, OS, date, archive hash, results and defects.
+- [ ] Re-check public product copy against the exact build.
+- [ ] Keep Payhip invisible/private; do not upload or remove files until the test gate and upload instructions are satisfied.
+
+### P1 — Legal, privacy and business readiness
+- [ ] Confirm required sole-trader business disclosures for the actual sales channel and website.
+- [ ] Prepare and review privacy notice, terms, digital-content delivery/cancellation wording, refund process and support route before paid activation.
+- [ ] Complete the ICO fee self-assessment; do not assume exemption.
+- [ ] Keep Metricool tracker disabled until controller identity, applicable UK/EU regime, DPA/subprocessors/transfers/retention and privacy notice are resolved.
+- [ ] Do not publish a home address or personal identity detail without a clear legal need and explicit decision; equally, do not omit required disclosures.
+- [ ] Verify Payhip payout readiness only through the user's authorised platform process; do not change bank settings.
+
+### P1 — Customer evidence
+- [ ] Wait several working days for the existing Daz Valeting invitation; do not send an immediate follow-up.
+- [ ] Seek five genuine interviews across one or two closely related target segments.
+- [ ] Record current process, recent example, frequency, impact, workaround, existing spend and objections.
+- [ ] Treat the internal thresholds (3/5 independently report same pain; 2/5 agree to test; at least one concrete commitment) as directional gates, not statistical proof.
+- [ ] Do not post in private groups or restricted communities without moderator permission; do not bulk-message prospects.
+
+### P1 — Public website
+- [ ] Compare the deployed Netlify page with repository source in a real browser.
+- [ ] Keep paid products clearly marked unavailable until release approval.
+- [ ] Ensure privacy/contact/support routes are accurate before collecting personal data or accepting payment.
+- [ ] Keep noindex/release safeguards in place until the relevant public-launch approval.
+- [ ] Do not buy a domain, analytics, ads or paid services without approval.
+
+## 6. Shared product quality standard
+
+Every Calderform product must meet these minimums before release:
+- Clear target user, one primary job-to-be-done and honest non-goals.
+- Plain-language onboarding and examples using fictional data.
+- Keyboard support, visible focus, semantic labels, readable contrast and responsive layouts.
+- Robust validation, empty/error/success states and safe handling of malformed input.
+- Data model/versioning, explicit storage explanation, backup/export and tested recovery.
+- No silent data loss; destructive actions require confirmation.
+- Calculations have documented formulas, rounding and exclusions.
+- No unnecessary personal data, hidden telemetry or unapproved third-party tracking.
+- Tested exact customer package, not just a loose development copy.
+- Release notes, build ID, SHA-256, browser/OS matrix, test evidence and rollback copy.
+- Support instructions and known limitations included.
+- Regression loop: build → test → review → fix → rebuild → retest → re-review until stable.
+
+## 7. Business growth and retention system
+
+Calderform should earn trust through useful products and reliable support, not inflated claims or forced subscriptions.
+
+**Customer lifecycle**
+1. Discovery: useful pricing/admin guidance and permission-based conversations.
+2. Evaluation: honest product page, working demo and clear limitations.
+3. Purchase: transparent price, delivery, compatibility and refund information.
+4. Activation: short quick-start guide and first successful workflow.
+5. Retention: dependable utility, exportable history, updates and responsive support.
+6. Expansion: adjacent product only when customers demonstrate a related need.
+7. Advocacy: voluntary referrals and testimonials with explicit permission.
+
+**Measures to start with:** qualified conversations, completed interviews, demo task completion, product-page engagement where lawfully measured, purchases, activation, support issues, refunds, repeat use, referrals and customer-reported outcomes. Do not treat impressions, likes or compliments as demand. Do not introduce recurring billing merely to improve retention for a one-off utility.
+
+## 8. Immediate execution order
+
+1. **Unblock JobDesk verification:** re-establish a working browser test environment; the Chromebook remote device was last reported offline, so do not claim a new test has run.
+2. **Prepare the TaxDesk research brief:** map official HMRC guidance into a requirements matrix, exclusions and user questions before designing screens.
+3. **Prepare the ParcelDesk workflow map:** compare seller tasks with Royal Mail Click & Drop's actual scope; identify only the operational gaps worth testing.
+4. **Prepare the HomeDesk split:** define separate employee and self-employed problems and privacy boundaries.
+5. **Maintain customer discovery:** wait for the existing invitation response; prepare a small, respectful next cohort but do not send messages without explicit approval.
+6. **Reconcile website state:** repository source, deploy preview and production must be treated as separate states until checked.
+7. **Keep commercial activation blocked** until release QA and legal/support readiness are evidenced.
+
+## 9. Decision log
+
+- Calderform is treated as a sole-trader business, not a limited company.
+- JobDesk remains the first commercial candidate and current QA priority.
+- JobDesk v0.10 commercial release remains HOLD pending real interactive testing.
+- Payhip remains private/invisible at £9.99; no public sales activation or banking changes.
+- No paid advertising, new subscriptions, custom-domain purchase or paid tooling without approval.
+- TaxDesk, ParcelDesk and HomeDesk are retained as research tracks, not build commitments.
+- No analytics tracker activation until the Metricool LIA open items are resolved.
+- No customer endorsement, validation or sales claim without direct evidence.
+
+**Next review:** update this register when new test evidence, customer replies, official requirements research or approved product decisions arrive.
