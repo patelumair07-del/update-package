@@ -110,3 +110,10 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - Added seven ranked product hypotheses. Leading adjacent idea: Job Reality Review, preferably a JobDesk workflow rather than an immediate standalone product. Other hypotheses: Quote Change Log, Repeat-Job Price Memory, Parcel Recovery Ledger, Sole-Trader Evidence Handover, Home-Worker Admin Boundary and Microbusiness Handover Pack.
 - Document fetched from GitHub after commit and checked for funnel, idea pipeline and operating restrictions.
 - This is an internal plan. No customer interviews, outreach, acquisition experiments, analytics activation or production changes were performed. JobDesk remains HOLD.
+
+
+### JobDesk Job Reality Review validation protocol — 29 November 2026
+- Added [JobDesk Job Reality Review Customer Validation Protocol v0.1](JOBDESK_JOB_REALITY_REVIEW_CUSTOMER_VALIDATION_PROTOCOL_v0.1_2026-11-29.md).
+- Converts the estimate-to-actual hypothesis into a neutral 20–25 minute exploratory session: recent-behaviour interview, fictional job task, concept comprehension, concrete commitment check and observation scorecard.
+- Defines segment-specific five-session exploratory gates and explicit continue/redesign/stop criteria. It distinguishes observed behaviour, reported behaviour, hypothetical interest, commitments and actual commercial evidence.
+- This is a research protocol only. No participants were recruited, no interviews or outreach occurred, no JobDesk code changed, and no feature is represented as shipped. JobDesk v0.10 remains HOLD pending real-browser QA.
