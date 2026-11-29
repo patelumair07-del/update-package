@@ -229,3 +229,10 @@ Decision: do not build another label, postage-purchasing or order-import system.
 - [Free Job Pricing Calculator Arithmetic Regression Vectors](FREE_JOB_PRICING_CALCULATOR_ARITHMETIC_REGRESSION_VECTORS_2026-11-29.md) — eight independently derived expected-value cases and twenty boundary/interaction test cases. These are reference vectors, not browser pass results.
 - Official ServiceM8 UK pricing page lists a free tier with 30 jobs/month and paid tiers; its page lists Job Profitability and Markup Billing under Premium. This makes a narrow, one-off standalone job-economics workflow a testable positioning hypothesis, not proof of superiority.
 - Current source inventory gap: no portfolio-wide test suite or product release artifacts were found in the inspected GitHub tree. Exact candidate artifacts must be located before real testing can proceed.
+
+## 14. JobDesk v0.10 artifact located and further evidence review — 29 November 2026
+
+- Library search located `jobdesk.html` (28,477 bytes) and `TEST_REPORT.txt` (1,356 bytes). The HTML identifies itself as release candidate 0.10. The original ZIP archive has not yet been located or compared byte-for-byte.
+- [JobDesk v0.10 Evidence Review](JOBDESK_V0_10_EVIDENCE_REVIEW_2026-11-29.md) records SHA-256 hashes, the prior 41-check simulated report, 8/8 actual extracted calculation-function vectors, JavaScript syntax validation, compatibility-method scan and remaining blockers.
+- Real Chromium navigation was attempted but blocked by managed policy `URLBlocklist: ["*"]`; printing is also disabled by policy. No policy changes or bypass attempts were made.
+- JobDesk remains **HOLD / not fully release-verified**. Do not upload to Payhip or remove older files until the original ZIP is verified and real browser storage, downloads, restore, print and device tests pass.
