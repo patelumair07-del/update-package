@@ -135,3 +135,34 @@ For each change:
 6. Keep TaxDesk, ParcelDesk and HomeDesk at discovery stage until the problem gates pass.
 
 **Rule:** If the artifact cannot be identified, it cannot be honestly tested, released or sold.
+
+
+## 10. Library-wide follow-up audit — 29 November 2026
+
+The initial repository-only inventory has been extended to the current Calderform Library. Exact-title and semantic searches were run for JobDesk v0.10, Quote Follow-up Tracker, Job Scope & Change Pack, Job Cost Review Sheet and Free Job Pricing Calculator. The following corrections apply:
+
+### JobDesk v0.10 — archive recovered
+- Original Library artifact: `JobDesk_v0.10_Private_RC.zip`, 11,801 bytes.
+- Archive SHA-256: `aa40fc6f7ee8d04de86c86a76430bcbbd624f26069d2cfd548f08e54061c0455`.
+- ZIP CRC test: PASS; `ZipFile.testzip()` returned no corrupt member.
+- Exact members: `jobdesk.html` (28,477 bytes) and `START_HERE.txt` (3,733 bytes); no duplicate or unexpected members.
+- Release manifest and included verifier from `Calderform_Launch_Operations_Kit.zip` both passed against the recovered archive.
+- ZIP member `jobdesk.html` is byte-identical to the separately stored Library HTML; SHA-256 `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`.
+- Extracted inline JavaScript: one block; `node --check` PASS; no external script dependencies; zero `replaceChildren` or `replaceAll` occurrences.
+- This closes archive identity and static syntax checks only. It does not establish real-browser storage persistence, downloads, restore, printing, browser-version support, mobile usability or commercial readiness. The managed Chromium navigation restriction remains a blocker; do not bypass it.
+
+### Existing complementary products — artifact search result
+- Quote Follow-up Tracker: no exact implementation/source artifact located in the inspected repository or Library search. Website source labels it idea stage / concept only.
+- Job Scope & Change Pack: no exact implementation/source artifact located. Website source labels it a research prototype and explicitly says it is not a legal document. Treat as a document concept until the actual artifact is identified.
+- Job Cost Review Sheet: no exact worksheet/source artifact located. Website source labels it private testing, but that label is not evidence that a testable artifact exists. Do not call it tested or build-ready.
+- Free Job Pricing Calculator: embedded in current website source, not a separate standalone artifact. Root `index.html` and `public/index.html` currently share blob SHA `2e42d035006bccf1a21856263d2cf1f4187233d9`; the page identifies itself as Public beta 0.20. This establishes source-copy parity, not live deployment parity.
+
+### Calculator source-level review
+- One inline JavaScript block and no external script tags.
+- Uses integer-pence BigInt arithmetic and ceiling division; the target margin is calculated against selling price, not as markup.
+- Edits invalidate the previous result and disable copy/print until recalculation.
+- Includes three presets, quote comparison, copy fallback and print action.
+- Source inspection is not a browser test. The eight arithmetic vectors and 20 boundary/interaction vectors remain a test plan until executed against the exact source in a functioning browser.
+
+### Search limitation
+The Library search is broad but not a forensic guarantee that no artifact exists in another folder, device, repository, Payhip account or external storage. The three complementary products remain **artifact not located**, not proof of non-existence. No files were recreated or overwritten during this audit.
