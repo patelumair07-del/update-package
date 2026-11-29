@@ -249,3 +249,11 @@ Decision: do not build another label, postage-purchasing or order-import system.
 - No customer interviews, sales, conversion or willingness-to-pay outcomes were added. No outreach, deployment, paid service, Payhip, banking or analytics changes were made.
 
 Next actions: arrange approved real-browser QA for the exact JobDesk ZIP; execute the calculator regression vectors in supported desktop/mobile browsers; locate canonical files for the three complementary products; then prepare an owner-approved customer feedback experiment without unsolicited direct marketing.
+
+
+## 13. Competitive positioning update — 29 November 2026
+- Additional segment research found a direct free calculator alternative from MMD Solutions that already offers no-signup quote/margin calculations, separate time categories and browser-tab-only data handling. This weakens any claim that Calderform's free calculator is differentiated merely by being free, simple, private or browser-based.
+- Cleenie's provider pricing result lists £12/month Solo and £20/month Solo + invoicing. Knockround lists £19.99/month or £199/year; CleanFlo lists £19.99/month. These are broader operating suites, not direct like-for-like substitutes for a one-off JobDesk purchase. Source details and caveats are documented in the competitor benchmark.
+- Revised hypothesis: calculator is an acquisition utility; JobDesk's potential wedge is the estimate → actual time/cost → variance-learning loop. This remains unproven pending real-browser QA and observed operator tests.
+- Calculator UI changes are not yet authorised or justified. Test comprehension of hourly value, omitted travel/admin time, overhead treatment, margin versus markup and quote usefulness before expanding the form.
+- Live Netlify verification remains unverified: public fetch failed and browser automation could not start because the provider wallet was negative. No top-up, deployment or production change was made.
