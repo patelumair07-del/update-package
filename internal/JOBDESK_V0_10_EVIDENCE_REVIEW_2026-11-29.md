@@ -120,3 +120,17 @@ Do not upload this file to Payhip or remove any older file based on this partial
 ## 7. Next required step
 
 Locate the original `JobDesk_v0.10_Private_RC.zip`, verify its archive integrity and compare its `jobdesk.html` member byte-for-byte against the Library HTML hash above. Then repeat the outstanding tests in an unrestricted, approved real-browser environment. Do not change the managed browser policy to achieve this.
+
+### Data validation and backup merge logic
+The exact extracted functions `valid`, `validJob`, `validList`, `cleanJobs`, `sameJob` and `planMerge` were executed under Node.js with controlled fictional records. Nine additional checks passed:
+- Valid job accepted.
+- Duplicate IDs rejected.
+- Negative hours rejected.
+- Margin above configured maximum rejected.
+- Unsupported extra fields stripped by clean-up.
+- New job accepted into merge.
+- Identical duplicate skipped.
+- Conflicting ID preserved as current record.
+- Invalid incoming record rejected.
+
+Result: **9/9 validation/merge logic checks passed.** These are direct function tests, not browser UI, localStorage, file-picker or download tests.
