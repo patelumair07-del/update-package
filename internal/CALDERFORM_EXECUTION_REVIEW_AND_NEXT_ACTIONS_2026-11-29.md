@@ -141,3 +141,10 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - Confirmed digital records in compatible software include amount, date and category; quarterly updates are summaries, not tax returns.
 - Updated the TaxDesk opportunity brief to direct users to HMRC's software finder and avoid positioning Calderform as a record-keeping or bridging solution.
 - No code or public claims changed.
+
+
+## Shared Product Quality Standard v1.0 — 29 November 2026
+- Created [Calderform Shared Product Quality Standard v1.0](CALDERFORM_SHARED_PRODUCT_QUALITY_STANDARD_v1.0_2026-11-29.md) as the operational release-control standard for apps, spreadsheets, templates and digital products.
+- Adds nine stage gates (intake through post-release), a universal test matrix, product-specific minimum profiles, evidence-class rules, P0–P3 defect disposition, a release-manifest template and a go/no-go checklist.
+- Explicitly distinguishes static/unit/simulated checks from real-browser, device, end-to-end and operational evidence. Blocked and not-run tests cannot be marked passed.
+- The document is internal policy, not proof that any product has passed. Existing JobDesk v0.10 and calculator release blockers remain unchanged.
