@@ -320,3 +320,12 @@ It formalises stage gates, universal and product-specific test profiles, evidenc
 ## Release QA execution board — 29 November 2026
 
 [Calderform Release QA Execution Board](CALDERFORM_RELEASE_QA_EXECUTION_BOARD_2026-11-29.md) now tracks 20 JobDesk v0.10 test cases and 14 Free Job Pricing Calculator test cases with explicit evidence states. This is an execution register, not test completion. The managed browser remains policy-blocked, the remote device is offline, and the JobDesk commercial HOLD remains unchanged. No production or payment settings were modified.
+
+
+
+
+## TaxDesk paper prototype — 29 November 2026
+
+[TaxDesk MTD Readiness Planner Paper Prototype v0.1](TAXDESK_MTD_READINESS_PLANNER_PAPER_PROTOTYPE_v0.1_2026-11-29.md) is now available for internal review. It contains six conceptual screens, four fictional scenarios, a neutral moderated test script, a scorecard and a five-session exploratory gate. It is not a working tool or public release. No customer validation or implementation has started.
+
+A fresh repository tree/code search did not locate tracked source artifacts for Quote Follow-up Tracker, Job Scope & Change Pack or Job Cost Review Sheet. This is not proof of absence from external storage; those products remain artifact-not-located pending any further canonical source discovery.
