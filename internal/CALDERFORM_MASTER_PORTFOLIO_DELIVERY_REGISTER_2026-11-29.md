@@ -196,3 +196,14 @@ Key implications from official HMRC and Royal Mail guidance:
 - Royal Mail Click & Drop already offers order imports, integrations, shipping rules, postage purchasing, labels, dispatch reports and returns features for eligible accounts. ParcelDesk must investigate cross-carrier cost reconciliation and returns/issues administration rather than recreate Click & Drop.
 
 These findings strengthen the research scope only. They do not validate customer demand or authorise implementation.
+
+
+## 11. TaxDesk specification progress — 29 November 2026
+
+A discovery-stage product requirements specification is now available at `internal/TAXDESK_PRODUCT_REQUIREMENTS_v0.1_2026-11-29.md`.
+
+It defines a deliberately narrow sole-trader records organiser and accountant handover workflow, with income/expense registers, mileage and home-working-hour logs, year-end exports, and tested backup/restore requirements. It explicitly excludes tax-return filing, tax-liability calculations, VAT/payroll, and all MTD compatibility/submission claims.
+
+The specification incorporates the current HMRC MTD software boundary: compatible software must create/store/correct digital records, send quarterly updates and support tax-return submission; where separate software is used, required digital links must be maintained. A CSV export by itself is not represented as MTD compliance.
+
+**Decision remains discovery only.** No TaxDesk code or prototype has been authorised. The next gate is five sole-trader workflow interviews and a check that a separate organiser would not create duplicate entry beside existing accounting software.
