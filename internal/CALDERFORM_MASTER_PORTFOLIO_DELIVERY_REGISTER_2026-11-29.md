@@ -207,3 +207,10 @@ It defines a deliberately narrow sole-trader records organiser and accountant ha
 The specification incorporates the current HMRC MTD software boundary: compatible software must create/store/correct digital records, send quarterly updates and support tax-return submission; where separate software is used, required digital links must be maintained. A CSV export by itself is not represented as MTD compliance.
 
 **Decision remains discovery only.** No TaxDesk code or prototype has been authorised. The next gate is five sole-trader workflow interviews and a check that a separate organiser would not create duplicate entry beside existing accounting software.
+
+
+## 12. ParcelDesk opportunity assessment — 29 November 2026
+
+A research assessment is now stored at `internal/PARCELEDESK_OPPORTUNITY_ASSESSMENT_v0.1_2026-11-29.md`.
+
+Decision: do not build another label, postage-purchasing or order-import system. Royal Mail Click & Drop and established multi-carrier tools already cover those areas, including free entry-level options. Keep ParcelDesk as a research track focused on a possible seller-side parcel cost and exception ledger: cross-carrier postage reconciliation, returns, lost/damaged parcel cases, claim recovery and order contribution. No build until five relevant seller interviews and a hands-on workflow comparison establish that existing tools leave a repeated gap.
