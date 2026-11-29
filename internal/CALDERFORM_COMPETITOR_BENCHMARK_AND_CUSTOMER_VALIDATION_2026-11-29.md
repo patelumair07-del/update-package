@@ -242,3 +242,58 @@ No product should be described as "working", "tested" or "available" without a c
 - HMRC compatible software finder: https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax
 
 **Bottom line:** The strongest candidate is a focused job-economics workflow that is easier to adopt than a full business platform. It only becomes a competitive advantage if real operators demonstrate the problem, prefer the workflow in hands-on tests, and continue using it.
+
+
+## 13. Additional competitive review — 29 November 2026
+
+A second competitor scan focused on the actual entry segment (solo cleaners and mobile detailers) and the free-calculator proposition. This changes the positioning risk assessment.
+
+### Direct and adjacent alternatives
+
+| Alternative | Publicly described offer | Implication for Calderform |
+|---|---|---|
+| MMD Solutions Trade Job Profit Calculator | Free UK tradespeople tool, no signup. Its page describes quoted-price comparison, target margin, own-time pay allowance, on-site time, travel/collection time and quoting/admin time. It says figures remain in the browser tab and are not saved or sent. | A generic free calculator with no signup and privacy claims is not a defensible differentiator. Calderform's current calculator is simpler, but it has fewer explicit time categories. Compete on clarity and guided use only if users prefer it; do not claim superiority. |
+| Cleenie | Public pricing search result describes Solo at £12/month and Solo + invoicing at £20/month, with jobs, customers, scheduling, quotations and mobile access. | A £9.99 one-off tool is a different purchase model, but cannot replace a scheduling/CRM/invoicing suite. Be precise about scope. |
+| Knockround | Provider-authored comparison lists £19.99/month or £199/year and unlimited clients, quotes/invoices, calendar and payments. | Full operational platforms bundle more workflows. The price comparison is not like-for-like; don't imply Calderform replaces them. |
+| CleanFlo | Provider page describes £19.99/month, unlimited staff/clients/locations, offline operation, scheduling, invoicing and compliance features. | Offline operation alone is not unique. Local browser storage must be explained as a constraint, not marketed as an equivalent offline suite. |
+| ServiceM8 | Official UK pricing previously reviewed: free limited tier and paid tiers by job volume; scheduling, quotes/invoices, payments and profitability features at higher tiers. | JobDesk must win on a narrower workflow, ease and cost predictability—not feature parity. |
+
+Sources checked:
+- MMD Solutions calculator: https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/ (search result dated 5 days before this review; provider page itself; details should be rechecked before public comparison).
+- Cleenie pricing: https://cleenie.co.uk/pricing (provider pricing page; search result reports £12 and £20 Solo tiers).
+- Knockround: https://knockround.co.uk/cleaning-business-software/ (provider-authored comparison, explicitly disclose vendor bias; prices checked by publisher 30 Oct 2026).
+- CleanFlo: https://cleanflo.io/ (provider page; £19.99/month claim in search result).
+- ServiceM8: https://www.servicem8.com/uk/pricing (official pricing page, previously benchmarked).
+
+### Revised competitive conclusion
+
+The free calculator is an acquisition utility, not the moat. At least one directly relevant free alternative already offers a similar no-signup/privacy-oriented proposition with more explicit time categories. Do not spend time adding fields simply to match it.
+
+The stronger Calderform hypothesis is the end-to-end **estimate → save the job → record actual time/cost → compare variance → learn what to change next time** loop. JobDesk's estimated-versus-actual workflow is therefore the most important potential differentiator to validate. It is not yet proven superior: actual browser reliability and operator preference are still unverified.
+
+### Calculator product decision — proposed, not implemented
+
+Keep the current quick calculator simple. Before adding features, run five task-based sessions and measure whether users understand:
+1. What “value of your time” represents and whether it is their labour/pay allowance rather than a customer charge-out rate.
+2. Whether travel and quoting/admin time are included in the hours field or omitted.
+3. Whether overheads are included in “other costs” or forgotten.
+4. Margin versus markup and why the target price changes.
+5. Whether the result gives enough information to make a real quote decision.
+
+If repeated confusion is observed, prioritise explanatory microcopy and a clearly labelled optional “include additional time” path over a large advanced form. Keep overhead allocation optional and explicit; avoid double-counting overhead already included in an hourly allowance. Do not claim tax/VAT calculations.
+
+### Revised product acceptance criteria for JobDesk
+
+A test participant should be able to complete this workflow without coaching:
+- create a fictional estimate with labour, direct costs and target margin;
+- save the job and find it again;
+- record actual hours and actual costs separately;
+- understand the estimated-versus-actual difference;
+- export a usable backup and restore it;
+- explain where data is stored and what happens if browser data is cleared or they change browser/device.
+
+Record task completion, time, errors, help requests and whether the participant chooses to use it again. No preference claim or conversion claim until measured.
+
+## 14. Current evidence gap
+
+The live Netlify pages could not be independently fetched through the available public-page fetch path in this review. A separate browser automation attempt did not start because its provider wallet balance was negative. No top-up was made. Therefore live deployment/version, calculator UI interaction, responsive layout and browser console remain unverified. The repository source remains the only verified source evidence in this session.
