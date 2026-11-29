@@ -89,3 +89,8 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - [Competitor benchmark and customer validation](https://github.com/patelumair07-del/update-package/blob/main/internal/CALDERFORM_COMPETITOR_BENCHMARK_AND_CUSTOMER_VALIDATION_2026-11-29.md)
 - [Calculator regression vectors](https://github.com/patelumair07-del/update-package/blob/main/internal/FREE_JOB_PRICING_CALCULATOR_ARITHMETIC_REGRESSION_VECTORS_2026-11-29.md)
 - [JobDesk v0.10 evidence review](https://github.com/patelumair07-del/update-package/blob/main/internal/JOBDESK_V0_10_EVIDENCE_REVIEW_2026-11-29.md)
+
+
+### Additional calculator fixture check — 29 November 2026
+- Independently recomputed reference arithmetic for C01–C08 using integer-pence ceiling division: 8/8 expected outputs matched.
+- This checks the fixture arithmetic only. It is not a run of the embedded browser JavaScript and does not count as implementation/browser QA.
