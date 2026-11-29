@@ -164,3 +164,12 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - The prototype defines six screens, four fictional scenarios, neutral usability prompts, a per-session scorecard and a five-session exploratory decision gate. It avoids collecting sensitive tax identifiers or real figures and does not make personal eligibility decisions.
 - Recursive Git tree and code-search checks found no tracked implementations for Quote Follow-up Tracker, Job Scope & Change Pack or Job Cost Review Sheet. The result is repository-only; it is not proof that no artifact exists elsewhere. No duplicate product has been rebuilt.
 - No TaxDesk code, customer recruitment/outreach, public promotion or production change has occurred. TaxDesk remains discovery-only.
+
+
+
+
+## JobDesk Job Reality Review paper prototype — 29 November 2026
+- Created [Job Reality Review Paper Prototype v0.1](JOBDESK_JOB_REALITY_REVIEW_PAPER_PROTOTYPE_v0.1_2026-11-29.md) and fetched it again to verify the committed content.
+- Six-step flow compares original quote/time with actual time and listed direct costs, asks the operator to explain variance, and carries one optional learning into the next quote. A reduced flow is included to test data-entry burden.
+- The fictional example explicitly labels £100 as quoted amount less listed actual direct costs and £25/hour as a partial figure before excluded costs; neither is called profit. Missing estimates are not silently treated as zero.
+- The prototype is discovery material only. No code, participant recruitment, outreach or JobDesk v0.10 changes were made. Validate one segment before writing an implementation specification.
