@@ -126,3 +126,21 @@ Before any public release:
 ## 10. Sources and freshness
 
 Research checked on 29 November 2026. Primary sources are HMRC GOV.UK pages listed in section 2. Reconfirm them before implementation or publication.
+
+
+## 11. Additional HMRC workflow findings — checked 29 November 2026
+
+The HMRC first-time guide (updated 18 November 2026) adds important details that the planner must explain accurately:
+- A user can continue using spreadsheets for records, but must also use compatible bridging software to send quarterly updates and submit the tax return.
+- HMRC says software listed in its finder has been through its recognition process; it includes free and paid options.
+- Digital records in compatible software must include the amount, date and income/expense category.
+- Quarterly updates are summaries of the digital records, not tax returns.
+- Users may choose an all-in-one product or more than one compatible product, and must check that the chosen software covers all income sources and their accounting period.
+
+Official source: https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/using-making-tax-digital-for-the-first-time
+
+HMRC's signed-up guidance (updated 11 September 2026) says users should confirm HMRC's records of their income sources, check whether they may be exempt, choose compatible software, catch up on digital records and overdue updates where relevant, and check their accounting period.
+
+Official source: https://www.gov.uk/guidance/check-what-to-do-if-hmrc-has-signed-you-up-for-making-tax-digital-for-income-tax
+
+**Product implication:** The planner's most useful output may be a neutral software-selection and accountant-question checklist, not another expense spreadsheet. It should point users to HMRC's recognised software finder rather than recommend a provider or imply that Calderform has evaluated compatibility. Do not create a feature that encourages people to rely on a non-compatible Calderform file as their statutory MTD record system.
