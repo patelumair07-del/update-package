@@ -101,3 +101,8 @@ The calculator cannot be declared fully tested until:
 - Regression is repeated after fixes.
 
 **Important:** This document is a reference test plan only. It does not claim that the calculator has passed these tests.
+
+
+## 7. Independent reference arithmetic recomputation — 29 November 2026
+
+A separate integer-pence reference calculation was run against all eight expected vectors (C01–C08). Result: **8/8 expected-value matches**. This validates the arithmetic fixtures and their expected outputs; it is not execution of the browser calculator's JavaScript and does not close any real-browser, input-validation, interaction, mobile, keyboard, clipboard or print test. The status in section 4 remains **NOT RUN IN A REAL BROWSER**.
