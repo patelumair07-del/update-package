@@ -265,3 +265,20 @@ Two internal pre-publication assets have been added:
 - [Private demonstration script](JOBDESK_V0_10_PRIVATE_DEMO_SCRIPT_2026-11-29.md) — four-minute fictional workflow, reference example, honest product boundaries and neutral feedback questions.
 
 Both are preparation only. They are not public documentation, product-release evidence or customer validation. Confirm every statement against the exact release build and complete real-browser testing before publication. JobDesk remains HOLD; Payhip and production settings remain unchanged.
+
+
+## 12. Customer growth system and new idea pipeline — 29 November 2026
+New internal operating plan: [Customer Acquisition, Activation & Retention Operating System](CALDERFORM_CUSTOMER_ACQUISITION_ACTIVATION_RETENTION_AND_IDEA_PIPELINE_2026-11-29.md).
+
+It establishes a discovery-to-retention funnel, baseline metrics, low-cost experiments, product activation steps, support issue taxonomy, severity rules, a 30-day sequence and stop/continue criteria. No analytics or outreach is authorised by this document.
+
+New hypotheses are ranked for discovery, not approved builds:
+1. Job Reality Review (preferably integrated into JobDesk).
+2. Quote Change Log.
+3. Repeat-Job Price Memory.
+4. Parcel Recovery Ledger.
+5. Sole-Trader Evidence Handover.
+6. Home-Worker Admin Boundary.
+7. Microbusiness Handover Pack.
+
+No new customer evidence has yet been collected for these ideas. JobDesk remains HOLD pending real-browser verification. Do not convert the idea list into simultaneous development commitments.
