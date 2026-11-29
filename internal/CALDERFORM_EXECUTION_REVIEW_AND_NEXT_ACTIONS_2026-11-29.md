@@ -117,3 +117,11 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - Converts the estimate-to-actual hypothesis into a neutral 20–25 minute exploratory session: recent-behaviour interview, fictional job task, concept comprehension, concrete commitment check and observation scorecard.
 - Defines segment-specific five-session exploratory gates and explicit continue/redesign/stop criteria. It distinguishes observed behaviour, reported behaviour, hypothetical interest, commitments and actual commercial evidence.
 - This is a research protocol only. No participants were recruited, no interviews or outreach occurred, no JobDesk code changed, and no feature is represented as shipped. JobDesk v0.10 remains HOLD pending real-browser QA.
+
+
+### Public operator problem-signal scan — 29 November 2026
+- Added [Calderform Operator Problem Signals](CALDERFORM_OPERATOR_PROBLEM_SIGNALS_2026-11-29.md), based on public UK small-business and cleaning discussions.
+- Signals include time/travel/material inputs, variable job duration, spreadsheet workarounds, price confidence and customer acceptance of rate increases.
+- These are self-selected anecdotes, not prevalence data, customer interviews or willingness-to-pay evidence. The note explicitly records what remains unproven.
+- Added neutral probes to the Job Reality Review validation protocol, including forgotten costs, unpaid admin/travel time, overrun decisions and existing spreadsheet workflows.
+- No recruitment, outreach, product code changes or customer validation occurred. JobDesk remains HOLD.
