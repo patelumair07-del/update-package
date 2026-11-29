@@ -102,3 +102,11 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - Both documents were fetched again from GitHub after commit to verify their contents.
 - These are internal drafts, not published customer materials. Their claims must be checked against the final tested build. No real-browser testing was completed in this work block; JobDesk remains HOLD.
 - No Payhip, Netlify, banking, analytics, public sales or external outreach changes were made.
+
+
+### Customer growth operating system and new product hypotheses — 29 November 2026
+- Added `internal/CALDERFORM_CUSTOMER_ACQUISITION_ACTIVATION_RETENTION_AND_IDEA_PIPELINE_2026-11-29.md`.
+- Defines a customer journey from discovery through repeat use, a baseline measurement plan, low-cost acquisition experiments, support issue taxonomy and severity levels, activation/retention workflow, 30-day execution sequence and stop/continue rules.
+- Added seven ranked product hypotheses. Leading adjacent idea: Job Reality Review, preferably a JobDesk workflow rather than an immediate standalone product. Other hypotheses: Quote Change Log, Repeat-Job Price Memory, Parcel Recovery Ledger, Sole-Trader Evidence Handover, Home-Worker Admin Boundary and Microbusiness Handover Pack.
+- Document fetched from GitHub after commit and checked for funnel, idea pipeline and operating restrictions.
+- This is an internal plan. No customer interviews, outreach, acquisition experiments, analytics activation or production changes were performed. JobDesk remains HOLD.
