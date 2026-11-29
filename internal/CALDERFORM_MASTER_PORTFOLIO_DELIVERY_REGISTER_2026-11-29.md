@@ -329,3 +329,10 @@ It formalises stage gates, universal and product-specific test profiles, evidenc
 [TaxDesk MTD Readiness Planner Paper Prototype v0.1](TAXDESK_MTD_READINESS_PLANNER_PAPER_PROTOTYPE_v0.1_2026-11-29.md) is now available for internal review. It contains six conceptual screens, four fictional scenarios, a neutral moderated test script, a scorecard and a five-session exploratory gate. It is not a working tool or public release. No customer validation or implementation has started.
 
 A fresh repository tree/code search did not locate tracked source artifacts for Quote Follow-up Tracker, Job Scope & Change Pack or Job Cost Review Sheet. This is not proof of absence from external storage; those products remain artifact-not-located pending any further canonical source discovery.
+
+
+
+
+## JobDesk Job Reality Review — 29 November 2026
+
+[JobDesk Job Reality Review Paper Prototype v0.1](JOBDESK_JOB_REALITY_REVIEW_PAPER_PROTOTYPE_v0.1_2026-11-29.md) is ready for internal review. It tests the estimate-versus-actual workflow, entry burden, interpretation and next-quote learning using fictional data. It is not a shipped JobDesk feature or approved build scope. Customer validation remains outstanding; JobDesk v0.10 release status is unchanged.
