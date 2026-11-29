@@ -292,3 +292,9 @@ No new customer evidence has yet been collected for these ideas. JobDesk remains
 - **Decision gate:** five completed exploratory sessions in a segment; continue only if at least three independently report recurring pain, two demonstrate inadequate workarounds, and two agree to test a working workflow.
 - **Guardrails:** no unsolicited outreach, no client records, no claims of statistical significance, no new SKU until integration inside JobDesk has been tested as the better option.
 - **Dependency:** JobDesk v0.10 remains HOLD until approved real-browser and device QA is complete.
+
+
+## 15. Public operator problem signals — 29 November 2026
+[Operator Problem Signals](CALDERFORM_OPERATOR_PROBLEM_SIGNALS_2026-11-29.md) records a small desk-research scan of UK public discussions. It suggests interview topics around travel/material costs, job-duration uncertainty, spreadsheet workarounds and price/customer tension. These are anecdotes, not representative evidence or validation.
+
+The Job Reality Review protocol now includes neutral probes for these topics. Do not expand the calculator form or build a separate SKU based on this scan. Next evidence gate remains five voluntary sessions in one clearly defined segment, with observed tasks and current-workaround comparison. No outreach or interviews have occurred.
