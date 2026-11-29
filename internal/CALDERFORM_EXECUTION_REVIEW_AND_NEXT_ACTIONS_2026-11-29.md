@@ -148,3 +148,10 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - Adds nine stage gates (intake through post-release), a universal test matrix, product-specific minimum profiles, evidence-class rules, P0–P3 defect disposition, a release-manifest template and a go/no-go checklist.
 - Explicitly distinguishes static/unit/simulated checks from real-browser, device, end-to-end and operational evidence. Blocked and not-run tests cannot be marked passed.
 - The document is internal policy, not proof that any product has passed. Existing JobDesk v0.10 and calculator release blockers remain unchanged.
+
+
+## Release QA execution board — 29 November 2026
+- Added [Calderform Release QA Execution Board](CALDERFORM_RELEASE_QA_EXECUTION_BOARD_2026-11-29.md), a case-by-case execution register for JobDesk v0.10 and the Free Job Pricing Calculator.
+- JobDesk has 20 test cases and calculator has 14. Each records acceptance evidence and current state (PASS, BLOCKED, NOT RUN or source-only); no blocked test is presented as passed.
+- Rechecked Remote Desktop Commander device status: penguin remains offline. Managed Chromium policy still blocks navigation and printing; no policy change, installation, paid top-up, production deployment or Payhip action was made.
+- The board preserves the existing commercial HOLD and separates the calculator's 8/8 reference-fixture arithmetic result from unrun browser implementation tests.
