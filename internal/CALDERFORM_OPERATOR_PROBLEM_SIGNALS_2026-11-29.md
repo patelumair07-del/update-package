@@ -36,7 +36,7 @@ Source: https://www.reddit.com/r/smallbusinessuk/comments/1uvdlzy/i_want_to_star
 
 A Manchester cleaning-business owner described difficulty finding customers willing to accept rates they considered necessary to cover operating costs and leave a profit.
 
-Source: https://www.reddit.com/r/smallbusinessuk/comments/1qqjo95/local_business_owners_how_do_you_find_clients-who/
+Source: https://www.reddit.com/r/smallbusinessuk/comments/1qqjo95/local_business_owners_how_do_you_find_clients_who/
 
 A separate UK cleaner discussion described a proposed hourly-rate increase after several years, citing travel, fuel, insurance and other rising costs, alongside uncertainty about how customers would react.
 
