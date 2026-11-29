@@ -214,3 +214,10 @@ The specification incorporates the current HMRC MTD software boundary: compatibl
 A research assessment is now stored at `internal/PARCELEDESK_OPPORTUNITY_ASSESSMENT_v0.1_2026-11-29.md`.
 
 Decision: do not build another label, postage-purchasing or order-import system. Royal Mail Click & Drop and established multi-carrier tools already cover those areas, including free entry-level options. Keep ParcelDesk as a research track focused on a possible seller-side parcel cost and exception ledger: cross-carrier postage reconciliation, returns, lost/damaged parcel cases, claim recovery and order contribution. No build until five relevant seller interviews and a hands-on workflow comparison establish that existing tools leave a repeated gap.
+
+## 12. Latest competitive and quality work — 29 November 2026
+
+- [Competitive Advantage & Portfolio Quality Operating System](CALDERFORM_COMPETITIVE_ADVANTAGE_AND_PRODUCT_QUALITY_SYSTEM_2026-11-29.md) — product differentiation hypotheses, portfolio sequencing, universal and product-specific test profiles, severity gates, customer validation and commercial metrics.
+- [Website Source Readiness Check](CALDERFORM_WEBSITE_SOURCE_READINESS_CHECK_2026-11-29.md) — source-only audit of the current root/public HTML and Netlify configuration. It flags that noindex is not visible in the checked source and that complete terms/privacy readiness is not established. Live deployment remains unverified; no changes were made.
+- Competitive scan confirms that service-business and cleaning software is crowded, with free tiers and broad operational suites. JobDesk must not compete only on being an offline calculator or cheap quote tool. See the operating system document for the current competitor references and differentiation hypotheses.
+- Calculator source static review found one inline script, no duplicate IDs in a simple scan, integer-pence/BigInt calculations and form guards. This is not runtime QA; real browser, accessibility, mobile and independent arithmetic tests remain outstanding.
