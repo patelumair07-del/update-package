@@ -298,3 +298,13 @@ No new customer evidence has yet been collected for these ideas. JobDesk remains
 [Operator Problem Signals](CALDERFORM_OPERATOR_PROBLEM_SIGNALS_2026-11-29.md) records a small desk-research scan of UK public discussions. It suggests interview topics around travel/material costs, job-duration uncertainty, spreadsheet workarounds and price/customer tension. These are anecdotes, not representative evidence or validation.
 
 The Job Reality Review protocol now includes neutral probes for these topics. Do not expand the calculator form or build a separate SKU based on this scan. Next evidence gate remains five voluntary sessions in one clearly defined segment, with observed tasks and current-workaround comparison. No outreach or interviews have occurred.
+
+
+## 16. TaxDesk MTD Readiness Planner — opportunity brief added — 29 November 2026
+[Opportunity & Requirements v0.1](TAXDESK_MTD_READINESS_PLANNER_OPPORTUNITY_AND_REQUIREMENTS_v0.1_2026-11-29.md) records a potential free MTD preparation checklist for sole traders and landlords, aligned to HMRC's staged rollout. It is a discovery candidate, not a build commitment.
+
+- **Timing:** >£50,000 qualifying income from 6 April 2026; >£30,000 from 6 April 2027; >£20,000 from 6 April 2028, subject to current HMRC rules and individual circumstances.
+- **Potential value:** explain the official timeline, help users prepare questions and identify records to organise before choosing compatible software.
+- **Boundary:** no statutory digital record keeping, quarterly submissions, tax returns, tax calculations, HMRC integration or compatibility claims.
+- **Validation gate:** five voluntary conversations; at least three must independently report a specific unresolved preparation problem and two must complete a paper prototype without substantial assistance.
+- **State:** discovery only; no implementation, promotion or customer outreach authorised.
