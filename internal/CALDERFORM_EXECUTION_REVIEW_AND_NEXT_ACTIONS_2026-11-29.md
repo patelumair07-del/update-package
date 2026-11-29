@@ -94,3 +94,11 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 ### Additional calculator fixture check — 29 November 2026
 - Independently recomputed reference arithmetic for C01–C08 using integer-pence ceiling division: 8/8 expected outputs matched.
 - This checks the fixture arithmetic only. It is not a run of the embedded browser JavaScript and does not count as implementation/browser QA.
+
+
+### JobDesk customer onboarding and demonstration preparation — 29 November 2026
+- Created `internal/JOBDESK_V0_10_FIRST_RUN_ONBOARDING_DRAFT_2026-11-29.md`: first-run storage test, fictional test-job workflow, field explanations, margin-vs-markup explanation, CSV vs JSON guidance, Merge vs Replace warnings, privacy and troubleshooting.
+- Created `internal/JOBDESK_V0_10_PRIVATE_DEMO_SCRIPT_2026-11-29.md`: four-minute fictional demonstration storyboard, expected reference figures, caveats, neutral interview questions and recording acceptance checklist.
+- Both documents were fetched again from GitHub after commit to verify their contents.
+- These are internal drafts, not published customer materials. Their claims must be checked against the final tested build. No real-browser testing was completed in this work block; JobDesk remains HOLD.
+- No Payhip, Netlify, banking, analytics, public sales or external outreach changes were made.
