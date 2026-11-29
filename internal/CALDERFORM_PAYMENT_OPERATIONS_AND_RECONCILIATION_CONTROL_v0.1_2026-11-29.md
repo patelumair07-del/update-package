@@ -23,7 +23,9 @@ Do not treat a setup-screen choice or user's completion statement as proof that 
 
 ## 2. Bank-account permission gate
 
-Calderform is described as a UK sole-trader business. Before using a personal Monzo account for business receipts, verify the current terms for the exact account type and intended use directly with Monzo.
+Calderform is described as a UK sole-trader business. Monzo's current official guidance says personal current accounts are for personal payments only. It explicitly classifies using a personal account as the primary account for a sole trade as business use. Its current-account terms also state that the account must not be used for business purposes. Therefore, do not use a normal Monzo personal current account as Calderform's primary payout account. This is not a vague caution: it conflicts with the published account-use rules. Sources checked 29 November 2026: https://monzo.com/help/business-accounts/using-current-account-for-business and https://monzo.com/legal/files/terms-and-conditions/monzo-terms-and-conditions-2.8.pdf.
+
+The user can keep their normal Monzo account for personal use. Before routing Calderform receipts, choose an account that expressly permits sole-trader business use and verify the payout provider accepts it. Monzo says UK sole traders can apply for Monzo Business, subject to eligibility and approval: https://monzo.com/help/opening-an-account/eligible-businesses.
 
 Record:
 - exact Monzo account type;
@@ -32,7 +34,7 @@ Record:
 - any transaction, cash-flow or usage restrictions;
 - the date and source of Monzo's confirmation.
 
-Do not assume that sole-trader tax treatment means every personal bank account permits business use. Do not misdescribe the business or payment purpose to the bank. If Monzo says the use is not permitted or cannot confirm it, stop before routing Calderform receipts there and choose an account that expressly supports sole-trader business activity.
+Do not assume that sole-trader tax treatment means every personal bank account permits business use. Do not misdescribe the business or payment purpose to the bank. A normal Monzo personal account is not an acceptable Calderform payout destination under the published rules cited above.
 
 No bank-account change, payment routing or transfer is authorised by this checklist.
 
