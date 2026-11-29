@@ -183,3 +183,16 @@ Calderform should earn trust through useful products and reliable support, not i
 - No customer endorsement, validation or sales claim without direct evidence.
 
 **Next review:** update this register when new test evidence, customer replies, official requirements research or approved product decisions arrive.
+
+
+## 10. Official product-opportunity research update — 29 November 2026
+
+A companion evidence memo is now stored at `internal/CALDERFORM_PRODUCT_OPPORTUNITY_RESEARCH_2026-11-29.md`.
+
+Key implications from official HMRC and Royal Mail guidance:
+- TaxDesk must not be positioned as MTD-compatible. MTD for Income Tax has staged start dates: 6 April 2026 above £50,000 qualifying income, 6 April 2027 above £30,000, and 6 April 2028 above £20,000, using the relevant prior-year qualifying-income tests. Compatible software and digital records/quarterly updates are required for people in scope.
+- Sole-trader simplified home-working expenses and employee working-from-home tax relief are different regimes. HMRC says employees cannot claim tax relief for unreimbursed homeworking costs for 2026–27, although eligible prior four-year claims may remain possible. HomeDesk must not sell a current-year employee tax-claim workflow.
+- HMRC requires sole traders to retain accurate business income/expense records; normal record retention is at least five years after the relevant 31 January submission deadline.
+- Royal Mail Click & Drop already offers order imports, integrations, shipping rules, postage purchasing, labels, dispatch reports and returns features for eligible accounts. ParcelDesk must investigate cross-carrier cost reconciliation and returns/issues administration rather than recreate Click & Drop.
+
+These findings strengthen the research scope only. They do not validate customer demand or authorise implementation.
