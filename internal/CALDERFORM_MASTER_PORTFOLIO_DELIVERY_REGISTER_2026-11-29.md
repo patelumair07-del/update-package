@@ -236,3 +236,16 @@ Decision: do not build another label, postage-purchasing or order-import system.
 - [JobDesk v0.10 Evidence Review](JOBDESK_V0_10_EVIDENCE_REVIEW_2026-11-29.md) records SHA-256 hashes, the prior 41-check simulated report, 8/8 actual extracted calculation-function vectors, 9/9 data validation/merge logic vectors, JavaScript syntax validation, compatibility-method scan and remaining blockers.
 - Real Chromium navigation was attempted but blocked by managed policy `URLBlocklist: ["*"]`; printing is also disabled by policy. No policy changes or bypass attempts were made.
 - JobDesk remains **HOLD / not fully release-verified**. Do not upload to Payhip or remove older files until the original ZIP is verified and real browser storage, downloads, restore, print and device tests pass.
+
+
+## 12. Follow-up execution update — 29 November 2026
+
+- Recovered the original JobDesk v0.10 ZIP from the Library. Archive SHA-256: `aa40fc6f7ee8d04de86c86a76430bcbbd624f26069d2cfd548f08e54061c0455`. ZIP CRC, exact two-member inventory, approved release manifest and included verification script passed.
+- Confirmed ZIP member `jobdesk.html` is byte-identical to the separately stored candidate (SHA-256 `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`). Node syntax check passed; no `replaceChildren` or `replaceAll` references remain.
+- The release remains HOLD: no real-browser restart/storage/download/restore/print test has passed in this session. Managed Chromium policy blocked navigation previously. No policy change or bypass attempted. Payhip remains untouched and Invisible at the recorded £9.99 price.
+- Current GitHub `main` root and `public/index.html` have identical blob SHA `2e42d035006bccf1a21856263d2cf1f4187233d9`. Source page labels itself Public beta 0.20 and says only the free calculator is available. This is repository source evidence, not a live Netlify deployment check.
+- Library follow-up searches did not locate exact source artifacts for Quote Follow-up Tracker, Job Scope & Change Pack or Job Cost Review Sheet. Website labels are not implementation evidence; retain their concept/research/private-testing classifications pending artifact intake.
+- Calculator source review confirms BigInt pence arithmetic, ceiling rounding, stale-result invalidation, three presets, quote comparison, clipboard fallback and print action. Its independent arithmetic and interaction vectors remain unexecuted in a real browser.
+- No customer interviews, sales, conversion or willingness-to-pay outcomes were added. No outreach, deployment, paid service, Payhip, banking or analytics changes were made.
+
+Next actions: arrange approved real-browser QA for the exact JobDesk ZIP; execute the calculator regression vectors in supported desktop/mobile browsers; locate canonical files for the three complementary products; then prepare an owner-approved customer feedback experiment without unsolicited direct marketing.
