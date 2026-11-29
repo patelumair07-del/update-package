@@ -39,7 +39,7 @@ Tracked internal documents include:
 - Competitive advantage and product quality system.
 - Competitor benchmark and customer validation plan.
 
-**Not found in this repository tree:** JobDesk application source/archive, calculator test suite, Job Cost Review Sheet artifact, Quote Follow-up Tracker implementation, Job Scope & Change Pack implementation, TaxDesk implementation, ParcelDesk implementation, HomeDesk implementation or a portfolio-wide automated test suite.
+**Not found in this repository tree:** JobDesk application source/archive, calculator test suite, Job Cost Review Sheet artifact, Quote Follow-up Tracker implementation, Job Scope & Change Pack implementation, TaxDesk implementation, ParcelDesk implementation, HomeDesk implementation or a portfolio-wide automated test suite. A separate Library search subsequently located the JobDesk v0.10 HTML and a test report; this confirms those two Library artifacts exist, but they are not tracked in this repository.
 
 This is a repository-only observation. It does not prove that files are absent from the user's device, project Library, Payhip, another repository or another storage service.
 
@@ -49,7 +49,7 @@ This is a repository-only observation. It does not prove that files are absent f
 |---|---|---|---|---|
 | Calderform website | Root/public HTML and Netlify config in repo | Existing source; live deployment not verified in this audit | Static inspection only | Exact deployed commit, live headers/HTML, mobile and accessibility QA |
 | Free Job Pricing Calculator | Embedded in website HTML | Existing source | Arithmetic and interaction runtime tests outstanding | Independent expected-value test cases, real-browser run, mobile and keyboard evidence |
-| JobDesk | v0.10 private RC referenced in business context; product spec in repo | Private release candidate, exact archive not present in inspected tree | Real-browser release gate outstanding | Exact ZIP/source, SHA-256, browser test evidence, CSV/JSON/print checks |
+| JobDesk | `jobdesk.html` and `TEST_REPORT.txt` located in Library; JobDesk spec in repo | Private RC 0.10 artifact located; original ZIP not yet located/compared | 41 prior simulated checks + 8/8 extracted calculation-function vectors; real-browser gate outstanding | Original ZIP, exact archive comparison, real browser storage/download/restore/print and device tests |
 | Job Cost Review Sheet | Mentioned in portfolio and website context | Private testing mentioned; exact artifact not located in repo | Unverified | Exact file, formula audit, test cases |
 | Quote Follow-up Tracker | Concept/specification references only | Concept | Not built/tested in inspected repo | User workflow evidence and exact artifact if one exists elsewhere |
 | Job Scope & Change Pack | Concept/research references | Research prototype mentioned; exact artifact not located | Not verified | Exact artifact, scenario/legal-boundary review |
