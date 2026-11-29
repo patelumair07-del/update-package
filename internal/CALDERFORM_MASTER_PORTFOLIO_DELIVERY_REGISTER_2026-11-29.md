@@ -257,3 +257,11 @@ Next actions: arrange approved real-browser QA for the exact JobDesk ZIP; execut
 - Revised hypothesis: calculator is an acquisition utility; JobDesk's potential wedge is the estimate → actual time/cost → variance-learning loop. This remains unproven pending real-browser QA and observed operator tests.
 - Calculator UI changes are not yet authorised or justified. Test comprehension of hourly value, omitted travel/admin time, overhead treatment, margin versus markup and quote usefulness before expanding the form.
 - Live Netlify verification remains unverified: public fetch failed and browser automation could not start because the provider wallet was negative. No top-up, deployment or production change was made.
+
+
+## 11. JobDesk onboarding and demo preparation — 29 November 2026
+Two internal pre-publication assets have been added:
+- [First-run onboarding and customer help draft](JOBDESK_V0_10_FIRST_RUN_ONBOARDING_DRAFT_2026-11-29.md) — explains local storage, first-run test, estimate inputs, actuals, CSV/JSON, restore modes, privacy and troubleshooting.
+- [Private demonstration script](JOBDESK_V0_10_PRIVATE_DEMO_SCRIPT_2026-11-29.md) — four-minute fictional workflow, reference example, honest product boundaries and neutral feedback questions.
+
+Both are preparation only. They are not public documentation, product-release evidence or customer validation. Confirm every statement against the exact release build and complete real-browser testing before publication. JobDesk remains HOLD; Payhip and production settings remain unchanged.
