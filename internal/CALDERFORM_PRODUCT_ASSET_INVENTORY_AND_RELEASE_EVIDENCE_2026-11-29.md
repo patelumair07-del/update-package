@@ -177,3 +177,10 @@ A recursive Git tree inspection of the current default branch confirmed that the
 A TaxDesk MTD Readiness Planner paper prototype has now been added at [TAXDESK_MTD_READINESS_PLANNER_PAPER_PROTOTYPE_v0.1_2026-11-29.md](TAXDESK_MTD_READINESS_PLANNER_PAPER_PROTOTYPE_v0.1_2026-11-29.md). It includes six conceptual screens, four fictional scenarios, a neutral moderated script, scorecard and explicit discovery decision gate. It is internal research material only; no code, customer outreach or public deployment has occurred.
 
 Current TaxDesk status: discovery brief + paper prototype ready for internal review; customer validation not started; implementation not authorised.
+
+
+
+
+## 12. JobDesk Job Reality Review paper prototype — 29 November 2026
+
+Created [JobDesk Job Reality Review Paper Prototype v0.1](JOBDESK_JOB_REALITY_REVIEW_PAPER_PROTOTYPE_v0.1_2026-11-29.md). It defines a six-step paper workflow, a reduced alternative, a fictional JOB-104 scenario, a moderated test, scorecard and evidence-based continue/redesign/stop gate. It explicitly distinguishes partial direct-cost remainder from profit and labels missing data. The paper prototype is not implemented and does not change JobDesk v0.10. Customer validation has not started.
