@@ -133,3 +133,11 @@ Initial segment candidates: independent domestic cleaners and mobile detailers. 
 - Proposed a free, no-account readiness checklist and accountant/software-provider question planner. Explicitly excludes digital statutory record keeping, HMRC submissions, tax calculations and claims of compatibility.
 - Set a five-conversation discovery gate and public-release legal, accessibility, privacy and source-freshness gates.
 - Brief fetched from GitHub after commit and checked for thresholds and exclusions. This is discovery only: no code, outreach, analytics, promotion or production changes.
+
+
+### HMRC workflow detail check — 29 November 2026
+- Opened and checked HMRC's first-time MTD guidance and signed-up guidance directly.
+- Confirmed spreadsheet users may continue using spreadsheets but need compatible bridging software for quarterly updates and tax-return submission; HMRC's software finder lists recognised products, including free and paid options.
+- Confirmed digital records in compatible software include amount, date and category; quarterly updates are summaries, not tax returns.
+- Updated the TaxDesk opportunity brief to direct users to HMRC's software finder and avoid positioning Calderform as a record-keeping or bridging solution.
+- No code or public claims changed.
