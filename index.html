@@ -252,7 +252,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
    <form id="calc">
     <div class="fields">
      <div class="field"><label for="hours">Working time to allow (hours)</label><input id="hours" type="number" min="0" max="10000" step="0.01" value="4" required><small class="field-help">Include the work time you want this job to cover, such as setup, travel time and job admin.</small></div>
-     <div class="field"><label for="rate">Hourly allowance for your time (£)</label><input id="rate" type="number" min="0" max="100000" step="0.01" value="20" required><small class="field-help">The amount per hour you want to allow for your own work. This is an input, not a wage or earnings recommendation.</small></div>
+     <div class="field"><label for="rate">Hourly allowance for your time (£ / hour)</label><input id="rate" type="number" min="0" max="100000" step="0.01" value="20" required><small class="field-help">The amount per hour you want to allow for your own work. This is an input, not a wage or earnings recommendation.</small></div>
      <div class="field"><label for="other">Products, travel and other costs (£)</label><input id="other" type="number" min="0" max="1000000" step="0.01" value="20" required><small class="field-help">Job expenses, excluding your own labour.</small></div>
      <div class="field"><label for="margin">Target margin on entered costs (%)</label><input id="margin" type="number" min="0" max="90" step="0.01" value="20" required><small class="field-help">The share of the final price left after the costs entered here. It is not your net profit margin.</small></div>
      <div class="field field-full"><label for="buffer">Extra allowance for unexpected costs (%)</label><input id="buffer" type="number" min="0" max="100" step="0.01" value="0" required><small class="field-help">Optional reserve added to estimated costs before calculating the price.</small></div>
@@ -280,7 +280,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="section product-section" id="tools">
  <div class="wrap"><div class="section-head"><span class="eyebrow">The Calderform toolkit</span><h2>Practical tools for the work behind the work.</h2><p>We build focused tools for sole traders and small businesses. Availability is shown clearly: only products customers can use today are marked available.</p></div>
   <div class="product-grid">
-   <article class="product-card featured"><span class="product-label">Available now · Free</span><h3>Job Pricing Calculator</h3><p>Estimate a selling price using working time, job expenses, a target profit margin and an optional cost reserve. Runs in your browser without an account; it does not save your entries.</p><span class="availability">Ready to use ↗</span></article>
+   <article class="product-card featured"><span class="product-label">Available now · Free</span><h3>Job Pricing Calculator</h3><p>Estimate a selling price using working time, job expenses, a target margin on entered costs and an optional cost reserve. Runs in your browser without an account; it does not save your entries.</p><span class="availability">Ready to use ↗</span></article>
    <article class="product-card"><span class="product-label">Private release testing</span><h3>Calderform JobDesk</h3><p>A small-business job pricing and profit-tracking toolkit. The current release candidate is being checked for saved jobs, estimate-to-actual comparisons, backups and exports. It uses local browser storage and is not cloud accounting software.</p><span class="availability">Not available to buy · £9.99 planned listing remains private</span></article>
    <article class="product-card"><span class="product-label">Early research</span><h3>TaxDesk</h3><p>A proposed records organiser and accountant handover tool for sole traders. We are exploring a separate MTD readiness planner to help people understand what to prepare and where to find official guidance.</p><span class="availability">Research only · Not tax software or tax advice</span></article>
    <article class="product-card"><span class="product-label">Early research</span><h3>ParcelDesk</h3><p>A proposed parcel-cost and exception ledger for small sellers, focused on reconciling postage, returns, lost or damaged parcels, refunds and replacements.</p><span class="availability">Research only · No shipping or carrier service offered</span></article>
@@ -354,7 +354,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   compare();
  }
  function makeSummary(x){
-  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Surplus before overheads, tax and other unentered costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
+  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target margin on entered costs: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Surplus before overheads, tax and other unentered costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
  }
  function compare(){
   const q=byId('quote'),out=byId('comparison');
@@ -368,7 +368,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   else if(quote<current.cost)verdict='This price is below your estimated costs.';
   else if(quote<current.price)verdict='This covers estimated costs, but is below your target price.';
   else verdict='This meets or exceeds your estimated target price.';
-  const margin=quote===0n?'Margin: not applicable.':'Estimated margin: '+(Number(diff)/Number(quote)*100).toFixed(2)+'%.';
+  const margin=quote===0n?'Margin: not applicable.':'Margin on entered costs: '+(Number(diff)/Number(quote)*100).toFixed(2)+'%.';
   out.textContent=verdict+' Difference against entered costs: '+(diff<0n?'shortfall: ':'surplus: ')+fmt(diff<0n?-diff:diff)+'. '+margin;
  }
  function calculate(){
