@@ -282,3 +282,13 @@ New hypotheses are ranked for discovery, not approved builds:
 7. Microbusiness Handover Pack.
 
 No new customer evidence has yet been collected for these ideas. JobDesk remains HOLD pending real-browser verification. Do not convert the idea list into simultaneous development commitments.
+
+
+## 14. Job Reality Review — validation protocol created — 29 November 2026
+[Customer Validation Protocol v0.1](JOBDESK_JOB_REALITY_REVIEW_CUSTOMER_VALIDATION_PROTOCOL_v0.1_2026-11-29.md) is now the working research method for testing the estimate-to-actual variance hypothesis.
+
+- **State:** discovery protocol only; no prototype implementation or customer validation yet.
+- **Scope:** solo service operators in one segment at a time; fictional job task; current-workaround interview; concept comprehension; concrete test commitment.
+- **Decision gate:** five completed exploratory sessions in a segment; continue only if at least three independently report recurring pain, two demonstrate inadequate workarounds, and two agree to test a working workflow.
+- **Guardrails:** no unsolicited outreach, no client records, no claims of statistical significance, no new SKU until integration inside JobDesk has been tested as the better option.
+- **Dependency:** JobDesk v0.10 remains HOLD until approved real-browser and device QA is complete.
