@@ -166,3 +166,16 @@ For every session, distinguish:
 - **Commercial evidence:** actual purchase or paid pilot, not a stated intention.
 
 A conclusion must state sample size, segment, method and limitations. Never generalise five exploratory sessions to all UK small businesses.
+
+
+## 11. Additional neutral probes from public operator discussions
+
+Use these only when relevant to the participant's own workflow:
+- “Which costs do you include in a quote every time, and which do you sometimes miss?”
+- “How do you account for travel and unpaid preparation or administration time?”
+- “When a job takes longer than expected, how do you decide whether to absorb it, charge more, or change the scope?”
+- “Do you compare actual time and costs with your original estimate? Show me how, using fictional or anonymised examples.”
+- “What do you already have in a spreadsheet or app that you would not want to give up?”
+- “Would recording actuals after a job be worth the effort? What is the maximum effort you would tolerate?”
+
+Do not assume these issues apply to every participant. Record “not relevant” where appropriate.
