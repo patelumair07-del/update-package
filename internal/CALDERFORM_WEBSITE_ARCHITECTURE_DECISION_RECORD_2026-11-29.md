@@ -104,3 +104,31 @@ The root and `public/index.html` blobs are not identical in this branch. This is
 
 ### Remaining gates
 All real-browser, physical-mobile, keyboard, screen-reader, clipboard, print, responsive/zoom, forced-colours and reduced-motion checks remain outstanding. Customer-trust/legal/sales disclosures remain incomplete. JobDesk remains HOLD with JD-21 and full browser QA outstanding. Customer outreach remains paused.
+
+
+## Local staging and production comparison — 30 November 2026
+
+### Latest source state
+- Zero-cost margin edge case fixed in root `index.html`: zero suggested price now reports margin as not applicable rather than `NaN%`. Pricing arithmetic unchanged.
+- Exact root Calculator blob: `9f7a54da9b0959eccde1ffcc95b7c3b0fc3701f8`.
+- Tracked `public/index.html` was stale (blob `2e42d035006bccf1a21856263d2cf1f4187233d9`). It has now been replaced with the exact root HTML, so root and publish-directory source blobs are identical (`9f7a54da9b0959eccde1ffcc95b7c3b0fc3701f8`). The existing Netlify build copy remains in place as a harmless consistency step.
+- PR #11 latest known source update commit: `54954b150b0ccb8bce0807b861f16b3c618b2123` (followed by this architecture-record update).
+
+### Chromebook staging and test evidence
+- Connected Chromebook workspace: `/home/patelumzino/Calderform/release-candidate-pr11`.
+- Exact root and public source were staged from GitHub, not copied from the stale `worktree/` snapshot.
+- Netlify build-copy command executed locally; root and public files compared byte-for-byte successfully.
+- Inline JavaScript syntax, duplicate IDs, label targets and `aria-describedby` targets passed static checks.
+- A candidate-specific simulated-DOM harness passed 18/18 interaction/boundary tests and 50,000/50,000 deterministic BigInt reference vectors, including the zero-cost regression.
+- Local HTTP preview is running at `http://localhost:8767/`; GET returned HTTP 200 and served the expected canonical, noindex, estimated-cost, accessibility and zero-cost-fix content.
+- No Chromium/Chrome/Firefox binary or Playwright/Puppeteer/jsdom/happy-dom package is installed in the Linux container, so this is not real-browser QA.
+
+### Live production comparison and deployment block
+- Production `https://calderform.netlify.app/` returned HTTP 200 on 30 November 2026.
+- Production response is 46,083 bytes; candidate is 46,709 bytes. They are not byte-identical.
+- Production has the correct canonical and `noindex,nofollow`, but does not yet contain the new `estimated-cost` output, input `aria-describedby` associations, or the zero-cost margin correction. Therefore production is behind the candidate.
+- PR #11 Deploy Preview still returns HTTP 401 (Netlify access protection). It cannot be visually verified through this session.
+- Chromebook terminal has no Git, no Netlify CLI, and no `NETLIFY_AUTH_TOKEN` or `NETLIFY_SITE_ID`. No Netlify deployment was attempted. Do not install CLI, alter billing or deploy production without user approval and appropriate access.
+
+### Release status
+PR #11 remains open, draft and unmerged. Static and simulated tests are improved, but visual browser QA, preview access, authenticated Netlify settings/deploy verification, legal/support disclosures and explicit production approval remain gates. Production is unchanged. JobDesk remains HOLD and customer outreach remains paused.
