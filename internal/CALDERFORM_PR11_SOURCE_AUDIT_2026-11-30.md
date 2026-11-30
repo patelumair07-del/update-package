@@ -26,8 +26,8 @@ The public FAQ says the feedback route is still being developed. Customers curre
 ### CF-WEB-02 — No customer-facing privacy notice (P1, legal/trust)
 The footer's “Privacy contact” mailto link is not a privacy notice. Before broader promotion or collecting feedback, document the actual data flows: hosting logs, any analytics/cookies, contact email handling, retention, lawful basis, rights and contact route. Do not publish a generic template that asserts unverified practices.
 
-### CF-WEB-03 — Pricing guidance needs a terminology consistency pass (P2)
-The guide tells users to include a fair share of overheads, while the calculator output describes surplus as before overheads. The latter says “overheads, tax and other unentered costs”, which allows overheads to be included in “other job costs”, but the guidance should explicitly explain that only overheads entered by the user are included. This is a copy-clarity issue, not a confirmed arithmetic defect.
+### CF-WEB-03 — Pricing guidance did not explicitly explain overhead entry (P2) — RESOLVED IN CANDIDATE
+The guide now tells users to include an appropriate overhead allocation in “other costs” if they want overheads covered, and states that the calculator does not estimate overheads. The underlying pricing formulas were not changed. The revised source passed the repeat JavaScript syntax, duplicate-ID and label-target checks.
 
 ## Product and test boundaries
 - The Calculator has no account requirement and the source does not submit or persist entered job figures.
@@ -40,5 +40,5 @@ The guide tells users to include a fair share of overheads, while the calculator
 1. Keep `noindex,nofollow` while the site is a beta.
 2. Confirm a dedicated support contact address before changing the public support copy.
 3. Draft the privacy notice from verified infrastructure and business practices.
-4. Clarify that overheads are included only when entered into the calculator.
+4. Recheck the revised overhead explanation in real-browser and customer-comprehension testing.
 5. Obtain an exact working checkout and complete real-browser, accessibility, clipboard, print and mobile tests before release approval.
