@@ -154,3 +154,15 @@ This register creates work items only. It does not publish legal documents, chan
 - [x] No broken non-empty fragment links were found.
 - [x] Heading outline contains one H1 and a coherent H2/H3 section structure; no skipped heading levels were found in the inspected outline.
 - [ ] This source-level check does not replace keyboard, screen-reader, zoom, contrast, forced-colours, responsive visual or real-browser testing.
+
+## 30 November follow-up — calculator first-use clarity
+
+- [x] Changed the initial result heading from a personalised-sounding suggested price to **“Illustrative cleaning example”**, because the page loads fictional cleaning preset values by default.
+- [x] Selecting another preset labels the result as the corresponding illustrative example.
+- [x] Editing any calculator input changes the result heading to indicate that inputs changed and recalculation is required.
+- [x] After a successful calculation, the result heading becomes **“Suggested selling price · based on your inputs”**.
+- [x] Reset returns the label to **“Illustrative cleaning example”**.
+- [x] Root and public HTML synchronised; local preview HTTP 200 and initial label verified.
+- [x] Existing simulated-DOM suite: 18/18 PASS; 50,000 deterministic arithmetic vectors PASS.
+- [ ] Add explicit regression assertions for all four label states to the durable QA suite. Current 18-test suite does not assert these new label transitions specifically.
+- [ ] No real-browser visual or assistive-technology testing yet.
