@@ -133,3 +133,25 @@ The exact updated branch file was fetched after both CSS commits. It contains:
 - updated field-help, eyebrow, availability and focus selectors.
 
 **Evidence limit:** Contrast ratios are deterministic calculations on the specified source colours. The fixes have not been checked in a rendered browser, at zoom, with forced-colours mode, or with keyboard and screen-reader testing. Do not mark the accessibility release gate complete.
+
+
+## Consolidated candidate regression rerun — 30 November 2026
+
+Exact candidate `index.html` fetched from PR #11 after the zero-cost correction:
+- Git blob SHA: `9f7a54da9b0959eccde1ffcc95b7c3b0fc3701f8`
+- Commit containing correction: `c6546da7f1f16514464c82006d9ee663df0e575d`
+
+### Defect found and corrected
+- Simulated-DOM regression test exposed a zero-cost edge case: when all entered costs were zero, suggested price was £0.00 and the margin display divided by zero, producing `NaN%`.
+- Updated the display to say “Target margin on suggested selling price: not applicable” when suggested price is zero. Non-zero calculations retain the existing margin calculation.
+- The pricing formula itself was not changed.
+
+### Tests on the updated exact source
+- JavaScript syntax compilation: PASS.
+- One inline script; no duplicate IDs; no missing label targets; no missing `aria-describedby` targets: PASS.
+- Build-copy command: PASS; root `index.html` copied to `public/index.html`; files byte-identical.
+- Simulated-DOM interaction and boundary tests: **18/18 PASS**, including initial preset state, all three presets, stale-result invalidation, quote comparison, reset selected-state restoration, quote clearing, invalid form rejection, print action stub, zero-cost margin, zero target margin, 90% target margin, 100% contingency and sub-penny rounding.
+- Deterministic arithmetic property tests: **50,000/50,000** input vectors matched an independent BigInt reference for labour, other costs, reserve, estimated total cost and suggested selling price.
+
+### Evidence limitations
+This is a simulated DOM and source-level test, not a real Chrome browser test. The terminal has no Chromium/Chrome/Firefox executable and no Playwright, Puppeteer, jsdom or happy-dom package. Real keyboard, screen-reader, physical mobile, clipboard permissions and print preview remain unverified. Netlify deployment and production state remain unchanged.
