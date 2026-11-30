@@ -39,7 +39,7 @@ Include products, materials, travel and other costs relevant to the job. Avoid e
 
 ### 4. Choose a target margin
 
-The calculator labels this as a target margin on entered costs and uses it to calculate a suggested selling price. A target margin is not the same as a markup percentage. It is not a net profit margin for the whole business.
+The calculator uses a target margin on the selling price to calculate the suggested price. The percentage is the share of the final selling price remaining after the costs entered in the calculator. For example, £60 of entered costs with a 25% target margin gives a suggested selling price of £80 (£20 is 25% of £80). A margin is not the same as a markup percentage, and this is not the net profit margin for the whole business.
 
 ### 5. Review the result
 
