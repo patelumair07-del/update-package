@@ -166,3 +166,4 @@ This register creates work items only. It does not publish legal documents, chan
 - [x] Existing simulated-DOM suite: 18/18 PASS; 50,000 deterministic arithmetic vectors PASS.
 - [ ] Add explicit regression assertions for all four label states to the durable QA suite. Current 18-test suite does not assert these new label transitions specifically.
 - [ ] No real-browser visual or assistive-technology testing yet.
+- [x] Extended the local simulated-DOM QA harness with explicit assertions for the initial cleaning-example label, alternate preset label, edited/stale label, post-calculation label and reset label. All 18 checks pass with these assertions included; 50,000 deterministic arithmetic vectors continue to pass.
