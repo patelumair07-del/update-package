@@ -64,3 +64,43 @@ A future multi-page design can still be chosen, but it should be rebuilt or reco
 ## Explicit non-actions
 
 No PR was merged or closed. No production setting, domain, billing, Payhip listing, payment route or bank setting was changed. No public release or recruitment was initiated.
+
+
+## Consolidation update — 30 November 2026
+
+This section supersedes the earlier PR-count and housekeeping snapshot above.
+
+### Single active storefront candidate
+- PR #11 has been fast-forwarded from head `4e8ac260dccc4db7adcb32b15108ef8b63c51a74` to `1085c55d0359e5b877b80e17019a805d190ac46f`.
+- This preserves PR #11's 43-commit history and adds the seven sequential commits from PR #13 followed by the one reset-state commit from PR #14. The compare API confirmed each ancestry relationship; no force update was used.
+- PR #11 now contains the catalogue, internal readiness documents, Calculator accessibility/help associations and reset-state correction. It is 51 commits ahead and 0 behind `main`, with 19 changed files.
+- PR #11 is open, draft, unmerged and reported mergeable. Its title is now “Calderform single-page release candidate — catalogue and calculator QA”.
+- PRs #9, #10, #12, #13 and #14 were closed as superseded. Their branches and commit history were not deleted. PR #10's unsafe production publish-directory change is therefore kept out of the active release path.
+- PR #11 remains the only active storefront candidate. It is not approved for merge or deployment.
+
+### Consolidated-source checks
+Exact `index.html` fetched from the updated PR #11 branch has blob SHA `5700e00c3ab98bf69fce66113a92ac834bab81d0`. Checks run against that exact fetched source:
+- one inline script; JavaScript syntax compilation passed;
+- no duplicate HTML IDs;
+- no missing label targets;
+- no missing `aria-describedby` targets;
+- exactly one canonical URL, `https://calderform.netlify.app/`;
+- exactly one `noindex,nofollow` directive;
+- no legacy `update-package.netlify.app` hostname reference;
+- Cleaning preset initially selected;
+- Reset restores Cleaning selected state, clears the quote and recalculates;
+- estimated total cost result is present;
+- BigInt arithmetic remains in the Calculator source.
+
+The root and `public/index.html` blobs are not identical in this branch. This is expected to be reconciled by the unchanged Netlify build command, which copies root `index.html` into `public/index.html` before publishing. The actual Netlify build has not been observed, so this is a configuration-level expectation, not a verified deployment result.
+
+### Current release and preview position
+- `netlify.toml` remains unchanged from `main`: publish `public/` and run `cp index.html public/index.html`.
+- PR #11 retains the canonical URL and noindex safeguard for the intended Calderform domain.
+- The default branch `main` still contains the legacy canonical `https://update-package.netlify.app/`; do not deploy from `main` without a deliberate correction.
+- Netlify's authenticated project settings, linked repository, production deploy commit, build-credit availability and deploy logs remain unverified.
+- A successful, accessible visual Deploy Preview has not been verified. An HTTP 401 Login Redirect is an access-protection response, not proof of a failed build or a successful visual QA pass.
+- No production deployment, merge, Netlify setting change, billing change, Payhip change or public release occurred.
+
+### Remaining gates
+All real-browser, physical-mobile, keyboard, screen-reader, clipboard, print, responsive/zoom, forced-colours and reduced-motion checks remain outstanding. Customer-trust/legal/sales disclosures remain incomplete. JobDesk remains HOLD with JD-21 and full browser QA outstanding. Customer outreach remains paused.
