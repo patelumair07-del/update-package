@@ -179,3 +179,23 @@ This improves source integrity confidence but does not replace a real browser, k
 - Static check confirms both forced-colours and reduced-motion rules are present; inline JavaScript syntax, IDs, labels and ARIA references pass.
 - Candidate-specific simulated-DOM checks remain 18/18 PASS; arithmetic property vectors remain 50,000/50,000 PASS.
 - The forced-colours change has not been rendered or tested in Windows High Contrast / browser forced-colours mode. Treat it as an unverified accessibility improvement, not a completed accessibility certification.
+
+
+### JobDesk scope and customer-copy clarity update — 30 November 2026
+
+The public catalogue description previously called JobDesk a “profit-tracking toolkit”, which could imply complete business net-profit calculation. That was too broad for a local job-record tool whose tracked surplus is limited to recorded job revenue/costs.
+
+- Replaced “profit-tracking” with “estimate-to-actual cost tracking”.
+- Clarified that JobDesk does not calculate complete business profit or provide cloud accounting.
+- Updated the FAQ to explain that JobDesk records estimates and actual costs for individual jobs, but does not calculate complete net business profit after all overheads and tax.
+- Corrected FAQ wording from “each product page” to “this page”, because the catalogue is currently a single page.
+- Root and `public/index.html` synchronised to exact Git blob `84a5ad8e31fbd31eea36dea59202092b1ec0c697`.
+
+Validation after this copy-only update:
+- Candidate simulated-DOM harness: **18/18 PASS**.
+- Deterministic BigInt arithmetic reference vectors: **50,000/50,000 PASS**.
+- JavaScript syntax, duplicate IDs, labels, ARIA references, forced-colours and reduced-motion source checks: PASS.
+- Local HTTP preview: HTTP 200; served content SHA-256 equals both staged root and public files.
+- No change to calculation logic.
+
+No real-browser visual/accessibility test, Netlify deployment or production change was made.
