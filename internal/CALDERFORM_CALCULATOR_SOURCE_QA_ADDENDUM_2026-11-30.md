@@ -55,7 +55,7 @@ The new print rules hide the rest of the page and make the summary section and t
 | Canonical and Open Graph URL | Correct in branch | Static HTML inspection |
 | Pre-launch noindex directive | Exactly one in branch | Static HTML inspection |
 | Old Netlify hostname | No remaining reference in checked page | Static HTML inspection |
-| Print stylesheet targets summary | Pass | Static CSS inspection |
+| Inline JavaScript syntax | Pass | JavaScript parser compilation (no execution) |\n| Print stylesheet targets summary | Pass | Static CSS inspection |
 | Real browser and print dialogue | Not run | Blocked/unavailable |
 | Live deployment verification | Not run | Not deployed |
 
