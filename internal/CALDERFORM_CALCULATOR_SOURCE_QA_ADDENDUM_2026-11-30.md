@@ -169,3 +169,13 @@ The candidate-specific harness was rerun from the staged Chromebook copy after s
 - Canonical URL and noindex directive remain correct.
 
 This improves source integrity confidence but does not replace a real browser, keyboard, screen-reader, zoom, forced-colours or physical mobile test. The public production deployment remains unchanged and behind the candidate.
+
+
+### Forced-colours accessibility source improvement — 30 November 2026
+
+- Added a `@media (forced-colors: active)` rule to provide a visible system-colour focus outline (`Highlight`) and explicit `CanvasText` boundaries around key controls, cards and calculator regions.
+- Kept reduced-motion support intact.
+- Updated root and `public/index.html` to the same exact Git blob: `e081d0db93c03630e0aa1d5dc3096de63469532c`.
+- Static check confirms both forced-colours and reduced-motion rules are present; inline JavaScript syntax, IDs, labels and ARIA references pass.
+- Candidate-specific simulated-DOM checks remain 18/18 PASS; arithmetic property vectors remain 50,000/50,000 PASS.
+- The forced-colours change has not been rendered or tested in Windows High Contrast / browser forced-colours mode. Treat it as an unverified accessibility improvement, not a completed accessibility certification.
