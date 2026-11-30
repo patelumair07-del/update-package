@@ -158,3 +158,10 @@ The handler captures `const mode=$('restoreMode').value` before awaiting `file.t
 - The Chromebook worktree's older 28 Nov candidate also passed its full local QA runner; its Calculator suite is now 20/20. This is separate evidence and is not treated as a PR #11 test.
 - No PR #11 product source was changed during this QA run. No merge, deployment, Payhip change, customer outreach or spend occurred.
 - Limitations: simulated DOM, not real Chrome; no physical mobile, keyboard-only, screen-reader, actual clipboard permission, print-dialog, storage persistence or download/restore testing. GitHub reports no workflow runs for the tested commit. PR #11 remains draft and is not release-approved.
+
+
+### Additional maximum-input regression — 30 Nov 2026
+- Added a maximum-boundary case to the exact PR #11 simulated-DOM harness: maximum hours, hourly allowance, other costs, 90% margin, 100% contingency and maximum proposed quote.
+- Confirmed the maximum-input result (£20,020,000,000.00), labour (£1,000,000,000.00), reserve (£1,001,000,000.00) and maximum-quote comparison.
+- Final exact PR #11 harness result: **22/22 interaction/boundary checks passed**, plus **50,000/50,000** deterministic BigInt reference comparisons.
+- This is still simulated DOM evidence; no real-browser or accessibility claim is made.
