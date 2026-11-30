@@ -257,10 +257,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
      <div class="field"><label for="hours">Working time to allow (hours)</label><input id="hours" type="number" min="0" max="10000" step="0.01" value="4" required><small class="field-help">Include the work time you want this job to cover, such as setup, travel time and job admin.</small></div>
      <div class="field"><label for="rate">Hourly allowance for your time (£ / hour)</label><input id="rate" type="number" min="0" max="100000" step="0.01" value="20" required><small class="field-help">The amount per hour you want to allow for your own work. This is an input, not a wage or earnings recommendation.</small></div>
      <div class="field"><label for="other">Products, travel and other costs (£)</label><input id="other" type="number" min="0" max="1000000" step="0.01" value="20" required><small class="field-help">Job expenses, excluding your own labour.</small></div>
-     <div class="field"><label for="margin">Target margin on selling price (%)</label><input id="margin" type="number" min="0" max="90" step="0.01" value="20" required><small class="field-help">The share of the final price left after the costs entered here. It is not your net profit margin.</small></div>
+     <div class="field"><label for="margin">Target margin on selling price (%)</label><input id="margin" type="number" min="0" max="90" step="0.01" value="20" required><small class="field-help">The percentage of the final selling price left after the costs entered here. This is not your net profit margin.</small></div>
      <div class="field field-full"><label for="buffer">Extra allowance for unexpected costs (%)</label><input id="buffer" type="number" min="0" max="100" step="0.01" value="0" required><small class="field-help">Optional reserve added to estimated costs before calculating the price.</small></div>
     </div>
-    <div class="examples" aria-label="How to read your estimate"><strong>Before you calculate</strong><p>Enter the time and direct job costs you want the price to cover. Your hourly allowance is for your own working time; it is not automatically your take-home pay.</p><p>The target margin is the share of the suggested selling price remaining after the entered costs. Add relevant overheads and other costs before treating the result as a business profit figure.</p></div><p class="calc-explain">All figures are estimates in pounds sterling. The calculator does not determine VAT or tax obligations.</p>
+    <div class="examples" aria-label="How to read your estimate"><strong>Before you calculate</strong><p>Enter the time and direct job costs you want the price to cover. Your hourly allowance is for your own working time; it is not automatically your take-home pay.</p><p>The target margin is a share of the final selling price, not a markup on costs. The estimate only includes the costs entered here; add relevant overheads and other costs before treating the surplus as business profit.</p></div><p class="calc-explain">All figures are estimates in pounds sterling. The calculator does not determine VAT or tax obligations.</p>
     <div class="calc-actions"><button class="btn btn-dark" type="submit">Calculate my price ↗</button><button class="btn btn-reset" type="reset">Reset example</button></div>
    </form>
    <div class="calc-result" id="result" aria-live="polite">
@@ -277,7 +277,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </section>
 <section class="section" id="how-it-works">
  <div class="wrap"><div class="section-head"><span class="eyebrow">A simple place to start</span><h2>From job details to a clearer decision.</h2><p>You do not need a complicated system to get a better handle on your numbers. Start with three steps.</p></div>
-  <div class="steps-grid"><article class="step"><span class="step-num">01</span><h3>Add your time and costs</h3><p>Include the working time and direct expenses you want this job to cover. Avoid counting the same cost twice.</p></article><article class="step"><span class="step-num">02</span><h3>Choose your margin</h3><p>Choose the percentage of the selling price you want to remain after the entered costs. Add a reserve for uncertainty, and remember that overheads and tax are not calculated here.</p></article><article class="step"><span class="step-num">03</span><h3>Review before you quote</h3><p>Check the suggested figure against the full work involved, your customer and the market you operate in.</p></article></div>
+  <div class="steps-grid"><article class="step"><span class="step-num">01</span><h3>Add your time and costs</h3><p>Include the working time and direct expenses you want this job to cover. Avoid counting the same cost twice.</p></article><article class="step"><span class="step-num">02</span><h3>Choose your margin</h3><p>Choose the share of the final selling price you want to remain after the costs entered. Add a reserve for uncertainty; overheads and tax are not calculated here.</p></article><article class="step"><span class="step-num">03</span><h3>Review before you quote</h3><p>Check the suggested figure against the full work involved, your customer and the market you operate in.</p></article></div>
  </div>
 </section>
 <section class="section product-section" id="tools">
@@ -357,7 +357,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   compare();
  }
  function makeSummary(x){
-  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target margin on selling price: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Surplus before overheads, tax and other unentered costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
+  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin on selling price: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Surplus before overheads, tax and other unentered costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
  }
  function compare(){
   const q=byId('quote'),out=byId('comparison');
@@ -371,8 +371,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   else if(quote<current.cost)verdict='This price is below your estimated costs.';
   else if(quote<current.price)verdict='This covers estimated costs, but is below your target price.';
   else verdict='This meets or exceeds your estimated target price.';
-  const margin=quote===0n?'Margin: not applicable.':'margin on selling price: '+(Number(diff)/Number(quote)*100).toFixed(2)+'%.';
-  out.textContent=verdict+' Difference against entered costs: '+(diff<0n?'shortfall: ':'surplus: ')+fmt(diff<0n?-diff:diff)+'. '+margin;
+  const margin=quote===0n?'Margin: not applicable.':'Margin on proposed selling price: '+(Number(diff)/Number(quote)*100).toFixed(2)+'%.';
+  out.textContent=verdict+' Surplus or shortfall against entered costs: '+(diff<0n?'shortfall: ':'surplus: ')+fmt(diff<0n?-diff:diff)+'. '+margin;
  }
  function calculate(){
   if(!form.checkValidity()){form.reportValidity();return false}
@@ -392,7 +392,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   byId('labour-cost').textContent=fmt(labour);
   byId('other-cost').textContent=fmt(O);
   byId('reserve-cost').textContent=fmt(reserve);
-  byId('effective').textContent=price===0n?'margin on selling price: not applicable':'margin on selling price: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
+  byId('effective').textContent=price===0n?'Margin on selling price: not applicable':'Margin on selling price: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
   byId('calcstatus').textContent='Estimate updated. Costs and suggested price are rounded up to the nearest penny.';
   byId('summarytext').value=makeSummary(current);
   byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
