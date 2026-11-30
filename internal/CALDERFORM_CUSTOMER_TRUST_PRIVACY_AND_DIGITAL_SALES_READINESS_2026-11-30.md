@@ -133,3 +133,15 @@ This register creates work items only. It does not publish legal documents, chan
 - [x] Static HTML-source scan found no external script tags, no external image URLs, no analytics identifiers, and no `localStorage`/`sessionStorage` references. The page uses inline CSS/JavaScript and system font fallbacks.
 - [ ] This is not a network-traffic, cookie, browser-storage, accessibility, or real-browser audit. It does not establish Netlify's server-side logs, CDN behaviour, or processor data flows. Those remain to be verified before publishing a privacy notice.
 - [ ] The footer still offers only a privacy-enquiry email link; it is not a verified general customer-support or complaints route. Do not open paid sales until a monitored support route and required trader disclosures are confirmed.
+
+## 30 November follow-up — customer-facing catalogue focus
+
+- [x] Simplified the draft storefront catalogue to show only the two products relevant to the current business priority: the free Job Pricing Calculator and JobDesk in private release testing.
+- [x] Removed TaxDesk, ParcelDesk and the other discovery-stage concepts from the public catalogue and FAQ. These remain internal roadmap ideas, not current customer-facing offers.
+- [x] Rewrote the section heading and introduction to explain the current focus: one useful free tool, followed by a dependable next product.
+- [x] Updated the JobDesk FAQ to state that it is not yet available and will be listed only after release checks.
+- [x] Root and `public/index.html` are synchronised. Local preview returned HTTP 200 and served the revised copy with `noindex,nofollow` intact.
+- [x] Calculator simulated-DOM suite remains 18/18 PASS; 50,000 deterministic arithmetic vectors PASS. Static catalogue audit found exactly two product cards, no unresolved non-empty internal anchors, and no future roadmap product names in public HTML.
+- [ ] No real-browser visual/accessibility certification has been completed. No production deployment or public sale is authorised by this change.
+
+**Reason:** A customer-facing catalogue should explain what Calderform can provide now and what is genuinely next. Publishing a list of speculative products creates noise and weakens the core offer. Keep future concepts in the internal roadmap until the first two products are credible.
