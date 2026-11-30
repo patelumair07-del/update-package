@@ -265,7 +265,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    </form>
    <div class="calc-result" id="result" aria-live="polite">
     <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£125.00</div><div class="result-sub" id="breakdown">Entered costs: £100.00 · Surplus before unentered costs: £25.00</div>
-    <div class="cost-breakdown"><div class="cost-chip"><span>Labour</span><strong id="labour-cost">£80.00</strong></div><div class="cost-chip"><span>Other costs</span><strong id="other-cost">£20.00</strong></div><div class="cost-chip"><span>Reserve</span><strong id="reserve-cost">£0.00</strong></div></div>
+    <div class="cost-breakdown"><div class="cost-chip"><span>Estimated total cost</span><strong id="estimated-cost">£100.00</strong></div><div class="cost-chip"><span>Labour</span><strong id="labour-cost">£80.00</strong></div><div class="cost-chip"><span>Other costs</span><strong id="other-cost">£20.00</strong></div><div class="cost-chip"><span>Reserve</span><strong id="reserve-cost">£0.00</strong></div></div>
     <div class="result-margin" id="effective">Margin on selling price: 20.00%</div>
    </div>
    <p id="calcstatus" class="status" role="status"></p>
@@ -348,7 +348,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   current=null;revision++;
   byId('price').textContent='—';
   byId('breakdown').textContent='Your inputs have changed. Calculate again to update the result.';
-  byId('labour-cost').textContent='—';byId('other-cost').textContent='—';byId('reserve-cost').textContent='—';
+  byId('estimated-cost').textContent='—';byId('labour-cost').textContent='—';byId('other-cost').textContent='—';byId('reserve-cost').textContent='—';
   byId('effective').textContent='';
   byId('calcstatus').textContent='';
   byId('summarytext').value='Calculate your estimate to create a summary.';
@@ -389,10 +389,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   revision++;
   byId('price').textContent=fmt(price);
   byId('breakdown').textContent='Entered costs including reserve: '+fmt(cost)+' · Surplus before overheads, tax and other unentered costs: '+fmt(price-cost);
-  byId('labour-cost').textContent=fmt(labour);
+  byId('estimated-cost').textContent=fmt(cost);byId('labour-cost').textContent=fmt(labour);
   byId('other-cost').textContent=fmt(O);
   byId('reserve-cost').textContent=fmt(reserve);
-  byId('effective').textContent=price===0n?'Margin on selling price: not applicable':'Margin on selling price: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
+  byId('effective').textContent='Target margin on suggested selling price: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
   byId('calcstatus').textContent='Estimate updated. Costs and suggested price are rounded up to the nearest penny.';
   byId('summarytext').value=makeSummary(current);
   byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
