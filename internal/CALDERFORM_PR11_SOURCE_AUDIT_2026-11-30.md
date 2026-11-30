@@ -4,17 +4,21 @@
 Read-only inspection of `index.html` from branch `calderform/customer-facing-catalogue-2026-11-29`. This audit does not certify the deployed production build and does not replace real-browser, accessibility, or end-to-end testing.
 
 ## Exact source
-- Git blob SHA: `b7b82e5bd4e444a53bd08bb9816d48678a3b3f5c`
+- Git blob SHA: `c07b28371c47e77a74a3e02c1a8cbcd806f9e64c`
+- Latest content update commit: `5bf393b21e0d6f53323e986d4e335c8177366f02`
 - Repository: `patelumair07-del/update-package`
 - Branch: `calderform/customer-facing-catalogue-2026-11-29`
 - File: `index.html`
 
 ## Checks performed
+- Exact source re-fetched from the current PR branch on 30 November: blob SHA matches the value above.
 - Inline JavaScript parse check using JavaScript function compilation: PASS (one inline script block).
 - Duplicate HTML IDs: none found.
 - Explicit label targets: all referenced IDs exist.
-- External script tags: none found.
-- Robots directive: `noindex,nofollow` (retaining beta search exclusion).
+- Canonical URL: `https://calderform.netlify.app/`.
+- Robots directive: exactly one `noindex,nofollow` directive (retaining beta search exclusion).
+- Overhead guidance: explicitly tells users to include an appropriate overhead allocation in “other costs” if they want overheads covered, and states that the calculator does not estimate overheads.
+- Formula snippets checked after the copy-only update: unchanged.
 - Customer feedback route: NOT IMPLEMENTED. FAQ still says the feedback route is being developed.
 - Privacy information: NOT IMPLEMENTED as a dedicated notice. Footer currently offers only a mailto privacy enquiry link.
 
