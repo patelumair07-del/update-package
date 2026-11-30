@@ -145,3 +145,12 @@ This register creates work items only. It does not publish legal documents, chan
 - [ ] No real-browser visual/accessibility certification has been completed. No production deployment or public sale is authorised by this change.
 
 **Reason:** A customer-facing catalogue should explain what Calderform can provide now and what is genuinely next. Publishing a list of speculative products creates noise and weakens the core offer. Keep future concepts in the internal roadmap until the first two products are credible.
+
+## 30 November follow-up — storefront semantic HTML check
+
+- [x] Static HTML parser found no duplicate element IDs.
+- [x] All explicit label `for` attributes point to existing IDs.
+- [x] All visible input/textarea/select controls have explicit matching labels.
+- [x] No broken non-empty fragment links were found.
+- [x] Heading outline contains one H1 and a coherent H2/H3 section structure; no skipped heading levels were found in the inspected outline.
+- [ ] This source-level check does not replace keyboard, screen-reader, zoom, contrast, forced-colours, responsive visual or real-browser testing.
