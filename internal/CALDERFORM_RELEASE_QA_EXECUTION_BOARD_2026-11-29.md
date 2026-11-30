@@ -99,3 +99,39 @@ For each executed test, append:
 - Once access is available, execute in order: JD-01 to JD-06, JD-07 to JD-12, JD-13 to JD-20; then run calculator CALC-02 to CALC-14. Log each result immediately and repeat regression after fixes.
 
 **Current commercial state:** JobDesk HOLD; calculator live deployment and full runtime QA UNVERIFIED.
+
+
+## 6. Additional exact-source JobDesk audit — 30 November 2026
+
+**Artifact inspected:** Library `jobdesk.html`, version 1, 28,477 bytes.  
+**SHA-256 independently recomputed in the working runtime:** `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`.  
+**Scope:** Static HTML/JavaScript inspection and direct execution of the extracted calculation function. This is not a real-browser test and does not replace exact ZIP re-verification.
+
+### Static checks executed against the exact Library HTML
+- Exactly one inline script block.
+- `node --check` passed for the extracted complete JavaScript.
+- No occurrences of `replaceChildren`, `replaceAll`, `innerHTML`, `outerHTML`, `eval(` or `new Function`.
+- HTML parser scan found no duplicate IDs, no broken `label for` targets, no controls without an accessible name by the simple label/id scan, and no broken internal fragment links.
+- The saved-job rendering path uses DOM node creation and `textContent`, not raw HTML string insertion.
+- Existing source protections remain: CSV formula-prefix mitigation, job schema validation, bounded job count, local-storage read-back, storage-change guard, invalid restore rejection and explicit confirmation for destructive Replace restore.
+
+### New direct calculation regression
+- Extracted the exact `calc(v)` function from the HTML without rewriting it.
+- Executed 50,000 deterministic randomized valid input vectors against an independently written integer-pence reference calculation.
+- Compared labour, contingency, total cost, selling price and surplus for every vector.
+- Checked invariants that price is never below estimated cost and surplus equals price minus cost.
+- Result: **50,000/50,000 comparisons passed**.
+- Seed: `20261130`.
+- This remains a pure-function test. It does not exercise DOM, storage, downloads, file picker, print preview, multi-tab or assistive technology.
+
+### Copy and customer-comprehension issues to review before release
+- The app's introductory sentence says users can "see what you earned". The actuals view is user-entered revenue minus user-entered cost; it is not a complete measure of take-home earnings or net profit. Prefer "compare recorded job revenue and costs" or similar wording.
+- The performance panel uses "Actual margin" and explicitly notes that cost includes labour only if recorded. Ensure the first-run guide explains that overheads, tax, drawings and omitted costs remain outside the measure.
+- The quote sheet is deliberately a customer-facing estimate and excludes internal cost/margin details. Keep that separation in regression testing.
+- The first-run storage check correctly describes a temporary write/read test, not proof of long-term persistence. Do not weaken this caveat.
+
+### Status change
+- JobDesk calculation-function confidence increased through a further 50,000 exact-source comparisons.
+- Static accessibility/name/ID checks provide preliminary evidence only; they do not constitute WCAG conformance or a screen-reader audit.
+- The exact archive hash is recorded in the earlier inventory, but the original ZIP bytes were not materialised in this run. The archive-to-HTML byte-identity evidence therefore remains prior evidence, not a newly repeated check.
+- Real-browser release gates remain BLOCKED / NOT RUN. **JobDesk remains HOLD.**
