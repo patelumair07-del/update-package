@@ -132,3 +132,12 @@ All real-browser, physical-mobile, keyboard, screen-reader, clipboard, print, re
 
 ### Release status
 PR #11 remains open, draft and unmerged. Static and simulated tests are improved, but visual browser QA, preview access, authenticated Netlify settings/deploy verification, legal/support disclosures and explicit production approval remain gates. Production is unchanged. JobDesk remains HOLD and customer outreach remains paused.
+
+
+## JobDesk scope-copy correction — 30 November 2026
+
+A catalogue wording audit identified that “profit-tracking toolkit” could overstate JobDesk's scope. The product records job-level estimates and actual costs; this does not by itself establish complete net business profit after all overheads and tax. The customer-facing catalogue now says “estimate-to-actual cost tracking toolkit” and explicitly says JobDesk does not calculate complete business profit or provide cloud accounting. The FAQ now explains the same limitation and refers to the current single catalogue page rather than nonexistent separate product pages.
+
+Latest root/public `index.html` Git blob: `84a5ad8e31fbd31eea36dea59202092b1ec0c697`.
+
+Post-change validation on the exact staged source: 18/18 simulated-DOM checks; 50,000/50,000 BigInt reference vectors; JavaScript syntax; duplicate-ID, label and ARIA reference checks; forced-colours and reduced-motion presence; root/public byte identity; local HTTP preview content byte-identical to staged files. No real browser test. Production unchanged. PR #11 remains draft/unmerged; no deployment or sales activation.
