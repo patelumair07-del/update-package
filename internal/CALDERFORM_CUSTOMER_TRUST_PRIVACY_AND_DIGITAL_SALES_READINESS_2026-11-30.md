@@ -1,0 +1,125 @@
+# Calderform — Customer Trust, Privacy and Digital-Sales Readiness Register
+
+**Prepared:** 30 November 2026  
+**Business:** Calderform, UK sole trader  
+**Status:** Internal working register only — not legal advice, not a published policy and not approval to start sales.
+
+## Current operating position
+
+- The free Job Pricing Calculator is the only customer-facing product currently described as available.
+- JobDesk's existing Payhip listing is intended to remain Invisible and the v0.10 release remains on HOLD.
+- No paid product is currently authorised for public sale.
+- No customer outreach, recruitment, participant data collection, analytics activation or live payment test is authorised by this register.
+- The website currently says the feedback route is still being developed. The footer contains a privacy-enquiry mail link, but that is not yet a verified, monitored customer-support process.
+- The current public page does not expose a full privacy notice, terms of use, complaints route or product-specific customer support policy.
+- The source candidate includes no external script, network request, localStorage or sessionStorage use in the calculator's inline code inspected on 30 November. This does not establish what Netlify, browser infrastructure or any future third-party integrations log or process.
+
+## Priority 1 — Before any paid product is made available
+
+### A. Trader identity and contact information
+
+- [ ] Confirm the exact legal name of the sole trader and the trading name to display.
+- [ ] Decide and verify a suitable geographical business/service address for customer disclosures. Do not publish a residential address without first considering the implications and confirming the applicable requirements.
+- [ ] Establish a business email address that is monitored for orders, support, complaints, refunds and privacy requests.
+- [ ] Decide whether a business telephone number is required and, if so, provide a working number. Do not display an unmonitored or misleading number.
+- [ ] Confirm how the same identity/contact details appear across the Calderform site, Payhip checkout, payment receipts and customer confirmations.
+
+### B. Product and pre-contract information
+
+For each paid digital product, prepare and verify:
+- [ ] Accurate product name, version, format, compatibility and system requirements.
+- [ ] What is included and explicitly excluded.
+- [ ] Known limitations, storage behaviour, backups, update policy and support scope.
+- [ ] Total price, currency and applicable taxes/charges before checkout.
+- [ ] Payment method and digital-delivery process.
+- [ ] When access/download begins and how the customer receives the content.
+- [ ] Terms that customers can save and reproduce.
+- [ ] A durable order/contract confirmation and receipt.
+- [ ] A clear process for correcting order errors before purchase where applicable.
+
+### C. Digital-content cancellation and quality rights
+
+- [ ] Inspect the actual Payhip checkout and delivery configuration for the digital-content cancellation flow.
+- [ ] If digital content is supplied during the 14-day cancellation period and Calderform intends to rely on the statutory exception, verify that the customer gives express consent to supply starting early and acknowledges the loss of the cancellation right before supply begins.
+- [ ] Verify that the required confirmation of that consent and acknowledgement is provided on a durable medium.
+- [ ] Do not use a blanket “no refunds” statement. Draft a policy that explains any applicable cancellation exception without excluding statutory rights.
+- [ ] Ensure support staff/process can handle defective digital content, description/compatibility disputes, repair/replacement where applicable, price reductions and refunds.
+- [ ] Verify the actual Payhip/processor role and how customer cancellation, refund and dispute requests are routed.
+
+### D. Customer support and complaints
+
+- [ ] Create one monitored customer-support inbox or equivalent route.
+- [ ] Set an acknowledgement target and a realistic response target; do not advertise a response time until it can be met.
+- [ ] Define how to classify issues: access/download, compatibility, defect, data loss, billing, cancellation/refund, privacy, complaint.
+- [ ] Define escalation and evidence retention for payment disputes without storing unnecessary customer information.
+- [ ] Keep customer support separate from the research privacy contact where appropriate.
+- [ ] Add a clear route from the product page, checkout confirmation and website footer.
+- [ ] Test the support route end-to-end before opening sales.
+
+## Priority 2 — Before collecting customer personal data beyond essential order processing
+
+### E. Public privacy notice
+
+The notice must reflect actual data flows, not a generic template. Complete a data map for:
+- Website hosting and technical request logs.
+- Any cookies, analytics, error monitoring or embedded third-party resources.
+- Customer messages and support correspondence.
+- Payhip order and download records.
+- Stripe/payment-provider processing and fraud controls.
+- Any mailing list, marketing, survey, research or scheduling tool if introduced.
+- Product data: JobDesk currently uses local browser storage; clarify that the user's locally stored job records are not automatically sent to Calderform, subject to verification of the actual product build and its dependencies.
+
+For each processing purpose, record:
+- [ ] Data categories and source.
+- [ ] Purpose and lawful basis.
+- [ ] Whether providing the data is required by law or contract, or optional.
+- [ ] Recipients/processors and what they do.
+- [ ] Storage locations and any international transfers/safeguards.
+- [ ] Retention period and deletion method, including provider backups where known.
+- [ ] Security/access controls.
+- [ ] Applicable individual rights and how to exercise them.
+- [ ] ICO complaint route.
+- [ ] Whether automated decision-making/profiling applies.
+- [ ] How the notice is actively provided at the point data is collected.
+
+Do not publish the current research-participant privacy notice as the general Calderform website privacy notice. It is a separate, unapproved draft for a research activity that remains paused.
+
+### F. Cookies and analytics
+
+- [ ] Inspect actual production responses and browser storage in an allowed browser.
+- [ ] Inventory cookies, local storage, session storage, pixels, analytics and third-party requests.
+- [ ] Do not activate analytics or marketing pixels until the purpose, lawful basis, cookie/PECR requirements, processor terms, retention and notice are assessed.
+- [ ] Keep the calculator's no-save/no-send claim accurate and limited to the calculator code; do not imply that the website host processes no technical request data.
+
+## Priority 3 — Before the free calculator is publicly promoted
+
+- [ ] Provide an accessible privacy explanation for any contact/feedback mechanism.
+- [ ] Verify the calculator's actual browser behaviour, clipboard and print output.
+- [ ] Verify no unexpected requests or persistent storage of entered calculator values.
+- [ ] Ensure the website's public indexing decision is explicit. The current candidate's noindex directive is a pre-launch safeguard and must not be mistaken for the final SEO configuration.
+- [ ] Provide a feedback route that does not invite customers to send customer records, addresses, bank details or confidential business data.
+- [ ] Test the feedback route, inbox ownership and deletion/retention process.
+
+## Evidence and legal references checked 30 November 2026
+
+1. ICO — Right to be informed: privacy information must be clear, accessible and cover purposes, lawful bases, recipients, transfers, retention and rights; information should be actively provided at the relevant time.  
+   https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
+
+2. GOV.UK — Online and distance selling: pre-contract information, total price, trader contact details, product description, durable contract confirmation and digital-download cancellation information.  
+   https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling
+
+3. Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regulation 37: early supply of non-tangible digital content during the cancellation period requires express consent and acknowledgement of loss of the cancellation right; the statutory conditions must be satisfied before supply starts.  
+   https://www.legislation.gov.uk/uksi/2013/3134/regulation/37/2026-01-01
+
+4. Consumer Rights Act 2015: digital content has statutory quality/description rights and remedies; any commercial policy must not purport to remove applicable statutory rights.  
+   https://www.legislation.gov.uk/ukpga/2015/15/body
+
+The legal position can change and application depends on the actual product, checkout and sales model. Re-check current official guidance and obtain suitable professional advice where needed before publishing terms or activating sales.
+
+## Release decision
+
+**HOLD — not ready for paid public sales.**
+
+The main blockers are verified trader/contact disclosures, product-specific pre-contract information, a compliant digital-content cancellation flow, statutory-rights-aware refund handling, an operational support/complaints route, and a privacy notice based on verified data flows.
+
+This register creates work items only. It does not publish legal documents, change checkout settings, start sales or authorise customer contact.
