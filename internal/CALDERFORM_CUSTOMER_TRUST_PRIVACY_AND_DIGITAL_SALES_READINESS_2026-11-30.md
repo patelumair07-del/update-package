@@ -123,3 +123,13 @@ The legal position can change and application depends on the actual product, che
 The main blockers are verified trader/contact disclosures, product-specific pre-contract information, a compliant digital-content cancellation flow, statutory-rights-aware refund handling, an operational support/complaints route, and a privacy notice based on verified data flows.
 
 This register creates work items only. It does not publish legal documents, change checkout settings, start sales or authorise customer contact.
+
+## 30 November follow-up — candidate source and preview audit
+
+- [x] Reconfirmed the candidate keeps `noindex,nofollow`. A temporary change to `index,follow` was reverted because the existing release register explicitly treats indexability as a pre-launch decision. Search indexing remains HOLD until launch readiness is approved.
+- [x] Root `index.html` and `public/index.html` are synchronised and identical after the correction.
+- [x] Local preview on port 8767 returned HTTP 200 and served the expected `noindex,nofollow` directive.
+- [x] Re-ran the candidate calculator simulated-DOM suite: 18/18 passed; 50,000 deterministic arithmetic vectors passed.
+- [x] Static HTML-source scan found no external script tags, no external image URLs, no analytics identifiers, and no `localStorage`/`sessionStorage` references. The page uses inline CSS/JavaScript and system font fallbacks.
+- [ ] This is not a network-traffic, cookie, browser-storage, accessibility, or real-browser audit. It does not establish Netlify's server-side logs, CDN behaviour, or processor data flows. Those remain to be verified before publishing a privacy notice.
+- [ ] The footer still offers only a privacy-enquiry email link; it is not a verified general customer-support or complaints route. Do not open paid sales until a monitored support route and required trader disclosures are confirmed.
