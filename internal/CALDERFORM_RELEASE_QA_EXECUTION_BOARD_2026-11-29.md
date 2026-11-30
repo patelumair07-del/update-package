@@ -165,3 +165,15 @@ The handler captures `const mode=$('restoreMode').value` before awaiting `file.t
 - Confirmed the maximum-input result (£20,020,000,000.00), labour (£1,000,000,000.00), reserve (£1,001,000,000.00) and maximum-quote comparison.
 - Final exact PR #11 harness result: **22/22 interaction/boundary checks passed**, plus **50,000/50,000** deterministic BigInt reference comparisons.
 - This is still simulated DOM evidence; no real-browser or accessibility claim is made.
+
+
+## Netlify and production comparison — 30 Nov 2026
+- Direct GET of `https://calderform.netlify.app/` returned HTTP 200 (46,083 bytes). The live response currently has canonical `https://calderform.netlify.app/` and `noindex,nofollow`; the earlier checkpoint's claim that the live page still pointed to the legacy hostname is no longer current.
+- Extracted visible text from live production and compared it to the exact PR #11 `index.html`. The main page structure and copy are substantially the same. The production page has the longer field label “Target profit margin on selling price (%)”; PR #11 shortens it to “Target margin on selling price (%)”. Product-card description also differs slightly (“on the selling price” vs “on selling price”).
+- Found one small candidate-only presentation defect: the static initial result label used lowercase “margin”. Corrected to “Margin” in commit `e03d2bdb9fc20603451f01aa3c29f2dd4dabd4c0`. The runtime-calculated label was already title case.
+- The exact current PR #11 `index.html` is the tested file; the updated local SHA-256 is `82c9b048234e7e4c5e35aa7b50fd0e1c74faccd977c6ec17598417111314600a`.
+- After the capitalization correction, the 22/22 simulated-DOM Calculator checks and 50,000/50,000 deterministic BigInt comparisons passed again.
+- Local preview server is running on the Chromebook Linux container at `http://localhost:8767/`; GET returned HTTP 200 and served bytes matched the local candidate exactly.
+- Expected Netlify PR preview `https://deploy-preview-11--calderform.netlify.app/` returns HTTP 401 Login Redirect. The older PR #10 preview returns the same 401. This confirms the preview hostname is protected from this unauthenticated request; it does not establish that a build failed.
+- No Netlify CLI or `NETLIFY_AUTH_TOKEN` / `NETLIFY_SITE_ID` environment variables are available in the terminal. No Netlify deploy, site setting, access-control, or production change was attempted.
+- PR #11 remains draft and unmerged; GitHub combined status has no checks. This preview work does not grant release approval.
