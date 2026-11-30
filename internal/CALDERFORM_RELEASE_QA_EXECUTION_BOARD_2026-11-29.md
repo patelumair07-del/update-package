@@ -146,3 +146,15 @@ The handler captures `const mode=$('restoreMode').value` before awaiting `file.t
 **Required fix before release:** Either disable the restore-mode selector from file selection until the import finishes, restoring its enabled state in `finally`, or read and validate the current selector value after the file read and immediately before presenting the confirmation. Prefer disabling the selector during the pending import so the selected operation remains visible and stable. Ensure cancellation/error paths always re-enable it. Add a regression test that deliberately delays `file.text()`, changes the selector, and verifies that the action cannot diverge from the visible mode.
 
 **Current state:** Source finding only; no source change made. Do not patch the standalone Library HTML without reconciling the exact ZIP and maintaining a new package hash. Add JD-21 to the next exact-package regression run.
+
+
+## 30 November 2026 — exact PR #11 Calculator candidate revalidation
+
+- Retrieved `index.html` from the current PR #11 head `2f154807fcdd91611711d94f6c695ab98c5ae2a9`. Its Git blob SHA is `794c821bb113275465dd9c8f384cb1cc026f418a`, matching the exact file tested in the Chromebook QA folder.
+- PR #11 head comparison against `main`: 34 commits ahead, 0 behind. PR remains open, draft and unmerged.
+- Static HTML checks: one inline JavaScript block; JavaScript syntax passed; no duplicate IDs; no label targets missing; no direct `innerHTML`, `eval` or `new Function`; pre-release noindex and canonical hostname safeguards present; stale margin wording and legacy hostname absent.
+- Adapted the local interaction harness to execute the exact PR #11 Calculator inline script under a simulated DOM. 20/20 interaction and boundary tests passed, including the seven added boundary cases.
+- Added 50,000 deterministic random valid input vectors to the exact PR #11 harness and compared displayed labour, other costs, reserve and price against an independent BigInt integer-pence reference. 50,000/50,000 vectors passed.
+- The Chromebook worktree's older 28 Nov candidate also passed its full local QA runner; its Calculator suite is now 20/20. This is separate evidence and is not treated as a PR #11 test.
+- No PR #11 product source was changed during this QA run. No merge, deployment, Payhip change, customer outreach or spend occurred.
+- Limitations: simulated DOM, not real Chrome; no physical mobile, keyboard-only, screen-reader, actual clipboard permission, print-dialog, storage persistence or download/restore testing. GitHub reports no workflow runs for the tested commit. PR #11 remains draft and is not release-approved.
