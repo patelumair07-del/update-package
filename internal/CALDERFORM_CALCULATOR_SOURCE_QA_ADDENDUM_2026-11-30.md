@@ -55,7 +55,8 @@ The new print rules hide the rest of the page and make the summary section and t
 | Canonical and Open Graph URL | Correct in branch | Static HTML inspection |
 | Pre-launch noindex directive | Exactly one in branch | Static HTML inspection |
 | Old Netlify hostname | No remaining reference in checked page | Static HTML inspection |
-| Inline JavaScript syntax | Pass | JavaScript parser compilation (no execution) |\n| Print stylesheet targets summary | Pass | Static CSS inspection |
+| Inline JavaScript syntax | Pass | JavaScript parser compilation (no execution) |
+| Print stylesheet targets summary | Pass | Static CSS inspection |
 | Real browser and print dialogue | Not run | Blocked/unavailable |
 | Live deployment verification | Not run | Not deployed |
 
@@ -95,3 +96,40 @@ The following still require an allowed real browser:
 ## Next gate
 
 **Do not merge or deploy on the basis of this addendum.** First obtain real-browser evidence for the functional, clipboard, print, keyboard, responsive and accessibility checks. Re-run the checks against the exact commit intended for release and record the deployed commit separately.
+
+
+## Additional accessibility contrast review — 30 November 2026
+
+A cross-PR review found that PR #11's current one-page catalogue did not contain the contrast improvements already prepared in open PR #8. The earlier styles used muted text colours that fell below the 4.5:1 normal-text WCAG AA contrast threshold in several contexts. The relevant fixes were ported selectively into PR #11; PR #8's older print stylesheet was deliberately not copied because PR #11 has a separate summary-only print implementation.
+
+### Source-level colour contrast measurements
+
+| Foreground | Background | Ratio | Result |
+|---|---|---:|---|
+| `#52685a` eyebrow | `#f5f5ef` paper | 5.50:1 | Pass |
+| `#5c6c61` field help | `#f1f4eb` examples | 5.00:1 | Pass |
+| `#5c6c61` field help | `#fffefa` panel | 5.52:1 | Pass |
+| `#657562` product availability | `#fffefa` card | 4.87:1 | Pass |
+| `#d8f27b` dark-section eyebrow/focus | `#122c26` dark background | 11.96:1 | Pass |
+| `#122c26` final CTA eyebrow/focus | `#d8f27b` lime background | 11.96:1 | Pass |
+
+The previous `#78877d` field-help colour measured 3.40:1 on the examples panel and 3.74:1 on the white calculator panel. The previous `#627a68` eyebrow colour measured 4.26:1 on the paper background. The previous `#71806f` availability colour measured 4.15:1 on white. Those styles were replaced.
+
+### Focus visibility corrections
+
+- Added `textarea:focus-visible` to the global focus selector.
+- Replaced the low-contrast orange focus outline with the dark ink colour on light backgrounds.
+- Added a lime focus-outline override for links within dark hero, principles and footer regions, so the global dark outline does not disappear against dark surfaces.
+- Kept the calculator input focus outline dark and clearly offset.
+
+### Fetched-back source verification
+
+The exact updated branch file was fetched after both CSS commits. It contains:
+- one inline script and zero external script imports;
+- exactly one `noindex,nofollow` directive;
+- canonical and Open Graph URL set to `https://calderform.netlify.app/`;
+- zero legacy `update-package.netlify.app` references;
+- no `replaceChildren()` or `.replaceAll()` calls;
+- updated field-help, eyebrow, availability and focus selectors.
+
+**Evidence limit:** Contrast ratios are deterministic calculations on the specified source colours. The fixes have not been checked in a rendered browser, at zoom, with forced-colours mode, or with keyboard and screen-reader testing. Do not mark the accessibility release gate complete.
