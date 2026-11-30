@@ -155,3 +155,17 @@ Exact candidate `index.html` fetched from PR #11 after the zero-cost correction:
 
 ### Evidence limitations
 This is a simulated DOM and source-level test, not a real Chrome browser test. The terminal has no Chromium/Chrome/Firefox executable and no Playwright, Puppeteer, jsdom or happy-dom package. Real keyboard, screen-reader, physical mobile, clipboard permissions and print preview remain unverified. Netlify deployment and production state remain unchanged.
+
+
+### Follow-up source integrity rerun — 30 November 2026
+
+The candidate-specific harness was rerun from the staged Chromebook copy after synchronising root and `public/index.html`:
+- Simulated-DOM checks: **18/18 PASS**.
+- Deterministic arithmetic vectors: **50,000/50,000 PASS** against the independent BigInt reference.
+- Root and `public/index.html`: byte-identical.
+- Internal anchor audit: 17 internal links, zero missing targets.
+- Duplicate IDs: none.
+- External JavaScript imports: none; stylesheet links: none (CSS and JS are embedded in the document).
+- Canonical URL and noindex directive remain correct.
+
+This improves source integrity confidence but does not replace a real browser, keyboard, screen-reader, zoom, forced-colours or physical mobile test. The public production deployment remains unchanged and behind the candidate.
