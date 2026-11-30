@@ -135,3 +135,14 @@ For each executed test, append:
 - Static accessibility/name/ID checks provide preliminary evidence only; they do not constitute WCAG conformance or a screen-reader audit.
 - The exact archive hash is recorded in the earlier inventory, but the original ZIP bytes were not materialised in this run. The archive-to-HTML byte-identity evidence therefore remains prior evidence, not a newly repeated check.
 - Real-browser release gates remain BLOCKED / NOT RUN. **JobDesk remains HOLD.**
+
+
+### Additional source defect identified — restore-mode snapshot timing (JD-21)
+**Severity:** P2 — user-interface state mismatch with potential destructive restore confusion.  
+**Location:** `$('restore').onchange` handler in the exact v0.10 HTML hash recorded above.
+
+The handler captures `const mode=$('restoreMode').value` before awaiting `file.text()`. The restore-mode selector remains enabled while the asynchronous file read is pending. If the user changes Merge/Replace during that interval, the UI can show one mode while the handler continues using the earlier captured mode. The confirmation dialog does state the actual action, which reduces risk, but the selector/operation mismatch is avoidable.
+
+**Required fix before release:** Either disable the restore-mode selector from file selection until the import finishes, restoring its enabled state in `finally`, or read and validate the current selector value after the file read and immediately before presenting the confirmation. Prefer disabling the selector during the pending import so the selected operation remains visible and stable. Ensure cancellation/error paths always re-enable it. Add a regression test that deliberately delays `file.text()`, changes the selector, and verifies that the action cannot diverge from the visible mode.
+
+**Current state:** Source finding only; no source change made. Do not patch the standalone Library HTML without reconciling the exact ZIP and maintaining a new package hash. Add JD-21 to the next exact-package regression run.
