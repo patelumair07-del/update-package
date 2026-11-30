@@ -392,7 +392,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   byId('estimated-cost').textContent=fmt(cost);byId('labour-cost').textContent=fmt(labour);
   byId('other-cost').textContent=fmt(O);
   byId('reserve-cost').textContent=fmt(reserve);
-  byId('effective').textContent='Target margin on suggested selling price: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
+  byId('effective').textContent=price===0n?'Target margin on suggested selling price: not applicable':'Target margin on suggested selling price: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
   byId('calcstatus').textContent='Estimate updated. Costs and suggested price are rounded up to the nearest penny.';
   byId('summarytext').value=makeSummary(current);
   byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
