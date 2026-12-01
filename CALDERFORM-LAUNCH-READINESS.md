@@ -155,3 +155,11 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Found a contact-route inconsistency between the older local six-page preview/checklist (which records a general enquiry mailto route) and PR #15's new Contact page (which says no public support email is configured).
 - [ ] Do not copy a personal/general email address into the new candidate or label it as customer support until the owner confirms that the existing route is intended for public Calderform enquiries. A general enquiry route and a supported customer-support process are separate things.
 - [ ] Keep PR #15 draft-only and noindex while branch dependency, contact route, CI and preview access remain unresolved.
+
+
+## 13. Candidate privacy/resource surface scan — 1 December 2026
+
+- [x] Scanned all ten HTML pages plus shared CSS and JavaScript for externally loaded scripts, stylesheets, CSS imports and remote CSS assets. None found; pages reference only the candidate's local `assets/site.css` and `assets/site.js`, plus canonical metadata URLs.
+- [x] Scanned candidate page and shared asset source for common network APIs (`fetch`, XHR, sendBeacon, WebSocket, EventSource) and browser storage/cookie APIs. None found in the scanned files.
+- [x] Candidate `netlify.toml` still sets production publish to `public` with the existing copy command; only Deploy Preview publishes `multipage` with an empty build command.
+- [ ] This source scan does not reveal Netlify/server logs, DNS/CDN processing, platform-level cookies, edge functions, account-level analytics or other host-side processing. Keep the Privacy page as a draft until hosting and domain-level data handling are checked.
