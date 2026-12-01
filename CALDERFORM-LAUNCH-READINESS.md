@@ -74,7 +74,9 @@ Reference: [Consumer Rights Act 2015](https://www.legislation.gov.uk/ukpga/2015/
 - [ ] Re-run calculator scenarios in a real browser.
 - [ ] Check invalid, empty, boundary and fractional inputs in the browser.
 - [ ] Verify copy, print and reset interactions.
-- [ ] Confirm browser storage/network behaviour matches the published privacy statement.
+- [x] Inspected current Calculator code: no localStorage, sessionStorage, IndexedDB, cookies or network-request APIs are used for entered job figures.
+- [x] Privacy draft now explains the user-initiated Copy summary (clipboard) and Print summary actions.
+- [ ] Confirm hosting/server logs and any infrastructure-level processing; source-code inspection cannot establish these.
 - [ ] Confirm the tool is usable on a real mobile device.
 
 ## 6. JobDesk v0.10
