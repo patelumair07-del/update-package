@@ -1,0 +1,24 @@
+name: Calderform multipage audit
+
+on:
+  push:
+    branches:
+      - calderform/multipage-site-revision-2026-12-01
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-audit:
+    name: Static website audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit the ten-page website candidate
+        run: node scripts/audit-calderform-multipage.mjs multipage
