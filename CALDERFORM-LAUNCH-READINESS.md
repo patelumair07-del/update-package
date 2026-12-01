@@ -220,3 +220,23 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Do not weaken or disable Netlify access controls, add credentials to the repository, or change account settings merely to make the preview public. Review the existing access policy through the authorised Netlify dashboard.
 - [ ] Complete real-browser visual, keyboard, screen-reader and mobile checks once authorised preview access and a browser runtime are available.
 - [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 open and draft pending owner review.
+
+
+## 19. Accessibility patch and exact-head CI verification — 1 December 2026, 22:45 UTC
+
+- [x] Applied a narrowly scoped CSS-only accessibility patch on the clean candidate branch, commit `2f2d28dd58cd8ff5efadc81285bc94f9e624d9d2`.
+- [x] Darkened default eyebrow text for light surfaces to `#53675b`, while explicitly retaining `#82968a` on dark hero, page-hero and dark-section surfaces. The final CTA keeps its own existing override.
+- [x] Changed light-surface field-help text to `#5f6d63`; added `#b7c8b6` override for field-help text within the dark calculator result.
+- [x] Changed muted text token from `#68746d` to `#626e66`.
+- [x] Added `textarea:focus-visible` to the shared focus-outline selector so the readonly estimate summary has an explicit keyboard-focus treatment.
+- [x] Recalculated targeted contrast pairs from the exact updated CSS. Ratios: eyebrow on paper 5.46:1; eyebrow on white 6.02:1; field help on white 5.40:1; field help on paper 4.90:1; muted copy on paper 4.79:1; muted copy on product card 4.91:1; calculator result help on dark ink 9.43:1; dark eyebrow on ink 5.27:1; final CTA eyebrow on lime 5.27:1.
+- [x] GitHub Actions push audit run `46762947224` completed successfully on the exact patch commit.
+- [x] GitHub Actions pull-request audit run `46762954307` completed successfully on the same exact patch commit. The static audit job and its candidate audit step both completed with success.
+- [ ] Re-run local real-browser tests against the latest CSS commit. The previous headless Chromium run tested the immediately preceding candidate source; the Chromebook Remote Desktop Commander device went offline after the CSS patch. Do not claim the new CSS has passed browser rendering until that test is repeated.
+- [ ] Inspect the updated Netlify Deploy Preview through an authorised access path; Edge Access previously returned HTTP 401. Do not weaken access controls.
+- [ ] Complete rendered-state colour checks, keyboard and screen-reader testing, zoom/reflow and physical mobile testing. The contrast calculations above are targeted source-level checks, not a complete WCAG audit or certification.
+- [ ] Test actual clipboard permission/content and native print preview.
+- [ ] Resolve the public contact route and seller identity. The existing production privacy/general-enquiry contact decision remains unanswered.
+- [ ] Complete Privacy, Terms and Refunds using verified business, hosting, privacy, consumer and support facts; these pages remain drafts.
+- [ ] Resolve canonical domain/routes and indexing policy before any release.
+- [ ] PR #16 remains open, draft, unmerged and undeployed. Production, Payhip, payment settings, customer outreach and JobDesk release status remain unchanged.
