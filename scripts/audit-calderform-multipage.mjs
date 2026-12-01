@@ -14,7 +14,7 @@ const errors = [];
 const report = [];
 const read = (file) => fs.readFileSync(file, 'utf8');
 const attr = (tag, name) => {
-  const match = tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*(?:"([^"]*)"|\\\\'([^\\\\']*)\\\\'|([^\\\\s>]+))', 'i'));
+  const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*(?:\\"([^\\"]*)\\"|'([^']*)'|([^\\s>]+))", 'i'));
   return match ? (match[1] ?? match[2] ?? match[3] ?? '') : null;
 };
 const fail = (file, message) => errors.push(file + ': ' + message);
@@ -32,39 +32,43 @@ for (const name of expectedPages) {
     continue;
   }
   const html = read(file);
-  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map((m) => m[1]);
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map((m) => m[1]);
   const idSet = new Set(ids);
   const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
   if (duplicateIds.length) fail(name, 'duplicate IDs: ' + [...new Set(duplicateIds)].join(', '));
-  const h1Count = [...html.matchAll(/<h1\\b/gi)].length;
+  const h1Count = [...html.matchAll(/<h1\b/gi)].length;
   if (h1Count !== 1) fail(name, 'expected exactly one H1, found ' + h1Count);
-  const title = (html.match(/<title>([\\s\\S]*?)<\\/title>/i) || [])[1]?.trim() || '';
-  const canonical = (html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*>/i) || [])[0];
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]?.trim() || '';
+  const canonical = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i) || [])[0];
   const canonicalUrl = canonical ? attr(canonical, 'href') : null;
   if (!title) fail(name, 'missing title');
   if (!canonicalUrl) fail(name, 'missing canonical URL');
-  if (!/<meta\\b[^>]*name=["']robots["'][^>]*content=["']noindex,nofollow["']/i.test(html)) {
+  if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex,nofollow["']/i.test(html)) {
     fail(name, 'missing noindex,nofollow release safeguard');
   }
-  if (!/<main\\b[^>]*id=["']main["']/i.test(html)) fail(name, 'missing main landmark with id=main');
-  const footer = (html.match(/<nav\\b[^>]*class=["']footer-links["'][\\s\\S]*?<\\/nav>/i) || [])[0] || '';
+  if (!/<main\b[^>]*id=["']main["']/i.test(html)) fail(name, 'missing main landmark with id=main');
+  const footer = (html.match(/<nav\b[^>]*class=["']footer-links["'][\s\S]*?<\/nav>/i) || [])[0] || '';
   for (const target of expectedPages) {
     if (!footer.includes('href="' + target + '"')) fail(name, 'footer missing link to ' + target);
   }
-  const menu = /<button\\b[^>]*class=["']menu-toggle["'][^>]*aria-controls=["']primary-navigation["']/i.test(html);
-  const nav = /<nav\\b[^>]*id=["']primary-navigation["']/i.test(html);
+  const menu = /<button\b[^>]*class=["']menu-toggle["'][^>]*aria-controls=["']primary-navigation["']/i.test(html);
+  const nav = /<nav\b[^>]*id=["']primary-navigation["']/i.test(html);
   if (!menu || !nav) fail(name, 'mobile navigation button/nav relationship is missing');
   const refs = [];
-  for (const tagMatch of html.matchAll(/<(?:a|link|script|img|source)\\b[^>]*>/gi)) {
+  for (const tagMatch of html.matchAll(/<(?:a|link|script|img|source)\b[^>]*>/gi)) {
     const tag = tagMatch[0];
     const value = attr(tag, 'href') ?? attr(tag, 'src');
-    if (value) refs.push({ value, tag });
+    if (value) refs.push(value);
   }
-  for (const tagMatch of html.matchAll(/<[a-z][\\w:-]*\\b[^>]*>/gi)) {
+  for (const tagMatch of html.matchAll(/<[a-z][\w:-]*\b[^>]*>/gi)) {
     const tag = tagMatch[0];
-    for (const name of ['aria-describedby', 'aria-labelledby', 'aria-controls', 'aria-owns']) {
-      const value = attr(tag, name);
-      if (value) for (const id of value.trim().split(/\\s+/)) if (!idSet.has(id)) fail(name, 'missing referenced ID "' + id + '" in ' + name + ' on ' + name);
+    for (const attributeName of ['aria-describedby', 'aria-labelledby', 'aria-controls', 'aria-owns']) {
+      const value = attr(tag, attributeName);
+      if (value) {
+        for (const id of value.trim().split(/\s+/)) {
+          if (!idSet.has(id)) fail(name, 'missing referenced ID "' + id + '" in ' + attributeName);
+        }
+      }
     }
   }
   pageData.set(name, { html, ids: idSet, title, canonicalUrl, refs });
@@ -78,7 +82,7 @@ if (new Set(canonicals).size !== canonicals.length) fail('site', 'canonical URLs
 
 for (const [name, page] of pageData) {
   for (const ref of page.refs) {
-    const value = ref.value.trim();
+    const value = ref.trim();
     if (!value || /^(?:https?:|mailto:|tel:|data:|javascript:|blob:)/i.test(value)) continue;
     const [pathname, fragment] = value.split('#', 2);
     const cleanPath = (pathname || '').split('?')[0];
@@ -95,11 +99,10 @@ for (const [name, page] of pageData) {
       }
       targetName = path.basename(resolved);
     }
-    if (fragment) {
-      const target = pageData.get(targetName);
-      if (target && !target.ids.has(decodeURIComponent(fragment))) {
-        fail(name, 'missing fragment target: ' + value);
-      }
+    if (fragment && pageData.has(targetName)) {
+      let decoded = fragment;
+      try { decoded = decodeURIComponent(fragment); } catch {}
+      if (!pageData.get(targetName).ids.has(decoded)) fail(name, 'missing fragment target: ' + value);
     }
   }
 }
@@ -108,7 +111,7 @@ const cssPath = path.join(root, 'assets', 'site.css');
 const jsPath = path.join(root, 'assets', 'site.js');
 if (!fs.existsSync(cssPath)) fail('assets', 'site.css is missing');
 if (!fs.existsSync(jsPath)) fail('assets', 'site.js is missing');
-if (fs.existsSync(cssPath) && !/@media\\s*\\(/i.test(read(cssPath))) fail('assets/site.css', 'no responsive media query found');
+if (fs.existsSync(cssPath) && !/@media\s*\(/i.test(read(cssPath))) fail('assets/site.css', 'no responsive media query found');
 if (fs.existsSync(jsPath)) {
   const js = read(jsPath);
   if (!/aria-expanded/.test(js) || !/addEventListener/.test(js)) fail('assets/site.js', 'mobile menu state handling is missing');
@@ -123,9 +126,11 @@ const calculator = pageData.get('calculator.html');
 if (calculator) {
   const html = calculator.html;
   for (const id of ['calc', 'hours', 'rate', 'other', 'margin', 'buffer', 'quote', 'comparison', 'copyestimate', 'printestimate']) {
-    if (!new RegExp('\\bid=["']' + id + '["']').test(html)) fail('calculator.html', 'required calculator element missing: ' + id);
+    if (!html.includes('id="' + id + '"') && !html.includes("id='" + id + "'")) {
+      fail('calculator.html', 'required calculator element missing: ' + id);
+    }
   }
-  const inline = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map((m) => m[1]).filter((s) => s.trim());
+  const inline = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).filter((s) => s.trim());
   for (let i = 0; i < inline.length; i++) {
     const temp = path.join(os.tmpdir(), 'calderform-calculator-' + process.pid + '-' + i + '.js');
     fs.writeFileSync(temp, inline[i]);
@@ -133,7 +138,7 @@ if (calculator) {
     fs.rmSync(temp, { force: true });
     if (check.status !== 0) fail('calculator.html', 'inline JavaScript syntax check failed: ' + (check.stderr || check.stdout).trim());
   }
-  if (!/ceilDiv\\(H\\*R,100n\\)/.test(html) || !/ceilDiv\\(cost\\*10000n,10000n-M\\)/.test(html)) {
+  if (!/ceilDiv\(H\*R,100n\)/.test(html) || !/ceilDiv\(cost\*10000n,10000n-M\)/.test(html)) {
     fail('calculator.html', 'expected labour and target-margin formula signatures not found');
   }
 }
@@ -142,8 +147,8 @@ console.log('Calderform multipage static audit');
 console.log('Pages checked: ' + pageData.size + '/' + expectedPages.length);
 for (const item of report) console.log('PASS ' + item.page + ' — ' + item.title);
 if (errors.length) {
-  console.error('\\nFAILURES (' + errors.length + ')');
+  console.error('\nFAILURES (' + errors.length + ')');
   for (const error of errors) console.error(' - ' + error);
   process.exit(1);
 }
-console.log('\\nPASS: metadata, local references, page structure, footer links, mobile navigation, CSS responsiveness and JavaScript syntax.');
+console.log('\nPASS: metadata, local references, page structure, footer links, mobile navigation, CSS responsiveness and JavaScript syntax.');
