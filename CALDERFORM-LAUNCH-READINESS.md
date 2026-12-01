@@ -1,7 +1,7 @@
 # Calderform launch-readiness register
 
 **Status:** Internal working document — not customer-facing  
-**Last reviewed:** 1 December 2026 (PR #15 head `bf42399b404463f8403ebdbe02e6c65fd85de7a2`)  
+**Last reviewed:** 1 December 2026 (current candidate and release-gate review)  
 **Release posture:** HOLD. The website candidate is draft-only. JobDesk remains private / HOLD. No customer outreach, paid launch, production deployment or payment-setting changes are authorised by this register.
 
 This file is stored at the repository root and is outside the Netlify `multipage` publish directory.
@@ -17,7 +17,7 @@ This file is stored at the repository root and is outside the Netlify `multipage
 - [x] Confirmed GitHub Actions run `46663929452` on head `84ea16675321ecc1d65c7c275eb1e9615578a2de` completed successfully (static audit only).
 - [x] Footer links consistently expose the trust pages.
 - [ ] Open and inspect a Netlify Deploy Preview.
-- [ ] Reconnect the Chromebook/Remote Desktop Commander device before attempting local real-browser verification; the latest recorded device status was offline and must be checked again.
+- [ ] Confirm the connected Chromebook is online and identify an available real-browser runtime before attempting local real-browser verification.
 - [ ] Complete real-browser checks at desktop and mobile widths.
 - [ ] Test keyboard navigation, focus visibility, skip link, mobile menu and calculator interactions.
 - [ ] Review page copy and visual hierarchy at common viewport sizes.
@@ -146,7 +146,7 @@ A release must not proceed until all relevant checks above are completed, eviden
 
 ## 12. PR dependency and contact-route reconciliation — 1 December 2026
 
-- [x] Compared PR #15's base and head branches. PR #15 is stacked on `calderform/customer-facing-catalogue-2026-11-29`; its head is 71 commits ahead of that base. The base branch itself is 81 commits ahead of `main`. PR #15's head is therefore 152 commits ahead of `main` in total.
+- [x] Compared PR #15's base and head branches. PR #15 is stacked on `calderform/customer-facing-catalogue-2026-11-29`. At the latest branch comparison before this register-only update, its head was 81 commits ahead of that base; the base was 81 commits ahead of `main`, making the candidate 162 commits ahead of `main` in total. This is a stacked dependency, not a standalone change against production.
 - [ ] Do not retarget PR #15 directly to `main`, merge it, or rebase it automatically. First resolve the intended dependency/order with the customer-facing catalogue branch; a direct merge against main would include the entire stacked history, including internal files and legacy homepage changes.
 - [x] Found a contact-route inconsistency between the older local six-page preview/checklist (which records a general enquiry mailto route) and PR #15's new Contact page (which says no public support email is configured).
 - [ ] Do not copy a personal/general email address into the new candidate or label it as customer support until the owner confirms that the existing route is intended for public Calderform enquiries. A general enquiry route and a supported customer-support process are separate things.
@@ -167,7 +167,7 @@ A release must not proceed until all relevant checks above are completed, eviden
 
 ## 15. Independent calculator and legal-source review — 1 December 2026
 
-- [x] Rechecked PR #15 metadata directly: PR #15 remains open, draft, unmerged and mergeable; 79 commits ahead of its feature-branch base; 17 changed files; no review submissions or inline review threads.
+- [x] Rechecked PR #15 metadata directly: PR #15 remains open, draft, unmerged and mergeable; the latest comparison before this register-only update showed 81 commits ahead of its feature-branch base; 17 changed files; no review submissions or inline review threads.
 - [x] Rechecked the exact PR #15 head `d957bc93a4f1b0ee6f9074041a6ea99d5752fbbe`. The workflow-run connector returned no PR-triggered workflow runs for that SHA. This connector does not expose push-triggered runs, so current-head CI remains **unconfirmed**. The earlier successful run on `84ea16675321ecc1d65c7c275eb1e9615578a2de` is not evidence for the current head.
 - [x] Independently compared the calculator's labour, reserve and target-margin rounding against a separate Python Decimal reference over **50,001 deterministic valid-input scenarios**. All matched. This is an arithmetic cross-check, not a browser interaction test.
 - [x] Inspected current input bounds, form validation, stale-result invalidation, quote comparison, status announcements and user-initiated copy/print handlers. No new arithmetic defect was identified in this source review.
@@ -184,6 +184,6 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Confirmed the existing isolated preview server is still running on port 8787; preview remains `http://localhost:8787/` on the connected Chromebook.
 - [x] Re-ran `node audit-calderform-multipage.mjs .` in `/tmp/calderform-pr15-preview` against the candidate files: **10/10 pages passed**.
 - [x] Rechecked all ten page routes and both shared assets through the local HTTP server: **12/12 returned HTTP 200**.
-- [x] Confirmed the latest PR #15 head is now `bf42399b404463f8403ebdbe02e6c65fd85de7a2`. This latest commit updates only this internal launch-readiness register; candidate HTML, CSS, JavaScript and Netlify configuration were not changed by it.
+- [x] Confirmed PR #15 remains open, draft and unmerged. The register-only updates in this continuation do not alter candidate HTML, CSS, JavaScript or Netlify configuration.
 - [ ] The Chromebook shell still has no Chromium, Chrome, Firefox or Git executable available. The connected-browser tool also could not access the originating browser context. Real-browser and visual checks remain blocked.
 - [ ] No Netlify Deploy Preview was opened or inspected in this pass. Keep PR #15 draft-only, noindex, unmerged and undeployed.
