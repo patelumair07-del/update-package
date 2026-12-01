@@ -1,7 +1,7 @@
 # Calderform launch-readiness register
 
 **Status:** Internal working document — not customer-facing  
-**Last reviewed:** 1 December 2026 (GitHub state rechecked after the 14:08 UTC candidate commit)  
+**Last reviewed:** 1 December 2026 (reviewed against PR #15 head `d957bc93a4f1b0ee6f9074041a6ea99d5752fbbe`)  
 **Release posture:** HOLD. The website candidate is draft-only. JobDesk remains private / HOLD. No customer outreach, paid launch, production deployment or payment-setting changes are authorised by this register.
 
 This file is stored at the repository root and is outside the Netlify `multipage` publish directory.
@@ -112,7 +112,6 @@ A release must not proceed until all relevant checks above are completed, eviden
 
 **Never infer approval to merge, deploy, publish, activate sales, change Payhip/Stripe/banking settings or contact customers from a request to continue development.**
 
-
 ## 9. Continuation check — 1 December 2026, 14:51 UTC
 
 - [x] Reviewed all ten candidate page copy files at the current candidate commit before this note.
@@ -126,7 +125,6 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Real-browser testing of the ten-page candidate remains outstanding. The Chromebook device is now online, but the checked shell did not expose `git` or a Chromium executable in PATH. Recheck available browser tooling before claiming browser QA.
 - [ ] Continue to keep PR #15 draft-only, noindex, unmerged and undeployed. Production, Payhip, payment settings and customer outreach remain unchanged.
 
-
 ## 10. Candidate-level static and simulated interaction QA — 1 December 2026
 
 - [x] Downloaded the exact ten-page candidate files from the current PR branch into an isolated temporary directory on the Chromebook; no working-tree or production files were changed.
@@ -138,7 +136,6 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Netlify Deploy Preview access and live candidate inspection remain outstanding.
 - [ ] Keep the PR draft, noindex, unmerged and undeployed. Privacy/legal completion, JobDesk release verification, production approval and all commercial safeguards remain unchanged.
 
-
 ## 11. Additional source checks and preview availability — 1 December 2026
 
 - [x] Additional HTML source audit across all ten pages: every non-hidden form control has an associated label or accessible name; all buttons have accessible names; images include alt attributes; any target-blank links include `noopener` or `noreferrer`. Result: **PASS**.
@@ -146,7 +143,6 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Checked the expected Netlify Deploy Preview URL `https://deploy-preview-15--calderform.netlify.app/`: HTTP **404**. No accessible PR #15 preview is currently available at that address.
 - [ ] Do not use the old PR #10 preview as evidence for PR #15. The ten-page candidate still needs its own accessible Deploy Preview and visual/browser review.
 - [ ] Production remains untouched. PR #15 remains draft and unmerged.
-
 
 ## 12. PR dependency and contact-route reconciliation — 1 December 2026
 
@@ -156,7 +152,6 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Do not copy a personal/general email address into the new candidate or label it as customer support until the owner confirms that the existing route is intended for public Calderform enquiries. A general enquiry route and a supported customer-support process are separate things.
 - [ ] Keep PR #15 draft-only and noindex while branch dependency, contact route, CI and preview access remain unresolved.
 
-
 ## 13. Candidate privacy/resource surface scan — 1 December 2026
 
 - [x] Scanned all ten HTML pages plus shared CSS and JavaScript for externally loaded scripts, stylesheets, CSS imports and remote CSS assets. None found; pages reference only the candidate's local `assets/site.css` and `assets/site.js`, plus canonical metadata URLs.
@@ -164,9 +159,21 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Candidate `netlify.toml` still sets production publish to `public` with the existing copy command; only Deploy Preview publishes `multipage` with an empty build command.
 - [ ] This source scan does not reveal Netlify/server logs, DNS/CDN processing, platform-level cookies, edge functions, account-level analytics or other host-side processing. Keep the Privacy page as a draft until hosting and domain-level data handling are checked.
 
-
 ## 14. Exact candidate navigation regression — 1 December 2026
 
 - [x] Reused the existing navigation interaction harness against PR #15's exact `multipage/assets/site.js` (not the older local preview asset): **4/4 simulated interaction checks passed**.
 - [x] Verified menu open state, ARIA expanded state and accessible label, closing on link selection, narrow-width behaviour and reset after widening the viewport.
 - [ ] This is a simulated-DOM check only; actual pointer/touch, keyboard, focus visibility, browser resize and assistive-technology behaviour remain unverified in a real browser.
+
+## 15. Independent calculator and legal-source review — 1 December 2026
+
+- [x] Rechecked PR #15 metadata directly: PR #15 remains open, draft, unmerged and mergeable; 79 commits ahead of its feature-branch base; 17 changed files; no review submissions or inline review threads.
+- [x] Rechecked the exact PR #15 head `d957bc93a4f1b0ee6f9074041a6ea99d5752fbbe`. The workflow-run connector returned no PR-triggered workflow runs for that SHA. This connector does not expose push-triggered runs, so current-head CI remains **unconfirmed**. The earlier successful run on `84ea16675321ecc1d65c7c275eb1e9615578a2de` is not evidence for the current head.
+- [x] Independently compared the calculator's labour, reserve and target-margin rounding against a separate Python Decimal reference over **50,001 deterministic valid-input scenarios**. All matched. This is an arithmetic cross-check, not a browser interaction test.
+- [x] Inspected current input bounds, form validation, stale-result invalidation, quote comparison, status announcements and user-initiated copy/print handlers. No new arithmetic defect was identified in this source review.
+- [ ] Complete real-browser testing of the exact candidate, including invalid and boundary inputs, preset/reset behaviour, clipboard permissions, print preview, keyboard/focus and narrow mobile layouts.
+- [x] Reviewed current ICO right-to-be-informed guidance. The final privacy notice must cover applicable controller identity/contact details, purposes, lawful bases, legitimate interests where relevant, recipients, transfers, retention, rights and complaint route. The website's host-side processing still needs to be mapped before the draft can be completed. Reference: [ICO right to be informed](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/).
+- [x] Checked the digital-content cancellation provisions in the Consumer Contracts Regulations 2013. Regulation 37 addresses express consent and acknowledgement where supply starts during the cancellation period; regulation 16(3) addresses confirmation of that consent/acknowledgement. Reference: [Regulation 37](https://www.legislation.gov.uk/uksi/2013/3134/regulation/37/2026-01-01) and [Regulation 16](https://www.legislation.gov.uk/uksi/2013/3134/regulation/16/2026-01-01).
+- [ ] Before any paid digital download, verify how the chosen sales platform handles immediate supply, the required customer consent/acknowledgement where applicable, durable-medium confirmation, cancellation rights and faulty/non-conforming content remedies. Do not assume Payhip's settings or terms solve this without checking the actual checkout flow.
+- [ ] Keep Contact, Privacy, Terms and Refunds as drafts until seller identity, customer-support route, hosting/data handling and the actual sales/delivery process are confirmed.
+- [ ] Keep PR #15 draft-only, noindex, unmerged and undeployed. No code, production, payment, sales or outreach changes were made in this review.
