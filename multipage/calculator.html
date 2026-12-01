@@ -5,7 +5,7 @@
    <h2>Get a price you can work from.</h2>
    <p>Bring your time, job expenses and target margin together. The calculator gives you a starting figure to review before you quote.</p>
    <ul class="calc-points"><li><span class="check">✓</span><span>Enter labour and other job costs.</span></li><li><span class="check">✓</span><span>Choose a margin and optional cost reserve.</span></li><li><span class="check">✓</span><span>Compare a quote, then copy or print your estimate.</span></li></ul>
-   <p class="field-help">Your entries are calculated in this browser. This free tool does not save or send your job details.</p>
+   <p class="field-help">Count all time spent on the job once, including travel time. Add fuel, parking and other out-of-pocket costs as job expenses. Do not enter the same time or cost twice. Your entries stay in this browser and are not saved or sent.</p>
   </div>
   <div class="calc-panel">
    <div class="panel-top"><h3>Job pricing calculator</h3><span class="free-pill">Free · GBP</span></div>
@@ -22,9 +22,9 @@
     <div class="calc-actions"><button class="button button-dark" type="submit">Calculate my price ↗</button><button class="button btn-reset" type="reset">Reset example</button></div>
    </form>
    <div class="calc-result" id="result" aria-live="polite">
-    <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£125.00</div><div class="result-sub" id="breakdown">Estimated cost: £100.00 · Estimated surplus: £25.00</div>
-    <div class="cost-breakdown"><div class="cost-chip"><span>Labour</span><strong id="labour-cost">£80.00</strong></div><div class="cost-chip"><span>Other costs</span><strong id="other-cost">£20.00</strong></div><div class="cost-chip"><span>Reserve</span><strong id="reserve-cost">£0.00</strong></div></div>
-    <div class="result-margin" id="effective">Effective margin: 20.00%</div>
+    <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£125.00</div><div class="result-sub" id="breakdown">Estimated cost: £100.00 · Estimated surplus before unentered costs: £25.00</div>
+    <div class="cost-breakdown"><div class="cost-chip"><span>Labour</span><strong id="labour-cost">£80.00</strong></div><div class="cost-chip"><span>Job expenses</span><strong id="other-cost">£20.00</strong></div><div class="cost-chip"><span>Reserve</span><strong id="reserve-cost">£0.00</strong></div></div>
+    <div class="result-margin" id="effective">Effective margin: 20.00%</div><p class="field-help">Estimated surplus is not net profit. It excludes overheads, tax and any costs you have not entered.</p>
    </div>
    <p id="calcstatus" class="status" role="status"></p>
    <div class="compare-box"><h4>Already have a price in mind?</h4><p>Compare a proposed quote with your estimated costs and target margin.</p><div class="field"><label for="quote">Your proposed price (£)</label><input id="quote" type="number" min="0" max="25000000000" step="0.01" placeholder="e.g. 150"></div><div class="compare-output" id="comparison" role="status" aria-live="polite">Enter a proposed price to compare.</div></div>
