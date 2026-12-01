@@ -1,0 +1,189 @@
+# Calderform launch-readiness register
+
+**Status:** Internal working document — not customer-facing  
+**Last reviewed:** 1 December 2026 (current candidate and release-gate review)  
+**Release posture:** HOLD. The website candidate is draft-only. JobDesk remains private / HOLD. No customer outreach, paid launch, production deployment or payment-setting changes are authorised by this register.
+
+This file is stored at the repository root and is outside the Netlify `multipage` publish directory.
+
+## 1. Website candidate
+
+- [x] Separate page structure exists: Home, Products, Calculator, Our approach, Who it's for, FAQs, Contact, Privacy, Terms and Refunds.
+- [x] All ten pages retain `noindex,nofollow`.
+- [x] Static local-link, title, canonical, H1 and duplicate-ID checks pass.
+- [x] Added dependency-free audit runner: `scripts/audit-calderform-multipage.mjs`.
+- [x] Added a GitHub Actions workflow for the candidate branch: `.github/workflows/calderform-multipage-audit.yml`.
+- [x] GitHub Actions ran the audit against the actual candidate branch checkout and passed on commit `84ea16675321ecc1d65c7c275eb1e9615578a2de`. This remains a static audit, not browser or visual verification.
+- [x] Confirmed GitHub Actions run `46663929452` on head `84ea16675321ecc1d65c7c275eb1e9615578a2de` completed successfully (static audit only).
+- [x] Footer links consistently expose the trust pages.
+- [ ] Open and inspect a Netlify Deploy Preview.
+- [ ] Confirm the connected Chromebook is online and identify an available real-browser runtime before attempting local real-browser verification.
+- [ ] Complete real-browser checks at desktop and mobile widths.
+- [ ] Test keyboard navigation, focus visibility, skip link, mobile menu and calculator interactions.
+- [ ] Review page copy and visual hierarchy at common viewport sizes.
+- [ ] Check live production site and candidate build separately before any release decision.
+- [ ] Keep production publish directory, deployment and domain unchanged until explicitly approved.
+
+## 2. Contact and business identity
+
+- [ ] Confirm the exact legal/business identity to display.
+- [ ] Confirm a public customer-support email address.
+- [ ] Decide whether a postal/business address must be displayed and verify the correct address before publishing it.
+- [ ] Define a support and complaints process, including expected response handling.
+- [ ] Do not publish invented contact details or leave a draft page looking like an active support channel.
+
+## 3. Privacy and data handling
+
+The current calculator is described as processing entered figures in the visitor's browser without saving or sending those entries. That statement does not establish what the website host, server logs, analytics, cookies, embedded assets or third-party services may process.
+
+- [ ] Inventory all requests made by every page, including scripts, fonts, images, analytics and embedded services.
+- [ ] Confirm hosting provider processing, access logs, log retention and relevant subprocessors.
+- [ ] Check cookies and local/session storage behaviour; document any consent requirements.
+- [ ] Identify the data controller and verify full contact details.
+- [ ] Map personal-data categories, collection sources, purposes and lawful bases.
+- [ ] Identify recipients/processors and any international transfers.
+- [ ] Set and document retention periods and secure deletion arrangements.
+- [ ] Document individual rights, how requests can be made and how complaints can be raised with the ICO.
+- [ ] Review the final notice against current ICO guidance and the Data (Use and Access) Act changes.
+- [ ] Only then remove draft status from the Privacy page.
+
+Reference: ICO, [How to write a privacy notice and what goes in it](https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/how-to-write-a-privacy-notice-and-what-goes-in-it). The ICO currently notes that this guidance is under review.
+
+## 4. Terms, digital delivery and refunds
+
+No paid Calderform product is currently available through the website candidate. JobDesk is not cleared for sale.
+
+- [ ] Confirm seller identity and the actual sales channel/platform terms.
+- [ ] Define product description, compatibility, supported environment, licence/use rights and delivery method.
+- [ ] Define customer support, complaints handling and product update/support expectations.
+- [ ] Review the applicable consumer and business-customer position for each offer.
+- [ ] Review digital-content cancellation requirements for the intended delivery flow, including any required express consent and acknowledgement before immediate supply where applicable.
+- [ ] Preserve statutory consumer rights; do not use a blanket “no refunds” statement.
+- [ ] Define a practical process for faulty/non-conforming digital content, refunds and customer contact.
+- [ ] Review the final Terms and Refunds pages with current UK legal guidance before accepting payment.
+- [ ] Only then remove draft status from these pages.
+
+Reference: [Consumer Rights Act 2015](https://www.legislation.gov.uk/ukpga/2015/15/contents) and [Consumer Contracts Regulations 2013](https://www.legislation.gov.uk/uksi/2013/3134/contents).
+
+## 5. Free Job Pricing Calculator
+
+- [x] Pricing formula and existing calculations preserved in the website candidate.
+- [x] Copy clarifies travel time versus direct cash expenses.
+- [x] Copy distinguishes estimated surplus from net profit and notes unentered overheads/tax.
+- [x] Static HTML checks completed.
+- [ ] Re-run calculator scenarios in a real browser.
+- [ ] Check invalid, empty, boundary and fractional inputs in the browser.
+- [ ] Verify copy, print and reset interactions.
+- [x] Inspected current Calculator code: no localStorage, sessionStorage, IndexedDB, cookies or network-request APIs are used for entered job figures.
+- [x] Privacy draft now explains the user-initiated Copy summary (clipboard) and Print summary actions.
+- [ ] Confirm hosting/server logs and any infrastructure-level processing; source-code inspection cannot establish these.
+- [ ] Confirm the tool is usable on a real mobile device.
+
+## 6. JobDesk v0.10
+
+**Status: PRIVATE / HOLD — NOT FOR SALE**
+
+- [x] Static JavaScript syntax check.
+- [x] 14 core regression tests passed.
+- [x] 13 JD-21 import-race regression assertions passed.
+- [x] 50,001 deterministic arithmetic vectors passed against an independent BigInt reference.
+- [x] Static markup audit completed.
+- [ ] Real-browser storage, restart persistence and saved-job checks.
+- [ ] Real-browser CSV export and JSON backup/restore checks.
+- [ ] Real-browser print and multi-tab checks.
+- [ ] Keyboard and screen-reader checks.
+- [ ] Physical mobile-device usability checks.
+- [ ] Resolve and document any failures before a release decision.
+
+A prior managed-browser policy blocked localhost and file-based browser testing. Therefore the real-browser items above remain unverified. Passing static tests is not release approval.
+
+## 7. Commercial readiness
+
+- [ ] Confirm the exact first customer problem and product promise.
+- [ ] Review calculator-to-JobDesk journey without implying JobDesk is available.
+- [ ] Define the paid product's verified scope, support burden and delivery process.
+- [ ] Confirm price, payment, platform fees and tax/accounting treatment before launch.
+- [ ] Complete customer-demand validation only when explicitly authorised.
+- [ ] No customer outreach, research emails, recruitment or prospect contact until the owner explicitly changes that instruction.
+
+## 8. Release gate
+
+A release must not proceed until all relevant checks above are completed, evidence is recorded, the owner has reviewed the result and explicitly approved the next action.
+
+**Never infer approval to merge, deploy, publish, activate sales, change Payhip/Stripe/banking settings or contact customers from a request to continue development.**
+
+## 9. Continuation check — 1 December 2026, 14:51 UTC
+
+- [x] Reviewed all ten candidate page copy files at the current candidate commit before this note.
+- [x] Corrected the FAQ so it describes the Job Pricing Calculator as a free preview, consistent with the Calculator page's pre-launch status.
+- [x] Committed the FAQ correction as `dfd280f8db3673674f0e941deadcc40e0ccf6ff7`.
+- [x] Confirmed the live production root returns HTTP 200 and retains the existing single-page title.
+- [x] Confirmed `/products.html` and `/calculator.html` return HTTP 404 on the live domain. The ten-page candidate has not replaced production; this is expected while PR #15 remains draft/unmerged.
+- [x] Re-ran the existing Chromebook local QA suite in `/home/patelumzino/Calderform/worktree`: unit economics 5/5, support-template checks 6/6, Business Command Centre 37/37, calculator interaction tests 20/20, navigation tests 4/4, and the six-page legacy preview quality gate passed.
+- [ ] Do not treat that local QA run as verification of the ten-page PR #15 candidate: it tested the separate, older six-page local preview.
+- [ ] Latest ten-page candidate audit enhancement and FAQ correction still require a CI result. The available commit workflow/status queries returned no PR-triggered run or status entries for the latest commits; this is not evidence of a pass or failure.
+- [ ] Real-browser testing of the ten-page candidate remains outstanding. The Chromebook device is now online, but the checked shell did not expose `git` or a Chromium executable in PATH. Recheck available browser tooling before claiming browser QA.
+- [ ] Continue to keep PR #15 draft-only, noindex, unmerged and undeployed. Production, Payhip, payment settings and customer outreach remain unchanged.
+
+## 10. Candidate-level static and simulated interaction QA — 1 December 2026
+
+- [x] Downloaded the exact ten-page candidate files from the current PR branch into an isolated temporary directory on the Chromebook; no working-tree or production files were changed.
+- [x] Ran `node scripts/audit-calderform-multipage.mjs multipage` against those exact candidate files: **10/10 pages passed**. This includes unique titles/canonicals, required metadata, one H1, main landmark, noindex, all footer links, local references/fragments, duplicate IDs, ARIA ID references, mobile menu relationships, CSS responsiveness, JS syntax and calculator formula signatures.
+- [x] Found and fixed a real defect in the audit runner's attribute matcher: regex escapes in an ordinary JavaScript string were being interpreted as string escapes, causing every canonical URL to be reported missing. The matcher now uses a correctly escaped RegExp constructor pattern. The corrected audit passes against the actual candidate.
+- [x] Reused the existing calculator interaction harness against the exact PR #15 calculator source (not the older preview file), adjusting only the source path and one changed result sentence. **20/20 simulated-DOM interaction checks passed**, including default calculation, all presets, stale-result invalidation, recalculation, quote comparisons, reset, invalid input, zero-cost and zero-margin cases, 90% margin, contingency, penny rounding, zero quote, fractional-penny rejection, print invocation and clipboard fallback.
+- [ ] No real browser is available in the checked Chromebook environment (no Chromium/Chrome/Firefox executable or Playwright/Puppeteer module found). Do not treat simulated-DOM checks as browser, visual, keyboard, screen-reader, clipboard-permission or print-preview verification.
+- [ ] GitHub connector currently returns no workflow run or combined status for the latest audit commit. This is still **CI unconfirmed**, not a pass or failure.
+- [ ] Netlify Deploy Preview access and live candidate inspection remain outstanding.
+- [ ] Keep the PR draft, noindex, unmerged and undeployed. Privacy/legal completion, JobDesk release verification, production approval and all commercial safeguards remain unchanged.
+
+## 11. Additional source checks and preview availability — 1 December 2026
+
+- [x] Additional HTML source audit across all ten pages: every non-hidden form control has an associated label or accessible name; all buttons have accessible names; images include alt attributes; any target-blank links include `noopener` or `noreferrer`. Result: **PASS**.
+- [x] Candidate calculator control count: seven form controls and eight buttons; all passed the additional checks.
+- [x] Checked the expected Netlify Deploy Preview URL `https://deploy-preview-15--calderform.netlify.app/`: HTTP **404**. No accessible PR #15 preview is currently available at that address.
+- [ ] Do not use the old PR #10 preview as evidence for PR #15. The ten-page candidate still needs its own accessible Deploy Preview and visual/browser review.
+- [ ] Production remains untouched. PR #15 remains draft and unmerged.
+
+## 12. PR dependency and contact-route reconciliation — 1 December 2026
+
+- [x] Compared PR #15's base and head branches. PR #15 is stacked on `calderform/customer-facing-catalogue-2026-11-29`. At the latest branch comparison before this register-only update, its head was 81 commits ahead of that base; the base was 81 commits ahead of `main`, making the candidate 162 commits ahead of `main` in total. This is a stacked dependency, not a standalone change against production.
+- [ ] Do not retarget PR #15 directly to `main`, merge it, or rebase it automatically. First resolve the intended dependency/order with the customer-facing catalogue branch; a direct merge against main would include the entire stacked history, including internal files and legacy homepage changes.
+- [x] Found a contact-route inconsistency between the older local six-page preview/checklist (which records a general enquiry mailto route) and PR #15's new Contact page (which says no public support email is configured).
+- [ ] Do not copy a personal/general email address into the new candidate or label it as customer support until the owner confirms that the existing route is intended for public Calderform enquiries. A general enquiry route and a supported customer-support process are separate things.
+- [ ] Keep PR #15 draft-only and noindex while branch dependency, contact route, CI and preview access remain unresolved.
+
+## 13. Candidate privacy/resource surface scan — 1 December 2026
+
+- [x] Scanned all ten HTML pages plus shared CSS and JavaScript for externally loaded scripts, stylesheets, CSS imports and remote CSS assets. None found; pages reference only the candidate's local `assets/site.css` and `assets/site.js`, plus canonical metadata URLs.
+- [x] Scanned candidate page and shared asset source for common network APIs (`fetch`, XHR, sendBeacon, WebSocket, EventSource) and browser storage/cookie APIs. None found in the scanned files.
+- [x] Candidate `netlify.toml` still sets production publish to `public` with the existing copy command; only Deploy Preview publishes `multipage` with an empty build command.
+- [ ] This source scan does not reveal Netlify/server logs, DNS/CDN processing, platform-level cookies, edge functions, account-level analytics or other host-side processing. Keep the Privacy page as a draft until hosting and domain-level data handling are checked.
+
+## 14. Exact candidate navigation regression — 1 December 2026
+
+- [x] Reused the existing navigation interaction harness against PR #15's exact `multipage/assets/site.js` (not the older local preview asset): **4/4 simulated interaction checks passed**.
+- [x] Verified menu open state, ARIA expanded state and accessible label, closing on link selection, narrow-width behaviour and reset after widening the viewport.
+- [ ] This is a simulated-DOM check only; actual pointer/touch, keyboard, focus visibility, browser resize and assistive-technology behaviour remain unverified in a real browser.
+
+## 15. Independent calculator and legal-source review — 1 December 2026
+
+- [x] Rechecked PR #15 metadata directly: PR #15 remains open, draft, unmerged and mergeable; the latest comparison before this register-only update showed 81 commits ahead of its feature-branch base; 17 changed files; no review submissions or inline review threads.
+- [x] Rechecked the exact PR #15 head `d957bc93a4f1b0ee6f9074041a6ea99d5752fbbe`. The workflow-run connector returned no PR-triggered workflow runs for that SHA. This connector does not expose push-triggered runs, so current-head CI remains **unconfirmed**. The earlier successful run on `84ea16675321ecc1d65c7c275eb1e9615578a2de` is not evidence for the current head.
+- [x] Independently compared the calculator's labour, reserve and target-margin rounding against a separate Python Decimal reference over **50,001 deterministic valid-input scenarios**. All matched. This is an arithmetic cross-check, not a browser interaction test.
+- [x] Inspected current input bounds, form validation, stale-result invalidation, quote comparison, status announcements and user-initiated copy/print handlers. No new arithmetic defect was identified in this source review.
+- [ ] Complete real-browser testing of the exact candidate, including invalid and boundary inputs, preset/reset behaviour, clipboard permissions, print preview, keyboard/focus and narrow mobile layouts.
+- [x] Reviewed current ICO right-to-be-informed guidance. The final privacy notice must cover applicable controller identity/contact details, purposes, lawful bases, legitimate interests where relevant, recipients, transfers, retention, rights and complaint route. The website's host-side processing still needs to be mapped before the draft can be completed. Reference: [ICO right to be informed](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/).
+- [x] Checked the digital-content cancellation provisions in the Consumer Contracts Regulations 2013. Regulation 37 addresses express consent and acknowledgement where supply starts during the cancellation period; regulation 16(3) addresses confirmation of that consent/acknowledgement. Reference: [Regulation 37](https://www.legislation.gov.uk/uksi/2013/3134/regulation/37/2026-01-01) and [Regulation 16](https://www.legislation.gov.uk/uksi/2013/3134/regulation/16/2026-01-01).
+- [ ] Before any paid digital download, verify how the chosen sales platform handles immediate supply, the required customer consent/acknowledgement where applicable, durable-medium confirmation, cancellation rights and faulty/non-conforming content remedies. Do not assume Payhip's settings or terms solve this without checking the actual checkout flow.
+- [ ] Keep Contact, Privacy, Terms and Refunds as drafts until seller identity, customer-support route, hosting/data handling and the actual sales/delivery process are confirmed.
+- [ ] Keep PR #15 draft-only, noindex, unmerged and undeployed. No code, production, payment, sales or outreach changes were made in this review.
+
+## 16. Re-run on the connected Chromebook — 1 December 2026
+
+- [x] Confirmed Desktop Commander device `penguin` is online.
+- [x] Confirmed the existing isolated preview server is still running on port 8787; preview remains `http://localhost:8787/` on the connected Chromebook.
+- [x] Re-ran `node audit-calderform-multipage.mjs .` in `/tmp/calderform-pr15-preview` against the candidate files: **10/10 pages passed**.
+- [x] Rechecked all ten page routes and both shared assets through the local HTTP server: **12/12 returned HTTP 200**.
+- [x] Confirmed PR #15 remains open, draft and unmerged. The register-only updates in this continuation do not alter candidate HTML, CSS, JavaScript or Netlify configuration.
+- [ ] The Chromebook shell still has no Chromium, Chrome, Firefox or Git executable available. The connected-browser tool also could not access the originating browser context. Real-browser and visual checks remain blocked.
+- [ ] No Netlify Deploy Preview was opened or inspected in this pass. Keep PR #15 draft-only, noindex, unmerged and undeployed.
