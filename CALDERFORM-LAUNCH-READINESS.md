@@ -163,3 +163,10 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Scanned candidate page and shared asset source for common network APIs (`fetch`, XHR, sendBeacon, WebSocket, EventSource) and browser storage/cookie APIs. None found in the scanned files.
 - [x] Candidate `netlify.toml` still sets production publish to `public` with the existing copy command; only Deploy Preview publishes `multipage` with an empty build command.
 - [ ] This source scan does not reveal Netlify/server logs, DNS/CDN processing, platform-level cookies, edge functions, account-level analytics or other host-side processing. Keep the Privacy page as a draft until hosting and domain-level data handling are checked.
+
+
+## 14. Exact candidate navigation regression — 1 December 2026
+
+- [x] Reused the existing navigation interaction harness against PR #15's exact `multipage/assets/site.js` (not the older local preview asset): **4/4 simulated interaction checks passed**.
+- [x] Verified menu open state, ARIA expanded state and accessible label, closing on link selection, narrow-width behaviour and reset after widening the viewport.
+- [ ] This is a simulated-DOM check only; actual pointer/touch, keyboard, focus visibility, browser resize and assistive-technology behaviour remain unverified in a real browser.
