@@ -240,3 +240,15 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Complete Privacy, Terms and Refunds using verified business, hosting, privacy, consumer and support facts; these pages remain drafts.
 - [ ] Resolve canonical domain/routes and indexing policy before any release.
 - [ ] PR #16 remains open, draft, unmerged and undeployed. Production, Payhip, payment settings, customer outreach and JobDesk release status remain unchanged.
+
+
+## 20. Second-pass contrast sweep — 1 December 2026, 22:47 UTC
+
+- [x] Extended the contrast spot-check beyond the first set of labels. This identified three additional light-surface text roles: the product-card index, method-step number and muted proof-strip copy.
+- [x] Tightened the shared muted token from `#626e66` to `#5f6b62`, and changed product-index and method-number text to use that shared token.
+- [x] Recalculated the updated muted token on paper, white, light product-card and proof-strip backgrounds: **5.02:1, 5.53:1, 5.14:1 and 4.67:1** respectively.
+- [x] Rechecked the previously targeted pairs: light eyebrow on paper 5.46:1; light eyebrow on white 6.02:1; field help on white 5.40:1; field help on paper 4.90:1; dark calculator result help 9.43:1.
+- [ ] These are targeted source-level calculations, not a complete rendered-state accessibility audit or WCAG certification. Other text and UI states still require review.
+- [ ] Latest CSS commit is `6f104133d8511c294bfb35ccb3c7aede1761dc5f`. Its push and pull-request GitHub Actions runs were created and were still in progress at the time of this note; verify their final conclusions before recording a pass.
+- [ ] Re-run headless-browser testing against the latest CSS once the Chromebook remote device is online or an equivalent local browser session is available.
+- [ ] PR #16 remains open, draft, unmerged and undeployed. Production, payment settings, customer outreach and JobDesk release status remain unchanged.
