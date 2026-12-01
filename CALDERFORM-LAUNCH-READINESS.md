@@ -1,7 +1,7 @@
 # Calderform launch-readiness register
 
 **Status:** Internal working document — not customer-facing  
-**Last reviewed:** 1 December 2026 (reviewed against PR #15 head `d957bc93a4f1b0ee6f9074041a6ea99d5752fbbe`)  
+**Last reviewed:** 1 December 2026 (PR #15 head `bf42399b404463f8403ebdbe02e6c65fd85de7a2`)  
 **Release posture:** HOLD. The website candidate is draft-only. JobDesk remains private / HOLD. No customer outreach, paid launch, production deployment or payment-setting changes are authorised by this register.
 
 This file is stored at the repository root and is outside the Netlify `multipage` publish directory.
@@ -177,3 +177,13 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Before any paid digital download, verify how the chosen sales platform handles immediate supply, the required customer consent/acknowledgement where applicable, durable-medium confirmation, cancellation rights and faulty/non-conforming content remedies. Do not assume Payhip's settings or terms solve this without checking the actual checkout flow.
 - [ ] Keep Contact, Privacy, Terms and Refunds as drafts until seller identity, customer-support route, hosting/data handling and the actual sales/delivery process are confirmed.
 - [ ] Keep PR #15 draft-only, noindex, unmerged and undeployed. No code, production, payment, sales or outreach changes were made in this review.
+
+## 16. Re-run on the connected Chromebook — 1 December 2026
+
+- [x] Confirmed Desktop Commander device `penguin` is online.
+- [x] Confirmed the existing isolated preview server is still running on port 8787; preview remains `http://localhost:8787/` on the connected Chromebook.
+- [x] Re-ran `node audit-calderform-multipage.mjs .` in `/tmp/calderform-pr15-preview` against the candidate files: **10/10 pages passed**.
+- [x] Rechecked all ten page routes and both shared assets through the local HTTP server: **12/12 returned HTTP 200**.
+- [x] Confirmed the latest PR #15 head is now `bf42399b404463f8403ebdbe02e6c65fd85de7a2`. This latest commit updates only this internal launch-readiness register; candidate HTML, CSS, JavaScript and Netlify configuration were not changed by it.
+- [ ] The Chromebook shell still has no Chromium, Chrome, Firefox or Git executable available. The connected-browser tool also could not access the originating browser context. Real-browser and visual checks remain blocked.
+- [ ] No Netlify Deploy Preview was opened or inspected in this pass. Keep PR #15 draft-only, noindex, unmerged and undeployed.
