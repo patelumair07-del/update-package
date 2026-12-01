@@ -1,0 +1,106 @@
+# Calderform launch-readiness register
+
+**Status:** Internal working document — not customer-facing  
+**Last reviewed:** 1 December 2026  
+**Release posture:** HOLD. The website candidate is draft-only. JobDesk remains private / HOLD. No customer outreach, paid launch, production deployment or payment-setting changes are authorised by this register.
+
+This file is stored at the repository root and is outside the Netlify `multipage` publish directory.
+
+## 1. Website candidate
+
+- [x] Separate page structure exists: Home, Products, Calculator, Our approach, Who it's for, FAQs, Contact, Privacy, Terms and Refunds.
+- [x] All ten pages retain `noindex,nofollow`.
+- [x] Static local-link, title, canonical, H1 and duplicate-ID checks pass.
+- [x] Footer links consistently expose the trust pages.
+- [ ] Open and inspect a Netlify Deploy Preview.
+- [ ] Complete real-browser checks at desktop and mobile widths.
+- [ ] Test keyboard navigation, focus visibility, skip link, mobile menu and calculator interactions.
+- [ ] Review page copy and visual hierarchy at common viewport sizes.
+- [ ] Check live production site and candidate build separately before any release decision.
+- [ ] Keep production publish directory, deployment and domain unchanged until explicitly approved.
+
+## 2. Contact and business identity
+
+- [ ] Confirm the exact legal/business identity to display.
+- [ ] Confirm a public customer-support email address.
+- [ ] Decide whether a postal/business address must be displayed and verify the correct address before publishing it.
+- [ ] Define a support and complaints process, including expected response handling.
+- [ ] Do not publish invented contact details or leave a draft page looking like an active support channel.
+
+## 3. Privacy and data handling
+
+The current calculator is described as processing entered figures in the visitor's browser without saving or sending those entries. That statement does not establish what the website host, server logs, analytics, cookies, embedded assets or third-party services may process.
+
+- [ ] Inventory all requests made by every page, including scripts, fonts, images, analytics and embedded services.
+- [ ] Confirm hosting provider processing, access logs, log retention and relevant subprocessors.
+- [ ] Check cookies and local/session storage behaviour; document any consent requirements.
+- [ ] Identify the data controller and verify full contact details.
+- [ ] Map personal-data categories, collection sources, purposes and lawful bases.
+- [ ] Identify recipients/processors and any international transfers.
+- [ ] Set and document retention periods and secure deletion arrangements.
+- [ ] Document individual rights, how requests can be made and how complaints can be raised with the ICO.
+- [ ] Review the final notice against current ICO guidance and the Data (Use and Access) Act changes.
+- [ ] Only then remove draft status from the Privacy page.
+
+Reference: ICO, [How to write a privacy notice and what goes in it](https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/how-to-write-a-privacy-notice-and-what-goes-in-it). The ICO currently notes that this guidance is under review.
+
+## 4. Terms, digital delivery and refunds
+
+No paid Calderform product is currently available through the website candidate. JobDesk is not cleared for sale.
+
+- [ ] Confirm seller identity and the actual sales channel/platform terms.
+- [ ] Define product description, compatibility, supported environment, licence/use rights and delivery method.
+- [ ] Define customer support, complaints handling and product update/support expectations.
+- [ ] Review the applicable consumer and business-customer position for each offer.
+- [ ] Review digital-content cancellation requirements for the intended delivery flow, including any required express consent and acknowledgement before immediate supply where applicable.
+- [ ] Preserve statutory consumer rights; do not use a blanket “no refunds” statement.
+- [ ] Define a practical process for faulty/non-conforming digital content, refunds and customer contact.
+- [ ] Review the final Terms and Refunds pages with current UK legal guidance before accepting payment.
+- [ ] Only then remove draft status from these pages.
+
+Reference: [Consumer Rights Act 2015](https://www.legislation.gov.uk/ukpga/2015/15/contents) and [Consumer Contracts Regulations 2013](https://www.legislation.gov.uk/uksi/2013/3134/contents).
+
+## 5. Free Job Pricing Calculator
+
+- [x] Pricing formula and existing calculations preserved in the website candidate.
+- [x] Copy clarifies travel time versus direct cash expenses.
+- [x] Copy distinguishes estimated surplus from net profit and notes unentered overheads/tax.
+- [x] Static HTML checks completed.
+- [ ] Re-run calculator scenarios in a real browser.
+- [ ] Check invalid, empty, boundary and fractional inputs in the browser.
+- [ ] Verify copy, print and reset interactions.
+- [ ] Confirm browser storage/network behaviour matches the published privacy statement.
+- [ ] Confirm the tool is usable on a real mobile device.
+
+## 6. JobDesk v0.10
+
+**Status: PRIVATE / HOLD — NOT FOR SALE**
+
+- [x] Static JavaScript syntax check.
+- [x] 14 core regression tests passed.
+- [x] 13 JD-21 import-race regression assertions passed.
+- [x] 50,001 deterministic arithmetic vectors passed against an independent BigInt reference.
+- [x] Static markup audit completed.
+- [ ] Real-browser storage, restart persistence and saved-job checks.
+- [ ] Real-browser CSV export and JSON backup/restore checks.
+- [ ] Real-browser print and multi-tab checks.
+- [ ] Keyboard and screen-reader checks.
+- [ ] Physical mobile-device usability checks.
+- [ ] Resolve and document any failures before a release decision.
+
+A prior managed-browser policy blocked localhost and file-based browser testing. Therefore the real-browser items above remain unverified. Passing static tests is not release approval.
+
+## 7. Commercial readiness
+
+- [ ] Confirm the exact first customer problem and product promise.
+- [ ] Review calculator-to-JobDesk journey without implying JobDesk is available.
+- [ ] Define the paid product's verified scope, support burden and delivery process.
+- [ ] Confirm price, payment, platform fees and tax/accounting treatment before launch.
+- [ ] Complete customer-demand validation only when explicitly authorised.
+- [ ] No customer outreach, research emails, recruitment or prospect contact until the owner explicitly changes that instruction.
+
+## 8. Release gate
+
+A release must not proceed until all relevant checks above are completed, evidence is recorded, the owner has reviewed the result and explicitly approved the next action.
+
+**Never infer approval to merge, deploy, publish, activate sales, change Payhip/Stripe/banking settings or contact customers from a request to continue development.**
