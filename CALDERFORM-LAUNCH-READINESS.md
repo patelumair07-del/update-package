@@ -11,8 +11,13 @@ This file is stored at the repository root and is outside the Netlify `multipage
 - [x] Separate page structure exists: Home, Products, Calculator, Our approach, Who it's for, FAQs, Contact, Privacy, Terms and Refunds.
 - [x] All ten pages retain `noindex,nofollow`.
 - [x] Static local-link, title, canonical, H1 and duplicate-ID checks pass.
+- [x] Added dependency-free audit runner: `scripts/audit-calderform-multipage.mjs`.
+- [x] Added a GitHub Actions workflow for the candidate branch: `.github/workflows/calderform-multipage-audit.yml`.
+- [x] Validated the audit runner's JavaScript syntax and its checks against a generated ten-page fixture; this is not a run against the actual repository checkout.
+- [ ] Confirm the GitHub Actions run/check result for the candidate branch; the available status endpoint has not returned a check result.
 - [x] Footer links consistently expose the trust pages.
 - [ ] Open and inspect a Netlify Deploy Preview.
+- [ ] Reconnect the Chromebook/Remote Desktop Commander device before attempting local real-browser verification; it was offline at the latest check.
 - [ ] Complete real-browser checks at desktop and mobile widths.
 - [ ] Test keyboard navigation, focus visibility, skip link, mobile menu and calculator interactions.
 - [ ] Review page copy and visual hierarchy at common viewport sizes.
