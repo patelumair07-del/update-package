@@ -146,3 +146,12 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Checked the expected Netlify Deploy Preview URL `https://deploy-preview-15--calderform.netlify.app/`: HTTP **404**. No accessible PR #15 preview is currently available at that address.
 - [ ] Do not use the old PR #10 preview as evidence for PR #15. The ten-page candidate still needs its own accessible Deploy Preview and visual/browser review.
 - [ ] Production remains untouched. PR #15 remains draft and unmerged.
+
+
+## 12. PR dependency and contact-route reconciliation — 1 December 2026
+
+- [x] Compared PR #15's base and head branches. PR #15 is stacked on `calderform/customer-facing-catalogue-2026-11-29`; its head is 71 commits ahead of that base. The base branch itself is 81 commits ahead of `main`. PR #15's head is therefore 152 commits ahead of `main` in total.
+- [ ] Do not retarget PR #15 directly to `main`, merge it, or rebase it automatically. First resolve the intended dependency/order with the customer-facing catalogue branch; a direct merge against main would include the entire stacked history, including internal files and legacy homepage changes.
+- [x] Found a contact-route inconsistency between the older local six-page preview/checklist (which records a general enquiry mailto route) and PR #15's new Contact page (which says no public support email is configured).
+- [ ] Do not copy a personal/general email address into the new candidate or label it as customer support until the owner confirms that the existing route is intended for public Calderform enquiries. A general enquiry route and a supported customer-support process are separate things.
+- [ ] Keep PR #15 draft-only and noindex while branch dependency, contact route, CI and preview access remain unresolved.
