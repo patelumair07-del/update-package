@@ -14,9 +14,8 @@ const errors = [];
 const report = [];
 const read = (file) => fs.readFileSync(file, 'utf8');
 const attr = (tag, name) => {
-  // String.raw preserves regex escapes; ordinary JS strings would turn \\b into
-  // a backspace and discard the escape from \\s, causing canonical checks to fail.
-  const pattern = String.raw`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`;
+  // String.raw preserves regex escapes in the dynamic attribute matcher.
+  const pattern = String.raw\`\b\${name}\s*=\s*(?:"([^"]*)"|'([^']*)')\`;
   const match = tag.match(new RegExp(pattern, 'i'));
   return match ? (match[1] ?? match[2]) : null;
 };
