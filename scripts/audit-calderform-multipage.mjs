@@ -14,9 +14,9 @@ const errors = [];
 const report = [];
 const read = (file) => fs.readFileSync(file, 'utf8');
 const attr = (tag, name) => {
-  const doubleQuoted = tag.match(new RegExp('\\b' + name + '\\s*=\\s*"([^"]*)"', 'i'));
+  const doubleQuoted = tag.match(new RegExp('\b' + name + '\s*=\s*"([^"]*)"', 'i'));
   if (doubleQuoted) return doubleQuoted[1];
-  const singleQuoted = tag.match(new RegExp("\\b" + name + "\\s*=\\s*'([^']*)'", 'i'));
+  const singleQuoted = tag.match(new RegExp("\b" + name + "\s*=\s*'([^']*)'", 'i'));
   return singleQuoted ? singleQuoted[1] : null;
 };
 const fail = (file, message) => errors.push(file + ': ' + message);
@@ -57,14 +57,14 @@ for (const name of expectedPages) {
   const nav = /<nav\b[^>]*id=["']primary-navigation["']/i.test(html);
   if (!menu || !nav) fail(name, 'mobile navigation button/nav relationship is missing');
   const refs = [];
-  for (const tagMatch of html.matchAll(/<(?:a|link|script|img|source)\\b[^>]*>/gi)) {
+  for (const tagMatch of html.matchAll(/<(?:a|link|script|img|source)\b[^>]*>/gi)) {
     const tag = tagMatch[0];
     const value = attr(tag, 'href') ?? attr(tag, 'src');
     if (value) refs.push(value);
     const srcset = attr(tag, 'srcset');
     if (srcset) {
       for (const candidate of srcset.split(',')) {
-        const candidateUrl = candidate.trim().split(/\\s+/, 1)[0];
+        const candidateUrl = candidate.trim().split(/\s+/, 1)[0];
         if (candidateUrl && !/^data:/i.test(candidateUrl)) refs.push(candidateUrl);
       }
     }
@@ -92,7 +92,7 @@ if (new Set(canonicals).size !== canonicals.length) fail('site', 'canonical URLs
 for (const [name, page] of pageData) {
   for (const ref of page.refs) {
     const value = ref.trim();
-    if (!value || /^(?:https?:|\\/\\/|mailto:|tel:|data:|javascript:|blob:)/i.test(value)) continue;
+    if (!value || /^(?:https?:|\/\/|mailto:|tel:|data:|javascript:|blob:)/i.test(value)) continue;
     const [pathname, fragment] = value.split('#', 2);
     const cleanPath = (pathname || '').split('?')[0];
     let targetName = name;
