@@ -14,9 +14,9 @@ const errors = [];
 const report = [];
 const read = (file) => fs.readFileSync(file, 'utf8');
 const attr = (tag, name) => {
-  const doubleQuoted = tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*"([^"]*)"', 'i'));
+  const doubleQuoted = tag.match(new RegExp('\\b' + name + '\\s*=\\s*"([^"]*)"', 'i'));
   if (doubleQuoted) return doubleQuoted[1];
-  const singleQuoted = tag.match(new RegExp("\\\\b" + name + "\\\\s*=\\\\s*'([^']*)'", 'i'));
+  const singleQuoted = tag.match(new RegExp("\\b" + name + "\\s*=\\s*'([^']*)'", 'i'));
   return singleQuoted ? singleQuoted[1] : null;
 };
 const fail = (file, message) => errors.push(file + ': ' + message);
