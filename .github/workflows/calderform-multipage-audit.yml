@@ -3,7 +3,10 @@ name: Calderform multipage audit
 on:
   push:
     branches:
-      - calderform/multipage-site-revision-2026-12-01
+      - calderform/multipage-clean-main-2026-12-01
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
