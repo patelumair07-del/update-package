@@ -14,10 +14,11 @@ const errors = [];
 const report = [];
 const read = (file) => fs.readFileSync(file, 'utf8');
 const attr = (tag, name) => {
-  const doubleQuoted = tag.match(new RegExp('\b' + name + '\s*=\s*"([^"]*)"', 'i'));
-  if (doubleQuoted) return doubleQuoted[1];
-  const singleQuoted = tag.match(new RegExp("\b" + name + "\s*=\s*'([^']*)'", 'i'));
-  return singleQuoted ? singleQuoted[1] : null;
+  // String.raw preserves regex escapes; ordinary JS strings would turn \\b into
+  // a backspace and discard the escape from \\s, causing canonical checks to fail.
+  const pattern = String.raw`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`;
+  const match = tag.match(new RegExp(pattern, 'i'));
+  return match ? (match[1] ?? match[2]) : null;
 };
 const fail = (file, message) => errors.push(file + ': ' + message);
 
