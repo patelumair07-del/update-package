@@ -137,3 +137,12 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] GitHub connector currently returns no workflow run or combined status for the latest audit commit. This is still **CI unconfirmed**, not a pass or failure.
 - [ ] Netlify Deploy Preview access and live candidate inspection remain outstanding.
 - [ ] Keep the PR draft, noindex, unmerged and undeployed. Privacy/legal completion, JobDesk release verification, production approval and all commercial safeguards remain unchanged.
+
+
+## 11. Additional source checks and preview availability — 1 December 2026
+
+- [x] Additional HTML source audit across all ten pages: every non-hidden form control has an associated label or accessible name; all buttons have accessible names; images include alt attributes; any target-blank links include `noopener` or `noreferrer`. Result: **PASS**.
+- [x] Candidate calculator control count: seven form controls and eight buttons; all passed the additional checks.
+- [x] Checked the expected Netlify Deploy Preview URL `https://deploy-preview-15--calderform.netlify.app/`: HTTP **404**. No accessible PR #15 preview is currently available at that address.
+- [ ] Do not use the old PR #10 preview as evidence for PR #15. The ten-page candidate still needs its own accessible Deploy Preview and visual/browser review.
+- [ ] Production remains untouched. PR #15 remains draft and unmerged.
