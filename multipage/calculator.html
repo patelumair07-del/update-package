@@ -58,7 +58,7 @@
   compare();
  }
  function makeSummary(x){
-  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated surplus: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
+  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated surplus before unentered costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
  }
  function compare(){
   const q=byId('quote'),out=byId('comparison');
@@ -89,7 +89,7 @@
   current={H:H,R:R,O:O,M:M,B:B,labour:labour,cost:cost,reserve:reserve,price:price};
   revision++;
   byId('price').textContent=fmt(price);
-  byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus: '+fmt(price-cost);
+  byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus before unentered costs: '+fmt(price-cost);
   byId('labour-cost').textContent=fmt(labour);
   byId('other-cost').textContent=fmt(O);
   byId('reserve-cost').textContent=fmt(reserve);
