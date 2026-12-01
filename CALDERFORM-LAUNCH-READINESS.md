@@ -187,3 +187,23 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Confirmed PR #15 remains open, draft and unmerged. The register-only updates in this continuation do not alter candidate HTML, CSS, JavaScript or Netlify configuration.
 - [ ] The Chromebook shell still has no Chromium, Chrome, Firefox or Git executable available. The connected-browser tool also could not access the originating browser context. Real-browser and visual checks remain blocked.
 - [ ] No Netlify Deploy Preview was opened or inspected in this pass. Keep PR #15 draft-only, noindex, unmerged and undeployed.
+
+
+## 17. Clean-main candidate extraction — 1 December 2026
+
+- [x] Compared PR #15's actual change set against its base branch. The PR contains 17 changed files; its long commit ancestry comes from the feature-branch base and does not mean all those historical commits are part of the PR's file diff.
+- [x] Created a separate branch `calderform/multipage-clean-main-2026-12-01` directly from `main`.
+- [x] Reconstructed the website candidate from the reviewed PR #15 file contents as a single clean commit on top of `main`; no old feature-branch ancestry was copied.
+- [x] Opened draft PR #16 targeting `main`: https://github.com/patelumair07-del/update-package/pull/16.
+- [x] PR #16 initially contains the ten website pages, shared assets, audit script, workflow, launch-readiness register and Netlify configuration. It does not modify root `index.html` or `public/index.html`.
+- [x] Confirmed the clean branch's Netlify config retains production publish `public` and the existing copy command. Only the Deploy Preview context publishes `multipage`.
+- [x] Found and corrected a copied workflow trigger that still named the old PR #15 branch. The workflow now runs on pushes to `calderform/multipage-clean-main-2026-12-01`, pull requests targeting `main`, and manual dispatch.
+- [x] Confirmed the exact candidate static audit again: **10/10 pages passed**. All ten routes and both shared assets returned HTTP 200 on the existing isolated Chromebook preview server.
+- [x] Confirmed PR #16 targets `main`, contains one clean branch-derived candidate before the workflow correction and has 16 changed files; after the workflow correction it has two commits and still has 16 changed files.
+- [x] GitHub Actions run `46687725029` was created for the workflow correction commit `e9704fe2f50e9d4318e05c9b6be6a58640fd986a`. At the time of this note, its status was **in progress**; do not record it as passed until a completed conclusion is checked.
+- [ ] Inspect the completed GitHub Actions run and its job logs.
+- [ ] Obtain a real-browser runtime and complete visual, keyboard, screen-reader and mobile checks.
+- [ ] Confirm the Netlify Deploy Preview is actually created and accessible; the previous PR #15 preview URL returned 404.
+- [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 open and draft until the clean candidate is reviewed; do not close or merge either PR automatically.
+- [ ] Contact, Privacy, Terms and Refunds remain drafts. JobDesk remains private / HOLD.
+- [ ] No production deployment, payment changes, sales activation or customer outreach occurred during this extraction.
