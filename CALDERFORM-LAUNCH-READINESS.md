@@ -125,3 +125,15 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Latest ten-page candidate audit enhancement and FAQ correction still require a CI result. The available commit workflow/status queries returned no PR-triggered run or status entries for the latest commits; this is not evidence of a pass or failure.
 - [ ] Real-browser testing of the ten-page candidate remains outstanding. The Chromebook device is now online, but the checked shell did not expose `git` or a Chromium executable in PATH. Recheck available browser tooling before claiming browser QA.
 - [ ] Continue to keep PR #15 draft-only, noindex, unmerged and undeployed. Production, Payhip, payment settings and customer outreach remain unchanged.
+
+
+## 10. Candidate-level static and simulated interaction QA — 1 December 2026
+
+- [x] Downloaded the exact ten-page candidate files from the current PR branch into an isolated temporary directory on the Chromebook; no working-tree or production files were changed.
+- [x] Ran `node scripts/audit-calderform-multipage.mjs multipage` against those exact candidate files: **10/10 pages passed**. This includes unique titles/canonicals, required metadata, one H1, main landmark, noindex, all footer links, local references/fragments, duplicate IDs, ARIA ID references, mobile menu relationships, CSS responsiveness, JS syntax and calculator formula signatures.
+- [x] Found and fixed a real defect in the audit runner's attribute matcher: regex escapes in an ordinary JavaScript string were being interpreted as string escapes, causing every canonical URL to be reported missing. The matcher now uses a correctly escaped RegExp constructor pattern. The corrected audit passes against the actual candidate.
+- [x] Reused the existing calculator interaction harness against the exact PR #15 calculator source (not the older preview file), adjusting only the source path and one changed result sentence. **20/20 simulated-DOM interaction checks passed**, including default calculation, all presets, stale-result invalidation, recalculation, quote comparisons, reset, invalid input, zero-cost and zero-margin cases, 90% margin, contingency, penny rounding, zero quote, fractional-penny rejection, print invocation and clipboard fallback.
+- [ ] No real browser is available in the checked Chromebook environment (no Chromium/Chrome/Firefox executable or Playwright/Puppeteer module found). Do not treat simulated-DOM checks as browser, visual, keyboard, screen-reader, clipboard-permission or print-preview verification.
+- [ ] GitHub connector currently returns no workflow run or combined status for the latest audit commit. This is still **CI unconfirmed**, not a pass or failure.
+- [ ] Netlify Deploy Preview access and live candidate inspection remain outstanding.
+- [ ] Keep the PR draft, noindex, unmerged and undeployed. Privacy/legal completion, JobDesk release verification, production approval and all commercial safeguards remain unchanged.
