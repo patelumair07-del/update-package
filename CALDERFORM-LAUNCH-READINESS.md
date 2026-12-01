@@ -207,3 +207,16 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 open and draft until the clean candidate is reviewed; do not close or merge either PR automatically.
 - [ ] Contact, Privacy, Terms and Refunds remain drafts. JobDesk remains private / HOLD.
 - [ ] No production deployment, payment changes, sales activation or customer outreach occurred during this extraction.
+
+
+## 18. Clean-main CI and Netlify preview check — 1 December 2026
+
+- [x] GitHub Actions push run `46687829688` completed with conclusion **success** on commit `6645bcf05ee2bb5c2cd0c0525373a8400c11f69e`.
+- [x] GitHub Actions pull-request run `46687841072` completed with conclusion **success** on the same commit. Both runs execute the dependency-free ten-page static audit.
+- [x] Rechecked PR #16: open, draft, unmerged, targeting `main`, 16 changed files. The clean branch is directly based on the current `main` commit and does not inherit the PR #15 feature-branch stack.
+- [x] Checked `https://deploy-preview-16--calderform.netlify.app/`: Netlify responds with HTTP **401** and an HTML login redirect to Netlify Edge Access. This differs from PR #15's prior 404 and indicates the preview hostname is being intercepted by Netlify access protection.
+- [ ] Candidate page content cannot yet be inspected anonymously because the preview is access-protected. An authorised Netlify session or approved preview-access method is required for visual review.
+- [x] Checked production `https://calderform.netlify.app/`: HTTP **200**. No production deploy or site configuration change was made in this review.
+- [ ] Do not weaken or disable Netlify access controls, add credentials to the repository, or change account settings merely to make the preview public. Review the existing access policy through the authorised Netlify dashboard.
+- [ ] Complete real-browser visual, keyboard, screen-reader and mobile checks once authorised preview access and a browser runtime are available.
+- [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 open and draft pending owner review.
