@@ -111,3 +111,17 @@ A prior managed-browser policy blocked localhost and file-based browser testing.
 A release must not proceed until all relevant checks above are completed, evidence is recorded, the owner has reviewed the result and explicitly approved the next action.
 
 **Never infer approval to merge, deploy, publish, activate sales, change Payhip/Stripe/banking settings or contact customers from a request to continue development.**
+
+
+## 9. Continuation check — 1 December 2026, 14:51 UTC
+
+- [x] Reviewed all ten candidate page copy files at the current candidate commit before this note.
+- [x] Corrected the FAQ so it describes the Job Pricing Calculator as a free preview, consistent with the Calculator page's pre-launch status.
+- [x] Committed the FAQ correction as `dfd280f8db3673674f0e941deadcc40e0ccf6ff7`.
+- [x] Confirmed the live production root returns HTTP 200 and retains the existing single-page title.
+- [x] Confirmed `/products.html` and `/calculator.html` return HTTP 404 on the live domain. The ten-page candidate has not replaced production; this is expected while PR #15 remains draft/unmerged.
+- [x] Re-ran the existing Chromebook local QA suite in `/home/patelumzino/Calderform/worktree`: unit economics 5/5, support-template checks 6/6, Business Command Centre 37/37, calculator interaction tests 20/20, navigation tests 4/4, and the six-page legacy preview quality gate passed.
+- [ ] Do not treat that local QA run as verification of the ten-page PR #15 candidate: it tested the separate, older six-page local preview.
+- [ ] Latest ten-page candidate audit enhancement and FAQ correction still require a CI result. The available commit workflow/status queries returned no PR-triggered run or status entries for the latest commits; this is not evidence of a pass or failure.
+- [ ] Real-browser testing of the ten-page candidate remains outstanding. The Chromebook device is now online, but the checked shell did not expose `git` or a Chromium executable in PATH. Recheck available browser tooling before claiming browser QA.
+- [ ] Continue to keep PR #15 draft-only, noindex, unmerged and undeployed. Production, Payhip, payment settings and customer outreach remain unchanged.
