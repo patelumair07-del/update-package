@@ -1,7 +1,7 @@
 # Calderform launch-readiness register
 
 **Status:** Internal working document — not customer-facing  
-**Last reviewed:** 1 December 2026  
+**Last reviewed:** 1 December 2026 (GitHub state rechecked after the 14:08 UTC candidate commit)  
 **Release posture:** HOLD. The website candidate is draft-only. JobDesk remains private / HOLD. No customer outreach, paid launch, production deployment or payment-setting changes are authorised by this register.
 
 This file is stored at the repository root and is outside the Netlify `multipage` publish directory.
@@ -13,11 +13,11 @@ This file is stored at the repository root and is outside the Netlify `multipage
 - [x] Static local-link, title, canonical, H1 and duplicate-ID checks pass.
 - [x] Added dependency-free audit runner: `scripts/audit-calderform-multipage.mjs`.
 - [x] Added a GitHub Actions workflow for the candidate branch: `.github/workflows/calderform-multipage-audit.yml`.
-- [x] Validated the audit runner's JavaScript syntax and its checks against a generated ten-page fixture; this is not a run against the actual repository checkout.
-- [ ] Confirm the GitHub Actions run/check result for the candidate branch; the available status endpoint has not returned a check result.
+- [x] GitHub Actions ran the audit against the actual candidate branch checkout and passed on commit `84ea16675321ecc1d65c7c275eb1e9615578a2de`. This remains a static audit, not browser or visual verification.
+- [x] Confirmed GitHub Actions run `46663929452` on head `84ea16675321ecc1d65c7c275eb1e9615578a2de` completed successfully (static audit only).
 - [x] Footer links consistently expose the trust pages.
 - [ ] Open and inspect a Netlify Deploy Preview.
-- [ ] Reconnect the Chromebook/Remote Desktop Commander device before attempting local real-browser verification; it was offline at the latest check.
+- [ ] Reconnect the Chromebook/Remote Desktop Commander device before attempting local real-browser verification; the latest recorded device status was offline and must be checked again.
 - [ ] Complete real-browser checks at desktop and mobile widths.
 - [ ] Test keyboard navigation, focus visibility, skip link, mobile menu and calculator interactions.
 - [ ] Review page copy and visual hierarchy at common viewport sizes.
