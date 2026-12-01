@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+
+const root = path.resolve(process.argv[2] || 'multipage');
+const expectedPages = [
+  'index.html', 'products.html', 'calculator.html', 'approach.html',
+  'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
+  'terms.html', 'refunds.html'
+];
+const errors = [];
+const report = [];
+const read = (file) => fs.readFileSync(file, 'utf8');
+const attr = (tag, name) => {
+  const pattern = '\\b' + name + '\\s*=\\s*"([^"]*)"';
+  const match = tag.match(new RegExp(pattern, 'i'));
+  return match ? match[1] : null;
+};
+const fail = (file, message) => errors.push(file + ': ' + message);
+
+if (!fs.existsSync(root)) {
+  console.error('Multipage directory not found: ' + root);
+  process.exit(1);
+}
+
+const pageData = new Map();
+for (const name of expectedPages) {
+  const file = path.join(root, name);
+  if (!fs.existsSync(file)) {
+    fail(name, 'required page is missing');
+    continue;
+  }
+  const html = read(file);
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map((m) => m[1]);
+  const idSet = new Set(ids);
+  const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
+  if (duplicateIds.length) fail(name, 'duplicate IDs: ' + [...new Set(duplicateIds)].join(', '));
+  const h1Count = [...html.matchAll(/<h1\b/gi)].length;
+  if (h1Count !== 1) fail(name, 'expected exactly one H1, found ' + h1Count);
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]?.trim() || '';
+  const canonical = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i) || [])[0];
+  const canonicalUrl = canonical ? attr(canonical, 'href') : null;
+  if (!title) fail(name, 'missing title');
+  if (!canonicalUrl) fail(name, 'missing canonical URL');
+  if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex,nofollow["']/i.test(html)) {
+    fail(name, 'missing noindex,nofollow release safeguard');
+  }
+  if (!/<main\b[^>]*id=["']main["']/i.test(html)) fail(name, 'missing main landmark with id=main');
+  const footer = (html.match(/<nav\b[^>]*class=["']footer-links["'][\s\S]*?<\/nav>/i) || [])[0] || '';
+  for (const target of expectedPages) {
+    if (!footer.includes('href="' + target + '"')) fail(name, 'footer missing link to ' + target);
+  }
+  const menu = /<button\b[^>]*class=["']menu-toggle["'][^>]*aria-controls=["']primary-navigation["']/i.test(html);
+  const nav = /<nav\b[^>]*id=["']primary-navigation["']/i.test(html);
+  if (!menu || !nav) fail(name, 'mobile navigation button/nav relationship is missing');
+  const refs = [];
+  for (const tagMatch of html.matchAll(/<(?:a|link|script|img|source)\b[^>]*>/gi)) {
+    const tag = tagMatch[0];
+    const value = attr(tag, 'href') ?? attr(tag, 'src');
+    if (value) refs.push(value);
+    const srcset = attr(tag, 'srcset');
+    if (srcset) {
+      for (const candidate of srcset.split(',')) {
+        const candidateUrl = candidate.trim().split(/\s+/, 1)[0];
+        if (candidateUrl && !/^data:/i.test(candidateUrl)) refs.push(candidateUrl);
+      }
+    }
+  }
+  for (const tagMatch of html.matchAll(/<[a-z][\w:-]*\b[^>]*>/gi)) {
+    const tag = tagMatch[0];
+    for (const attributeName of ['aria-describedby', 'aria-labelledby', 'aria-controls', 'aria-owns']) {
+      const value = attr(tag, attributeName);
+      if (value) {
+        for (const id of value.trim().split(/\s+/)) {
+          if (!idSet.has(id)) fail(name, 'missing referenced ID "' + id + '" in ' + attributeName);
+        }
+      }
+    }
+  }
+  pageData.set(name, { html, ids: idSet, title, canonicalUrl, refs });
+  report.push({ page: name, title, canonicalUrl });
+}
+
+const titles = report.map((x) => x.title);
+const canonicals = report.map((x) => x.canonicalUrl);
+if (new Set(titles).size !== titles.length) fail('site', 'page titles are not unique');
+if (new Set(canonicals).size !== canonicals.length) fail('site', 'canonical URLs are not unique');
+
+for (const [name, page] of pageData) {
+  for (const ref of page.refs) {
+    const value = ref.trim();
+    if (!value || /^(?:https?:|\/\/|mailto:|tel:|data:|javascript:|blob:)/i.test(value)) continue;
+    const [pathname, fragment] = value.split('#', 2);
+    const cleanPath = (pathname || '').split('?')[0];
+    let targetName = name;
+    if (cleanPath) {
+      const resolved = path.resolve(root, path.dirname(name), cleanPath);
+      if (!resolved.startsWith(root + path.sep) && resolved !== root) {
+        fail(name, 'local reference escapes multipage directory: ' + value);
+        continue;
+      }
+      if (!fs.existsSync(resolved)) {
+        fail(name, 'missing local reference: ' + value);
+        continue;
+      }
+      targetName = path.basename(resolved);
+    }
+    if (fragment && pageData.has(targetName)) {
+      let decoded = fragment;
+      try { decoded = decodeURIComponent(fragment); } catch {}
+      if (!pageData.get(targetName).ids.has(decoded)) fail(name, 'missing fragment target: ' + value);
+    }
+  }
+}
+
+const cssPath = path.join(root, 'assets', 'site.css');
+const jsPath = path.join(root, 'assets', 'site.js');
+if (!fs.existsSync(cssPath)) fail('assets', 'site.css is missing');
+if (!fs.existsSync(jsPath)) fail('assets', 'site.js is missing');
+if (fs.existsSync(cssPath) && !/@media\s*\(/i.test(read(cssPath))) fail('assets/site.css', 'no responsive media query found');
+if (fs.existsSync(jsPath)) {
+  const js = read(jsPath);
+  if (!/aria-expanded/.test(js) || !/addEventListener/.test(js)) fail('assets/site.js', 'mobile menu state handling is missing');
+  const temp = path.join(os.tmpdir(), 'calderform-site-' + process.pid + '.js');
+  fs.writeFileSync(temp, js);
+  const check = spawnSync(process.execPath, ['--check', temp], { encoding: 'utf8' });
+  fs.rmSync(temp, { force: true });
+  if (check.status !== 0) fail('assets/site.js', 'JavaScript syntax check failed: ' + (check.stderr || check.stdout).trim());
+}
+
+const calculator = pageData.get('calculator.html');
+if (calculator) {
+  const html = calculator.html;
+  for (const id of ['calc', 'hours', 'rate', 'other', 'margin', 'buffer', 'quote', 'comparison', 'copyestimate', 'printestimate']) {
+    if (!html.includes('id="' + id + '"') && !html.includes("id='" + id + "'")) {
+      fail('calculator.html', 'required calculator element missing: ' + id);
+    }
+  }
+  const inline = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).filter((s) => s.trim());
+  for (let i = 0; i < inline.length; i++) {
+    const temp = path.join(os.tmpdir(), 'calderform-calculator-' + process.pid + '-' + i + '.js');
+    fs.writeFileSync(temp, inline[i]);
+    const check = spawnSync(process.execPath, ['--check', temp], { encoding: 'utf8' });
+    fs.rmSync(temp, { force: true });
+    if (check.status !== 0) fail('calculator.html', 'inline JavaScript syntax check failed: ' + (check.stderr || check.stdout).trim());
+  }
+  if (!/ceilDiv\(H\*R,100n\)/.test(html) || !/ceilDiv\(cost\*10000n,10000n-M\)/.test(html)) {
+    fail('calculator.html', 'expected labour and target-margin formula signatures not found');
+  }
+}
+
+console.log('Calderform multipage static audit');
+console.log('Pages checked: ' + pageData.size + '/' + expectedPages.length);
+for (const item of report) console.log('PASS ' + item.page + ' — ' + item.title);
+if (errors.length) {
+  console.error('\nFAILURES (' + errors.length + ')');
+  for (const error of errors) console.error(' - ' + error);
+  process.exit(1);
+}
+console.log('\nPASS: metadata, local references, page structure, footer links, mobile navigation, CSS responsiveness and JavaScript syntax.');

@@ -2,6 +2,10 @@
   publish = "public"
   command = "cp index.html public/index.html"
 
+[context.deploy-preview]
+  publish = "multipage"
+  command = ""
+
 [[headers]]
   for = "/*"
   [headers.values]
