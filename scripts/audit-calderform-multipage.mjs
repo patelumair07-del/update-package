@@ -132,8 +132,23 @@ if (!fs.existsSync(jsPath)) fail('assets', 'site.js is missing');
 if (fs.existsSync(cssPath) && !/@media\s*\(/i.test(read(cssPath))) fail('assets/site.css', 'no responsive media query found');
 if (fs.existsSync(cssPath)) {
   const css = read(cssPath);
-  const printBlock = (css.match(/@media\s+print\s*\{([^}]*)\}/i) || [])[1] || '';
-  if (!printBlock || !/\.summary-tools\{display:block!important\}/.test(printBlock) || !/\.calc-panel>\*:not\(\.summary-tools\)/.test(printBlock)) {
+  const printStart = css.search(/@media\s+print\s*\{/i);
+  let printBlock = '';
+  if (printStart >= 0) {
+    const openingBrace = css.indexOf('{', printStart);
+    let depth = 0;
+    for (let i = openingBrace; i < css.length; i++) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') {
+        depth--;
+        if (depth === 0) {
+          printBlock = css.slice(openingBrace + 1, i);
+          break;
+        }
+      }
+    }
+  }
+  if (!printBlock || !/\.summary-tools\{[^}]*display:block!important/.test(printBlock) || !/\.calc-panel>\*:not\(\.summary-tools\)/.test(printBlock)) {
     fail('assets/site.css', 'calculator print rules must isolate and display the estimate summary');
   }
 }
