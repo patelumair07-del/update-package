@@ -38,6 +38,17 @@
     </div>
     <p class="scenario-output" id="scenariooutput" role="status" aria-live="polite">Calculate a price first, then try a change.</p>
    </div>
+   <div class="template-box" aria-labelledby="template-title">
+    <h4 id="template-title">Use your usual setup again</h4>
+    <p>Save up to five reusable pricing setups on this device. Only the setup name and five pricing figures are saved — not customer or job records.</p>
+    <div class="template-save">
+     <div class="field"><label for="templatename">Name this setup</label><input id="templatename" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Regular domestic clean"></div>
+     <button class="small-btn" id="savetemplate" type="button" disabled>Save setup</button>
+    </div>
+    <div id="savedtemplates" class="saved-templates" aria-label="Saved pricing setups"></div>
+    <div class="template-actions"><button class="small-btn" id="cleartemplates" type="button" disabled>Clear all saved setups</button></div>
+    <p class="status" id="templatestatus" role="status">Optional. Saved in this browser only, not synced to other devices. You can delete setups at any time.</p>
+   </div>
    <div class="summary-tools"><h4>Keep a copy of your estimate</h4><p>Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly>Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
    <p class="field-help">This tool provides an estimate, not financial, accounting or tax advice. It does not save your job details.</p>
   </div>
@@ -66,6 +77,7 @@
   byId('copyestimate').disabled=true;byId('printestimate').disabled=true;
   document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=true});
   byId('scenariooutput').textContent='Calculate a price first, then try a change.';
+  renderTemplates();
   byId('summarystatus').textContent='';
   compare();
  }
@@ -112,6 +124,7 @@
   document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=false});
   byId('scenariooutput').textContent='Choose a change to see how it affects your suggested price.';
   byId('scenariooutput').dataset.basePrice=String(price);
+  renderTemplates();
   byId('summarystatus').textContent='';
   compare();
   return true;
@@ -134,6 +147,74 @@
   const movement=delta===0n?'no change':(delta>0n?'an increase of ':'a decrease of ')+fmt(delta>0n?delta:-delta);
   byId('scenariooutput').textContent=label+' would change the suggested price from '+fmt(current.price)+' to '+fmt(price)+' ('+movement+'). Your original inputs and estimate are unchanged.';
  }
+ const templateKey='calderform-calculator-templates-v1';
+ let savedTemplates=[];
+ let templateStorageReady=true;
+ function readSavedTemplates(){
+  try{
+   const raw=window.localStorage.getItem(templateKey);
+   if(!raw)return [];
+   const parsed=JSON.parse(raw);
+   if(!Array.isArray(parsed))throw new Error('Invalid saved setup data');
+   return parsed.filter(function(item){
+    return item&&typeof item.name==='string'&&item.name.trim().length>0&&Array.isArray(item.values)&&item.values.length===5&&item.values.every(function(v){return typeof v==='number'&&Number.isFinite(v)&&v>=0});
+   }).slice(0,5);
+  }catch(error){
+   templateStorageReady=false;
+   byId('templatestatus').textContent='Saved setups are unavailable in this browser. The calculator still works normally.';
+   return [];
+  }
+ }
+ function persistTemplates(){
+  try{window.localStorage.setItem(templateKey,JSON.stringify(savedTemplates));return true;}
+  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not save this setup. The calculator still works normally.';return false;}
+ }
+ function renderTemplates(){
+  const list=byId('savedtemplates');
+  list.textContent='';
+  savedTemplates.forEach(function(item,index){
+   const row=document.createElement('div');row.className='saved-template';
+   const name=document.createElement('strong');name.textContent=item.name;
+   const actions=document.createElement('div');actions.className='saved-template-actions';
+   const load=document.createElement('button');load.type='button';load.className='small-btn';load.textContent='Load';load.addEventListener('click',function(){loadTemplate(index)});
+   const remove=document.createElement('button');remove.type='button';remove.className='small-btn';remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+item.name);remove.addEventListener('click',function(){deleteTemplate(index)});
+   actions.appendChild(load);actions.appendChild(remove);row.appendChild(name);row.appendChild(actions);list.appendChild(row);
+  });
+  byId('cleartemplates').disabled=!templateStorageReady||savedTemplates.length===0;
+  byId('savetemplate').disabled=!templateStorageReady||!current||!byId('templatename').value.trim()||(savedTemplates.length>=5&&!savedTemplates.some(function(item){return item.name.toLowerCase()===byId('templatename').value.trim().toLowerCase()}));
+ }
+ function saveTemplate(){
+  if(!current||!templateStorageReady)return;
+  const name=byId('templatename').value.trim().slice(0,40);
+  if(!name){byId('templatestatus').textContent='Enter a name for this setup first.';return;}
+  const values=readValues();
+  if(!values.every(Number.isFinite)){byId('templatestatus').textContent='Check the calculator inputs before saving.';return;}
+  const existing=savedTemplates.findIndex(function(item){return item.name.toLowerCase()===name.toLowerCase()});
+  if(existing>=0)savedTemplates[existing]={name:name,values:values};
+  else if(savedTemplates.length<5)savedTemplates.push({name:name,values:values});
+  else{byId('templatestatus').textContent='You can save up to five setups. Delete one before adding another.';return;}
+  if(persistTemplates()){
+   byId('templatestatus').textContent='“'+name+'” saved on this device. It is not synced or sent to Calderform.';
+   renderTemplates();
+  }
+ }
+ function loadTemplate(index){
+  const item=savedTemplates[index];if(!item)return;
+  item.values.forEach(function(value,i){byId(ids[i]).value=String(value)});
+  byId('quote').value='';
+  document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});
+  calculate();
+  byId('templatestatus').textContent='Loaded “'+item.name+'”. Review the figures before using this estimate.';
+ }
+ function deleteTemplate(index){
+  const item=savedTemplates[index];if(!item)return;
+  savedTemplates.splice(index,1);
+  if(persistTemplates()){renderTemplates();byId('templatestatus').textContent='“'+item.name+'” deleted from this browser.';}
+ }
+ function clearTemplates(){
+  savedTemplates=[];
+  if(persistTemplates()){renderTemplates();byId('templatestatus').textContent='All saved setups have been cleared from this browser.';}
+ }
  function applyPreset(name){
   if(!presets[name])return;
   presets[name].forEach(function(v,i){byId(ids[i]).value=v});
@@ -146,6 +227,11 @@
  form.addEventListener('reset',function(event){event.preventDefault();ids.forEach(function(id){byId(id).value=byId(id).defaultValue});document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});byId('quote').value='';calculate()});
  byId('quote').addEventListener('input',compare);
  document.querySelectorAll('[data-scenario]').forEach(function(button){button.addEventListener('click',function(){runScenario(button.dataset.scenario)})});
+ byId('savetemplate').addEventListener('click',saveTemplate);
+ byId('templatename').addEventListener('input',renderTemplates);
+ byId('cleartemplates').addEventListener('click',clearTemplates);
+ savedTemplates=readSavedTemplates();
+ renderTemplates();
  document.querySelectorAll('[data-preset]').forEach(function(button){button.addEventListener('click',function(){applyPreset(button.dataset.preset)})});
  document.querySelectorAll('[data-load-preset]').forEach(function(link){link.addEventListener('click',function(){applyPreset(link.dataset.loadPreset)})});
  byId('copyestimate').addEventListener('click',async function(){
