@@ -313,3 +313,18 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Real-browser interaction QA remains required for all three scenarios, keyboard operation, mobile layout and screen-reader announcements. Static CI does not prove runtime behaviour.
 - [ ] This improves exploration within one visit; it does not yet provide cross-session retention. Do not add automatic tracking or manipulative engagement mechanics. A future opt-in reusable-template feature should be evaluated separately, with privacy and JobDesk product-boundary implications considered first.
 - [ ] PR #16 remains open, draft, unmerged and undeployed. No production, payment, Payhip, sales or customer-outreach changes were made.
+
+
+## 26. Reusable calculator setups — 2 December 2026
+
+- [x] Added an optional "Use your usual setup again" section to the free calculator. Visitors can save up to five reusable pricing setups locally in the current browser profile.
+- [x] Each saved setup contains only a user-entered label and the calculator's five numeric inputs (hours, hourly value, job expenses, target margin and reserve). No client names, addresses, notes, job history or actual revenue/cost records are collected by this feature.
+- [x] Added load, individual delete, clear-all and case-insensitive replace-by-name behaviour. Saving requires an explicit user action; no automatic saving was introduced.
+- [x] Added defensive validation for saved data shape, numeric values, field bounds and two-decimal precision. UI labels are inserted with `textContent`; saved names are not interpreted as HTML.
+- [x] Added graceful handling when browser storage is unavailable or a write fails. The calculator remains usable without saved setups.
+- [x] Updated Calculator, Products, FAQ and Privacy draft copy to disclose optional local storage, five-setup limit, no sync, and deletion controls. Privacy/FAQ/Terms remain pre-launch drafts and still require the broader legal and infrastructure review.
+- [x] GitHub Actions run `46882171144` completed successfully on commit `4fdc7e0c68ef13fc5c3d084be4b85c08481a91f4`, including the static ten-page audit and JavaScript syntax check.
+- [x] Tightened saved-template validation for field bounds and decimal precision in follow-up commit `3007141fc6a06fae7391fd905d1df49d6375b3c6`. Its GitHub Actions run `46882249586` completed successfully; the audit step and job both concluded `success`.
+- [ ] Browser QA still required: save/reload/load, update same name, five-item limit, delete one, clear all, malformed stored data, storage-disabled/private mode, keyboard and mobile layout. Static CI does not verify browser storage behaviour.
+- [ ] This creates a useful return path for recurring work without turning the free calculator into job-management software. JobDesk remains the separate private product for saved job records and estimated-versus-actual tracking; avoid duplicating that scope in the calculator.
+- [ ] PR #16 remains open, draft, unmerged and undeployed. No production, payment, Payhip, sales or customer-outreach changes were made.
