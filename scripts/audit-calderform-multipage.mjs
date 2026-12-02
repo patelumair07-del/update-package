@@ -187,4 +187,4 @@ if (errors.length) {
   for (const error of errors) console.error(' - ' + error);
   process.exit(1);
 }
-console.log('\nPASS: metadata, local references, page structure, footer links, mobile navigation, CSS responsiveness and JavaScript syntax.');
+console.log('\nPASS: metadata, local references, page structure, footer links, mobile navigation, CSS responsiveness, JavaScript syntax and saved-setup persistence safeguards.');
