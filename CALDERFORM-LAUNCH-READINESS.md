@@ -265,3 +265,15 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Inspect the protected Netlify Deploy Preview through an authorised access path; do not weaken Edge Access or spend money to bypass it.
 - [ ] Resolve the public contact route and seller identity before finalising Contact, Privacy, Terms or Refunds.
 - [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 unchanged. No production, payment, Payhip, sales or customer-outreach changes were made.
+
+
+## 22. Public general-enquiry route — owner confirmation, 2 December 2026
+
+- [x] Owner confirmed that the existing public Calderform email route should remain the public business contact.
+- [x] Updated the candidate Contact page to retain that existing address for **general enquiries only**.
+- [x] Explicitly distinguished the general-enquiry mailbox from a dedicated customer-support service; no response-time promise, complaints process or support commitment is implied.
+- [x] Added a warning not to email sensitive personal, financial, password or identifiable customer/job information.
+- [ ] Confirm the mailbox is actively monitored and establish who handles enquiries before relying on it as an operational support route.
+- [ ] Confirm whether the same address is intended for formal privacy/data-protection requests before presenting it as the privacy contact in the final Privacy Notice.
+- [ ] Verify legal seller identity and any required trader contact/address details separately; email confirmation does not settle those legal details.
+- [ ] Candidate Contact page remains part of a draft, noindex website. No production file or live website content was changed.
