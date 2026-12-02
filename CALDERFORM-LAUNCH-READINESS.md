@@ -287,3 +287,14 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Kept the Privacy page in draft. The owner has not yet confirmed that the general-enquiry mailbox should also receive formal privacy/data-protection requests.
 - [ ] Re-run the full static audit and latest-head CI confirmation. The connected Chromebook remains offline, and the available workflow-run lookup only exposes PR-triggered runs.
 - [ ] Keep PR #16 draft-only, unmerged and undeployed. No production or payment changes were made.
+
+
+## 24. Latest-head static audit confirmation — 2 December 2026
+
+- [x] Rechecked PR #16 directly. It remains open, draft, unmerged and mergeable, targeting `main`; 16 changed files; latest head at this check: `059a9253837942ea16dacb1360b677d83a12a83d`.
+- [x] Checked the PR-triggered GitHub Actions run associated with that exact head: run `46876069201`, workflow `Calderform multipage audit`, completed with conclusion `success`.
+- [x] Inspected the run's job summary: `Static website audit` completed successfully, including the `Audit the ten-page website candidate` step.
+- [x] Re-fetched the current Contact, FAQ, Refunds and Privacy pages from the PR branch. The general-enquiry-only wording is consistent across Contact, FAQ and Refunds. Privacy remains explicitly draft and does not claim that the general mailbox is the formal privacy-request route.
+- [ ] This is a static source audit only. It does not verify browser rendering, touch/keyboard/screen-reader behaviour, clipboard permission, native print preview, physical mobile usability or an accessible Netlify Deploy Preview.
+- [ ] The latest PR description still contains older historical notes and does not yet record this exact-head run or the confirmed general-enquiry decision; reconcile the PR description after the next QA pass.
+- [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 unchanged. No production, payment, Payhip, sales or customer-outreach changes were made.
