@@ -1,14 +1,6 @@
 name: Calderform multipage audit
 
 on:
-  push:
-    branches:
-      - calderform/multipage-clean-main-2026-12-01
-    paths:
-      - '.github/workflows/calderform-multipage-audit.yml'
-      - 'multipage/**'
-      - 'scripts/audit-calderform-multipage.mjs'
-      - 'scripts/browser-smoke.mjs'
   pull_request:
     branches:
       - main
