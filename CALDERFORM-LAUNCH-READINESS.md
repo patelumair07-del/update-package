@@ -252,3 +252,16 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Latest CSS commit is `6f104133d8511c294bfb35ccb3c7aede1761dc5f`. Its push and pull-request GitHub Actions runs were created and were still in progress at the time of this note; verify their final conclusions before recording a pass.
 - [ ] Re-run headless-browser testing against the latest CSS once the Chromebook remote device is online or an equivalent local browser session is available.
 - [ ] PR #16 remains open, draft, unmerged and undeployed. Production, payment settings, customer outreach and JobDesk release status remain unchanged.
+
+
+
+## 21. Exact-head CI and branch-state recheck — 2 December 2026
+
+- [x] Rechecked PR #16 directly: open, draft, unmerged, mergeable, targeting `main`; 16 changed files; latest reviewed head at the time of this check was `a316d01f102a87186fa0dc922f592ddd0fddca38`.
+- [x] Rechecked PR #15 directly: open, draft, unmerged; its stacked base remains `calderform/customer-facing-catalogue-2026-11-29`. It was not modified.
+- [x] Checked the latest PR-triggered workflow run associated with PR #16 head `a316d01f102a87186fa0dc922f592ddd0fddca38`: run `46763424518`, workflow `Calderform multipage audit`, completed with conclusion `success`.
+- [x] Confirmed the workflow is the dependency-free static candidate audit. This result does not establish latest-CSS browser rendering, visual review, full accessibility conformance or a successful Netlify Deploy Preview inspection.
+- [ ] Re-run real-browser checks against the latest candidate source when a browser runtime is available.
+- [ ] Inspect the protected Netlify Deploy Preview through an authorised access path; do not weaken Edge Access or spend money to bypass it.
+- [ ] Resolve the public contact route and seller identity before finalising Contact, Privacy, Terms or Refunds.
+- [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 unchanged. No production, payment, Payhip, sales or customer-outreach changes were made.
