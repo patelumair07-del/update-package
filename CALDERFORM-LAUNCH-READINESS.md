@@ -391,3 +391,14 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] PR #16 remains open, draft, unmerged and undeployed.
 - [x] Production publishing still targets the existing `public` directory; the multipage candidate remains confined to Deploy Previews.
 - [x] No production deployment, merge, payment-setting change, Payhip activation, sales activation or customer outreach was authorised or performed.
+
+
+## 31. Final browser regression expansion — 2 December 2026
+
+- [x] Expanded the Playwright suite with calculator invalid-range and step-precision checks, five-saved-setup cap and replacement-by-name behaviour, and clipboard fallback selection.
+- [x] The first run exposed a test-isolation issue, not a calculator defect: print media emulation remained active after the print test and hid the next test's preset button. Reset the page to screen media before the clipboard test in commit `8494ad59eca07c71a2199a2ff8390ee6cba54ce5`.
+- [x] Exact latest code-head push run `46956433278` (#131) and pull-request run `46956443613` (#132) both completed with conclusion `success`.
+- [x] Final Chromium 159 browser suite passed: ten-page load; 768px/390px responsive checks; mobile navigation; three pricing scenarios; quote comparison/reset; invalid range and step rejection; save/reload/load/delete/clear; five-item cap and replacement; print-summary media; clipboard fallback; blocked storage; quota-write failure; zero uncaught browser errors.
+- [x] The pull-request run log reports `Browser smoke test failures: 0`.
+- [ ] This remains local candidate browser testing, not hosted Netlify Deploy Preview testing. Authorised preview access and further keyboard/screen-reader checks remain outstanding.
+- [ ] PR #16 remains open, draft, unmerged and undeployed. All production and commercial release controls remain unchanged.
