@@ -28,6 +28,16 @@
    </div>
    <p id="calcstatus" class="status" role="status"></p>
    <div class="compare-box"><h4>Already have a price in mind?</h4><p>Compare a proposed quote with your estimated costs and target margin.</p><div class="field"><label for="quote">Your proposed price (£)</label><input id="quote" type="number" min="0" max="25000000000" step="0.01" placeholder="e.g. 150"></div><div class="compare-output" id="comparison" role="status" aria-live="polite">Enter a proposed price to compare.</div></div>
+   <div class="scenario-box" aria-labelledby="scenario-title">
+    <h4 id="scenario-title">What if the job changes?</h4>
+    <p>Explore how a small change affects your suggested price. These examples do not change your original estimate.</p>
+    <div class="scenario-actions">
+     <button class="small-btn" type="button" data-scenario="time" disabled>30 minutes longer</button>
+     <button class="small-btn" type="button" data-scenario="cost" disabled>£5 more expenses</button>
+     <button class="small-btn" type="button" data-scenario="margin" disabled>5 points more margin</button>
+    </div>
+    <p class="scenario-output" id="scenariooutput" role="status" aria-live="polite">Calculate a price first, then try a change.</p>
+   </div>
    <div class="summary-tools"><h4>Keep a copy of your estimate</h4><p>Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly>Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
    <p class="field-help">This tool provides an estimate, not financial, accounting or tax advice. It does not save your job details.</p>
   </div>
@@ -54,6 +64,8 @@
   byId('calcstatus').textContent='';
   byId('summarytext').value='Calculate your estimate to create a summary.';
   byId('copyestimate').disabled=true;byId('printestimate').disabled=true;
+  document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=true});
+  byId('scenariooutput').textContent='Calculate a price first, then try a change.';
   byId('summarystatus').textContent='';
   compare();
  }
@@ -97,9 +109,30 @@
   byId('calcstatus').textContent='Estimate updated. Costs and suggested price are rounded up to the nearest penny.';
   byId('summarytext').value=makeSummary(current);
   byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
+  document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=false});
+  byId('scenariooutput').textContent='Choose a change to see how it affects your suggested price.';
+  byId('scenariooutput').dataset.basePrice=String(price);
   byId('summarystatus').textContent='';
   compare();
   return true;
+ }
+ function runScenario(kind){
+  if(!current)return;
+  let H=current.H,R=current.R,O=current.O,M=current.M;
+  let label='';
+  if(kind==='time'){H+=50n;label='30 extra minutes';}
+  else if(kind==='cost'){O+=500n;label='£5 extra job expenses';}
+  else if(kind==='margin'){
+   if(M>8500n){byId('scenariooutput').textContent='Your current target margin is already above 85%, so a further 5 percentage points would exceed this calculator’s 90% limit.';return;}
+   M+=500n;label='5 percentage points more target margin';
+  }else return;
+  const labour=ceilDiv(H*R,100n);
+  const base=labour+O;
+  const cost=ceilDiv(base*(10000n+current.B),10000n);
+  const price=ceilDiv(cost*10000n,10000n-M);
+  const delta=price-current.price;
+  const movement=delta===0n?'no change':(delta>0n?'an increase of ':'a decrease of ')+fmt(delta>0n?delta:-delta);
+  byId('scenariooutput').textContent=label+' would change the suggested price from '+fmt(current.price)+' to '+fmt(price)+' ('+movement+'). Your original inputs and estimate are unchanged.';
  }
  function applyPreset(name){
   if(!presets[name])return;
@@ -112,6 +145,7 @@
  form.addEventListener('submit',function(event){event.preventDefault();calculate()});
  form.addEventListener('reset',function(event){event.preventDefault();ids.forEach(function(id){byId(id).value=byId(id).defaultValue});document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});byId('quote').value='';calculate()});
  byId('quote').addEventListener('input',compare);
+ document.querySelectorAll('[data-scenario]').forEach(function(button){button.addEventListener('click',function(){runScenario(button.dataset.scenario)})});
  document.querySelectorAll('[data-preset]').forEach(function(button){button.addEventListener('click',function(){applyPreset(button.dataset.preset)})});
  document.querySelectorAll('[data-load-preset]').forEach(function(link){link.addEventListener('click',function(){applyPreset(link.dataset.loadPreset)})});
  byId('copyestimate').addEventListener('click',async function(){
