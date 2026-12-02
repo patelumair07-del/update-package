@@ -19,6 +19,16 @@ const attr = (tag, name) => {
   return match ? match[1] : null;
 };
 const fail = (file, message) => errors.push(file + ': ' + message);
+const extractFunction = (source, name) => {
+  const start = source.indexOf('function ' + name + '(');
+  if (start < 0) return '';
+  const next = source.indexOf('\\n }', start);
+  return next < 0 ? source.slice(start) : source.slice(start, next + 3);
+};
+const requirePattern = (source, pattern, file, message) => {
+  if (!pattern.test(source)) fail(file, message);
+};
+
 
 if (!fs.existsSync(root)) {
   console.error('Multipage directory not found: ' + root);
@@ -149,6 +159,24 @@ if (calculator) {
   if (!/ceilDiv\(H\*R,100n\)/.test(html) || !/ceilDiv\(cost\*10000n,10000n-M\)/.test(html)) {
     fail('calculator.html', 'expected labour and target-margin formula signatures not found');
   }
+
+  const persist = extractFunction(html, 'persistTemplates');
+  const save = extractFunction(html, 'saveTemplate');
+  const remove = extractFunction(html, 'deleteTemplate');
+  const clear = extractFunction(html, 'clearTemplates');
+  const render = extractFunction(html, 'renderTemplates');
+  const read = extractFunction(html, 'readSavedTemplates');
+  requirePattern(persist, /localStorage\\.setItem\\(templateKey,JSON\\.stringify\\(nextTemplates\\)\\);savedTemplates=nextTemplates;/, 'calculator.html', 'saved setups must be persisted before replacing in-memory state');
+  requirePattern(persist, /catch\\(error\\)[\\s\\S]*No saved changes were made[\\s\\S]*return false/, 'calculator.html', 'storage write failures must preserve state and report that no changes were made');
+  requirePattern(save, /const nextTemplates=savedTemplates\\.slice\\(\\)[\\s\\S]*persistTemplates\\(nextTemplates\\)/, 'calculator.html', 'saving must use a candidate list and persist it');
+  requirePattern(remove, /savedTemplates\\.filter\\([\\s\\S]*persistTemplates\\(nextTemplates\\)/, 'calculator.html', 'deleting must use a filtered candidate list and persist it');
+  requirePattern(clear, /persistTemplates\\(\\[\\]\\)/, 'calculator.html', 'clearing must persist an empty candidate list');
+  if (/savedTemplates\\.(?:push|splice)\\(/.test(save + remove + clear) || /savedTemplates\\s*=\\s*\\[\\]/.test(clear)) {
+    fail('calculator.html', 'save/delete/clear must not mutate the live list before persistence succeeds');
+  }
+  requirePattern(render, /name\\.textContent=item\\.name/, 'calculator.html', 'saved setup names must be rendered as text, not HTML');
+  requirePattern(read, /Array\\.isArray\\(parsed\\)[\\s\\S]*values\\.length===5[\\s\\S]*slice\\(0,5\\)/, 'calculator.html', 'saved setup loading must validate shape and enforce the five-item limit');
+
 }
 
 console.log('Calderform multipage static audit');
