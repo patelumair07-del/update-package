@@ -337,3 +337,11 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] GitHub Actions run `46882378212` completed with conclusion `success` on exact latest code/content head `30a9822d3df01775263633069da95679193c22df`. The static website audit job and candidate audit step both passed.
 - [ ] Browser QA remains outstanding for the new scenario and local-template interactions, including persistence, deletion, browser-storage failure and responsive rendering. Static audit success is not runtime verification.
 - [ ] Keep PR #16 open, draft, unmerged and undeployed. Production and commercial controls remain unchanged.
+
+
+## 28. Saved-setup failure handling and latest static audit — 2 December 2026
+
+- [x] Tightened the calculator's local-storage failure path. If the browser cannot update saved setups, the calculator remains usable, the failure is disclosed, and saved-setup controls are disabled rather than implying a save/delete/clear succeeded.
+- [x] GitHub Actions run `46882546182` completed with conclusion `success` on exact feature/code head `91d5ebd25a6fae841b60442353139e7126747864`. The static website audit job and candidate audit step both passed.
+- [ ] Runtime browser QA is still outstanding. In particular, verify browser storage blocked/quota failures, persistence after reload, update-by-name, the five-setup cap, individual deletion and clear-all.
+- [ ] PR #16 remains open, draft, unmerged and undeployed. No production or commercial setting changes.
