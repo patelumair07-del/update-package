@@ -167,7 +167,7 @@
  }
  function persistTemplates(){
   try{window.localStorage.setItem(templateKey,JSON.stringify(savedTemplates));return true;}
-  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not save this setup. The calculator still works normally.';renderTemplates();return false;}
+  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not update saved setups. The calculator still works normally.';byId('savetemplate').disabled=true;byId('cleartemplates').disabled=true;document.querySelectorAll('.saved-template-actions button').forEach(function(button){button.disabled=true});return false;}
  }
  function renderTemplates(){
   const list=byId('savedtemplates');
