@@ -277,3 +277,13 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Confirm whether the same address is intended for formal privacy/data-protection requests before presenting it as the privacy contact in the final Privacy Notice.
 - [ ] Verify legal seller identity and any required trader contact/address details separately; email confirmation does not settle those legal details.
 - [ ] Candidate Contact page remains part of a draft, noindex website. No production file or live website content was changed.
+
+
+## 23. General-contact wording consistency — 2 December 2026
+
+- [x] Updated the FAQ to direct general enquiries to the Contact page while explicitly stating that the mailbox is not a dedicated product-support channel.
+- [x] Updated the Refunds draft to distinguish the general enquiry mailbox from a refund/customer-support route; a refund-handling process remains a pre-sales requirement.
+- [x] Rechecked the candidate Contact, FAQ and Refunds source: the same general-enquiry distinction is present across all three.
+- [x] Kept the Privacy page in draft. The owner has not yet confirmed that the general-enquiry mailbox should also receive formal privacy/data-protection requests.
+- [ ] Re-run the full static audit and latest-head CI confirmation. The connected Chromebook remains offline, and the available workflow-run lookup only exposes PR-triggered runs.
+- [ ] Keep PR #16 draft-only, unmerged and undeployed. No production or payment changes were made.
