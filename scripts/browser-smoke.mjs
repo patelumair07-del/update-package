@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const root = path.resolve(process.argv[2] || 'multipage');
+const pages = [
+  'index.html', 'products.html', 'calculator.html', 'approach.html',
+  'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
+  'terms.html', 'refunds.html'
+];
+const mime = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml'
+};
+if (!fs.existsSync(root)) throw new Error('Candidate directory not found: ' + root);
+
+const server = http.createServer((req, res) => {
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
+  catch { res.writeHead(400).end('Bad request'); return; }
+  const relative = pathname === '/' ? '/index.html' : pathname;
+  const target = path.resolve(root, '.' + relative);
+  if (target !== root && !target.startsWith(root + path.sep)) {
+    res.writeHead(403).end('Forbidden');
+    return;
+  }
+  fs.readFile(target, (error, data) => {
+    if (error) { res.writeHead(404).end('Not found'); return; }
+    res.writeHead(200, { 'Content-Type': mime[path.extname(target)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
+    res.end(data);
+  });
+});
+
+const listen = () => new Promise((resolve, reject) => {
+  server.once('error', reject);
+  server.listen(0, '127.0.0.1', () => resolve(server.address().port));
+});
+
+let browser;
+const failures = [];
+const record = (name, passed, detail = '') => {
+  console.log((passed ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : ''));
+  if (!passed) failures.push(name + (detail ? ': ' + detail : ''));
+};
+const check = async (name, action) => {
+  try { await action(); record(name, true); }
+  catch (error) { record(name, false, error.message); }
+};
+
+try {
+  const port = await listen();
+  const base = 'http://127.0.0.1:' + port;
+  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+
+  await check('all ten pages load without HTTP errors', async () => {
+    for (const name of pages) {
+      const response = await page.goto(base + '/' + name, { waitUntil: 'domcontentloaded' });
+      assert.equal(response.status(), 200, name + ' returned ' + response.status());
+      assert.ok(await page.title(), name + ' has no title');
+    }
+  });
+
+  await check('all pages fit a 390px mobile viewport', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const name of pages) {
+      await page.goto(base + '/' + name, { waitUntil: 'domcontentloaded' });
+      const widths = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+      assert.ok(widths.content <= widths.viewport + 1, name + ' overflows: ' + JSON.stringify(widths));
+    }
+  });
+
+  await check('mobile navigation opens and closes accessibly', async () => {
+    await page.goto(base + '/index.html');
+    const toggle = page.locator('.menu-toggle');
+    const nav = page.locator('#primary-navigation');
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await assert.doesNotReject(() => nav.waitFor({ state: 'visible' }));
+    await nav.getByRole('link', { name: 'Products' }).click();
+    assert.equal(new URL(page.url()).pathname, '/products.html');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  });
+
+  await check('calculator preset and three what-if scenarios', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    assert.equal(await page.locator('#price').textContent(), '£96.80');
+    await page.getByRole('button', { name: '30 minutes longer' }).click();
+    assert.match(await page.locator('#scenariooutput').textContent(), /£110\.00/);
+    await page.getByRole('button', { name: '£5 more expenses' }).click();
+    assert.match(await page.locator('#scenariooutput').textContent(), /£104\.14/);
+    await page.getByRole('button', { name: '5 points more margin' }).click();
+    assert.match(await page.locator('#scenariooutput').textContent(), /£103\.72/);
+    assert.equal(await page.locator('#price').textContent(), '£96.80');
+  });
+
+  await check('quote comparison and reset behaviour', async () => {
+    await page.locator('#quote').fill('100');
+    assert.match(await page.locator('#comparison').textContent(), /surplus: £27\.40/);
+    await page.getByRole('button', { name: 'Reset example' }).click();
+    assert.equal(await page.locator('#price').textContent(), '£125.00');
+    assert.equal(await page.locator('#quote').inputValue(), '');
+  });
+
+  await check('saved setup survives reload and supports load, delete and clear', async () => {
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.locator('#templatename').fill('QA clean');
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    assert.match(await page.locator('#savedtemplates').textContent(), /QA clean/);
+    await page.reload();
+    assert.match(await page.locator('#savedtemplates').textContent(), /QA clean/);
+    await page.getByRole('button', { name: 'Load' }).click();
+    assert.equal(await page.locator('#price').textContent(), '£96.80');
+    await page.getByRole('button', { name: 'Delete QA clean' }).click();
+    assert.doesNotMatch(await page.locator('#savedtemplates').textContent(), /QA clean/);
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.locator('#templatename').fill('QA clear');
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    await page.getByRole('button', { name: 'Clear all saved setups' }).click();
+    assert.equal((await page.locator('#savedtemplates').textContent()).trim(), '');
+  });
+
+  await check('print media shows only the estimate summary', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.summary-tools').evaluate(el => getComputedStyle(el).display), 'block');
+    const hidden = await page.locator('.calc-panel > :not(.summary-tools)').evaluateAll(els => els.every(el => getComputedStyle(el).display === 'none'));
+    assert.equal(hidden, true);
+    assert.match(await page.locator('#summarytext').inputValue(), /Suggested selling price: £96\.80/);
+  });
+
+  await check('calculator remains usable when local storage is blocked', async () => {
+    const blocked = await browser.newContext();
+    await blocked.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('Storage blocked by test'); } });
+    });
+    const blockedPage = await blocked.newPage();
+    await blockedPage.goto(base + '/calculator.html');
+    assert.match(await blockedPage.locator('#templatestatus').textContent(), /Saved setups are unavailable/);
+    await blockedPage.getByRole('button', { name: 'Cleaning' }).click();
+    assert.equal(await blockedPage.locator('#price').textContent(), '£96.80');
+    await blocked.close();
+  });
+
+  record('no uncaught browser JavaScript errors', pageErrors.length === 0, pageErrors.join('; '));
+  await context.close();
+} catch (error) {
+  failures.push(error.stack || error.message);
+  console.error(error.stack || error.message);
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
+
+console.log('\nBrowser smoke test failures: ' + failures.length);
+if (failures.length) process.exit(1);
+console.log('PASS: browser smoke suite completed.');
