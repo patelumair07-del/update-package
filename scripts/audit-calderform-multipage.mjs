@@ -22,7 +22,7 @@ const fail = (file, message) => errors.push(file + ': ' + message);
 const extractFunction = (source, name) => {
   const start = source.indexOf('function ' + name + '(');
   if (start < 0) return '';
-  const next = source.indexOf('\\n }', start);
+  const next = source.indexOf('\n }', start);
   return next < 0 ? source.slice(start) : source.slice(start, next + 3);
 };
 const requirePattern = (source, pattern, file, message) => {
