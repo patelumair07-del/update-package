@@ -178,6 +178,7 @@ try {
   });
 
   await check('copy fallback selects the estimate when clipboard access is unavailable', async () => {
+    await page.emulateMedia({ media: 'screen' });
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', { configurable: true, get() { return undefined; } });
     });
