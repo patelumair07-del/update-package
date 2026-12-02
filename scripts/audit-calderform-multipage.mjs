@@ -166,16 +166,16 @@ if (calculator) {
   const clear = extractFunction(html, 'clearTemplates');
   const render = extractFunction(html, 'renderTemplates');
   const read = extractFunction(html, 'readSavedTemplates');
-  requirePattern(persist, /localStorage\\.setItem\\(templateKey,JSON\\.stringify\\(nextTemplates\\)\\);savedTemplates=nextTemplates;/, 'calculator.html', 'saved setups must be persisted before replacing in-memory state');
-  requirePattern(persist, /catch\\(error\\)[\\s\\S]*No saved changes were made[\\s\\S]*return false/, 'calculator.html', 'storage write failures must preserve state and report that no changes were made');
-  requirePattern(save, /const nextTemplates=savedTemplates\\.slice\\(\\)[\\s\\S]*persistTemplates\\(nextTemplates\\)/, 'calculator.html', 'saving must use a candidate list and persist it');
-  requirePattern(remove, /savedTemplates\\.filter\\([\\s\\S]*persistTemplates\\(nextTemplates\\)/, 'calculator.html', 'deleting must use a filtered candidate list and persist it');
-  requirePattern(clear, /persistTemplates\\(\\[\\]\\)/, 'calculator.html', 'clearing must persist an empty candidate list');
-  if (/savedTemplates\\.(?:push|splice)\\(/.test(save + remove + clear) || /savedTemplates\\s*=\\s*\\[\\]/.test(clear)) {
+  requirePattern(persist, /localStorage\.setItem\(templateKey,JSON\.stringify\(nextTemplates\)\);savedTemplates=nextTemplates;/, 'calculator.html', 'saved setups must be persisted before replacing in-memory state');
+  requirePattern(persist, /catch\(error\)[\s\S]*No saved changes were made[\s\S]*return false/, 'calculator.html', 'storage write failures must preserve state and report that no changes were made');
+  requirePattern(save, /const nextTemplates=savedTemplates\.slice\(\)[\s\S]*persistTemplates\(nextTemplates\)/, 'calculator.html', 'saving must use a candidate list and persist it');
+  requirePattern(remove, /savedTemplates\.filter\([\s\S]*persistTemplates\(nextTemplates\)/, 'calculator.html', 'deleting must use a filtered candidate list and persist it');
+  requirePattern(clear, /persistTemplates\(\[\]\)/, 'calculator.html', 'clearing must persist an empty candidate list');
+  if (/savedTemplates\.(?:push|splice)\(/.test(save + remove + clear) || /savedTemplates\s*=\s*\[\]/.test(clear)) {
     fail('calculator.html', 'save/delete/clear must not mutate the live list before persistence succeeds');
   }
-  requirePattern(render, /name\\.textContent=item\\.name/, 'calculator.html', 'saved setup names must be rendered as text, not HTML');
-  requirePattern(read, /Array\\.isArray\\(parsed\\)[\\s\\S]*values\\.length===5[\\s\\S]*slice\\(0,5\\)/, 'calculator.html', 'saved setup loading must validate shape and enforce the five-item limit');
+  requirePattern(render, /name\.textContent=item\.name/, 'calculator.html', 'saved setup names must be rendered as text, not HTML');
+  requirePattern(read, /Array\.isArray\(parsed\)[\s\S]*values\.length===5[\s\S]*slice\(0,5\)/, 'calculator.html', 'saved setup loading must validate shape and enforce the five-item limit');
 
 }
 
