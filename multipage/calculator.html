@@ -165,9 +165,9 @@
    return [];
   }
  }
- function persistTemplates(){
-  try{window.localStorage.setItem(templateKey,JSON.stringify(savedTemplates));return true;}
-  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not update saved setups. The calculator still works normally.';byId('savetemplate').disabled=true;byId('cleartemplates').disabled=true;document.querySelectorAll('.saved-template-actions button').forEach(function(button){button.disabled=true});return false;}
+ function persistTemplates(nextTemplates){
+  try{window.localStorage.setItem(templateKey,JSON.stringify(nextTemplates));savedTemplates=nextTemplates;return true;}
+  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not update saved setups. No saved changes were made. The calculator still works normally.';byId('savetemplate').disabled=true;byId('cleartemplates').disabled=true;document.querySelectorAll('.saved-template-actions button').forEach(function(button){button.disabled=true});return false;}
  }
  function renderTemplates(){
   const list=byId('savedtemplates');
@@ -189,11 +189,12 @@
   if(!name){byId('templatestatus').textContent='Enter a name for this setup first.';return;}
   const values=readValues();
   if(!values.every(Number.isFinite)){byId('templatestatus').textContent='Check the calculator inputs before saving.';return;}
-  const existing=savedTemplates.findIndex(function(item){return item.name.toLowerCase()===name.toLowerCase()});
-  if(existing>=0)savedTemplates[existing]={name:name,values:values};
-  else if(savedTemplates.length<5)savedTemplates.push({name:name,values:values});
+  const nextTemplates=savedTemplates.slice();
+  const existing=nextTemplates.findIndex(function(item){return item.name.toLowerCase()===name.toLowerCase()});
+  if(existing>=0)nextTemplates[existing]={name:name,values:values};
+  else if(nextTemplates.length<5)nextTemplates.push({name:name,values:values});
   else{byId('templatestatus').textContent='You can save up to five setups. Delete one before adding another.';return;}
-  if(persistTemplates()){
+  if(persistTemplates(nextTemplates)){
    byId('templatestatus').textContent='“'+name+'” saved on this device. It is not synced or sent to Calderform.';
    renderTemplates();
   }
@@ -208,12 +209,11 @@
  }
  function deleteTemplate(index){
   const item=savedTemplates[index];if(!item)return;
-  savedTemplates.splice(index,1);
-  if(persistTemplates()){renderTemplates();byId('templatestatus').textContent='“'+item.name+'” deleted from this browser.';}
+  const nextTemplates=savedTemplates.filter(function(template,i){return i!==index});
+  if(persistTemplates(nextTemplates)){renderTemplates();byId('templatestatus').textContent='“'+item.name+'” deleted from this browser.';}
  }
  function clearTemplates(){
-  savedTemplates=[];
-  if(persistTemplates()){renderTemplates();byId('templatestatus').textContent='All saved setups have been cleared from this browser.';}
+  if(persistTemplates([])){renderTemplates();byId('templatestatus').textContent='All saved setups have been cleared from this browser.';}
  }
  function applyPreset(name){
   if(!presets[name])return;
