@@ -117,6 +117,20 @@ try {
     assert.equal(await page.locator('#quote').inputValue(), '');
   });
 
+  await check('calculator rejects out-of-range and over-precision inputs', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.locator('#margin').fill('91');
+    assert.equal(await page.locator('#margin').evaluate(el => el.validity.rangeOverflow), true);
+    await page.getByRole('button', { name: 'Calculate my price' }).click();
+    assert.equal(await page.locator('#price').textContent(), '—');
+    await page.locator('#margin').fill('90');
+    await page.locator('#hours').fill('3.001');
+    assert.equal(await page.locator('#hours').evaluate(el => el.validity.stepMismatch), true);
+    await page.getByRole('button', { name: 'Calculate my price' }).click();
+    assert.equal(await page.locator('#price').textContent(), '—');
+  });
+
   await check('saved setup survives reload and supports load, delete and clear', async () => {
     await page.getByRole('button', { name: 'Cleaning' }).click();
     await page.locator('#templatename').fill('QA clean');
@@ -135,6 +149,24 @@ try {
     assert.equal((await page.locator('#savedtemplates').textContent()).trim(), '');
   });
 
+  await check('saved setups enforce the five-item cap and allow replacement by name', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    for (let i = 1; i <= 5; i++) {
+      await page.locator('#templatename').fill('Setup ' + i);
+      await page.getByRole('button', { name: 'Save setup' }).click();
+    }
+    assert.equal(await page.locator('#savedtemplates .saved-template').count(), 5);
+    await page.locator('#templatename').fill('Setup 6');
+    assert.equal(await page.locator('#savetemplate').isDisabled(), true);
+    await page.locator('#templatename').fill('Setup 3');
+    assert.equal(await page.locator('#savetemplate').isDisabled(), false);
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    assert.equal(await page.locator('#savedtemplates .saved-template').count(), 5);
+    await page.getByRole('button', { name: 'Clear all saved setups' }).click();
+    assert.equal(await page.locator('#savedtemplates .saved-template').count(), 0);
+  });
+
   await check('print media shows only the estimate summary', async () => {
     await page.goto(base + '/calculator.html');
     await page.getByRole('button', { name: 'Cleaning' }).click();
@@ -143,6 +175,23 @@ try {
     const hidden = await page.locator('.calc-panel > :not(.summary-tools)').evaluateAll(els => els.every(el => getComputedStyle(el).display === 'none'));
     assert.equal(hidden, true);
     assert.match(await page.locator('#summarytext').inputValue(), /Suggested selling price: £96\.80/);
+  });
+
+  await check('copy fallback selects the estimate when clipboard access is unavailable', async () => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, get() { return undefined; } });
+    });
+    await page.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Copy summary' }).click();
+    await page.getByText('Automatic copying is unavailable.', { exact: false }).waitFor();
+    const selection = await page.locator('#summarytext').evaluate(el => ({
+      focused: document.activeElement === el,
+      selected: el.selectionEnd - el.selectionStart,
+      length: el.value.length
+    }));
+    assert.equal(selection.focused, true);
+    assert.equal(selection.selected, selection.length);
   });
 
   await check('calculator remains usable when local storage is blocked', async () => {
