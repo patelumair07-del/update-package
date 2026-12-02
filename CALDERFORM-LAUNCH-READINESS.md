@@ -328,3 +328,12 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Browser QA still required: save/reload/load, update same name, five-item limit, delete one, clear all, malformed stored data, storage-disabled/private mode, keyboard and mobile layout. Static CI does not verify browser storage behaviour.
 - [ ] This creates a useful return path for recurring work without turning the free calculator into job-management software. JobDesk remains the separate private product for saved job records and estimated-versus-actual tracking; avoid duplicating that scope in the calculator.
 - [ ] PR #16 remains open, draft, unmerged and undeployed. No production, payment, Payhip, sales or customer-outreach changes were made.
+
+
+## 27. Repeat-use messaging and exact-head audit — 2 December 2026
+
+- [x] Updated the homepage's free-tool description to explain the practical repeat-use loop: build a price, test how changes affect it, and save a reusable setup for the next quote.
+- [x] Updated the Products page's main calculator description to surface scenario testing and reusable setups rather than presenting the calculator as a one-shot estimator.
+- [x] GitHub Actions run `46882378212` completed with conclusion `success` on exact latest code/content head `30a9822d3df01775263633069da95679193c22df`. The static website audit job and candidate audit step both passed.
+- [ ] Browser QA remains outstanding for the new scenario and local-template interactions, including persistence, deletion, browser-storage failure and responsive rendering. Static audit success is not runtime verification.
+- [ ] Keep PR #16 open, draft, unmerged and undeployed. Production and commercial controls remain unchanged.
