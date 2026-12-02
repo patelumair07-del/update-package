@@ -130,6 +130,13 @@ const jsPath = path.join(root, 'assets', 'site.js');
 if (!fs.existsSync(cssPath)) fail('assets', 'site.css is missing');
 if (!fs.existsSync(jsPath)) fail('assets', 'site.js is missing');
 if (fs.existsSync(cssPath) && !/@media\s*\(/i.test(read(cssPath))) fail('assets/site.css', 'no responsive media query found');
+if (fs.existsSync(cssPath)) {
+  const css = read(cssPath);
+  const printBlock = (css.match(/@media\\s+print\\s*\\{([^}]*)\\}/i) || [])[1] || '';
+  if (!printBlock || !/\\.summary-tools\\{display:block!important\\}/.test(printBlock) || !/\\.calc-panel>\\*:\\not\\(\\.summary-tools\\)/.test(printBlock)) {
+    fail('assets/site.css', 'calculator print rules must isolate and display the estimate summary');
+  }
+}
 if (fs.existsSync(jsPath)) {
   const js = read(jsPath);
   if (!/aria-expanded/.test(js) || !/addEventListener/.test(js)) fail('assets/site.js', 'mobile menu state handling is missing');
