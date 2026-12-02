@@ -65,6 +65,30 @@ for (const name of expectedPages) {
   const menu = /<button\b[^>]*class=["']menu-toggle["'][^>]*aria-controls=["']primary-navigation["']/i.test(html);
   const nav = /<nav\b[^>]*id=["']primary-navigation["']/i.test(html);
   if (!menu || !nav) fail(name, 'mobile navigation button/nav relationship is missing');
+  const labelFor = new Set([...html.matchAll(/<label\b[^>]*>/gi)].map((m) => attr(m[0], 'for')).filter(Boolean));
+  for (const controlMatch of html.matchAll(/<(input|textarea|select)\b[^>]*>/gi)) {
+    const tag = controlMatch[0];
+    const id = attr(tag, 'id');
+    if (!id || (!labelFor.has(id) && !attr(tag, 'aria-label') && !attr(tag, 'aria-labelledby'))) {
+      fail(name, 'form control is missing an associated label: ' + tag.slice(0, 100));
+    }
+  }
+  for (const buttonMatch of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
+    const attributes = buttonMatch[1];
+    const visibleName = buttonMatch[2].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    if (!visibleName && !/\baria-label\s*=|\btitle\s*=/i.test(attributes)) {
+      fail(name, 'button is missing an accessible name');
+    }
+  }
+  for (const navMatch of html.matchAll(/<nav\b[^>]*>/gi)) {
+    if (!attr(navMatch[0], 'aria-label') && !attr(navMatch[0], 'aria-labelledby')) {
+      fail(name, 'navigation landmark is missing an accessible name');
+    }
+  }
+  const headingLevels = [...html.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+  if (headingLevels.some((level, index) => index > 0 && level > headingLevels[index - 1] + 1)) {
+    fail(name, 'heading levels skip a hierarchy level');
+  }
   const refs = [];
   for (const tagMatch of html.matchAll(/<(?:a|link|script|img|source)\b[^>]*>/gi)) {
     const tag = tagMatch[0];
