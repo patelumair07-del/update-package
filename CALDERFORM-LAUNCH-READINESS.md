@@ -361,3 +361,33 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Verify native print preview in an authorised real browser. CSS/source checks do not prove the summary prints correctly across browser print implementations.
 - [ ] Recheck copy, save/load/replace/delete/clear, storage failure, keyboard/focus, responsive layout and assistive-technology behaviour in a real browser.
 - [ ] Keep PR #16 open, draft, unmerged and undeployed. JobDesk remains private / HOLD. No production, payment, Payhip, sales or customer-outreach changes were made.
+
+
+## 30. Browser QA, privacy wording and JobDesk source audit — 2 December 2026
+
+### Website candidate / PR #16
+- [x] Corrected the privacy and FAQ wording: saved setups are read from local storage when the calculator opens; writes/updates happen only after the visitor chooses Save setup, Delete or Clear all.
+- [x] Extended the static audit to check associated labels for form controls, accessible names for buttons, accessible names for navigation landmarks and heading-level hierarchy.
+- [x] Upgraded `actions/checkout` and `actions/setup-node` to v7, removing the Node 20 deprecation warning. The action runtime is Node 24; the project audit still runs on Node 22.
+- [x] Added a pinned Playwright 1.65.2 / Chromium browser smoke suite to CI. It runs against the local candidate files, not the protected Netlify Deploy Preview.
+- [x] Expanded browser coverage to 768px tablet and 390px mobile widths, saved-setup storage-write failure and preservation of the prior list.
+- [x] Exact latest code head: `6682a2ef47938c94c745ff08924cdfd69e2b0c6c`. GitHub Actions push run `46954934339` (#125) and pull-request run `46954942509` (#126) both completed successfully. The pull-request run log reports zero browser smoke-test failures.
+- [x] Chromium suite passed: ten-page HTTP load, 768px/390px reflow, mobile navigation, all three what-if scenarios, quote comparison/reset, save/reload/load/delete/clear, print-media summary, blocked storage, quota-write failure, and no uncaught browser errors.
+- [x] Independent arithmetic check of the cleaning preset and three what-if results remains passed (50,001 valid-input vectors).
+- [ ] Hosted Netlify Deploy Preview remains untested because Team/Edge Protection requires an authorised account. Do not weaken protection.
+- [ ] Native browser/device testing beyond the CI Chromium environment remains outstanding, including keyboard-only and assistive-technology review.
+
+### JobDesk v0.10 — private / HOLD
+- [x] Located the saved Library source `jobdesk.html` (28,477 bytes). Materialised a working copy for read-only review; its SHA-256 is `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`. The Library original was not overwritten.
+- [x] The existing `TEST_REPORT.txt` records 31 core and 10 additional checks. Its setup explicitly used Chromium 144, in-memory page injection and simulated local storage; native file navigation and physical-device testing were not covered.
+- [x] Fresh `node --check` of the extracted JobDesk inline script passed.
+- [x] Fresh Chromium 144 in-memory UI tests passed across 12 groups: initial estimate/storage probe; save job/record actuals/edit estimate; CSV and JSON backup; merge/conflict/invalid/replace import; print-quote privacy; responsive layout at 320, 350, 390, 600, 768, 1024 and 1365px; quota-write failure; stale-write protection; 1,000-job cap/export availability; blocked storage; post-commit UI failure recovery; invalid raw-record rescue and simulated cross-tab storage warning.
+- [x] Ran 100,000 deterministic valid-input arithmetic property checks for labour rounding, contingency rounding and minimum price at the target margin. All 100,000 passed.
+- [ ] These JobDesk browser tests used `page.set_content` and a simulated local-storage layer because both `file://` and localhost navigation are blocked in the current environment. They do not prove native file-origin localStorage persistence across browser restarts.
+- [ ] The original JobDesk ZIP was not found in the currently accessible Library search. ZIP CRC and exact HTML-to-archive equality therefore remain unverified.
+- [ ] No JobDesk source change, Payhip upload, listing activation or public release was made. Keep JobDesk v0.10 private / HOLD until native-origin persistence, original archive integrity and device checks are completed.
+
+### Release controls
+- [x] PR #16 remains open, draft, unmerged and undeployed.
+- [x] Production publishing still targets the existing `public` directory; the multipage candidate remains confined to Deploy Previews.
+- [x] No production deployment, merge, payment-setting change, Payhip activation, sales activation or customer outreach was authorised or performed.
