@@ -157,7 +157,7 @@
    const parsed=JSON.parse(raw);
    if(!Array.isArray(parsed))throw new Error('Invalid saved setup data');
    return parsed.filter(function(item){
-    return item&&typeof item.name==='string'&&item.name.trim().length>0&&Array.isArray(item.values)&&item.values.length===5&&item.values.every(function(v){return typeof v==='number'&&Number.isFinite(v)&&v>=0});
+    return item&&typeof item.name==='string'&&item.name.trim().length>0&&Array.isArray(item.values)&&item.values.length===5&&item.values.every(function(v,i){const max=[10000,100000,1000000,90,100][i];return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max&&Math.abs(v*100-Math.round(v*100))<0.0000001;});
    }).slice(0,5);
   }catch(error){
    templateStorageReady=false;
@@ -167,7 +167,7 @@
  }
  function persistTemplates(){
   try{window.localStorage.setItem(templateKey,JSON.stringify(savedTemplates));return true;}
-  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not save this setup. The calculator still works normally.';return false;}
+  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not save this setup. The calculator still works normally.';renderTemplates();return false;}
  }
  function renderTemplates(){
   const list=byId('savedtemplates');
