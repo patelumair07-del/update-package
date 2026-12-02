@@ -70,15 +70,17 @@ try {
     }
   });
 
-  await check('all pages fit a 390px mobile viewport', async () => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    for (const name of pages) {
-      await page.goto(base + '/' + name, { waitUntil: 'domcontentloaded' });
-      const widths = await page.evaluate(() => ({
-        viewport: document.documentElement.clientWidth,
-        content: document.documentElement.scrollWidth
-      }));
-      assert.ok(widths.content <= widths.viewport + 1, name + ' overflows: ' + JSON.stringify(widths));
+  await check('all pages fit 768px tablet and 390px mobile viewports', async () => {
+    for (const width of [768, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const name of pages) {
+        await page.goto(base + '/' + name, { waitUntil: 'domcontentloaded' });
+        const widths = await page.evaluate(() => ({
+          viewport: document.documentElement.clientWidth,
+          content: document.documentElement.scrollWidth
+        }));
+        assert.ok(widths.content <= widths.viewport + 1, name + ' overflows at ' + width + 'px: ' + JSON.stringify(widths));
+      }
     }
   });
 
@@ -154,6 +156,32 @@ try {
     await blockedPage.getByRole('button', { name: 'Cleaning' }).click();
     assert.equal(await blockedPage.locator('#price').textContent(), '£96.80');
     await blocked.close();
+  });
+
+  await check('calculator preserves existing setups when a storage write fails', async () => {
+    const quotaContext = await browser.newContext();
+    await quotaContext.addInitScript(() => {
+      const key = 'calderform-calculator-templates-v1';
+      const originalSetItem = Storage.prototype.setItem;
+      originalSetItem.call(window.localStorage, key, JSON.stringify([
+        { name: 'Existing setup', values: [3, 18, 12, 25, 10] }
+      ]));
+      Storage.prototype.setItem = function (name, value) {
+        if (name === key) throw new DOMException('Quota exceeded', 'QuotaExceededError');
+        return originalSetItem.call(this, name, value);
+      };
+    });
+    const quotaPage = await quotaContext.newPage();
+    quotaPage.on('pageerror', error => pageErrors.push(error.message));
+    await quotaPage.goto(base + '/calculator.html');
+    assert.match(await quotaPage.locator('#savedtemplates').textContent(), /Existing setup/);
+    await quotaPage.getByRole('button', { name: 'Cleaning' }).click();
+    await quotaPage.locator('#templatename').fill('New setup');
+    await quotaPage.getByRole('button', { name: 'Save setup' }).click();
+    assert.match(await quotaPage.locator('#templatestatus').textContent(), /No saved changes were made/);
+    assert.match(await quotaPage.locator('#savedtemplates').textContent(), /Existing setup/);
+    assert.doesNotMatch(await quotaPage.locator('#savedtemplates').textContent(), /New setup/);
+    await quotaContext.close();
   });
 
   record('no uncaught browser JavaScript errors', pageErrors.length === 0, pageErrors.join('; '));
