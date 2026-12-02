@@ -345,3 +345,18 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] GitHub Actions run `46882546182` completed with conclusion `success` on exact feature/code head `91d5ebd25a6fae841b60442353139e7126747864`. The static website audit job and candidate audit step both passed.
 - [ ] Runtime browser QA is still outstanding. In particular, verify browser storage blocked/quota failures, persistence after reload, update-by-name, the five-setup cap, individual deletion and clear-all.
 - [ ] PR #16 remains open, draft, unmerged and undeployed. No production or commercial setting changes.
+
+
+## 29. Calculator print summary and audit regression — 2 December 2026
+
+- [x] Source review found that the calculator's earlier print-media rules hid the estimate-summary section, including its textarea. Updated the print stylesheet in commit 6b297516338cac37319d99af1a1d2c293e51778e so the print view isolates and displays the summary.
+- [x] Added a source-level regression guard for the print output. Subsequent review found two defects in that guard: its original regular expression stopped at the first nested CSS rule, and its exact selector pattern incorrectly assumed display:block!important was the final declaration.
+- [x] Corrected the guard in commit cc68b75eb1c300784cda0bdb8c4e51941e3bf23f by extracting the balanced print-media block and matching the summary display declaration within the complete rule.
+- [x] Verified the balanced extraction against the exact candidate stylesheet: the captured print block includes the summary rule and panel-isolation rule. This is a source-level check, not a complete run of the Node audit or browser print-preview test.
+- [x] Independently recalculated the cleaning preset and all three scenarios: baseline £96.80; +30 minutes £110.00; +£5 expenses £104.14; +5 percentage points margin £103.72. All match the calculator's displayed examples.
+- [x] Rechecked the prior successful CI head c8cc38551a32b698a320cda9ad40fd17d588c7cf: push run 46912627788 and pull-request run 46912645887 both completed successfully, including the static audit step.
+- [ ] GitHub Actions queries returned no push run, pull-request run or combined status for subsequent candidate heads d566dcfdc755961a46baf5871d4eabb0c2cad410 and cc68b75eb1c300784cda0bdb8c4e51941e3bf23f. Do not treat the older passing run as evidence for the latest head. The reason newer commits have no returned runs remains unresolved.
+- [ ] Re-run the full static audit against exact head cc68b75eb1c300784cda0bdb8c4e51941e3bf23f and record an exact-head CI conclusion.
+- [ ] Verify native print preview in an authorised real browser. CSS/source checks do not prove the summary prints correctly across browser print implementations.
+- [ ] Recheck copy, save/load/replace/delete/clear, storage failure, keyboard/focus, responsive layout and assistive-technology behaviour in a real browser.
+- [ ] Keep PR #16 open, draft, unmerged and undeployed. JobDesk remains private / HOLD. No production, payment, Payhip, sales or customer-outreach changes were made.
