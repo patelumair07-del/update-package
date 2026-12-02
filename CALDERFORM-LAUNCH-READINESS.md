@@ -402,3 +402,12 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] The pull-request run log reports `Browser smoke test failures: 0`.
 - [ ] This remains local candidate browser testing, not hosted Netlify Deploy Preview testing. Authorised preview access and further keyboard/screen-reader checks remain outstanding.
 - [ ] PR #16 remains open, draft, unmerged and undeployed. All production and commercial release controls remain unchanged.
+
+
+## 32. CI trigger efficiency and latest workflow verification — 2 December 2026
+
+- [x] Restricted the audit workflow to relevant candidate paths so internal launch-register-only edits do not trigger a full browser download/test cycle.
+- [x] Removed the duplicate branch-push trigger while PR #16 is open. The pull-request event remains the single automatic gate; manual dispatch remains configured for after the workflow exists on the default branch.
+- [x] Latest workflow commit: `f523802a7432abcca7185a39213a8303bb61b11e`.
+- [x] Pull-request run `46956934632` (#137) completed with conclusion `success`. Static audit passed and Chromium 159 browser smoke suite reported zero failures.
+- [x] Latest verified state: PR #16 open, draft, unmerged and undeployed. No production or commercial controls changed.
