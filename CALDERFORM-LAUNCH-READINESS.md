@@ -298,3 +298,18 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] This is a static source audit only. It does not verify browser rendering, touch/keyboard/screen-reader behaviour, clipboard permission, native print preview, physical mobile usability or an accessible Netlify Deploy Preview.
 - [ ] The latest PR description still contains older historical notes and does not yet record this exact-head run or the confirmed general-enquiry decision; reconcile the PR description after the next QA pass.
 - [ ] Keep PR #16 draft-only, unmerged and undeployed. Keep PR #15 unchanged. No production, payment, Payhip, sales or customer-outreach changes were made.
+
+
+## 25. Calculator exploration feature — 2 December 2026
+
+- [x] Added a lightweight "What if the job changes?" scenario explorer to the free Job Pricing Calculator candidate.
+- [x] Added three independent scenarios: 30 minutes more labour time, £5 more job expenses, and 5 percentage points more target margin.
+- [x] Each scenario recalculates the suggested price using the calculator's integer-pence / basis-point arithmetic and compares it with the original estimate. Scenario exploration does not overwrite the user's inputs or baseline result.
+- [x] The margin scenario respects the calculator's 90% maximum and explains when another 5 percentage points would exceed that limit.
+- [x] Scenario controls remain disabled until a valid estimate exists and are disabled again when inputs become stale.
+- [x] No browser storage, cookies, account, analytics or network submission were added. The existing statement that calculator entries are not saved by the tool remains accurate for this feature.
+- [x] Checked representative arithmetic independently: cleaning preset (£96.80 baseline); +30 minutes (£110.00, +£13.20); +£5 expenses (£104.14, +£7.34); +5 percentage points margin (£103.72, +£6.92).
+- [x] GitHub Actions run `46881807382` completed with conclusion `success` on exact feature commit `bd48c7e167f8980660b9d0c6b0fc80dc9f38efc5`. Job `Static website audit` and step `Audit the ten-page website candidate` both passed, including the candidate audit's JavaScript syntax check.
+- [ ] Real-browser interaction QA remains required for all three scenarios, keyboard operation, mobile layout and screen-reader announcements. Static CI does not prove runtime behaviour.
+- [ ] This improves exploration within one visit; it does not yet provide cross-session retention. Do not add automatic tracking or manipulative engagement mechanics. A future opt-in reusable-template feature should be evaluated separately, with privacy and JobDesk product-boundary implications considered first.
+- [ ] PR #16 remains open, draft, unmerged and undeployed. No production, payment, Payhip, sales or customer-outreach changes were made.
