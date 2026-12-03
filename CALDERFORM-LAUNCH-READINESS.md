@@ -731,3 +731,19 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] Corrected FAQ and Privacy draft wording to distinguish same-profile tab refresh from cross-device synchronisation.
 - [x] Existing two-tab browser regression covers save, case-insensitive overwrite, delete and clear propagation. It remains unexecuted against the current head until GitHub Actions can provide a runner.
 - [ ] Re-run source audit and browser suite on the updated commit; no result is claimed yet.
+
+
+## 53. Latest candidate integrity review — 3 December 2026
+
+- [x] Confirmed PR #16 remains open, draft, unmerged and based on `main`; no production deployment or public release was performed.
+- [x] Confirmed latest branch head before this register update: `c861a0fef51374273e92b58c4ae368074ff18558`.
+- [x] Re-fetched all 14 candidate HTML pages and both shared assets directly from the branch.
+- [x] Ran an additional source-integrity pass across all 14 fetched pages: **87/87 checks passed**. Checks covered one opening/closing HTML element, one opening/closing body element, balanced script tags, exactly one H1, retained `noindex,nofollow`, unique IDs, complete local page/asset references, fetched shared CSS, and navigation JS updating `aria-expanded`.
+- [x] Corrected malformed closing script markup in the pricing guide and re-fetched it to confirm a valid document ending.
+- [x] Added the missing after-job review footer link to the pricing guide and quote template and re-fetched both pages to confirm it.
+- [x] Corrected the browser smoke suite's stale "ten pages" label to "14 pages".
+- [ ] The 87 source-integrity checks are not a replacement for executing the repository's full static audit or Chromium browser suite.
+- [ ] Latest observed Actions run #216 (ID `47213744877`) completed with failure but returned `steps: null`; the job-log endpoint returned 404. Cause remains unconfirmed. No workflow run is visible for head `c861a0f`.
+- [ ] No real-browser, keyboard-only, assistive-technology, physical-device, or protected Deploy Preview verification is claimed.
+- [ ] Legal, privacy, seller-identity, support-contact and commercial release gates remain outstanding. JobDesk remains PRIVATE / HOLD.
+- [ ] No merge, production deploy, public launch, Payhip/payment-setting change or customer outreach is authorised by continued development alone.
