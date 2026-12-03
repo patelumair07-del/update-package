@@ -234,19 +234,20 @@ if (calculator) {
 const checklist = pageData.get('cleaning-quote-checklist.html');
 if (checklist) {
   const html = checklist.html;
-  const controls = [...html.matchAll(/<input\\b[^>]*type=["']checkbox["'][^>]*>/gi)].map((m) => m[0]);
-  const labels = new Set([...html.matchAll(/<label\\b[^>]*for=["']([^"']+)["']/gi)].map((m) => m[1]));
+  const controls = [...html.matchAll(/<input\b[^>]*type=["']checkbox["'][^>]*>/gi)].map((m) => m[0]);
+  const labels = new Set([...html.matchAll(/<label\b[^>]*for=["']([^"']+)["']/gi)].map((m) => m[1]));
   if (controls.length !== 19) fail('cleaning-quote-checklist.html', 'expected 19 checklist items, found ' + controls.length);
   for (const tag of controls) {
     const id = attr(tag, 'id');
     if (!id || !labels.has(id)) fail('cleaning-quote-checklist.html', 'checklist checkbox is missing an associated label: ' + tag);
   }
-  if (!/id=["']print-checklist["'][\\s\\S]*window\\.print\\(\\)/.test(html)) fail('cleaning-quote-checklist.html', 'print/save PDF action is missing');
-  if (!/id=["']clear-checklist["'][\\s\\S]*window\\.confirm/.test(html)) fail('cleaning-quote-checklist.html', 'clear action must require confirmation');
-  if (/<form\\b/i.test(html)) fail('cleaning-quote-checklist.html', 'checklist must not submit user entries');
-  if (!/@media print[\\s\\S]*?\\.checklist-items/.test(html)) fail('cleaning-quote-checklist.html', 'print layout rules are missing');
+  if (!/id=["']print-checklist["'][\s\S]*window\.print\(\)/.test(html)) fail('cleaning-quote-checklist.html', 'print/save PDF action is missing');
+  if (!/id=["']clear-checklist["'][\s\S]*window\.confirm/.test(html)) fail('cleaning-quote-checklist.html', 'clear action must require confirmation');
+  if (/<form\b/i.test(html)) fail('cleaning-quote-checklist.html', 'checklist must not submit user entries');
+  if (!/@media print[\s\S]*?\.checklist-items/.test(html)) fail('cleaning-quote-checklist.html', 'print layout rules are missing');
 }
-\nconsole.log('Calderform multipage static audit');
+
+console.log('Calderform multipage static audit');
 console.log('Pages checked: ' + pageData.size + '/' + expectedPages.length);
 for (const item of report) console.log('PASS ' + item.page + ' — ' + item.title);
 if (errors.length) {
