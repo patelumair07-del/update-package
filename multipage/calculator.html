@@ -45,7 +45,7 @@
      <div class="field"><label for="templatename">Name this setup</label><input id="templatename" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Regular domestic clean"></div>
      <button class="small-btn" id="savetemplate" type="button" disabled>Save setup</button>
     </div>
-    <div id="savedtemplates" class="saved-templates" aria-label="Saved pricing setups"></div>
+    <div id="savedtemplates" class="saved-templates" role="list" aria-label="Saved pricing setups"></div>
     <div class="template-actions"><button class="small-btn" id="cleartemplates" type="button" disabled>Clear all saved setups</button></div>
     <p class="status" id="templatestatus" role="status">Optional. Saved in this browser only, not synced to other devices. You can delete setups at any time.</p>
    </div>
@@ -174,7 +174,7 @@
   const list=byId('savedtemplates');
   list.textContent='';
   savedTemplates.forEach(function(item,index){
-   const row=document.createElement('div');row.className='saved-template';
+   const row=document.createElement('div');row.className='saved-template';row.setAttribute('role','listitem');
    const name=document.createElement('strong');name.textContent=item.name;
    const actions=document.createElement('div');actions.className='saved-template-actions';
    const load=document.createElement('button');load.type='button';load.className='small-btn';load.textContent='Load';load.addEventListener('click',function(){loadTemplate(index)});
@@ -184,6 +184,22 @@
   byId('cleartemplates').disabled=!templateStorageReady||savedTemplates.length===0;
   byId('savetemplate').disabled=!templateStorageReady||!current||!byId('templatename').value.trim()||(savedTemplates.length>=5&&!savedTemplates.some(function(item){return item.name.toLowerCase()===byId('templatename').value.trim().toLowerCase()}));
  }
+ window.addEventListener('storage',function(event){
+  if(event.key!==templateKey&&event.key!==null)return;
+  try{
+   const parsed=event.newValue===null?[]:JSON.parse(event.newValue);
+   if(!Array.isArray(parsed))throw new Error('Invalid saved setup data');
+   savedTemplates=parsed.filter(function(item){
+    return item&&typeof item.name==='string'&&item.name.trim().length>0&&Array.isArray(item.values)&&item.values.length===5&&item.values.every(function(v,i){const max=[10000,100000,1000000,90,100][i];return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max&&Math.abs(v*100-Math.round(v*100))<0.0000001;});
+   }).slice(0,5);
+   renderTemplates();
+   byId('templatestatus').textContent='Saved setups were updated in another tab. Review the figures before using them.';
+  }catch(error){
+   templateStorageReady=false;
+   renderTemplates();
+   byId('templatestatus').textContent='Saved setups could not be refreshed from another tab. The calculator still works normally.';
+  }
+ });
  function saveTemplate(){
   if(!current||!templateStorageReady)return;
   const name=byId('templatename').value.trim().slice(0,40);
