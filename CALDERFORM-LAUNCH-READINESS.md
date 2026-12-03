@@ -653,3 +653,12 @@ An additional read-only source inspection was performed against the exact ten HT
 - [ ] Run #148 is a valid earlier baseline, not proof that the latest source passes. The cleaning-first title/audience edits and added browser assertions are among the changes that still need execution.
 - [ ] Run #162 on the intermediate head failed, with no job steps returned and no retrievable log. The failure cause remains unknown.
 - [ ] No workflow run or combined status is currently visible for head `221a177689d65f3a746880f20a420c7dc02081d3`. Do not report the current head as CI-passing.
+
+
+## 46. Latest Actions attempt — 3 December 2026
+
+- [x] The latest observed Actions attempt is run #168 (run ID `47149212198`) on the then-current PR head `f5643312f917b95286aaf4e64c72539014a8dd51`.
+- [x] GitHub reports the workflow job as completed with failure, but returns `steps: null`. The job-log endpoint returns NOT_FOUND.
+- [ ] The run therefore provides no evidence that the audit or browser suite actually started. The failure appears to occur before recorded workflow steps, but its precise cause is not exposed; classify it as **pre-step CI failure, cause unconfirmed**.
+- [ ] Do not treat run #168 as a failed product test, and do not treat the current source as passing. A successful run #148 remains the last evidenced full CI pass on the earlier `5bc37fdb...` baseline.
+- [ ] The current candidate still needs a fresh CI execution with recorded steps on its latest source.
