@@ -10,7 +10,7 @@ const root = path.resolve(process.argv[2] || 'multipage');
 const pages = [
   'index.html', 'products.html', 'calculator.html', 'approach.html',
   'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
-  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html', 'cleaning-quote-template.html'
+  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html', 'cleaning-quote-template.html', 'how-to-price-cleaning-jobs.html'
 ];
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -144,6 +144,19 @@ try {
     assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).display), 'none');
     assert.notEqual(await page.locator('#quote-sheet').evaluate(el => getComputedStyle(el).display), 'none');
     await page.emulateMedia({ media: 'screen' });
+  });
+
+
+  await check('cleaning pricing guide explains the method and links the customer journey', async () => {
+    await page.goto(base + '/how-to-price-cleaning-jobs.html');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Price the job');
+    await expect(page.getByText('£69 ÷ (1 − 0.20) = £86.25')).toBeVisible();
+    await expect(page.getByText(/not net profit or take-home pay/)).toBeVisible();
+    await page.getByRole('link', { name: '4. Set a target margin' }).click();
+    assert.equal(new URL(page.url()).hash, '#margin');
+    for (const href of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
+      assert.equal(await page.locator('a[href="' + href + '"]').count() > 0, true);
+    }
   });
 
   await check('all pages expose consistent document and navigation landmarks', async () => {
