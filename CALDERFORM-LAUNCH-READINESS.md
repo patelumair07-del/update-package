@@ -643,3 +643,13 @@ An additional read-only source inspection was performed against the exact ten HT
 - [ ] Do not add analytics, cookies, fingerprinting, accounts, email capture or a waitlist just to measure these signals. First complete the privacy, consent and data-minimisation review.
 - [ ] Prioritise product usefulness, trust and repeat use before paid acquisition or expansion into other trades.
 - [ ] Treat this section as a working business hypothesis. It is not evidence of customer demand, retention, conversion or revenue.
+
+
+## 45. CI baseline and unverified changes — 3 December 2026
+
+- [x] Retrieved the actual GitHub Actions job record for successful run #148 (run ID `47074325340`) on commit `5bc37fdb0c121223c5718509b0c20989e1bfb289`.
+- [x] Confirmed all six substantive steps completed successfully on that commit: job setup, checkout, Node setup, ten-page static audit, pinned Chromium installation and Chromium browser smoke tests.
+- [x] Compared that tested commit with current head `221a177689d65f3a746880f20a420c7dc02081d3`: current head is 25 commits ahead, with six files changed. The changed files include the calculator, homepage, Products page, Who it's for page, browser tests and this register.
+- [ ] Run #148 is a valid earlier baseline, not proof that the latest source passes. The cleaning-first title/audience edits and added browser assertions are among the changes that still need execution.
+- [ ] Run #162 on the intermediate head failed, with no job steps returned and no retrievable log. The failure cause remains unknown.
+- [ ] No workflow run or combined status is currently visible for head `221a177689d65f3a746880f20a420c7dc02081d3`. Do not report the current head as CI-passing.
