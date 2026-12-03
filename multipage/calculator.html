@@ -42,7 +42,7 @@
     <h4 id="template-title">Use your usual setup again</h4>
     <p>Save up to five reusable pricing setups on this device. Only the setup name and five pricing figures are saved — not customer or job records.</p>
     <div class="template-save">
-     <div class="field"><label for="templatename">Name this setup</label><input id="templatename" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Regular domestic clean"></div>
+     <div class="field"><label for="templatename">Name this setup</label><input id="templatename" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Regular domestic clean" aria-describedby="templatename-help"><small class="field-help" id="templatename-help">Use a general label only. Do not include customer names, addresses or other identifiable job details.</small></div>
      <button class="small-btn" id="savetemplate" type="button" disabled>Save setup</button>
     </div>
     <div id="savedtemplates" class="saved-templates" role="list" aria-label="Saved pricing setups"></div>
