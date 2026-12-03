@@ -662,3 +662,11 @@ An additional read-only source inspection was performed against the exact ten HT
 - [ ] The run therefore provides no evidence that the audit or browser suite actually started. The failure appears to occur before recorded workflow steps, but its precise cause is not exposed; classify it as **pre-step CI failure, cause unconfirmed**.
 - [ ] Do not treat run #168 as a failed product test, and do not treat the current source as passing. A successful run #148 remains the last evidenced full CI pass on the earlier `5bc37fdb...` baseline.
 - [ ] The current candidate still needs a fresh CI execution with recorded steps on its latest source.
+
+
+## 47. Pre-launch status regression coverage — 3 December 2026
+
+- [x] Added a browser test that checks all ten pages retain `noindex,nofollow`.
+- [x] The same test guards the homepage's no-paid-products disclosure, the Products page's pre-launch availability wording, JobDesk's private/not-for-sale status, the Contact page's non-support boundary, and the draft status headings on Privacy, Terms and Refunds.
+- [ ] This is a new test in source only. It has not yet executed because the latest Actions attempts are failing before returning step details. Do not count it as a passing test.
+- [ ] Before any public launch, explicitly decide when indexing should be enabled, after the final domain/canonical/robots review and owner approval. Do not remove noindex as part of routine development.
