@@ -720,7 +720,7 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] Added `role="list"` to the saved-setup container and `role="listitem"` to each generated setup row.
 - [x] Added a `storage` event listener so a second tab using the same browser profile refreshes the saved setup list after a save, delete, overwrite or clear action in another tab.
 - [x] Kept the storage-event path scoped to the calculator's own storage key (plus the browser's clear-all event), and reused the same five-value validation limits before rendering externally updated values.
-- [x] Added a 21st Chromium browser test that opens two same-origin tabs, verifies save propagation, checks list semantics and verifies delete propagation.
+- [x] Added a 21st Chromium browser test that opens two same-origin tabs, verifies save, case-insensitive overwrite, delete and clear propagation, and checks list semantics.
 - [x] Re-fetched the current branch sources and confirmed the markup, event listener and named browser test are all present.
 - [ ] The new test has not executed in Chromium. Cross-tab behaviour remains unverified until a successful current-head browser run.
 - [ ] Browser storage is scoped to the same browser profile/origin; it is not cross-device sync and does not create job records.
