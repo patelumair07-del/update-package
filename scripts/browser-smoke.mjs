@@ -134,6 +134,14 @@ try {
     assert.match(await page.locator('#breakdown').textContent(), /Estimated surplus before unentered costs: £24\.20/);
   });
 
+  await check('manual calculator edits clear the selected example preset', async () => {
+    await page.goto(base + '/calculator.html');
+    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'true');
+    await page.locator('#hours').fill('3.5');
+    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'false');
+    assert.equal(await page.locator('#price').textContent(), '—');
+  });
+
   await check('calculator preset and three what-if scenarios', async () => {
     await page.goto(base + '/calculator.html');
     await page.getByRole('button', { name: 'Cleaning' }).click();
