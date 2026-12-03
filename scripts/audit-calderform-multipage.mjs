@@ -8,7 +8,7 @@ const root = path.resolve(process.argv[2] || 'multipage');
 const expectedPages = [
   'index.html', 'products.html', 'calculator.html', 'approach.html',
   'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
-  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html'
+  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html'
 ];
 const errors = [];
 const report = [];
@@ -247,7 +247,24 @@ if (checklist) {
   if (!/@media print[\s\S]*?\.checklist-items/.test(html)) fail('cleaning-quote-checklist.html', 'print layout rules are missing');
 }
 
-console.log('Calderform multipage static audit');
+
+const review = pageData.get('cleaning-job-review.html');
+if (review) {
+  const html = review.html;
+  const controls = [...html.matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)].map((m) => m[0]);
+  const labels = new Set([...html.matchAll(/<label\b[^>]*for=["']([^"']+)["']/gi)].map((m) => m[1]));
+  if (controls.length !== 11) fail('cleaning-job-review.html', 'expected 11 labelled worksheet fields, found ' + controls.length);
+  for (const tag of controls) {
+    const id = attr(tag, 'id');
+    if (!id || !labels.has(id)) fail('cleaning-job-review.html', 'worksheet field is missing an associated label: ' + tag);
+  }
+  if (/<form\b/i.test(html)) fail('cleaning-job-review.html', 'worksheet must not submit user entries');
+  if (/localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest/i.test(html)) fail('cleaning-job-review.html', 'worksheet must not store or transmit user entries');
+  if (!/id=["']print-review["'][\s\S]*window\.print\(\)/.test(html)) fail('cleaning-job-review.html', 'print/save PDF action is missing');
+  if (!/id=["']clear-review["'][\s\S]*window\.confirm/.test(html)) fail('cleaning-job-review.html', 'clear action must require confirmation');
+  if (!/Avoid customer names, addresses or other identifying details/.test(html)) fail('cleaning-job-review.html', 'privacy minimisation guidance is missing');
+}
+\nconsole.log('Calderform multipage static audit');
 console.log('Pages checked: ' + pageData.size + '/' + expectedPages.length);
 for (const item of report) console.log('PASS ' + item.page + ' — ' + item.title);
 if (errors.length) {
