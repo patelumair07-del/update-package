@@ -589,3 +589,10 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] The branch still lacks the four additional pages in the later Chromebook candidate. The homepage has not yet been reconciled with that full 14-page site's navigation and resource links.
 - [ ] Latest known CI execution for the preceding source commit remains blocked before runner assignment. The new homepage consistency test and all calculator regressions remain pending actual Chromium execution.
 - [ ] Keep PR #16 draft, noindex and unmerged. No preview protection bypass, production deployment, public launch, Payhip activation or JobDesk release.
+
+## 41. Calculator preset accessibility refinement — 3 December 2026
+
+- [x] Exposed the calculator's example preset controls as a semantic `role="group"` with the accessible name “Example job presets”.
+- [x] Extended the first-use browser regression to assert that the named group is present.
+- [ ] The accessibility regression is committed but remains unexecuted in Chromium because the current GitHub Actions jobs fail before runner assignment.
+- [ ] Continue to verify the full calculator flow and the 14-page source reconciliation before any release decision.
