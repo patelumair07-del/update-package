@@ -494,6 +494,10 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] No changes were made to production, Netlify settings, Payhip, payments, public indexing or customer outreach.
 
 ### Limits and next gates
+
+- [x] Re-ran the repository's exact static audit script locally against the complete ten-page candidate fetched from the PR branch; all 10 pages and all static checks passed.
+- [x] Ran the repository's exact `scripts/browser-smoke.mjs` locally in cached Playwright/Chromium 1255 on the Chromebook. All 11 official browser test groups passed, including 10-page navigation, mobile/tablet fit, navigation accessibility, three scenarios, quote comparison/reset, invalid inputs, storage lifecycle/cap/replacement, print, clipboard fallback, blocked storage and quota-write failure; zero uncaught browser errors.
+- [x] The separate extended Chromebook suite passed 35/35 checks, including seven viewport widths and the single-live-region announcement regression check.
 - This is local headless Chromium QA against source fetched from the PR branch. It is not a test of the protected Netlify Deploy Preview, the live production website, a physical Chromebook Chrome browser session or a screen reader.
 - GitHub Actions has not yet reported a run for commit `cd45c6fac69be91d87d312f2821810075363cf2f`; the last confirmed CI run remains #141 on the earlier calculator code. Do not mark current-commit CI as passed until a run is observed.
 - [ ] Re-run the repository's full static audit and official CI workflow against the latest commit.
