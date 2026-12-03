@@ -273,7 +273,21 @@ try {
     await secondPage.locator('#savedtemplates [role="listitem"]').getByText('QA shared').waitFor();
     assert.equal(await page.locator('#savedtemplates').getAttribute('role'), 'list');
     assert.equal(await page.locator('#savedtemplates [role="listitem"]').count(), 1);
-    await secondPage.getByRole('button', { name: 'Delete QA shared' }).click();
+
+    await page.locator('#rate').fill('20');
+    await page.getByRole('button', { name: 'Calculate my price' }).click();
+    await page.locator('#templatename').fill('qa shared');
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    await secondPage.locator('#savedtemplates [role="listitem"]').getByText('qa shared').waitFor();
+    assert.equal(await secondPage.locator('#savedtemplates [role="listitem"]').count(), 1);
+
+    await secondPage.getByRole('button', { name: 'Delete qa shared' }).click();
+    await page.waitForFunction(() => document.querySelector('#savedtemplates').children.length === 0);
+
+    await page.locator('#templatename').fill('QA clear');
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    await secondPage.locator('#savedtemplates [role="listitem"]').getByText('QA clear').waitFor();
+    await secondPage.getByRole('button', { name: 'Clear all saved setups' }).click();
     await page.waitForFunction(() => document.querySelector('#savedtemplates').children.length === 0);
     await secondPage.close();
   });
