@@ -139,6 +139,7 @@ try {
     assert.equal(await page.locator('#other').inputValue(), '12');
     assert.equal(await page.locator('#margin').inputValue(), '25');
     assert.equal(await page.locator('#buffer').inputValue(), '10');
+    assert.equal(await page.getByRole('group', { name: 'Example job presets' }).count(), 1);
     assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#price').textContent(), '£96.80');
     assert.match(await page.locator('#breakdown').textContent(), /Estimated cost: £72\.60/);
