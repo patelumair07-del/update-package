@@ -263,6 +263,21 @@ try {
     assert.equal((await page.locator('#savedtemplates').textContent()).trim(), '');
   });
 
+  await check('saved pricing setups stay in sync across tabs', async () => {
+    await page.goto(base + '/calculator.html');
+    const secondPage = await page.context().newPage();
+    await secondPage.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.locator('#templatename').fill('QA shared');
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    await secondPage.locator('#savedtemplates [role="listitem"]').getByText('QA shared').waitFor();
+    assert.equal(await page.locator('#savedtemplates').getAttribute('role'), 'list');
+    assert.equal(await page.locator('#savedtemplates [role="listitem"]').count(), 1);
+    await secondPage.getByRole('button', { name: 'Delete QA shared' }).click();
+    await page.waitForFunction(() => document.querySelector('#savedtemplates').children.length === 0);
+    await secondPage.close();
+  });
+
   await check('saved setups enforce the five-item cap and allow replacement by name', async () => {
     await page.goto(base + '/calculator.html');
     await page.getByRole('button', { name: 'Cleaning' }).click();
