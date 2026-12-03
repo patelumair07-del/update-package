@@ -411,3 +411,38 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Latest workflow commit: `f523802a7432abcca7185a39213a8303bb61b11e`.
 - [x] Pull-request run `46956934632` (#137) completed with conclusion `success`. Static audit passed and Chromium 159 browser smoke suite reported zero failures.
 - [x] Latest verified state: PR #16 open, draft, unmerged and undeployed. No production or commercial controls changed.
+
+
+## 33. Independent launch-gap and UK compliance review — 3 December 2026
+
+### Website candidate state
+- [x] Re-read the actual launch-readiness register and confirmed the canonical filename is `CALDERFORM-LAUNCH-READINESS.md`.
+- [x] Rechecked PR #16 metadata: open, draft, unmerged, mergeable; head `235cf07215953454bd48cf07e4772a6e3bca8c7d`. No production action was taken.
+- [x] Re-read the candidate Products, FAQs and Calculator source. Customer-facing copy consistently says JobDesk is not available to buy, the calculator is a preview/candidate, VAT and tax are not calculated, and optional saved setups are local to the browser.
+- [x] Confirmed the candidate still marks policy pages as drafts and the candidate pages use `noindex,nofollow`.
+- [ ] Do not remove draft/noindex safeguards until the public identity, support route, hosting/data map, final policies, canonical domain and release decision are complete.
+
+### Current UK guidance reviewed
+- ICO right-to-be-informed guidance: privacy information must explain the controller's identity/contact details, purposes, lawful bases, recipients, transfers where applicable, retention, rights and complaint route. Information should be clear, accessible and provided when personal data is collected. Source: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
+- GOV.UK online-selling guidance: pre-contract information includes trader contact details, a clear description of digital content, total price, delivery arrangements and relevant contract terms. A contract confirmation must be provided in a durable form. For immediate digital downloads, the actual checkout flow must capture the required express consent and acknowledgement of loss of the cancellation right before supply begins where applicable. Sources: https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling and https://www.gov.uk/online-and-distance-selling-for-businesses
+- The statutory rule for digital content supplied during the cancellation period is set out in regulation 37 of the Consumer Contracts Regulations 2013. Source: https://www.legislation.gov.uk/uksi/2013/3134/body/made?view=extent
+- These sources are a readiness checklist, not legal advice. ICO guidance notes that some material is under review following the Data (Use and Access) Act; re-check current guidance before publication.
+
+### Calderform decisions still required — do not invent
+1. Confirm the legal trader identity and the exact name/address/contact details that should appear on the site and sales receipts.
+2. Decide whether the existing general enquiry email is intended to be public; do not describe it as product support unless a real support process exists.
+3. Inventory the actual Netlify/site requests, cookies, logs, analytics, subprocessors and international transfers before writing the final privacy notice.
+4. Decide the supported product environment, delivery process, licence and support commitment for any paid digital product.
+5. Inspect the real Payhip checkout and delivery flow before writing cancellation wording; do not assume platform defaults satisfy every required step.
+6. Define how customers report faulty/non-conforming digital content and how complaints/refunds are handled.
+7. Keep the calculator clearly described as an estimate aid, not accounting/tax advice; preserve the distinction between estimated surplus and net profit.
+
+### Evidence hygiene / JobDesk archive
+- The historical product asset register records a recovered JobDesk v0.10 ZIP, its SHA-256 and a successful CRC/member comparison. A later current-session Library search did not make the original ZIP available for fresh byte-level verification. Treat the historical archive result as recorded prior evidence, not as a newly repeated check in this pass. Re-obtain the exact archive and rerun the hash/CRC/equality checks before release.
+- Do not change JobDesk source, upload it, activate Payhip or remove HOLD while native browser persistence, download/restore, print, physical-device and archive re-verification gates remain open.
+
+### Work completed in this pass
+- [x] Reviewed the current candidate source and internal product positioning notes.
+- [x] Identified the highest-impact launch blockers as business identity/support, hosting/data mapping, final consumer terms and checkout evidence—not additional product features.
+- [x] Kept all customer outreach, participant recruitment and prospect contact on hold.
+- [x] Kept PR #16 draft-only; no merge, deployment, production, payment, Payhip or public-indexing change.
