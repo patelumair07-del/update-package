@@ -691,3 +691,16 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] Updated the homepage footer description to match the initial audience.
 - [x] Added a browser regression checking the cleaning-first story across the homepage and guarding against the former broader audience list.
 - [ ] The homepage source and regression have not yet been executed in a browser. Source-to-test checks and the next CI run remain required.
+
+
+## 50. Latest homepage alignment and current CI attempt — 3 December 2026
+
+- [x] Re-read the homepage and browser test after the final cleaning-first edits.
+- [x] Confirmed the homepage title, opening offer, toolkit introduction, audience examples and final call to action consistently centre independent UK cleaning businesses.
+- [x] Confirmed the homepage no longer presents mobile valeters, gardeners or independent trades as current audiences.
+- [x] Confirmed the homepage regression normalises whitespace before checking headings, so intentional line breaks do not create a false failure.
+- [x] Confirmed source-to-test expectations for the homepage title, audience and cleaning types match the current source.
+- [x] Confirmed all ten current HTML pages retain `noindex,nofollow`.
+- [x] Current PR head: `215eeea66a0133912b8ac96375aa769b26b72b1f`.
+- [x] Current Actions run #177 (run ID `47151037231`) completed with failure. GitHub returned a completed job named "Static website audit" but `steps: null`; the failure occurred before any recorded step. Root cause remains unconfirmed.
+- [ ] The static audit and Chromium suite still have no current-head execution result. Do not describe current head as CI-passing or product tests as failed.
