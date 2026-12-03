@@ -264,7 +264,8 @@ if (review) {
   if (!/id=["']clear-review["'][\s\S]*window\.confirm/.test(html)) fail('cleaning-job-review.html', 'clear action must require confirmation');
   if (!/Avoid customer names, addresses or other identifying details/.test(html)) fail('cleaning-job-review.html', 'privacy minimisation guidance is missing');
 }
-\nconsole.log('Calderform multipage static audit');
+
+console.log('Calderform multipage static audit');
 console.log('Pages checked: ' + pageData.size + '/' + expectedPages.length);
 for (const item of report) console.log('PASS ' + item.page + ' — ' + item.title);
 if (errors.length) {
