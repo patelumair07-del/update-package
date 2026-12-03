@@ -79,17 +79,17 @@ try {
     await page.goto(base + '/index.html');
     assert.match(await page.locator('main').innerText(), /No paid products currently available/i);
     await page.goto(base + '/products.html');
-    assert.match(await page.locator('main').innerText(), /no coming-soon product is presented as ready to buy/i);
+    assert.match(await page.locator('main').innerText(), /Other tools remain in research or private testing and are not available to buy/i);
     await page.goto(base + '/faq.html');
     assert.match(await page.locator('main').innerText(), /JobDesk remains in private testing and is not available to buy/i);
     await page.goto(base + '/contact.html');
     assert.match(await page.locator('main').innerText(), /not a dedicated customer-support service/i);
     await page.goto(base + '/privacy.html');
-    assert.match(await page.locator('h1').innerText(), /Privacy in progress/i);
+    assert.match((await page.locator('h1').innerText()).replace(/\s+/g, ' '), /Privacy in progress/i);
     await page.goto(base + '/terms.html');
-    assert.match(await page.locator('h1').innerText(), /Terms of use to be reviewed/i);
+    assert.match((await page.locator('h1').innerText()).replace(/\s+/g, ' '), /Terms of use to be reviewed/i);
     await page.goto(base + '/refunds.html');
-    assert.match(await page.locator('h1').innerText(), /Refunds and cancellations not yet applicable/i);
+    assert.match((await page.locator('h1').innerText()).replace(/\s+/g, ' '), /Refunds and cancellations not yet applicable/i);
   });
 
   await check('all pages fit 768px tablet and 390px mobile viewports', async () => {
