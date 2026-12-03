@@ -596,3 +596,20 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Extended the first-use browser regression to assert that the named group is present.
 - [ ] The accessibility regression is committed but remains unexecuted in Chromium because the current GitHub Actions jobs fail before runner assignment.
 - [ ] Continue to verify the full calculator flow and the 14-page source reconciliation before any release decision.
+
+
+## 42. Cleaning-first positioning and candidate consistency — 3 December 2026
+
+- [x] Re-read all ten HTML pages currently present in PR #16 and compared their page titles, descriptions, headings and customer-facing claims.
+- [x] Found the homepage browser-visible heading and worked example were cleaning-first, but the document title still said “Make the numbers work”. Updated the title to “Cleaning Quote Tools & Free Calculator | Calderform”.
+- [x] Added a browser regression assertion for the homepage document title.
+- [x] Found the Who it's for page described cleaners, valeters, gardeners, tradespeople and freelancers as if they were all current audiences. Rewrote it to identify independent UK cleaning businesses (including domestic and end-of-tenancy cleaners) as the initial audience and the other groups as potential future audiences.
+- [x] Updated the Products page to state that the first offer is the free job pricing calculator for independent UK cleaning businesses. Clarified that car-detailing and freelance presets are demonstrations, not evidence that Calderform currently serves those markets.
+- [x] Added a browser regression for the cleaning-first audience distinction and demonstration-preset wording.
+- [x] Reconfirmed the candidate contains ten HTML pages only. The four resources in the separate 14-page local candidate (cleaning-pricing guide, quote checklist, quote template and after-job review worksheet) are not present in this PR. They must be recovered from their exact source before reconciliation; do not recreate them from notes.
+- [x] Identified a publication decision still outstanding on Contact: the candidate currently displays a personal Gmail address as the general enquiry route. It is explicitly described as general correspondence, not customer support, but the owner must confirm whether this address is intended for public display or replace it with a dedicated business contact before publication. Do not change the address without confirmation.
+- [x] Confirmed Privacy, Terms and Refunds remain draft pages; infrastructure-level data processing, seller identity, support/complaints handling and digital-content cancellation/refund procedures are not complete.
+- [ ] Latest observed Actions run #162 (run ID 47142882596) on the previous PR head completed with failure. GitHub returned a job record without step details; fetching the job log returned NOT_FOUND. The root cause is therefore **unconfirmed**. Do not label this a source-code failure or runner-provisioning failure without evidence.
+- [ ] Run the updated static audit and browser suite on the latest head once a usable CI execution is available. No result is claimed for the commits in this section.
+- [ ] Recover and compare the exact 14-page candidate, complete real-browser/keyboard/assistive-technology review, inspect the protected Deploy Preview through authorised access, and finish privacy/legal/commercial gates before considering release.
+- [ ] Keep PR #16 draft, noindex and unmerged. Production, Payhip, payment settings, customer outreach and JobDesk remain unchanged / on HOLD.
