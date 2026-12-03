@@ -10,7 +10,7 @@ const root = path.resolve(process.argv[2] || 'multipage');
 const pages = [
   'index.html', 'products.html', 'calculator.html', 'approach.html',
   'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
-  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html'
+  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html'
 ];
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -91,6 +91,29 @@ try {
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).display), 'none');
     assert.notEqual(await page.locator('#quote-checklist').evaluate(el => getComputedStyle(el).display), 'none');
+    await page.emulateMedia({ media: 'screen' });
+  });
+
+
+  await check('after-job worksheet is labelled, private, printable and clears only after confirmation', async () => {
+    await page.goto(base + '/cleaning-job-review.html');
+    const fields = page.locator('#review-sheet input, #review-sheet select, #review-sheet textarea');
+    assert.equal(await fields.count(), 11);
+    for (let i = 0; i < await fields.count(); i++) {
+      const id = await fields.nth(i).getAttribute('id');
+      assert.ok(id);
+      assert.equal(await page.locator('label[for="' + id + '"]').count(), 1);
+    }
+    await page.locator('#job-reference').fill('TEST-001');
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.getByRole('button', { name: 'Clear worksheet' }).click();
+    assert.equal(await page.locator('#job-reference').inputValue(), 'TEST-001');
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Clear worksheet' }).click();
+    assert.equal(await page.locator('#job-reference').inputValue(), '');
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).display), 'none');
+    assert.notEqual(await page.locator('#review-sheet').evaluate(el => getComputedStyle(el).display), 'none');
     await page.emulateMedia({ media: 'screen' });
   });
 
