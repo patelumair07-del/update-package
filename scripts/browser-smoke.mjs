@@ -96,6 +96,31 @@ try {
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
   });
 
+  await check('keyboard can reach the skip link and operate mobile navigation', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + '/index.html');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('skip')), true,
+      'first keyboard stop should be the skip link');
+    assert.equal(await page.locator('.skip').getAttribute('href'), '#main');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('brand')), true,
+      'brand link should follow the skip link');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('menu-toggle')), true,
+      'mobile navigation toggle should be keyboard reachable');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent.trim()), 'Products',
+      'first mobile navigation link should receive keyboard focus');
+    await page.keyboard.press('Enter');
+    assert.equal(new URL(page.url()).pathname, '/products.html',
+      'keyboard activation should navigate to Products');
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false',
+      'navigation should close after selecting a link');
+  });
+
   await check('calculator preset and three what-if scenarios', async () => {
     await page.goto(base + '/calculator.html');
     await page.getByRole('button', { name: 'Cleaning' }).click();
