@@ -68,6 +68,7 @@
  function readValues(){return ids.map(function(id){return byId(id).valueAsNumber})}
  function setStale(){
   current=null;revision++;
+  document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});
   byId('price').textContent='—';
   byId('breakdown').textContent='Your inputs have changed. Calculate again to update the result.';
   byId('labour-cost').textContent='—';byId('other-cost').textContent='—';byId('reserve-cost').textContent='—';
