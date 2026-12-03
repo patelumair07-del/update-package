@@ -613,3 +613,33 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Run the updated static audit and browser suite on the latest head once a usable CI execution is available. No result is claimed for the commits in this section.
 - [ ] Recover and compare the exact 14-page candidate, complete real-browser/keyboard/assistive-technology review, inspect the protected Deploy Preview through authorised access, and finish privacy/legal/commercial gates before considering release.
 - [ ] Keep PR #16 draft, noindex and unmerged. Production, Payhip, payment settings, customer outreach and JobDesk remain unchanged / on HOLD.
+
+
+## 43. Independent source-level integrity pass — 3 December 2026
+
+An additional read-only source inspection was performed against the exact ten HTML files currently on the PR branch after the positioning edits.
+
+- [x] 10/10 pages contain the expected `en-GB` document language, a document title and a meta description.
+- [x] 10/10 pages retain `noindex,nofollow`.
+- [x] 10/10 pages contain exactly one H1 and one main landmark.
+- [x] 10/10 pages have unique HTML IDs and no broken `aria-labelledby`, `aria-describedby`, `aria-controls`, `aria-owns` or `aria-activedescendant` references.
+- [x] 10/10 pages passed the additional local-reference and fragment-target scan against the ten-page candidate and its shared CSS/JS assets.
+- [x] 10/10 pages passed the additional form-label, button-name and image-alt source scan.
+- [x] Shared navigation JavaScript contains the mobile menu/expanded-state handling; shared CSS contains responsive media queries.
+- [x] Homepage title and cleaning-first headline are aligned.
+- [ ] This is an independent source-text inspection, not a replacement for the repository audit, browser execution, visual review, keyboard interaction, screen-reader testing or physical-device QA. No new browser pass is claimed.
+
+## 44. Commercial model and measurement — working hypothesis, not a validated forecast
+
+- [x] Initial audience is stated consistently as independent UK cleaning businesses, including domestic and end-of-tenancy cleaners.
+- [x] Entry offer: a free browser-based Job Pricing Calculator that helps a cleaner estimate time, direct job expenses, a target margin and an optional reserve before reviewing a quote.
+- [x] Supporting resources should help the same job-pricing workflow rather than create unrelated product categories. The four resources from the separate 14-page candidate remain unreconciled and are not claimed as included in this PR.
+- [x] Potential paid step: JobDesk, intended to help with repeat job records and estimated-versus-actual tracking. It remains PRIVATE / HOLD and is not part of the current offer.
+- [ ] Validate the paid product's scope, value, support burden and proposed price with evidence before sale. The previously discussed £9.99 one-off price remains a working assumption, not a confirmed market-clearing price.
+- [ ] Do not treat page views, downloads or social impressions as proof that the product solves a customer problem.
+- [ ] Define activation as a visitor completing a valid estimate; distinguish it from merely opening the calculator.
+- [ ] Define repeat use as returning to the calculator or reusing a saved setup, where measurement can be done lawfully and transparently.
+- [ ] Track progression to the paid-product problem through voluntary, authorised feedback about needing job history, actual costs or repeat-job organisation. Do not recruit or contact participants until the owner explicitly changes the no-outreach instruction.
+- [ ] Do not add analytics, cookies, fingerprinting, accounts, email capture or a waitlist just to measure these signals. First complete the privacy, consent and data-minimisation review.
+- [ ] Prioritise product usefulness, trust and repeat use before paid acquisition or expansion into other trades.
+- [ ] Treat this section as a working business hypothesis. It is not evidence of customer demand, retention, conversion or revenue.
