@@ -569,3 +569,13 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] The GitHub homepage still uses the broader “Make the numbers work” positioning and a generic £125 illustrative job note, while the later 14-page candidate uses cleaning-first positioning and a £96.80 worked example. The GitHub calculator has now been aligned to the latter's first-use figures, but the homepage and full page set have not been reconciled.
 - [ ] Do not treat PR #16 as the canonical release candidate until the exact 14-page local source is recovered, compared and deliberately reconciled. No pages should be reconstructed from summary notes.
 - [ ] Keep the candidate noindex, PR draft, production untouched and JobDesk private / HOLD. No merge, public deployment, outreach or Payhip activation authorised.
+
+## 39. Preset-state regression fix — 3 December 2026
+
+- [x] Found that manual edits to the calculator inputs invalidated the displayed estimate but did not clear the selected example preset's `aria-pressed` state in the GitHub candidate.
+- [x] Updated `setStale()` to clear all example-preset pressed states when a user manually edits calculator inputs. The initial Cleaning preset remains selected on first load; Reset example restores it.
+- [x] Added a browser regression that loads the calculator, confirms Cleaning is selected, edits the hours input, then confirms the preset is no longer selected and the stale estimate is cleared.
+- [x] Rechecked the browser-test flow: the first-use, manual-edit, scenario and reset tests each navigate to a clean calculator page where required.
+- [x] Independently recalculated the documented first-use example using integer-pence arithmetic: £54.00 labour + £12.00 expenses + £6.60 reserve = £72.60 estimated costs; at a 25% target margin the suggested price is £96.80 and estimated surplus is £24.20. This arithmetic check is not a browser test.
+- [ ] GitHub Actions run #155 (`47142318714`) again failed before any runner or step was assigned (`runner_id=0`, blank runner name, zero steps). The source changes remain unverified by CI until a runner is provisioned.
+- [ ] Continue to hold release pending recovery and reconciliation of the exact 14-page Chromebook candidate. PR #16 remains draft; no production deployment, merge, public launch or JobDesk release.
