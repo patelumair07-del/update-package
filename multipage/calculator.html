@@ -208,8 +208,10 @@
   if(!values.every(Number.isFinite)){byId('templatestatus').textContent='Check the calculator inputs before saving.';return;}
   const nextTemplates=savedTemplates.slice();
   const existing=nextTemplates.findIndex(function(item){return item.name.toLowerCase()===name.toLowerCase()});
-  if(existing>=0)nextTemplates[existing]={name:name,values:values};
-  else if(nextTemplates.length<5)nextTemplates.push({name:name,values:values});
+  if(existing>=0){
+   if(!window.confirm('A saved setup named “'+nextTemplates[existing].name+'” already exists. Replace it with these figures?')){byId('templatestatus').textContent='Existing setup kept. No saved changes were made.';return;}
+   nextTemplates[existing]={name:name,values:values};
+  }else if(nextTemplates.length<5)nextTemplates.push({name:name,values:values});
   else{byId('templatestatus').textContent='You can save up to five setups. Delete one before adding another.';return;}
   if(persistTemplates(nextTemplates)){
    byId('templatestatus').textContent='“'+name+'” saved on this device. It is not synced to other devices or sent to Calderform. Other tabs in this browser profile can see updates.';
@@ -226,10 +228,13 @@
  }
  function deleteTemplate(index){
   const item=savedTemplates[index];if(!item)return;
+  if(!window.confirm('Delete the saved setup “'+item.name+'”? This cannot be undone.')){byId('templatestatus').textContent='Saved setup kept. No changes were made.';return;}
   const nextTemplates=savedTemplates.filter(function(template,i){return i!==index});
   if(persistTemplates(nextTemplates)){renderTemplates();byId('templatestatus').textContent='“'+item.name+'” deleted from this browser.';}
  }
  function clearTemplates(){
+  if(!savedTemplates.length)return;
+  if(!window.confirm('Clear all saved pricing setups from this browser? This cannot be undone.')){byId('templatestatus').textContent='Saved setups kept. No changes were made.';return;}
   if(persistTemplates([])){renderTemplates();byId('templatestatus').textContent='All saved setups have been cleared from this browser.';}
  }
  function applyPreset(name){
