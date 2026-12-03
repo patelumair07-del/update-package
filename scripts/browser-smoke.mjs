@@ -10,7 +10,7 @@ const root = path.resolve(process.argv[2] || 'multipage');
 const pages = [
   'index.html', 'products.html', 'calculator.html', 'approach.html',
   'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
-  'terms.html', 'refunds.html'
+  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html'
 ];
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -69,6 +69,29 @@ try {
       assert.equal(response.status(), 200, name + ' returned ' + response.status());
       assert.ok(await page.title(), name + ' has no title');
     }
+  });
+
+
+  await check('quote checklist is labelled, printable and clears only after confirmation', async () => {
+    await page.goto(base + '/cleaning-quote-checklist.html');
+    const boxes = page.locator('#quote-checklist input[type="checkbox"]');
+    assert.equal(await boxes.count(), 19);
+    for (let i = 0; i < await boxes.count(); i++) {
+      const id = await boxes.nth(i).getAttribute('id');
+      assert.ok(id);
+      assert.equal(await page.locator('label[for="' + id + '"]').count(), 1);
+    }
+    await boxes.first().check();
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.getByRole('button', { name: 'Clear ticks' }).click();
+    assert.equal(await boxes.first().isChecked(), true);
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Clear ticks' }).click();
+    assert.equal(await boxes.first().isChecked(), false);
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).display), 'none');
+    assert.notEqual(await page.locator('#quote-checklist').evaluate(el => getComputedStyle(el).display), 'none');
+    await page.emulateMedia({ media: 'screen' });
   });
 
   await check('all pages expose consistent document and navigation landmarks', async () => {
