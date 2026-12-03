@@ -217,6 +217,9 @@ if (calculator) {
   requirePattern(save, /const nextTemplates=savedTemplates\.slice\(\)[\s\S]*persistTemplates\(nextTemplates\)/, 'calculator.html', 'saving must use a candidate list and persist it');
   requirePattern(remove, /savedTemplates\.filter\([\s\S]*persistTemplates\(nextTemplates\)/, 'calculator.html', 'deleting must use a filtered candidate list and persist it');
   requirePattern(clear, /persistTemplates\(\[\]\)/, 'calculator.html', 'clearing must persist an empty candidate list');
+  requirePattern(save, /window\.confirm\(['"][\s\S]*Replace it with these figures\?/, 'calculator.html', 'overwriting a named setup must require explicit confirmation');
+  requirePattern(remove, /window\.confirm\(['"][\s\S]*This cannot be undone/, 'calculator.html', 'deleting a saved setup must require explicit confirmation');
+  requirePattern(clear, /window\.confirm\(['"][\s\S]*This cannot be undone/, 'calculator.html', 'clearing saved setups must require explicit confirmation');
   if (/savedTemplates\.(?:push|splice)\(/.test(save + remove + clear) || /savedTemplates\s*=\s*\[\]/.test(clear)) {
     fail('calculator.html', 'save/delete/clear must not mutate the live list before persistence succeeds');
   }
