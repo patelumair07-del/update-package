@@ -521,3 +521,29 @@ A release must not proceed until all relevant checks above are completed, eviden
 - Static website audit passed for all ten candidate pages.
 - Pinned Chromium installation completed and the official Chromium browser smoke-test step passed.
 - This is CI-hosted browser verification of the PR source. It does not verify the protected Netlify preview, production website or physical-device assistive-technology behaviour.
+
+## 37. Keyboard regression expansion and hosting/privacy evidence — 3 December 2026
+
+### Candidate test improvement
+- [x] Added an automated keyboard-only navigation regression to `scripts/browser-smoke.mjs` in commit `48773b8a3bb027d09eedb889e1463c1d7854ff23`.
+- The new test checks that the skip link is the first keyboard stop, the brand link and mobile navigation toggle follow, Enter opens the mobile menu, focus advances to the Products link, Enter navigates, and the menu closes with its expanded state reset.
+- [ ] This new test has **not passed yet**. GitHub Actions run #151 (`47140172439`) failed before a runner was assigned: the job has `runner_id=0`, blank `runner_name`, and no executed steps. A retry (attempt 2) failed in the same pre-runner state. This is a runner-provisioning failure, not evidence that the new test or website code failed. Re-run once GitHub provides a runner.
+- [x] The last successful full candidate CI run before this test addition was run #150 (`47078122757`), on the previous PR head. It does not verify the new keyboard test.
+
+### Candidate-source reconciliation
+- [ ] Reconcile the separate 14-page local QA candidate recorded in the latest Chromebook checkpoint with PR #16's current ten-page GitHub candidate. Do not discard either source or assume they are identical. The four additional local resources are the cleaning-pricing guide, quote checklist, quote template and after-job review worksheet. Establish one canonical source and review the complete diff before any release action.
+- [ ] The local candidate source directory is not currently available through the GitHub branch. The Chromebook/remote terminal connection must be restored to compare and transfer the exact tested source safely; do not recreate those pages from memory.
+
+### Hosting and sales-platform privacy research
+- [x] Reviewed Netlify's Self-Serve Subscription Agreement (updated 4 November 2026). It defines Customer Content to include end-user request logs for hosted sites; its Service Data definition expressly excludes those end-user request logs. The agreement also states the Free Usage Tier has no service-level commitment and may be paused or removed. Sources: https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf and https://www.netlify.com/changelog/updates-to-our-terms-and-privacy-statement/.
+- [x] Reviewed Netlify's Privacy Statement (updated 4 November 2026): Netlify describes collecting device/browser identifiers, IP address and website usage information such as referrer, visit time and pages viewed when acting as controller. Source: https://www.netlify.com/privacy/.
+- [x] Reviewed Netlify's DPA and Trust Center subprocessor list. The DPA points to the current subprocessor register; the Trust Center identifies providers, processing purposes and locations. The relevant provider set for this Calderform site/account has **not** been established. Sources: https://www.netlify.com/pdf/netlify-dpa.pdf and https://www.netlify.com/trust-center/.
+- [x] Reviewed Payhip's published Privacy and Cookies Policy. It describes account/order/contact and website-usage data, third-party service providers, and separate payment processing by the payment processor selected at checkout. It also describes cookies and retention. The policy contains legacy legal terminology and does not prove the settings or data flow of Calderform's connected seller account. Source: https://payhip.com/privacy.
+- [x] Rechecked ICO small-organisation guidance: privacy information should explain purposes, retention and sharing; non-essential cookies require visitor agreement. The ICO says this guidance is under review following the Data (Use and Access) Act. Source: https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/cookies-and-privacy-notices-in-detail.
+- [ ] Confirm the actual Netlify account plan/agreement and relevant site-level request/log processing, cookies, analytics, subprocessors, regions and retention. Public vendor documentation alone is not an account-specific data map.
+- [ ] Confirm the actual Payhip seller settings, connected payment processor, checkout fields, customer receipt/delivery behaviour, analytics/cookies and digital-content consent/acknowledgement flow. Public platform policy alone is not proof of the current Calderform checkout configuration.
+- [ ] Update the Calderform privacy notice only after the actual site and seller-account data flows are verified. Do not state that the site collects no personal data or uses no cookies until the hosting and platform checks support that statement.
+
+### Current release boundary
+- PR #16 remains open, draft, unmerged and undeployed. Candidate pages remain noindex. JobDesk remains private / HOLD.
+- No customer outreach, public launch, Payhip listing activation, payment-setting changes, production deployment or merge has been performed or authorised.
