@@ -10,7 +10,7 @@ const root = path.resolve(process.argv[2] || 'multipage');
 const pages = [
   'index.html', 'products.html', 'calculator.html', 'approach.html',
   'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
-  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html'
+  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html', 'cleaning-quote-template.html'
 ];
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -114,6 +114,35 @@ try {
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).display), 'none');
     assert.notEqual(await page.locator('#review-sheet').evaluate(el => getComputedStyle(el).display), 'none');
+    await page.emulateMedia({ media: 'screen' });
+  });
+
+
+  await check('quote template has labelled fields, privacy disclosure, print layout and confirmed clear', async () => {
+    await page.goto(base + '/cleaning-quote-template.html');
+    const fields = page.locator('#quote-sheet input, #quote-sheet select, #quote-sheet textarea');
+    assert.equal(await fields.count(), 18);
+    for (let i = 0; i < await fields.count(); i++) {
+      const id = await fields.nth(i).getAttribute('id');
+      assert.ok(id);
+      assert.equal(await page.locator('label[for="' + id + '"]').count(), 1);
+    }
+    const date = await page.locator('#quote-date').inputValue();
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+    await page.locator('#business-name').fill('Example Cleaning');
+    await page.locator('#customer-name').fill('Example Customer');
+    await page.locator('#quoted-price').fill('125.50');
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.getByRole('button', { name: 'Clear template' }).click();
+    assert.equal(await page.locator('#business-name').inputValue(), 'Example Cleaning');
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Clear template' }).click();
+    assert.equal(await page.locator('#business-name').inputValue(), '');
+    assert.equal(await page.locator('#customer-name').inputValue(), '');
+    assert.equal(await page.locator('#quoted-price').inputValue(), '');
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).display), 'none');
+    assert.notEqual(await page.locator('#quote-sheet').evaluate(el => getComputedStyle(el).display), 'none');
     await page.emulateMedia({ media: 'screen' });
   });
 
