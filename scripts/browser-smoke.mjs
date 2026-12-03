@@ -133,6 +133,15 @@ try {
     assert.ok(rows.some(value => /Estimated surplus\s*£24\.20/.test(value)));
   });
 
+  await check('cleaning businesses are the first audience and other presets are labelled as demonstrations', async () => {
+    await page.goto(base + '/who-its-for.html');
+    assert.match(await page.locator('main').innerText(), /Calderform is starting with independent UK cleaning businesses/i);
+    assert.match(await page.locator('main').innerText(), /potential future audiences, not markets Calderform currently claims to serve/i);
+    await page.goto(base + '/products.html');
+    assert.match(await page.locator('main').innerText(), /The first offer is a free job pricing calculator for independent UK cleaning businesses/i);
+    assert.match(await page.locator('main').innerText(), /Demonstration presets for cleaning, car detailing and freelance-style work/i);
+  });
+
   await check('cleaning example is the calculator first-use default', async () => {
     await page.goto(base + '/calculator.html');
     assert.equal(await page.locator('#hours').inputValue(), '3');
