@@ -506,3 +506,18 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [ ] Perform keyboard-only and actual assistive-technology review.
 - [ ] Inspect the authorised Netlify preview once access is available without weakening Team/Edge Access.
 - [ ] Keep PR #16 draft/unmerged and the site pre-launch until the remaining identity, privacy, legal, hosting and release gates are addressed.
+
+
+## 36. Audience-page terminology consistency — 3 December 2026
+
+### Issue and correction
+- A source-level cross-page review found that `multipage/who-its-for.html` still described the calculator input as a "target profit margin", while the calculator correctly calls it "Target margin" and explains that the result is estimated surplus, not net profit.
+- Updated the audience page to use "target margin" consistently. No pricing logic or calculator behaviour changed.
+- Source commit: `7eb1597fc040c7acfd90f4cab9d533492ef2ca1c`.
+- The change remains on draft PR #16; no merge, deployment or public release.
+
+### Verification
+- GitHub Actions PR workflow run `47077970676` (#149) completed successfully against the correction commit.
+- Static website audit passed for all ten candidate pages.
+- Pinned Chromium installation completed and the official Chromium browser smoke-test step passed.
+- This is CI-hosted browser verification of the PR source. It does not verify the protected Netlify preview, production website or physical-device assistive-technology behaviour.
