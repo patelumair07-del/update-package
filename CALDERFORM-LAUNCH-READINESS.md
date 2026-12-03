@@ -712,3 +712,15 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] Rechecked all ten page sources against those expectations; all ten contain the expected skip link, main target, labelled navigation landmarks and exactly one H1.
 - [x] The browser suite now contains 20 named test groups, including the new page-wide semantic landmark test.
 - [ ] The test has not executed on the current candidate because GitHub Actions continues to fail before recorded steps. Source checks do not substitute for browser or assistive-technology testing.
+
+
+## 52. Saved pricing setup semantics and cross-tab consistency — 3 December 2026
+
+- [x] Rechecked the calculator's saved-setup UI and found the list was not exposed with list/list-item semantics, despite rendering a collection of saved setups.
+- [x] Added `role="list"` to the saved-setup container and `role="listitem"` to each generated setup row.
+- [x] Added a `storage` event listener so a second tab using the same browser profile refreshes the saved setup list after a save, delete, overwrite or clear action in another tab.
+- [x] Kept the storage-event path scoped to the calculator's own storage key (plus the browser's clear-all event), and reused the same five-value validation limits before rendering externally updated values.
+- [x] Added a 21st Chromium browser test that opens two same-origin tabs, verifies save propagation, checks list semantics and verifies delete propagation.
+- [x] Re-fetched the current branch sources and confirmed the markup, event listener and named browser test are all present.
+- [ ] The new test has not executed in Chromium. Cross-tab behaviour remains unverified until a successful current-head browser run.
+- [ ] Browser storage is scoped to the same browser profile/origin; it is not cross-device sync and does not create job records.
