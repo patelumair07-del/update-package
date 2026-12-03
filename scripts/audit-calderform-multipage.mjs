@@ -8,7 +8,7 @@ const root = path.resolve(process.argv[2] || 'multipage');
 const expectedPages = [
   'index.html', 'products.html', 'calculator.html', 'approach.html',
   'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
-  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html', 'cleaning-quote-template.html'
+  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html', 'cleaning-quote-template.html', 'how-to-price-cleaning-jobs.html'
 ];
 const errors = [];
 const report = [];
@@ -282,6 +282,22 @@ if (quoteTemplate) {
   if (!/id=["']clear-quote["'][\s\S]*window\.confirm/.test(html)) fail('cleaning-quote-template.html', 'clear action must require confirmation');
   if (!/VAT wording to review/.test(html) || !/does not calculate VAT/.test(html)) fail('cleaning-quote-template.html', 'VAT limitation must be explicit');
   if (!/does not save, submit or send them to Calderform/.test(html)) fail('cleaning-quote-template.html', 'entry handling disclosure is missing');
+}
+
+
+const pricingGuide = pageData.get('how-to-price-cleaning-jobs.html');
+if (pricingGuide) {
+  const html = pricingGuide.html;
+  for (const id of ['scope', 'time', 'costs', 'margin', 'quote', 'review']) {
+    if (!new RegExp('id=["'] + id + '["']).test(html)) fail('how-to-price-cleaning-jobs.html', 'missing pricing guide section: ' + id);
+  }
+  for (const phrase of ['£69 ÷ (1 − 0.20) = £86.25', 'not net profit or take-home pay', 'not recommended UK rates', 'overheads']) {
+    if (!html.includes(phrase)) fail('how-to-price-cleaning-jobs.html', 'missing or unclear pricing guidance: ' + phrase);
+  }
+  for (const target of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
+    if (!new RegExp('href=["'] + target + '["']).test(html)) fail('how-to-price-cleaning-jobs.html', 'missing customer journey link: ' + target);
+  }
+  if (!/<h1\b/i.test(html) || !/aria-label=["']On this page["']/.test(html)) fail('how-to-price-cleaning-jobs.html', 'guide heading or contents navigation is missing');
 }
 
 console.log('Calderform multipage static audit');
