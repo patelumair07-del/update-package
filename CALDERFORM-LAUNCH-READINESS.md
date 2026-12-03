@@ -464,6 +464,6 @@ A release must not proceed until all relevant checks above are completed, eviden
 
 ### Verification
 - Calculator candidate changed in commits `c2899471a4770567bc5a0b91729edaf28e051d00` and `59b0b0938218947e1d573009714a8b35ab67f06d`.
-- Static audit for commit `59b0b0938218947e1d573009714a8b35ab67f06d` passed in PR workflow run `47071698383` (#141).
-- Chromium installation and browser smoke tests were still running when this entry was written; do not mark the browser suite passed until the run concludes successfully.
+- Static audit, pinned Chromium installation and Chromium browser smoke tests all completed successfully in PR workflow run `47071698383` (#141) against calculator code commit `59b0b0938218947e1d573009714a8b35ab67f06d`.
+- The workflow job concluded `success`; this verifies the candidate in the CI-hosted browser, not the protected Netlify Deploy Preview or a physical Chromebook.
 - No production, deployment, payment, Payhip, product-release or outreach action was taken.
