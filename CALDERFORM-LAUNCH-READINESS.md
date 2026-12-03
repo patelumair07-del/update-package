@@ -446,3 +446,24 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Identified the highest-impact launch blockers as business identity/support, hosting/data mapping, final consumer terms and checkout evidence—not additional product features.
 - [x] Kept all customer outreach, participant recruitment and prospect contact on hold.
 - [x] Kept PR #16 draft-only; no merge, deployment, production, payment, Payhip or public-indexing change.
+
+
+## 34. Calculator first-use wording refinement — 3 December 2026
+
+### Problem identified
+- The calculator called the input a "Value of your time" and labelled the output target as "Target profit margin".
+- Those phrases could imply that the hourly figure is a customer-facing rate, or that the calculated margin is business net profit. Neither is accurate: the figure is an internal labour allowance and the calculation excludes overheads, tax and costs not entered.
+
+### Candidate changes
+- [x] Renamed the input to "Hourly allowance for your time (£)".
+- [x] Explained that this is the amount the operator wants the business to earn for each hour spent on the job, and that it is not the final customer hourly rate.
+- [x] Renamed "Target profit margin" to "Target margin".
+- [x] Clarified that the margin is the estimated surplus share after the costs entered in this calculator, not net profit or take-home pay.
+- [x] Aligned the copied/printed estimate summary with "Hourly allowance for your time" and "Target margin".
+- [ ] Review the revised wording in the authorised Netlify preview and test with representative users before launch; no customer recruitment or outreach is authorised yet.
+
+### Verification
+- Calculator candidate changed in commits `c2899471a4770567bc5a0b91729edaf28e051d00` and `59b0b0938218947e1d573009714a8b35ab67f06d`.
+- Static audit for commit `59b0b0938218947e1d573009714a8b35ab67f06d` passed in PR workflow run `47071698383` (#141).
+- Chromium installation and browser smoke tests were still running when this entry was written; do not mark the browser suite passed until the run concludes successfully.
+- No production, deployment, payment, Payhip, product-release or outreach action was taken.
