@@ -70,6 +70,19 @@ try {
     }
   });
 
+  await check('all pages expose consistent document and navigation landmarks', async () => {
+    for (const name of pages) {
+      await page.goto(base + '/' + name);
+      assert.ok((await page.title()).trim().length > 0, name + ' must have a document title');
+      assert.equal(await page.locator('main').count(), 1, name + ' must have one main landmark');
+      assert.equal(await page.locator('h1').count(), 1, name + ' must have one primary heading');
+      assert.equal(await page.locator('a.skip').getAttribute('href'), '#main', name + ' skip link must target main');
+      assert.equal(await page.locator('main#main').count(), 1, name + ' skip link target must exist');
+      assert.equal(await page.locator('nav[aria-label="Main navigation"]').count(), 1, name + ' must label main navigation');
+      assert.equal(await page.locator('nav[aria-label="Footer navigation"]').count(), 1, name + ' must label footer navigation');
+    }
+  });
+
   await check('pre-launch indexing, product status and support boundaries stay explicit', async () => {
     for (const name of pages) {
       await page.goto(base + '/' + name);
