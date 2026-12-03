@@ -63,7 +63,7 @@ try {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
 
-  await check('all ten pages load without HTTP errors', async () => {
+  await check('all 14 pages load without HTTP errors', async () => {
     for (const name of pages) {
       const response = await page.goto(base + '/' + name, { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200, name + ' returned ' + response.status());
