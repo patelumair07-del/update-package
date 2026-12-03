@@ -118,7 +118,7 @@
   byId('other-cost').textContent=fmt(O);
   byId('reserve-cost').textContent=fmt(reserve);
   byId('effective').textContent=price===0n?'Effective margin: not applicable':'Effective margin: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
-  byId('calcstatus').textContent='Estimate updated. Costs and suggested price are rounded up to the nearest penny.';
+  byId('calcstatus').textContent='Estimate updated. Suggested price: '+fmt(price)+'. Estimated cost including reserve: '+fmt(cost)+'. Estimated surplus before unentered costs: '+fmt(price-cost)+'. Costs and suggested price are rounded up to the nearest penny.';
   byId('summarytext').value=makeSummary(current);
   byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
   document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=false});
