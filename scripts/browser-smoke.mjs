@@ -124,6 +124,7 @@ try {
   await check('homepage cleaning example matches calculator first-use figures', async () => {
     await page.goto(base + '/index.html');
     assert.match((await page.locator('h1').innerText()).replace(/\s+/g, ' '), /Build a clearer cleaning quote/i);
+    assert.equal(await page.title(), 'Cleaning Quote Tools & Free Calculator | Calderform');
     assert.equal((await page.locator('.note-price').textContent()).trim(), '£96.80');
     const rows = await page.locator('.note-row').allTextContents();
     assert.ok(rows.some(value => /Time and labour\s*£54\.00/.test(value)));
