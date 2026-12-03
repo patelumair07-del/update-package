@@ -704,3 +704,11 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] Current PR head: `215eeea66a0133912b8ac96375aa769b26b72b1f`.
 - [x] Current Actions run #177 (run ID `47151037231`) completed with failure. GitHub returned a completed job named "Static website audit" but `steps: null`; the failure occurred before any recorded step. Root cause remains unconfirmed.
 - [ ] The static audit and Chromium suite still have no current-head execution result. Do not describe current head as CI-passing or product tests as failed.
+
+
+## 51. Page-wide semantic navigation regression — 3 December 2026
+
+- [x] Added a browser regression that visits all ten pages and checks for a non-empty document title, exactly one main landmark, exactly one H1, a skip link targeting `#main`, an existing `main#main` target, and explicitly labelled main and footer navigation landmarks.
+- [x] Rechecked all ten page sources against those expectations; all ten contain the expected skip link, main target, labelled navigation landmarks and exactly one H1.
+- [x] The browser suite now contains 20 named test groups, including the new page-wide semantic landmark test.
+- [ ] The test has not executed on the current candidate because GitHub Actions continues to fail before recorded steps. Source checks do not substitute for browser or assistive-technology testing.
