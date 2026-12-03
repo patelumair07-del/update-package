@@ -679,3 +679,15 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] Normalised whitespace in the Privacy, Terms and Refunds H1 assertions because their visible headings contain intentional line breaks.
 - [x] Rechecked the test expectations against the actual current source text: all eight content/status conditions and the ten-page noindex condition match.
 - [ ] These are source-to-test consistency checks only. The revised browser test has not executed in Chromium and must not be counted as a pass.
+
+
+## 49. Homepage customer-journey consistency — 3 December 2026
+
+- [x] Re-read the actual homepage after the earlier cleaning-first audience edits and found the lower-page sections still named mobile valeters, gardeners and trades as if they were current audiences.
+- [x] Rewrote the toolkit introduction to describe the current starting point as independent UK cleaning businesses.
+- [x] Rewrote the homepage audience section around domestic cleaning, deep cleaning and end-of-tenancy cleaning.
+- [x] Clarified that other trades may follow only after the core offer is proven.
+- [x] Reworked the final homepage call to action around the next cleaning quote, not generic service work.
+- [x] Updated the homepage footer description to match the initial audience.
+- [x] Added a browser regression checking the cleaning-first story across the homepage and guarding against the former broader audience list.
+- [ ] The homepage source and regression have not yet been executed in a browser. Source-to-test checks and the next CI run remain required.
