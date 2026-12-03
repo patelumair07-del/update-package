@@ -121,6 +121,17 @@ try {
       'navigation should close after selecting a link');
   });
 
+  await check('homepage cleaning example matches calculator first-use figures', async () => {
+    await page.goto(base + '/index.html');
+    assert.match(await page.locator('h1').textContent(), /Build a clearer cleaning quote/i);
+    assert.equal((await page.locator('.note-price').textContent()).trim(), '£96.80');
+    const rows = await page.locator('.note-row').allTextContents();
+    assert.ok(rows.some(value => /Time and labour\s*£54\.00/.test(value)));
+    assert.ok(rows.some(value => /Job expenses\s*£12\.00/.test(value)));
+    assert.ok(rows.some(value => /Cost reserve\s*£6\.60/.test(value)));
+    assert.ok(rows.some(value => /Estimated surplus\s*£24\.20/.test(value)));
+  });
+
   await check('cleaning example is the calculator first-use default', async () => {
     await page.goto(base + '/calculator.html');
     assert.equal(await page.locator('#hours').inputValue(), '3');
