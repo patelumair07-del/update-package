@@ -670,3 +670,12 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] The same test guards the homepage's no-paid-products disclosure, the Products page's pre-launch availability wording, JobDesk's private/not-for-sale status, the Contact page's non-support boundary, and the draft status headings on Privacy, Terms and Refunds.
 - [ ] This is a new test in source only. It has not yet executed because the latest Actions attempts are failing before returning step details. Do not count it as a passing test.
 - [ ] Before any public launch, explicitly decide when indexing should be enabled, after the final domain/canonical/robots review and owner approval. Do not remove noindex as part of routine development.
+
+
+## 48. Regression assertion review — 3 December 2026
+
+- [x] Reviewed the new pre-launch status browser test against the actual page copy before treating it as ready for execution.
+- [x] Found one assertion still expected older wording ("no coming-soon product is presented as ready to buy") after the Products page had been tightened. Replaced it with the exact current disclosure that other tools remain in research or private testing and are not available to buy.
+- [x] Normalised whitespace in the Privacy, Terms and Refunds H1 assertions because their visible headings contain intentional line breaks.
+- [x] Rechecked the test expectations against the actual current source text: all eight content/status conditions and the ten-page noindex condition match.
+- [ ] These are source-to-test consistency checks only. The revised browser test has not executed in Chromium and must not be counted as a pass.
