@@ -155,6 +155,16 @@ try {
     assert.ok(rows.some(value => /Estimated surplus\s*£24\.20/.test(value)));
   });
 
+  await check('homepage presents cleaning as the first market throughout the customer journey', async () => {
+    await page.goto(base + '/index.html');
+    const mainText = await page.locator('main').innerText();
+    assert.match(mainText, /A focused starting point for independent UK cleaning businesses/i);
+    assert.match(mainText, /Starting with independent cleaners/i);
+    assert.match(mainText, /domestic, deep-clean and end-of-tenancy cleaning businesses/i);
+    assert.match(mainText, /Build a clearer quote for your next cleaning job/i);
+    assert.doesNotMatch(mainText, /Mobile valeters|Gardeners|Independent trades/);
+  });
+
   await check('cleaning businesses are the first audience and other presets are labelled as demonstrations', async () => {
     await page.goto(base + '/who-its-for.html');
     assert.match(await page.locator('main').innerText(), /Calderform is starting with independent UK cleaning businesses/i);
