@@ -8,7 +8,7 @@ const root = path.resolve(process.argv[2] || 'multipage');
 const expectedPages = [
   'index.html', 'products.html', 'calculator.html', 'approach.html',
   'who-its-for.html', 'faq.html', 'contact.html', 'privacy.html',
-  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html'
+  'terms.html', 'refunds.html', 'cleaning-quote-checklist.html', 'cleaning-job-review.html', 'cleaning-quote-template.html'
 ];
 const errors = [];
 const report = [];
@@ -263,6 +263,25 @@ if (review) {
   if (!/id=["']print-review["'][\s\S]*window\.print\(\)/.test(html)) fail('cleaning-job-review.html', 'print/save PDF action is missing');
   if (!/id=["']clear-review["'][\s\S]*window\.confirm/.test(html)) fail('cleaning-job-review.html', 'clear action must require confirmation');
   if (!/Avoid customer names, addresses or other identifying details/.test(html)) fail('cleaning-job-review.html', 'privacy minimisation guidance is missing');
+}
+
+
+const quoteTemplate = pageData.get('cleaning-quote-template.html');
+if (quoteTemplate) {
+  const html = quoteTemplate.html;
+  const controls = [...html.matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)].map((m) => m[0]);
+  const labels = new Set([...html.matchAll(/<label\b[^>]*for=["']([^"']+)["']/gi)].map((m) => m[1]));
+  if (controls.length !== 18) fail('cleaning-quote-template.html', 'expected 18 labelled quote fields, found ' + controls.length);
+  for (const tag of controls) {
+    const id = attr(tag, 'id');
+    if (!id || !labels.has(id)) fail('cleaning-quote-template.html', 'quote field is missing an associated label: ' + tag);
+  }
+  if (/<form\b/i.test(html)) fail('cleaning-quote-template.html', 'quote worksheet must not submit user entries');
+  if (/localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest/i.test(html)) fail('cleaning-quote-template.html', 'quote worksheet must not store or transmit user entries');
+  if (!/id=["']print-quote["'][\s\S]*window\.print\(\)/.test(html)) fail('cleaning-quote-template.html', 'print/save PDF action is missing');
+  if (!/id=["']clear-quote["'][\s\S]*window\.confirm/.test(html)) fail('cleaning-quote-template.html', 'clear action must require confirmation');
+  if (!/VAT wording to review/.test(html) || !/does not calculate VAT/.test(html)) fail('cleaning-quote-template.html', 'VAT limitation must be explicit');
+  if (!/does not save, submit or send them to Calderform/.test(html)) fail('cleaning-quote-template.html', 'entry handling disclosure is missing');
 }
 
 console.log('Calderform multipage static audit');
