@@ -289,13 +289,13 @@ const pricingGuide = pageData.get('how-to-price-cleaning-jobs.html');
 if (pricingGuide) {
   const html = pricingGuide.html;
   for (const id of ['scope', 'time', 'costs', 'margin', 'quote', 'review']) {
-    if (!new RegExp('id=["'] + id + '["']).test(html)) fail('how-to-price-cleaning-jobs.html', 'missing pricing guide section: ' + id);
+    if (!html.includes('id="' + id + '"')) fail('how-to-price-cleaning-jobs.html', 'missing pricing guide section: ' + id);
   }
   for (const phrase of ['£69 ÷ (1 − 0.20) = £86.25', 'not net profit or take-home pay', 'not recommended UK rates', 'overheads']) {
     if (!html.includes(phrase)) fail('how-to-price-cleaning-jobs.html', 'missing or unclear pricing guidance: ' + phrase);
   }
   for (const target of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
-    if (!new RegExp('href=["'] + target + '["']).test(html)) fail('how-to-price-cleaning-jobs.html', 'missing customer journey link: ' + target);
+    if (!html.includes('href="' + target + '"')) fail('how-to-price-cleaning-jobs.html', 'missing customer journey link: ' + target);
   }
   if (!/<h1\b/i.test(html) || !/aria-label=["']On this page["']/.test(html)) fail('how-to-price-cleaning-jobs.html', 'guide heading or contents navigation is missing');
 }
