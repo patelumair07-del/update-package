@@ -1,7 +1,7 @@
 # Calderform launch-readiness register
 
 **Status:** Internal working document — not customer-facing  
-**Last reviewed:** 1 December 2026 (current candidate and release-gate review)  
+**Last reviewed:** 3 December 2026 (current candidate, Chromebook browser QA and release-gate review)  
 **Release posture:** HOLD. The website candidate is draft-only. JobDesk remains private / HOLD. No customer outreach, paid launch, production deployment or payment-setting changes are authorised by this register.
 
 This file is stored at the repository root and is outside the Netlify `multipage` publish directory.
@@ -467,3 +467,36 @@ A release must not proceed until all relevant checks above are completed, eviden
 - Static audit, pinned Chromium installation and Chromium browser smoke tests all completed successfully in PR workflow run `47071698383` (#141) against calculator code commit `59b0b0938218947e1d573009714a8b35ab67f06d`.
 - The workflow job concluded `success`; this verifies the candidate in the CI-hosted browser, not the protected Netlify Deploy Preview or a physical Chromebook.
 - No production, deployment, payment, Payhip, product-release or outreach action was taken.
+
+
+## 35. Chromebook browser verification and announcement refinement — 3 December 2026
+
+### Current source under test
+- Exact calculator source fetched from PR #16 branch at commit `cd45c6fac69be91d87d312f2821810075363cf2f`; blob SHA `53d470954190c3cb58d0b41f391eb7aa1cc8c995`.
+- Shared candidate CSS and navigation script fetched from the same branch: `ce6a30360ca845768bd4549a448ae9a0f8026538` and `9659a5184f0b383975862e3213d025d2505b882c`.
+- All ten page files were fetched from the PR branch and staged in an isolated Chromebook QA directory. The older saved Chromebook folders were not treated as a live Git checkout; Git is not installed in the Linux container.
+
+### Accessibility refinement
+- [x] The calculator's detailed result summary is announced through the dedicated `#calcstatus` status region, including suggested price, estimated cost including reserve and estimated surplus before unentered costs.
+- [x] Removed the additional `aria-live="polite"` from the entire result panel. Keeping both the whole result panel and the dedicated status paragraph live risked duplicate, overly verbose announcements.
+- [x] Kept the dedicated status role and separate live regions for quote comparison and what-if scenario feedback.
+
+### Chromebook browser QA
+- [x] Installed no system packages and made no privileged/system changes. The cached Playwright/Chromium runtime was made usable by downloading and extracting only the missing browser shared libraries into the isolated QA directory.
+- [x] Ran the exact current branch source in headless Chromium 1255 on the connected Chromebook Linux container.
+- [x] **35/35 browser checks passed** after the live-region refinement.
+- [x] All ten pages returned HTTP 200; no failed requests, uncaught page errors or browser JavaScript errors.
+- [x] Mobile navigation opened and closed correctly.
+- [x] Calculator showed no horizontal overflow at 320, 350, 390, 600, 768, 1024 and 1365 CSS pixels.
+- [x] Default example returned £125.00 suggested price, £100.00 estimated cost including reserve and £25.00 estimated surplus.
+- [x] Dedicated status announcement contained all three figures; the result panel no longer creates a second live announcement.
+- [x] Quote comparison, +30-minute scenario (£137.50), saved setup persistence/reload/load/delete/clear, stale-result invalidation and print-only summary all passed.
+- [x] No changes were made to production, Netlify settings, Payhip, payments, public indexing or customer outreach.
+
+### Limits and next gates
+- This is local headless Chromium QA against source fetched from the PR branch. It is not a test of the protected Netlify Deploy Preview, the live production website, a physical Chromebook Chrome browser session or a screen reader.
+- GitHub Actions has not yet reported a run for commit `cd45c6fac69be91d87d312f2821810075363cf2f`; the last confirmed CI run remains #141 on the earlier calculator code. Do not mark current-commit CI as passed until a run is observed.
+- [ ] Re-run the repository's full static audit and official CI workflow against the latest commit.
+- [ ] Perform keyboard-only and actual assistive-technology review.
+- [ ] Inspect the authorised Netlify preview once access is available without weakening Team/Edge Access.
+- [ ] Keep PR #16 draft/unmerged and the site pre-launch until the remaining identity, privacy, legal, hosting and release gates are addressed.
