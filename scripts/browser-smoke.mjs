@@ -52,6 +52,7 @@ const check = async (name, action) => {
   try { await action(); record(name, true); }
   catch (error) { record(name, false, error.message); }
 };
+const acceptNextDialog = (target) => target.once('dialog', dialog => dialog.accept());
 
 try {
   const port = await listen();
@@ -245,6 +246,31 @@ try {
     assert.equal(await page.locator('#price').textContent(), '—');
   });
 
+  await check('cancelling overwrite, delete and clear preserves saved setups', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.locator('#templatename').fill('QA protected');
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    const original = await page.evaluate(() => JSON.parse(localStorage.getItem('calderform-calculator-templates-v1')));
+
+    await page.locator('#rate').fill('22');
+    await page.getByRole('button', { name: 'Calculate my price' }).click();
+    await page.locator('#templatename').fill('qa protected');
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.getByRole('button', { name: 'Save setup' }).click();
+    assert.match(await page.locator('#templatestatus').textContent(), /Existing setup kept/);
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('calderform-calculator-templates-v1'))), original);
+
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.getByRole('button', { name: 'Delete QA protected' }).click();
+    assert.equal(await page.locator('#savedtemplates .saved-template').count(), 1);
+
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.getByRole('button', { name: 'Clear all saved setups' }).click();
+    assert.equal(await page.locator('#savedtemplates .saved-template').count(), 1);
+    assert.match(await page.locator('#templatestatus').textContent(), /Saved setups kept/);
+  });
+
   await check('saved setup survives reload and supports load, delete and clear', async () => {
     await page.getByRole('button', { name: 'Cleaning' }).click();
     await page.locator('#templatename').fill('QA clean');
@@ -254,11 +280,13 @@ try {
     assert.match(await page.locator('#savedtemplates').textContent(), /QA clean/);
     await page.getByRole('button', { name: 'Load' }).click();
     assert.equal(await page.locator('#price').textContent(), '£96.80');
+    acceptNextDialog(page);
     await page.getByRole('button', { name: 'Delete QA clean' }).click();
     assert.doesNotMatch(await page.locator('#savedtemplates').textContent(), /QA clean/);
     await page.getByRole('button', { name: 'Cleaning' }).click();
     await page.locator('#templatename').fill('QA clear');
     await page.getByRole('button', { name: 'Save setup' }).click();
+    acceptNextDialog(page);
     await page.getByRole('button', { name: 'Clear all saved setups' }).click();
     assert.equal((await page.locator('#savedtemplates').textContent()).trim(), '');
   });
@@ -281,12 +309,14 @@ try {
     await secondPage.locator('#savedtemplates [role="listitem"]').getByText('qa shared').waitFor();
     assert.equal(await secondPage.locator('#savedtemplates [role="listitem"]').count(), 1);
 
+    acceptNextDialog(secondPage);
     await secondPage.getByRole('button', { name: 'Delete qa shared' }).click();
     await page.waitForFunction(() => document.querySelector('#savedtemplates').children.length === 0);
 
     await page.locator('#templatename').fill('QA clear');
     await page.getByRole('button', { name: 'Save setup' }).click();
     await secondPage.locator('#savedtemplates [role="listitem"]').getByText('QA clear').waitFor();
+    acceptNextDialog(secondPage);
     await secondPage.getByRole('button', { name: 'Clear all saved setups' }).click();
     await page.waitForFunction(() => document.querySelector('#savedtemplates').children.length === 0);
     await secondPage.close();
@@ -304,8 +334,10 @@ try {
     assert.equal(await page.locator('#savetemplate').isDisabled(), true);
     await page.locator('#templatename').fill('Setup 3');
     assert.equal(await page.locator('#savetemplate').isDisabled(), false);
+    acceptNextDialog(page);
     await page.getByRole('button', { name: 'Save setup' }).click();
     assert.equal(await page.locator('#savedtemplates .saved-template').count(), 5);
+    acceptNextDialog(page);
     await page.getByRole('button', { name: 'Clear all saved setups' }).click();
     assert.equal(await page.locator('#savedtemplates .saved-template').count(), 0);
   });
