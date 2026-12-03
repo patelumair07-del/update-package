@@ -547,3 +547,25 @@ A release must not proceed until all relevant checks above are completed, eviden
 ### Current release boundary
 - PR #16 remains open, draft, unmerged and undeployed. Candidate pages remain noindex. JobDesk remains private / HOLD.
 - No customer outreach, public launch, Payhip listing activation, payment-setting changes, production deployment or merge has been performed or authorised.
+
+## 38. Calculator first-use alignment and current CI state — 3 December 2026
+
+### Calculator candidate corrected to the latest agreed first-use example
+- [x] Replaced the older generic first-use figures (4 hours, £20/hour, £20 expenses, 20% target margin, 0% reserve) with the cleaning example from the latest product checkpoint: 3 hours, £18/hour, £12 job expenses, 25% target margin and 10% reserve.
+- [x] Updated the static pre-JavaScript result to £96.80 suggested price, £72.60 estimated costs including reserve, £24.20 estimated surplus before unentered costs, comprising £54 labour, £12 job expenses and £6.60 reserve.
+- [x] Set the Cleaning preset as selected on first load. The Reset example action now restores the cleaning example and its `aria-pressed` state rather than clearing every preset selection.
+- [x] Added a browser regression asserting all five first-use values, the selected preset, the result, estimated costs and estimated surplus. Updated the reset regression to expect £96.80 and Cleaning selected.
+- [x] Retrieved the updated calculator and browser test from the branch and checked 15 expected source/test conditions; all 15 passed.
+- [ ] Browser execution of these new assertions remains blocked by GitHub Actions runner provisioning. Do not describe the new tests as passed until a runner executes them.
+
+### CI diagnosis
+- [x] PR #16 remains open, draft, unmerged and mergeable at the latest checked head.
+- [x] Latest workflow run #153 (`47142032494`) is a failure before job execution. Job has `runner_id=0`, empty `runner_name`, and no steps. This is not a calculator assertion failure.
+- [x] Previous successful full browser run #150 (`47078122757`) executed all steps, including Chromium installation and the existing browser smoke suite, but it ran against an earlier source commit and does not verify the updated first-use defaults or keyboard regression.
+- [ ] Do not keep retrying identical jobs while GitHub assigns no runner. Revisit runner availability later; preserve the workflow and test suite.
+
+### Source divergence still blocks release
+- [x] PR #16's GitHub candidate remains ten pages. It does not contain the four additional resources in the later 14-page Chromebook candidate: cleaning-pricing guide, quote checklist, quote template and after-job review worksheet.
+- [x] The GitHub homepage still uses the broader “Make the numbers work” positioning and a generic £125 illustrative job note, while the later 14-page candidate uses cleaning-first positioning and a £96.80 worked example. The GitHub calculator has now been aligned to the latter's first-use figures, but the homepage and full page set have not been reconciled.
+- [ ] Do not treat PR #16 as the canonical release candidate until the exact 14-page local source is recovered, compared and deliberately reconciled. No pages should be reconstructed from summary notes.
+- [ ] Keep the candidate noindex, PR draft, production untouched and JobDesk private / HOLD. No merge, public deployment, outreach or Payhip activation authorised.
