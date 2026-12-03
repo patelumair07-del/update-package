@@ -246,6 +246,13 @@ try {
     assert.equal(await page.locator('#price').textContent(), '—');
   });
 
+  await check('saved setup naming discourages storing identifiable customer details', async () => {
+    await page.goto(base + '/calculator.html');
+    const name = page.locator('#templatename');
+    assert.equal(await name.getAttribute('aria-describedby'), 'templatename-help');
+    assert.match(await page.locator('#templatename-help').textContent(), /Do not include customer names, addresses or other identifiable job details/i);
+  });
+
   await check('cancelling overwrite, delete and clear preserves saved setups', async () => {
     await page.goto(base + '/calculator.html');
     await page.getByRole('button', { name: 'Cleaning' }).click();
