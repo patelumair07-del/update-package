@@ -220,6 +220,8 @@ if (calculator) {
   requirePattern(save, /window\.confirm\(['"][\s\S]*Replace it with these figures\?/, 'calculator.html', 'overwriting a named setup must require explicit confirmation');
   requirePattern(remove, /window\.confirm\(['"][\s\S]*This cannot be undone/, 'calculator.html', 'deleting a saved setup must require explicit confirmation');
   requirePattern(clear, /window\.confirm\(['"][\s\S]*This cannot be undone/, 'calculator.html', 'clearing saved setups must require explicit confirmation');
+  requirePattern(html, /id=["']templatename-help["'][\s\S]*Do not include customer names, addresses or other identifiable job details/, 'calculator.html', 'saved setup naming must discourage storing identifiable customer details');
+  requirePattern(html, /id=["']templatename["'][^>]*aria-describedby=["']templatename-help["']/, 'calculator.html', 'saved setup privacy guidance must be programmatically associated with its input');
   if (/savedTemplates\.(?:push|splice)\(/.test(save + remove + clear) || /savedTemplates\s*=\s*\[\]/.test(clear)) {
     fail('calculator.html', 'save/delete/clear must not mutate the live list before persistence succeeds');
   }
