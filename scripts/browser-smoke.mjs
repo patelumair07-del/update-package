@@ -121,6 +121,19 @@ try {
       'navigation should close after selecting a link');
   });
 
+  await check('cleaning example is the calculator first-use default', async () => {
+    await page.goto(base + '/calculator.html');
+    assert.equal(await page.locator('#hours').inputValue(), '3');
+    assert.equal(await page.locator('#rate').inputValue(), '18');
+    assert.equal(await page.locator('#other').inputValue(), '12');
+    assert.equal(await page.locator('#margin').inputValue(), '25');
+    assert.equal(await page.locator('#buffer').inputValue(), '10');
+    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#price').textContent(), '£96.80');
+    assert.match(await page.locator('#breakdown').textContent(), /Estimated cost: £72\.60/);
+    assert.match(await page.locator('#breakdown').textContent(), /Estimated surplus before unentered costs: £24\.20/);
+  });
+
   await check('calculator preset and three what-if scenarios', async () => {
     await page.goto(base + '/calculator.html');
     await page.getByRole('button', { name: 'Cleaning' }).click();
@@ -138,7 +151,8 @@ try {
     await page.locator('#quote').fill('100');
     assert.match(await page.locator('#comparison').textContent(), /surplus: £27\.40/);
     await page.getByRole('button', { name: 'Reset example' }).click();
-    assert.equal(await page.locator('#price').textContent(), '£125.00');
+    assert.equal(await page.locator('#price').textContent(), '£96.80');
+    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#quote').inputValue(), '');
   });
 
