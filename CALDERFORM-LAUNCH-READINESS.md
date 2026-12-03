@@ -579,3 +579,13 @@ A release must not proceed until all relevant checks above are completed, eviden
 - [x] Independently recalculated the documented first-use example using integer-pence arithmetic: £54.00 labour + £12.00 expenses + £6.60 reserve = £72.60 estimated costs; at a 25% target margin the suggested price is £96.80 and estimated surplus is £24.20. This arithmetic check is not a browser test.
 - [ ] GitHub Actions run #155 (`47142318714`) again failed before any runner or step was assigned (`runner_id=0`, blank runner name, zero steps). The source changes remain unverified by CI until a runner is provisioned.
 - [ ] Continue to hold release pending recovery and reconciliation of the exact 14-page Chromebook candidate. PR #16 remains draft; no production deployment, merge, public launch or JobDesk release.
+
+## 40. Homepage and calculator first-use consistency — 3 December 2026
+
+- [x] Updated the GitHub candidate homepage from broad generic positioning to the cleaning-first headline: “Build a clearer cleaning quote.”
+- [x] Updated the homepage illustrative example to match the calculator's first-use figures: £96.80 suggested price, £54 labour, £12 job expenses, £6.60 cost reserve and £24.20 estimated surplus. The reserve is shown explicitly so the example's cost breakdown reconciles.
+- [x] Added a browser regression comparing the homepage headline and all four displayed figures with the agreed cleaning example. Normalised the heading's line break in the test assertion.
+- [x] Retrieved the current homepage, calculator and browser test source from the PR branch and checked 13 targeted content/default/test conditions; all 13 passed. This is source-level inspection, not browser execution.
+- [ ] The branch still lacks the four additional pages in the later Chromebook candidate. The homepage has not yet been reconciled with that full 14-page site's navigation and resource links.
+- [ ] Latest known CI execution for the preceding source commit remains blocked before runner assignment. The new homepage consistency test and all calculator regressions remain pending actual Chromium execution.
+- [ ] Keep PR #16 draft, noindex and unmerged. No preview protection bypass, production deployment, public launch, Payhip activation or JobDesk release.
