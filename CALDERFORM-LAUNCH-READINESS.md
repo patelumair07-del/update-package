@@ -724,3 +724,10 @@ An additional read-only source inspection was performed against the exact ten HT
 - [x] Re-fetched the current branch sources and confirmed the markup, event listener and named browser test are all present.
 - [ ] The new test has not executed in Chromium. Cross-tab behaviour remains unverified until a successful current-head browser run.
 - [ ] Browser storage is scoped to the same browser profile/origin; it is not cross-device sync and does not create job records.
+
+
+## 52. Clarified saved-setup synchronisation scope
+- [x] Corrected calculator first-use, save confirmation and saved-setup helper copy: same-profile tabs may receive updates through browser storage events; this is not cross-device sync and does not send data to Calderform.
+- [x] Corrected FAQ and Privacy draft wording to distinguish same-profile tab refresh from cross-device synchronisation.
+- [x] Existing two-tab browser regression covers save, case-insensitive overwrite, delete and clear propagation. It remains unexecuted against the current head until GitHub Actions can provide a runner.
+- [ ] Re-run source audit and browser suite on the updated commit; no result is claimed yet.
