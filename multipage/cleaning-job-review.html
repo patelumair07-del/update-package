@@ -21,6 +21,7 @@
 <h4 id="review-comparison-title">Compare estimate with actual</h4>
 <p>Enter both figures in each pair to see the difference. This is a simple variance check, not a profit calculation.</p>
 <div class="compare-output" id="review-comparison" role="status" aria-live="polite">Add estimated and actual time and expense figures to see what changed.</div>
+<div class="compare-output" id="review-adjustment" role="status" aria-live="polite">Complete both figures in a pair to see a cautious prompt for a comparable future job.</div>
 </div>
 <section class="review-group"><h3>3. What changed?</h3><div class="review-fields">
 <div class="field"><label for="scope-change">Did the job scope change or take unexpected work?</label><textarea id="scope-change" rows="3" placeholder="Record extra rooms, heavier soiling, access delays or agreed additions."></textarea></div>
@@ -49,6 +50,14 @@ function readReviewValue(id){
   const field=document.getElementById(id);
   return field.value!==''&&field.checkValidity()?field.valueAsNumber:NaN;
 }
+function reviewAdjustment(label,estimated,actual,unit){
+  if(!Number.isFinite(estimated)||!Number.isFinite(actual))return label+': complete both figures before considering an adjustment.';
+  const difference=actual-estimated;
+  if(Math.abs(difference)<0.000001)return label+': the estimate matched this job. No adjustment is indicated by this result.';
+  const amount=unit==='£'?reviewMoney.format(Math.round(Math.abs(difference)*100)/100):Math.abs(difference).toFixed(2)+' hours';
+  if(difference>0)return label+': this job used '+amount+' more than estimated. If the next job has a similar scope and conditions, consider testing an allowance '+amount+' higher. Check for one-off causes before changing your standard estimate.';
+  return label+': this job used '+amount+' less than estimated. Do not reduce the allowance based on one job; compare several similar jobs first.';
+}
 function updateReviewComparison(){
   const estimatedHours=readReviewValue('estimated-hours');
   const actualHours=readReviewValue('actual-hours');
@@ -57,6 +66,10 @@ function updateReviewComparison(){
   document.getElementById('review-comparison').textContent=[
     reviewDifference('Time',estimatedHours,actualHours,'hours'),
     reviewDifference('Direct expenses',estimatedCosts,actualCosts,'£')
+  ].join(' ');
+  document.getElementById('review-adjustment').textContent=[
+    reviewAdjustment('Time',estimatedHours,actualHours,'hours'),
+    reviewAdjustment('Direct expenses',estimatedCosts,actualCosts,'£')
   ].join(' ');
 }
 ['estimated-hours','actual-hours','estimated-costs','actual-costs'].forEach(id=>{
