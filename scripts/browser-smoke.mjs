@@ -156,6 +156,30 @@ try {
   });
 
 
+  await check('calculator carries a valid suggested price into the quote worksheet', async () => {
+    await page.goto(base + '/calculator.html');
+    const transfer = page.locator('#use-price-in-quote');
+    assert.equal(await transfer.isHidden(), true);
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
+    assert.equal(await transfer.isVisible(), true);
+    assert.match(await transfer.getAttribute('href'), /quotedPrice=96\\.80/);
+    await transfer.click();
+    assert.equal(await page.locator('#quoted-price').inputValue(), '96.80');
+    assert.match(await page.locator('#price-transfer-status').innerText(), /Suggested price transferred from the calculator/i);
+    assert.match(await page.locator('#price-transfer-status').innerText(), /not a confirmed quote/i);
+  });
+
+  await check('quote worksheet rejects invalid transferred prices and accepts zero', async () => {
+    await page.goto(base + '/cleaning-quote-template.html?quotedPrice=12.345');
+    assert.equal(await page.locator('#quoted-price').inputValue(), '');
+    assert.match(await page.locator('#price-transfer-status').innerText(), /not valid/i);
+    await page.goto(base + '/cleaning-quote-template.html?quotedPrice=10000001');
+    assert.equal(await page.locator('#quoted-price').inputValue(), '');
+    assert.match(await page.locator('#price-transfer-status').innerText(), /not valid/i);
+    await page.goto(base + '/cleaning-quote-template.html?quotedPrice=0');
+    assert.equal(await page.locator('#quoted-price').inputValue(), '0.00');
+  });
+
   await check('quote template has labelled fields, privacy disclosure, print layout and confirmed clear', async () => {
     await page.goto(base + '/cleaning-quote-template.html');
     const fields = page.locator('#quote-sheet input, #quote-sheet select, #quote-sheet textarea');
