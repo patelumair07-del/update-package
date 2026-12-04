@@ -169,7 +169,7 @@ try {
     assert.equal(await transfer.isVisible(), true, 'the transfer link should return after recalculation');
     assert.doesNotMatch(await transfer.getAttribute('href'), /quotedPrice=96\\.80/);
     await transfer.click();
-    assert.equal(await page.locator('#quoted-price').inputValue(), '96.80');
+    assert.equal(await page.locator('#quoted-price').inputValue(), '123.20');
     assert.match(await page.locator('#price-transfer-status').innerText(), /Suggested price transferred from the calculator/i);
     assert.match(await page.locator('#price-transfer-status').innerText(), /not a confirmed quote/i);
   });
