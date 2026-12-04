@@ -133,6 +133,9 @@ try {
     await page.locator('#actual-hours').fill('3.5');
     await page.locator('#actual-costs').fill('12');
     assert.match(await page.locator('#review-comparison').textContent(), /Time: actual matched the estimate/);
+    await page.locator('#estimated-hours').fill('3.17');
+    await page.locator('#actual-hours').fill('3.25');
+    assert.match(await page.locator('#review-comparison').textContent(), /Time: 0\.08 hours above estimate/);
     assert.match(await page.locator('#review-comparison').textContent(), /Direct expenses: actual matched the estimate/);
     page.once('dialog', dialog => dialog.dismiss());
     await page.getByRole('button', { name: 'Clear worksheet' }).click();
