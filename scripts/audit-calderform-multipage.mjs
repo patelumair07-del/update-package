@@ -212,6 +212,8 @@ if (calculator) {
   requirePattern(html, /new URLSearchParams\(window\.location\.search\)/, 'calculator.html', 'calculator must accept a transferred overhead allowance');
   requirePattern(html, /Added '\+fmt\(addedPence\)\+' to your existing other job costs/, 'calculator.html', 'transferred overhead must be added to, not replace, existing direct costs');
   requirePattern(html, /existingPence\+addedPence>100000000n/, 'calculator.html', 'overhead transfer must enforce the other-cost field maximum');
+  requirePattern(html, /if\(!transferApplied\)calculate\(\)/, 'calculator.html', 'invalid overhead transfers must not suppress the normal estimate calculation');
+  requirePattern(html, /if\(transferNotice\)byId\('calcstatus'\)\.textContent=transferNotice/, 'calculator.html', 'overhead transfer validation must report its result after calculation');
 
   const persist = extractFunction(html, 'persistTemplates');
   const save = extractFunction(html, 'saveTemplate');
