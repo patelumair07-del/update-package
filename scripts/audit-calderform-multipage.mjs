@@ -282,6 +282,9 @@ if (review) {
   requirePattern(html, /Include travel, setup, working, packing and job-related administration/, 'cleaning-job-review.html', 'review time guidance must match the calculator time definition');
   requirePattern(html, /id="estimated-hours"[^>]*step="0\.01"/, 'cleaning-job-review.html', 'estimated hours must allow hundredth-hour precision');
   requirePattern(html, /id="actual-hours"[^>]*step="0\.01"/, 'cleaning-job-review.html', 'actual hours must allow hundredth-hour precision');
+  requirePattern(html, /id="review-adjustment"/, 'cleaning-job-review.html', 'next-estimate adjustment guidance output is missing');
+  requirePattern(html, /similar scope and conditions/, 'cleaning-job-review.html', 'adjustment guidance must be limited to comparable jobs');
+  requirePattern(html, /Do not reduce the allowance based on one job/, 'cleaning-job-review.html', 'single-job underestimates must not trigger automatic reductions');
 }
 
 
