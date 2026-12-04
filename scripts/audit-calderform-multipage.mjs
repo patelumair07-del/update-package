@@ -174,6 +174,7 @@ const jsPath = path.join(root, 'assets', 'site.js');
 if (!fs.existsSync(cssPath)) fail('assets', 'site.css is missing');
 if (!fs.existsSync(jsPath)) fail('assets', 'site.js is missing');
 if (fs.existsSync(cssPath) && !/@media\s*\(/i.test(read(cssPath))) fail('assets/site.css', 'no responsive media query found');
+if (fs.existsSync(cssPath) && !/#use-price-in-quote\\[hidden\\]\\{display:none\\}/.test(read(cssPath))) fail('assets/site.css', 'calculator quote-transfer link must respect its hidden state');
 if (fs.existsSync(cssPath)) {
   const css = read(cssPath);
   const printStart = css.search(/@media\s+print\s*\{/i);
