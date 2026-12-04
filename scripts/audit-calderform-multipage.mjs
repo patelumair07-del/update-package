@@ -206,6 +206,15 @@ if (fs.existsSync(jsPath)) {
   if (check.status !== 0) fail('assets/site.js', 'JavaScript syntax check failed: ' + (check.stderr || check.stdout).trim());
 }
 
+const quoteTransferPage = pageData.get('cleaning-quote-template.html')?.html || '';
+requirePattern(quoteTransferPage, /new URLSearchParams\\(window\\.location\\.search\\)/, 'cleaning-quote-template.html', 'quote worksheet must accept a calculator price transfer');
+requirePattern(quoteTransferPage, /validPrice=\\/\\^\\(\\?:0\\|\\[1-9\\]\\\\d\\{0,7\\}\\)\\(\\?:\\\\\\.\\\\d\\{1,2\\}\\)\\?\\$\\//, 'cleaning-quote-template.html', 'quote worksheet must validate transferred prices to two decimal places');
+requirePattern(quoteTransferPage, /priceField\\.value=amount\\.toFixed\\(2\\)/, 'cleaning-quote-template.html', 'quote worksheet must format a transferred amount to two decimal places');
+requirePattern(quoteTransferPage, /Suggested price transferred from the calculator[\\s\\S]*not a confirmed quote/, 'cleaning-quote-template.html', 'quote worksheet must disclose that a transferred estimate is not a confirmed quote');
+const calculatorPage = pageData.get('calculator.html')?.html || '';
+requirePattern(calculatorPage, /id=["']use-price-in-quote["'][\\s\\S]*hidden/, 'calculator.html', 'quote transfer link must remain hidden until an estimate is calculated');
+requirePattern(calculatorPage, /quotedPrice=/, 'calculator.html', 'calculator must pass its calculated price into the quote worksheet');
+
 const calculator = pageData.get('calculator.html');
 if (calculator) {
   const html = calculator.html;
