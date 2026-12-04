@@ -130,6 +130,8 @@ try {
     await page.locator('#actual-costs').fill('15.50');
     assert.match(await page.locator('#review-comparison').textContent(), /Time: 0\.50 hours above estimate/);
     assert.match(await page.locator('#review-comparison').textContent(), /Direct expenses: £3\.50 above estimate/);
+    assert.match(await page.locator('#review-adjustment').textContent(), /consider testing an allowance 0\.50 hours higher/i);
+    assert.match(await page.locator('#review-adjustment').textContent(), /consider testing an allowance £3\.50 higher/i);
     await page.locator('#actual-hours').fill('3.5');
     await page.locator('#actual-costs').fill('12');
     assert.match(await page.locator('#review-comparison').textContent(), /Time: actual matched the estimate/);
@@ -137,6 +139,9 @@ try {
     await page.locator('#actual-hours').fill('3.25');
     assert.match(await page.locator('#review-comparison').textContent(), /Time: 0\.08 hours above estimate/);
     assert.match(await page.locator('#review-comparison').textContent(), /Direct expenses: actual matched the estimate/);
+    assert.match(await page.locator('#review-adjustment').textContent(), /Time: the estimate matched this job/i);
+    await page.locator('#actual-hours').fill('3');
+    assert.match(await page.locator('#review-adjustment').textContent(), /Do not reduce the allowance based on one job/i);
     page.once('dialog', dialog => dialog.dismiss());
     await page.getByRole('button', { name: 'Clear worksheet' }).click();
     assert.equal(await page.locator('#job-reference').inputValue(), 'TEST-001');
