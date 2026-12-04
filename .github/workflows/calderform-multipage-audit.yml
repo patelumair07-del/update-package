@@ -1,0 +1,35 @@
+name: Calderform multipage audit
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/calderform-multipage-audit.yml'
+      - 'multipage/**'
+      - 'scripts/audit-calderform-multipage.mjs'
+      - 'scripts/browser-smoke.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-audit:
+    name: Static website audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Audit the 14-page website candidate
+        run: node scripts/audit-calderform-multipage.mjs multipage
+      - name: Install pinned Chromium automation
+        run: |
+          npm install --no-save --package-lock=false playwright@1.65.2
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Run Chromium browser smoke tests
+        run: node scripts/browser-smoke.mjs multipage
