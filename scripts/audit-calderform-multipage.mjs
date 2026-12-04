@@ -309,13 +309,18 @@ if (pricingGuide) {
   for (const phrase of ['£69 ÷ (1 − 0.20) = £86.25', 'not net profit or take-home pay', 'not recommended UK rates', 'overheads', 'billable hours', '£300 of monthly overheads', 'avoid counting the same overhead twice', 'Other job costs and overhead allowance']) {
     if (!html.includes(phrase)) fail('how-to-price-cleaning-jobs.html', 'missing or unclear pricing guidance: ' + phrase);
   }
-  requirePattern(html, /24 checks · Print or save as PDF/, 'products.html', 'products card must show the expanded 24-point checklist');
-  requirePattern(html, /20 fields · Print or save as PDF/, 'products.html', 'products card must show the expanded 20-field quote template');
-  requirePattern(html, /site conditions, service-day arrangements/, 'products.html', 'quote template description must reflect the added fields');
   for (const target of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
     if (!html.includes('href="' + target + '"')) fail('how-to-price-cleaning-jobs.html', 'missing customer journey link: ' + target);
   }
   if (!/<h1\b/i.test(html) || !/aria-label=["']On this page["']/.test(html)) fail('how-to-price-cleaning-jobs.html', 'guide heading or contents navigation is missing');
+}
+
+const productsPage = pageData.get('products.html');
+if (productsPage) {
+  const productsHtml = productsPage.html;
+  requirePattern(productsHtml, /24 checks · Print or save as PDF/, 'products.html', 'products card must show the expanded 24-point checklist');
+  requirePattern(productsHtml, /20 fields · Print or save as PDF/, 'products.html', 'products card must show the expanded 20-field quote template');
+  requirePattern(productsHtml, /site conditions, service-day arrangements/, 'products.html', 'quote template description must reflect the added fields');
 }
 
 const faq = pageData.get('faq.html');
