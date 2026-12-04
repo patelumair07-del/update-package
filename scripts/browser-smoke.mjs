@@ -212,6 +212,44 @@ try {
     assert.equal(await page.locator('#other').inputValue(), '12');
   });
 
+  await check('similar-job comparison requires two complete pairs and uses the median', async () => {
+    await page.goto(base + '/cleaning-job-review.html');
+    const summary = page.locator('#similar-job-summary');
+    const transfer = page.locator('#use-similar-median');
+    assert.equal(await transfer.isHidden(), true);
+    await page.locator('#similar-hours-1').fill('3');
+    await page.locator('#similar-costs-1').fill('10');
+    assert.match(await summary.innerText(), /at least two complete/i);
+    await page.locator('#similar-hours-2').fill('4');
+    await page.locator('#similar-costs-2').fill('20');
+    assert.equal(await transfer.isVisible(), true);
+    assert.match(await summary.innerText(), /median actual time 3\.50 hours/i);
+    assert.match(await summary.innerText(), /median direct expenses £15\.00/i);
+    await page.locator('#similar-hours-3').fill('100');
+    await page.locator('#similar-costs-3').fill('1000');
+    assert.match(await summary.innerText(), /median actual time 4\.00 hours/i);
+    assert.match(await summary.innerText(), /median direct expenses £20\.00/i);
+    await transfer.click();
+    assert.equal(await page.locator('#hours').inputValue(), '4.00');
+    assert.equal(await page.locator('#other').inputValue(), '20.00');
+  });
+
+  await check('similar-job comparison rejects partial and out-of-range rows', async () => {
+    await page.goto(base + '/cleaning-job-review.html');
+    const transfer = page.locator('#use-similar-median');
+    await page.locator('#similar-hours-1').fill('3');
+    await page.locator('#similar-costs-1').fill('10');
+    await page.locator('#similar-hours-2').fill('4');
+    assert.equal(await transfer.isHidden(), true);
+    assert.match(await page.locator('#similar-job-summary').innerText(), /enter both figures/i);
+    await page.locator('#similar-costs-2').fill('20');
+    assert.equal(await transfer.isVisible(), true);
+    await page.locator('#similar-hours-3').fill('10001');
+    await page.locator('#similar-costs-3').fill('30');
+    assert.equal(await transfer.isHidden(), true);
+    assert.match(await page.locator('#similar-job-summary').innerText(), /check each row/i);
+  });
+
   await check('quote template has labelled fields, privacy disclosure, print layout and confirmed clear', async () => {
     await page.goto(base + '/cleaning-quote-template.html');
     const fields = page.locator('#quote-sheet input, #quote-sheet select, #quote-sheet textarea');
