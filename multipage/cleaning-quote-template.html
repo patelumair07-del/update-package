@@ -3,6 +3,7 @@
 <section class="page-hero"><div class="wrap"><div class="breadcrumb"><a href="index.html">Home</a> / Quote template</div><span class="eyebrow">Free practical resource</span><h1>Set out the quote<br><em>before you send it.</em></h1><p>A printable worksheet to make the job scope, price, assumptions and payment details clear. Complete it for your own records, then print or save it as a PDF.</p></div></section>
 <section class="section section-white"><div class="wrap">
 <div class="section-head"><div class="section-head-main"><span class="eyebrow">Cleaning quote template</span><h2>A clearer record of what you've agreed.</h2><p class="section-intro">This is a blank working template, not a legal contract or automatic compliance document. Adapt it to your service and check your own legal and tax obligations.</p></div></div>
+<p class="status" id="price-transfer-status" role="status" aria-live="polite" hidden></p>
 <div class="template-notice"><strong>Privacy note:</strong> You may enter customer or property details to prepare your own copy. Entries stay in this page while it is open; this worksheet does not save, submit or send them to Calderform. Print or save your copy before closing the page. Avoid leaving personal details on a shared device.</div>
 <div class="template-actions"><p>Fill in the sections that apply. Remove or amend wording that does not match your service.</p><div class="template-buttons"><button class="button button-dark" id="print-quote" type="button">Print / save PDF</button><button class="button button-ghost-dark" id="clear-quote" type="button">Clear template</button></div></div>
 <div class="quote-sheet" id="quote-sheet">
@@ -42,6 +43,24 @@
 </style><footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">c.</span><span>calderform</span></a><p>Practical digital tools for independent UK service businesses. Clear features, honest product status and no unnecessary complexity.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a href="approach.html">Our approach</a><a href="who-its-for.html">Who it's for</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy (draft)</a><a href="terms.html">Terms (draft)</a><a href="refunds.html">Refunds (draft)</a><a href="calculator.html">Free calculator ↗</a><a href="cleaning-quote-checklist.html">Cleaning quote checklist</a><a href="cleaning-job-review.html">After-job review</a><a href="cleaning-quote-template.html">Cleaning quote template</a><a href="how-to-price-cleaning-jobs.html">How to price cleaning jobs</a></nav></div><div class="footer-note"><span>Pre-launch website draft. Policy pages are not final and must be reviewed before public launch or paid sales. No paid product is currently available. © Calderform.</span><span>Independent tools. Clear numbers.</span></div></div></footer><script>
 const quoteDate=document.getElementById('quote-date');
 if(quoteDate&&!quoteDate.value){const now=new Date();const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);quoteDate.value=localDate;}
+const priceTransfer=new URLSearchParams(window.location.search).get('quotedPrice');
+const priceField=document.getElementById('quoted-price');
+const transferStatus=document.getElementById('price-transfer-status');
+if(priceTransfer!==null){
+ const validPrice=/^(?:0|[1-9]\\d{0,7})(?:\\.\\d{1,2})?$/.test(priceTransfer);
+ const amount=validPrice?Number(priceTransfer):NaN;
+ if(!Number.isFinite(amount)||amount>10000000){
+  transferStatus.hidden=false;
+  transferStatus.textContent='The transferred price was not valid. Enter and check the quote amount manually.';
+ }else if(priceField.value.trim()!==''){
+  transferStatus.hidden=false;
+  transferStatus.textContent='A price was already entered, so it has been left unchanged. Check the amount before sending.';
+ }else{
+  priceField.value=amount.toFixed(2);
+  transferStatus.hidden=false;
+  transferStatus.textContent='Suggested price transferred from the calculator. Review the job scope, costs, VAT wording and amount; this is not a confirmed quote.';
+ }
+}
 document.getElementById('print-quote').addEventListener('click',()=>window.print());
 document.getElementById('clear-quote').addEventListener('click',()=>{
  if(!window.confirm('Clear every field in this quote template?'))return;
