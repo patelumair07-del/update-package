@@ -180,6 +180,10 @@ try {
     assert.match(await page.getByRole('heading', { level: 1 }).textContent(), /Price the job/);
     assert.equal(await page.getByText('£69 ÷ (1 − 0.20) = £86.25').isVisible(), true);
     assert.equal(await page.getByText(/not net profit or take-home pay/).isVisible(), true);
+    const guideText = (await page.locator('#costs').innerText()).replace(/\s+/g, ' ');
+    assert.match(guideText, /£300 of monthly overheads ÷ 60 billable hours = £5 per billable hour/i);
+    assert.match(guideText, /3 hours would carry a £15 overhead allowance/i);
+    assert.match(guideText, /avoid counting the same overhead twice/i);
     await page.getByRole('link', { name: '4. Set a target margin' }).click();
     assert.equal(new URL(page.url()).hash, '#margin');
     for (const href of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
@@ -315,6 +319,8 @@ try {
   await check('cleaning example is the calculator first-use default', async () => {
     await page.goto(base + '/calculator.html');
     assert.equal(await page.locator('#hours').inputValue(), '3');
+    assert.equal(await page.locator('label[for="other"]').innerText(), 'Other job costs and overhead allowance (£)');
+    assert.match(await page.locator('#other').evaluate(el => el.parentElement.innerText), /fair share of ongoing overheads/i);
     assert.equal(await page.locator('#rate').inputValue(), '18');
     assert.equal(await page.locator('#other').inputValue(), '12');
     assert.equal(await page.locator('#margin').inputValue(), '25');
