@@ -30,7 +30,7 @@
 <div class="field"><label for="review-notes">Other notes</label><textarea id="review-notes" rows="3" placeholder="Anything else worth remembering."></textarea></div>
 </div></section>
 </div>
-<div class="review-end"><h3>Turn the review into a better next estimate.</h3><p>Once both actual figures are entered, you can carry them into the calculator as a starting point for a similar job. This replaces the calculator example time and other-cost figures; it does not set your hourly allowance, overhead allocation, margin or reserve.</p><a class="button button-lime" id="use-actuals-in-calculator" href="calculator.html" hidden>Use actuals as a starting point ↗</a><p>Use what you learned to adjust your time allowance, direct costs or job scope on the next quote. This worksheet does not calculate profit or create a searchable job history.</p><a class="button button-lime" href="calculator.html">Return to the free calculator ↗</a> <a class="text-link" href="cleaning-quote-template.html">Prepare your next quote →</a> <a class="text-link" href="how-to-price-cleaning-jobs.html">Review the pricing method →</a> <a class="text-link" href="cleaning-quote-checklist.html">Review the quote checklist →</a></div>
+<div class="review-end"><h3>Turn the review into a better next estimate.</h3><p>Use what you learned to adjust your time allowance, direct costs or job scope on the next quote. This worksheet does not calculate profit or create a searchable job history.</p><a class="button button-lime" href="calculator.html">Return to the free calculator ↗</a> <a class="text-link" href="cleaning-quote-template.html">Prepare your next quote →</a> <a class="text-link" href="how-to-price-cleaning-jobs.html">Review the pricing method →</a> <a class="text-link" href="cleaning-quote-checklist.html">Review the quote checklist →</a></div>
 </div></section></main>
 <style>
 .review-actions{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0 22px;border-bottom:1px solid var(--line)}.review-actions>p{margin:0;color:var(--muted)}.review-buttons{display:flex;gap:10px;flex-wrap:wrap}.review-sheet{padding-top:12px}.review-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.review-fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}.review-group{padding:25px 0;border-bottom:1px solid var(--line)}.review-group h3{margin:0 0 4px;font-size:1.3rem}.review-group>p{margin:0 0 16px;color:var(--muted)}.review-group .review-fields:not(.two){grid-template-columns:1fr}.review-group textarea{width:100%;resize:vertical}.review-end{margin-top:28px;padding:26px;border-radius:18px;background:var(--forest);color:white}.review-end p{color:#d0dbd3}.review-end .text-link{margin-left:14px;color:white}
@@ -59,12 +59,6 @@ function reviewAdjustment(label,estimated,actual,unit){
   return label+': this job used '+amount+' less than estimated. Do not reduce the allowance based on one job; compare several similar jobs first.';
 }
 function updateReviewComparison(){
-  const transfer=document.getElementById('use-actuals-in-calculator');
-  const actualHours=readReviewValue('actual-hours');
-  const actualCosts=readReviewValue('actual-costs');
-  const transferValid=Number.isFinite(actualHours)&&Number.isFinite(actualCosts)&&actualHours<=10000&&actualCosts<=1000000;
-  transfer.hidden=!transferValid;
-  if(transferValid)transfer.href='calculator.html?reviewHours='+actualHours.toFixed(2)+'&reviewCosts='+actualCosts.toFixed(2);
   const estimatedHours=readReviewValue('estimated-hours');
   const actualHours=readReviewValue('actual-hours');
   const estimatedCosts=readReviewValue('estimated-costs');
