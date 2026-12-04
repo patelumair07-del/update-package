@@ -207,6 +207,10 @@ if (calculator) {
   }
   requirePattern(html, /<label for="other">Other job costs and overhead allowance \(£\)<\/label>/, 'calculator.html', 'other-cost field must explicitly include an optional overhead allowance');
   requirePattern(html, /fair share of ongoing overheads/, 'calculator.html', 'calculator must explain how an overhead allowance can be included');
+  requirePattern(html, /short of covering the costs entered/, 'calculator.html', 'quote comparison must quantify a cost shortfall');
+  requirePattern(html, /below your suggested target/, 'calculator.html', 'quote comparison must quantify the gap below the target');
+  requirePattern(html, /matches your suggested target price/, 'calculator.html', 'quote comparison must identify an exact target match');
+  requirePattern(html, /above your suggested target/, 'calculator.html', 'quote comparison must quantify a quote above the target');
   requirePattern(html, /before any overheads, tax or other costs you have not included in the estimate/, 'calculator.html', 'surplus explanation must distinguish entered and unentered costs');
   requirePattern(html, /£5 more other costs/, 'calculator.html', 'what-if scenario must use the same other-cost terminology as the calculator field');
   requirePattern(html, /new URLSearchParams\(window\.location\.search\)/, 'calculator.html', 'calculator must accept a transferred overhead allowance');
