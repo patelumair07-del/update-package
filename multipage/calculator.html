@@ -1,0 +1,327 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Free UK job pricing calculator. Estimate labour, expenses, target margin and contingency, then compare a quote."><meta name="theme-color" content="#111c19"><title>Free Job Pricing Calculator | Calderform</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111c19'/%3E%3Cpath d='M43 18a22 22 0 1 0 0 28' fill='none' stroke='%23d7f36b' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="stylesheet" href="assets/site.css"><link rel="canonical" href="https://calderform.netlify.app/calculator.html"></head><body><a class="skip" href="#main">Skip to content</a><div class="topline"><div class="wrap"><span><strong>Independent business tools</strong> · Made for the work behind the work</span><span>UK-focused · Plain English · Practical by design</span></div></div><header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">c.</span><span>calderform</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="products.html">Products</a><a href="approach.html">Our approach</a><a href="who-its-for.html">Who it's for</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a><a class="nav-button" href="calculator.html" aria-current="page">Free calculator ↗</a></nav></div></header><main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumb"><a href="index.html">Home</a> / Free calculator</div><span class="eyebrow">Free tool · Pre-launch preview</span><h1>Price the work.<br><em>Know the numbers.</em></h1><p>Estimate the time, costs and margin behind a job. Your entries are calculated in this browser and are not sent. They are not saved unless you choose Save setup; saved setups stay in this browser only.</p></div></section><section class="section section-white" id="calculator">
+ <div class="wrap calc-layout">
+  <div class="calc-intro">
+   <span class="eyebrow">Free tool · Pre-launch preview</span>
+   <h2>Get a price you can work from.</h2>
+   <p>Bring your time, other job costs, overhead allowance and target margin together. The calculator gives you a starting figure to review before you quote.</p>
+   <ul class="calc-points"><li><span class="check">✓</span><span>Enter your labour allowance, direct costs and any overhead allowance.</span></li><li><span class="check">✓</span><span>Choose a margin and optional cost reserve.</span></li><li><span class="check">✓</span><span>Compare a quote, then copy or print your estimate.</span></li></ul>
+   <p class="field-help">Count all time spent on the job once, including travel time. Add direct costs such as supplies, fuel and parking. If you have worked out a fair share of ongoing overheads, include it in the other-costs field too. Do not count your own time or the same cost twice. Your entries are not sent. If you choose Save setup, only the setup name and five pricing figures are saved in this browser; they are not synced to other devices or sent to Calderform. Other tabs using the same browser profile can see saved-setup changes.</p>
+  </div>
+  <div class="calc-panel">
+   <div class="panel-top"><h3>Job pricing calculator</h3><span class="free-pill">Free · GBP</span></div>
+   <div class="examples"><strong>Try an example first</strong><p>Choose a cleaning job example, then replace the figures with your own. All preset figures are illustrative only — they are not market rates or recommended quotes.</p><div class="preset-row" role="group" aria-label="Example cleaning job presets"><button class="preset" type="button" data-preset="domestic" aria-pressed="true">Domestic clean</button><button class="preset" type="button" data-preset="deep" aria-pressed="false">Deep clean</button><button class="preset" type="button" data-preset="endOfTenancy" aria-pressed="false">End-of-tenancy clean</button></div></div>
+   <form id="calc">
+    <div class="fields">
+     <div class="field"><label for="hours">Time on the job (hours)</label><input id="hours" type="number" min="0" max="10000" step="0.01" value="3" required><small class="field-help">Include all time spent on this job, including setup, working, packing, administration and travel. Count each hour once.</small></div>
+     <div class="field"><label for="rate">Hourly allowance for your time (£)</label><input id="rate" type="number" min="0" max="100000" step="0.01" value="18" required><small class="field-help">Choose the amount you want the business to earn for each hour you spend on this job. The calculator adds this labour allowance to your other entered costs; it is not the final customer hourly rate.</small></div>
+     <div class="field"><label for="other">Other job costs and overhead allowance (£)</label><input id="other" type="number" min="0" max="1000000" step="0.01" value="12" required><small class="field-help">Include supplies, fuel, parking, disposal fees and other direct costs. You can also include a fair share of ongoing overheads if you have worked out an amount for this job. Do not include your hours or hourly allowance here. If travel time is included above, only add out-of-pocket travel expenses here.</small></div>
+     <div class="field"><label for="margin">Target margin (%)</label><input id="margin" type="number" min="0" max="90" step="0.01" value="25" required><small class="field-help">Share of the suggested price left after the costs entered here. This is an estimated surplus margin, not net profit or your take-home pay.</small></div>
+     <div class="field field-full"><label for="buffer">Extra allowance for unexpected costs (%)</label><input id="buffer" type="number" min="0" max="100" step="0.01" value="10" required><small class="field-help">Optional reserve added to estimated costs before calculating the price.</small></div>
+    </div>
+    <p class="calc-explain">All figures are estimates in pounds sterling. The calculator does not determine VAT or tax obligations.</p>
+    <div class="calc-actions"><button class="button button-dark" type="submit">Calculate my price ↗</button><button class="button btn-reset" type="reset">Reset example</button></div>
+   </form>
+   <div class="calc-result" id="result">
+    <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£96.80</div><div class="result-sub" id="breakdown">Estimated cost: £72.60 · Estimated surplus before unentered costs: £24.20</div>
+    <div class="cost-breakdown"><div class="cost-chip"><span>Labour</span><strong id="labour-cost">£54.00</strong></div><div class="cost-chip"><span>Other costs</span><strong id="other-cost">£12.00</strong></div><div class="cost-chip"><span>Reserve</span><strong id="reserve-cost">£6.60</strong></div></div>
+    <div class="result-margin" id="effective">Effective margin: 25.00%</div><details class="result-explainer"><summary>How to read these figures</summary><p><strong>Suggested selling price:</strong> the estimate based on the time, other costs, overhead allowance, reserve and target margin you entered.</p><p><strong>Estimated cost:</strong> your labour allowance plus other entered costs, any overhead allowance and reserve.</p><p><strong>Estimated surplus:</strong> the difference between the suggested price and estimated cost, before any overheads, tax or other costs you have not included in the estimate. It is not net profit or take-home pay.</p><p><strong>Effective margin:</strong> the estimated surplus as a share of the suggested selling price. Rounding can make it differ slightly from your target.</p></details><p class="field-help">Check that your inputs reflect the full job. The calculator cannot know costs or work you leave out.</p>
+   </div>
+   <p id="calcstatus" class="status" role="status"></p>
+   <div class="compare-box"><h4>Already have a price in mind?</h4><p>Compare a proposed quote with your estimated costs and target margin.</p><div class="field"><label for="quote">Your proposed price (£)</label><input id="quote" type="number" min="0" max="25000000000" step="0.01" placeholder="e.g. 150"></div><div class="compare-output" id="comparison" role="status" aria-live="polite">Enter a proposed price to compare.</div></div>
+   <div class="scenario-box" aria-labelledby="scenario-title">
+    <h4 id="scenario-title">What if the job changes?</h4>
+    <p>Explore how a small change affects your suggested price. These examples do not change your original estimate.</p>
+    <div class="scenario-actions">
+     <button class="small-btn" type="button" data-scenario="time" disabled>30 minutes longer</button>
+     <button class="small-btn" type="button" data-scenario="cost" disabled>£5 more other costs</button>
+     <button class="small-btn" type="button" data-scenario="margin" disabled>5 points more margin</button>
+    </div>
+    <p class="scenario-output" id="scenariooutput" role="status" aria-live="polite">Calculate a price first, then try a change.</p>
+   </div>
+   <div class="template-box" aria-labelledby="template-title">
+    <h4 id="template-title">Use your usual setup again</h4>
+    <p>Save up to five reusable pricing setups on this device. Only the setup name and five pricing figures are saved — not customer or job records.</p>
+    <div class="template-save">
+     <div class="field"><label for="templatename">Name this setup</label><input id="templatename" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Regular domestic clean" aria-describedby="templatename-help"><small class="field-help" id="templatename-help">Use a general label only. Do not include customer names, addresses or other identifiable job details.</small></div>
+     <button class="small-btn" id="savetemplate" type="button" disabled>Save setup</button>
+    </div>
+    <div id="savedtemplates" class="saved-templates" role="list" aria-label="Saved pricing setups"></div>
+    <div class="template-actions"><button class="small-btn" id="cleartemplates" type="button" disabled>Clear all saved setups</button></div>
+    <p class="status" id="templatestatus" role="status">Optional. Saved in this browser profile, not synced to other devices or sent to Calderform. Other tabs in the same profile can see updates. You can delete setups at any time.</p>
+   </div>
+   <div class="summary-tools"><h4>Carry your estimate into a quote</h4><p>After calculating, transfer the suggested price into the quote worksheet. It will remain editable there; review the job scope and confirm the amount before sending anything.</p><p><a class="button button-lime" id="use-price-in-quote" href="cleaning-quote-template.html" hidden>Use suggested price in quote ↗</a></p><h4>Keep a copy of your estimate</h4><p>Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly>Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
+   <p class="field-help">This tool provides an estimate, not financial, accounting or tax advice. It does not create job records. Optional saved setups contain only a name and five pricing figures in this browser.</p>
+  </div>
+ </div>
+</section><section class="section"><div class="wrap"><div class="final-cta"><div><span class="eyebrow">Put the estimate to work</span><h2>Check the quote. Then learn from the job.</h2><p>Review the scope before you send a price. After the work is complete, compare your estimate with what actually happened.</p></div><div><a class="button button-dark" href="cleaning-quote-template.html">Prepare the quote ↗</a><p><a class="text-link" href="how-to-price-cleaning-jobs.html">Read the pricing guide →</a> · <a class="text-link" href="cleaning-quote-checklist.html">Check the job scope →</a> · <a class="text-link" href="cleaning-job-review.html">Review a completed job →</a></p></div></div></div></section></main><footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">c.</span><span>calderform</span></a><p>Practical digital tools for independent UK service businesses. Clear features, honest product status and no unnecessary complexity.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a href="approach.html">Our approach</a><a href="who-its-for.html">Who it's for</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy (draft)</a><a href="terms.html">Terms (draft)</a><a href="refunds.html">Refunds (draft)</a><a href="calculator.html">Free calculator ↗</a><a href="cleaning-quote-checklist.html">Cleaning quote checklist</a><a href="cleaning-quote-template.html">Cleaning quote template</a><a href="cleaning-job-review.html">After-job review</a><a href="how-to-price-cleaning-jobs.html">How to price cleaning jobs</a></nav></div><div class="footer-note"><span>Free job pricing estimate. The calculator does not calculate VAT or tax, and entries are processed in your browser. © <span id="year">2026</span> Calderform.</span><span>Independent tools. Clear numbers.</span></div></div></footer><script src="assets/site.js" defer></script><script>
+'use strict';
+(function(){
+ const byId=function(id){return document.getElementById(id)};
+ const form=byId('calc');
+ const ids=['hours','rate','other','margin','buffer'];
+ const money=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+ const presets={domestic:[3,18,12,25,10],deep:[4.5,18,20,25,10],endOfTenancy:[6,18,30,25,10]};
+ let current=null;
+ let revision=0;
+ function fmt(pence){return money.format(Number(pence)/100)}
+ function ceilDiv(a,b){return (a+b-1n)/b}
+ function readValues(){return ids.map(function(id){return byId(id).valueAsNumber})}
+ function setStale(){
+  current=null;revision++;
+  document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});
+  byId('price').textContent='—';
+  byId('breakdown').textContent='Your inputs have changed. Calculate again to update the result.';
+  byId('labour-cost').textContent='—';byId('other-cost').textContent='—';byId('reserve-cost').textContent='—';
+  byId('effective').textContent='';
+  byId('calcstatus').textContent='';
+  byId('summarytext').value='Calculate your estimate to create a summary.';
+  byId('copyestimate').disabled=true;byId('printestimate').disabled=true;
+  document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=true});
+  byId('scenariooutput').textContent='Calculate a price first, then try a change.';
+  renderTemplates();
+  byId('summarystatus').textContent='';
+  compare();
+ }
+ function makeSummary(x){
+  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly allowance for your time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other costs and overhead allowance: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated surplus before unentered costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
+ }
+ function compare(){
+  const q=byId('quote'),out=byId('comparison');
+  if(q.validity.badInput||!q.checkValidity()){out.textContent='Enter a valid non-negative price with up to two decimal places.';return}
+  if(!q.value){out.textContent='Enter a proposed price to compare.';return}
+  if(!current){out.textContent='Calculate your updated estimate before comparing a price.';return}
+  const quote=BigInt(Math.round(q.valueAsNumber*100));
+  const diff=quote-current.cost;
+  let verdict, guidance;
+  if(quote===0n){
+   verdict='A zero price does not cover any job costs.';
+   guidance='Do not use this as a paid quote.';
+  }else if(quote<current.cost){
+   verdict='This price is below your estimated costs.';
+   guidance='It is '+fmt(current.cost-quote)+' short of covering the costs entered. Your suggested target price is '+fmt(current.price)+'. Review the scope, costs or price before quoting.';
+  }else if(quote<current.price){
+   verdict='This covers estimated costs, but is below your target price.';
+   guidance='It is '+fmt(current.price-quote)+' below your suggested target. Decide deliberately whether the lower estimated surplus is acceptable before quoting.';
+  }else if(quote===current.price){
+   verdict='This matches your suggested target price.';
+   guidance='It meets the target based on the figures entered. Check that the job scope and costs are complete.';
+  }else{
+   verdict='This meets or exceeds your estimated target price.';
+   guidance='It is '+fmt(quote-current.price)+' above your suggested target. Check that the price is appropriate for the agreed scope and customer.';
+  }
+  const margin=quote===0n?'Margin: not applicable.':'Estimated margin: '+(Number(diff)/Number(quote)*100).toFixed(2)+'%.';
+  out.textContent=verdict+' Estimated '+(diff<0n?'shortfall: ':'surplus: ')+fmt(diff<0n?-diff:diff)+'. '+margin+' '+guidance;
+ }
+ function calculate(){
+  if(!form.checkValidity()){form.reportValidity();return false}
+  const vals=readValues();
+  if(!vals.every(Number.isFinite)){byId('calcstatus').textContent='Check each field and enter a valid number.';return false}
+  const scaled=vals.map(function(v){return BigInt(Math.round(v*100))});
+  const H=scaled[0],R=scaled[1],O=scaled[2],M=scaled[3],B=scaled[4];
+  const labour=ceilDiv(H*R,100n);
+  const base=labour+O;
+  const cost=ceilDiv(base*(10000n+B),10000n);
+  const reserve=cost-base;
+  const price=ceilDiv(cost*10000n,10000n-M);
+  current={H:H,R:R,O:O,M:M,B:B,labour:labour,cost:cost,reserve:reserve,price:price};
+  revision++;
+  byId('price').textContent=fmt(price);
+  byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus before unentered costs: '+fmt(price-cost);
+  byId('labour-cost').textContent=fmt(labour);
+  byId('other-cost').textContent=fmt(O);
+  byId('reserve-cost').textContent=fmt(reserve);
+  byId('effective').textContent=price===0n?'Effective margin: not applicable':'Effective margin: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
+  byId('calcstatus').textContent='Estimate updated. Suggested price: '+fmt(price)+'. Estimated cost including reserve: '+fmt(cost)+'. Estimated surplus before unentered costs: '+fmt(price-cost)+'. Costs and suggested price are rounded up to the nearest penny.';
+  byId('summarytext').value=makeSummary(current);
+  byId('use-price-in-quote').href='cleaning-quote-template.html?quotedPrice='+(Number(price)/100).toFixed(2);
+  byId('use-price-in-quote').hidden=false;
+  byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
+  document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=false});
+  byId('scenariooutput').textContent='Choose a change to see how it affects your suggested price.';
+  byId('scenariooutput').dataset.basePrice=String(price);
+  renderTemplates();
+  byId('summarystatus').textContent='';
+  compare();
+  return true;
+ }
+ function runScenario(kind){
+  if(!current)return;
+  let H=current.H,R=current.R,O=current.O,M=current.M;
+  let label='';
+  if(kind==='time'){H+=50n;label='30 extra minutes';}
+  else if(kind==='cost'){O+=500n;label='£5 more other costs';}
+  else if(kind==='margin'){
+   if(M>8500n){byId('scenariooutput').textContent='Your current target margin is already above 85%, so a further 5 percentage points would exceed this calculator’s 90% limit.';return;}
+   M+=500n;label='5 percentage points more target margin';
+  }else return;
+  const labour=ceilDiv(H*R,100n);
+  const base=labour+O;
+  const cost=ceilDiv(base*(10000n+current.B),10000n);
+  const price=ceilDiv(cost*10000n,10000n-M);
+  const delta=price-current.price;
+  const movement=delta===0n?'no change':(delta>0n?'an increase of ':'a decrease of ')+fmt(delta>0n?delta:-delta);
+  byId('scenariooutput').textContent=label+' would change the suggested price from '+fmt(current.price)+' to '+fmt(price)+' ('+movement+'). Your original inputs and estimate are unchanged.';
+ }
+ const templateKey='calderform-calculator-templates-v1';
+ let savedTemplates=[];
+ let templateStorageReady=true;
+ function readSavedTemplates(){
+  try{
+   const raw=window.localStorage.getItem(templateKey);
+   if(!raw)return [];
+   const parsed=JSON.parse(raw);
+   if(!Array.isArray(parsed))throw new Error('Invalid saved setup data');
+   return parsed.filter(function(item){
+    return item&&typeof item.name==='string'&&item.name.trim().length>0&&Array.isArray(item.values)&&item.values.length===5&&item.values.every(function(v,i){const max=[10000,100000,1000000,90,100][i];return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max&&Math.abs(v*100-Math.round(v*100))<0.0000001;});
+   }).slice(0,5);
+  }catch(error){
+   templateStorageReady=false;
+   byId('templatestatus').textContent='Saved setups are unavailable in this browser. The calculator still works normally.';
+   return [];
+  }
+ }
+ function persistTemplates(nextTemplates){
+  try{window.localStorage.setItem(templateKey,JSON.stringify(nextTemplates));savedTemplates=nextTemplates;return true;}
+  catch(error){templateStorageReady=false;byId('templatestatus').textContent='Your browser could not update saved setups. No saved changes were made. The calculator still works normally.';byId('savetemplate').disabled=true;byId('cleartemplates').disabled=true;document.querySelectorAll('.saved-template-actions button').forEach(function(button){button.disabled=true});return false;}
+ }
+ function renderTemplates(){
+  const list=byId('savedtemplates');
+  list.textContent='';
+  savedTemplates.forEach(function(item,index){
+   const row=document.createElement('div');row.className='saved-template';row.setAttribute('role','listitem');
+   const name=document.createElement('strong');name.textContent=item.name;
+   const actions=document.createElement('div');actions.className='saved-template-actions';
+   const load=document.createElement('button');load.type='button';load.className='small-btn';load.textContent='Load';load.addEventListener('click',function(){loadTemplate(index)});
+   const remove=document.createElement('button');remove.type='button';remove.className='small-btn';remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+item.name);remove.addEventListener('click',function(){deleteTemplate(index)});
+   actions.appendChild(load);actions.appendChild(remove);row.appendChild(name);row.appendChild(actions);list.appendChild(row);
+  });
+  byId('cleartemplates').disabled=!templateStorageReady||savedTemplates.length===0;
+  byId('savetemplate').disabled=!templateStorageReady||!current||!byId('templatename').value.trim()||(savedTemplates.length>=5&&!savedTemplates.some(function(item){return item.name.toLowerCase()===byId('templatename').value.trim().toLowerCase()}));
+ }
+ window.addEventListener('storage',function(event){
+  if(event.key!==templateKey&&event.key!==null)return;
+  try{
+   const parsed=event.newValue===null?[]:JSON.parse(event.newValue);
+   if(!Array.isArray(parsed))throw new Error('Invalid saved setup data');
+   savedTemplates=parsed.filter(function(item){
+    return item&&typeof item.name==='string'&&item.name.trim().length>0&&Array.isArray(item.values)&&item.values.length===5&&item.values.every(function(v,i){const max=[10000,100000,1000000,90,100][i];return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max&&Math.abs(v*100-Math.round(v*100))<0.0000001;});
+   }).slice(0,5);
+   renderTemplates();
+   byId('templatestatus').textContent='Saved setups were updated in another tab. Review the figures before using them.';
+  }catch(error){
+   templateStorageReady=false;
+   renderTemplates();
+   byId('templatestatus').textContent='Saved setups could not be refreshed from another tab. The calculator still works normally.';
+  }
+ });
+ function saveTemplate(){
+  if(!current||!templateStorageReady)return;
+  const name=byId('templatename').value.trim().slice(0,40);
+  if(!name){byId('templatestatus').textContent='Enter a name for this setup first.';return;}
+  const values=readValues();
+  if(!values.every(Number.isFinite)){byId('templatestatus').textContent='Check the calculator inputs before saving.';return;}
+  const nextTemplates=savedTemplates.slice();
+  const existing=nextTemplates.findIndex(function(item){return item.name.toLowerCase()===name.toLowerCase()});
+  if(existing>=0){
+   if(!window.confirm('A saved setup named “'+nextTemplates[existing].name+'” already exists. Replace it with these figures?')){byId('templatestatus').textContent='Existing setup kept. No saved changes were made.';return;}
+   nextTemplates[existing]={name:name,values:values};
+  }else if(nextTemplates.length<5)nextTemplates.push({name:name,values:values});
+  else{byId('templatestatus').textContent='You can save up to five setups. Delete one before adding another.';return;}
+  if(persistTemplates(nextTemplates)){
+   byId('templatestatus').textContent='“'+name+'” saved on this device. It is not synced to other devices or sent to Calderform. Other tabs in this browser profile can see updates.';
+   renderTemplates();
+  }
+ }
+ function loadTemplate(index){
+  const item=savedTemplates[index];if(!item)return;
+  item.values.forEach(function(value,i){byId(ids[i]).value=String(value)});
+  byId('quote').value='';
+  document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});
+  calculate();
+  byId('templatestatus').textContent='Loaded “'+item.name+'”. Review the figures before using this estimate.';
+ }
+ function deleteTemplate(index){
+  const item=savedTemplates[index];if(!item)return;
+  if(!window.confirm('Delete the saved setup “'+item.name+'”? This cannot be undone.')){byId('templatestatus').textContent='Saved setup kept. No changes were made.';return;}
+  const nextTemplates=savedTemplates.filter(function(template,i){return i!==index});
+  if(persistTemplates(nextTemplates)){renderTemplates();byId('templatestatus').textContent='“'+item.name+'” deleted from this browser.';}
+ }
+ function clearTemplates(){
+  if(!savedTemplates.length)return;
+  if(!window.confirm('Clear all saved pricing setups from this browser? This cannot be undone.')){byId('templatestatus').textContent='Saved setups kept. No changes were made.';return;}
+  if(persistTemplates([])){renderTemplates();byId('templatestatus').textContent='All saved setups have been cleared from this browser.';}
+ }
+ function applyPreset(name){
+  if(!presets[name])return;
+  presets[name].forEach(function(v,i){byId(ids[i]).value=v});
+  document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.preset===name?'true':'false')});
+  byId('quote').value='';
+  calculate();
+ }
+ form.addEventListener('input',function(){setStale()});
+ form.addEventListener('submit',function(event){event.preventDefault();calculate()});
+ form.addEventListener('reset',function(event){event.preventDefault();ids.forEach(function(id){byId(id).value=byId(id).defaultValue});document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.preset==='domestic'?'true':'false')});byId('quote').value='';calculate()});
+ byId('quote').addEventListener('input',compare);
+ document.querySelectorAll('[data-scenario]').forEach(function(button){button.addEventListener('click',function(){runScenario(button.dataset.scenario)})});
+ byId('savetemplate').addEventListener('click',saveTemplate);
+ byId('templatename').addEventListener('input',renderTemplates);
+ byId('cleartemplates').addEventListener('click',clearTemplates);
+ savedTemplates=readSavedTemplates();
+ renderTemplates();
+ document.querySelectorAll('[data-preset]').forEach(function(button){button.addEventListener('click',function(){applyPreset(button.dataset.preset)})});
+ document.querySelectorAll('[data-load-preset]').forEach(function(link){link.addEventListener('click',function(){applyPreset(link.dataset.loadPreset)})});
+ byId('copyestimate').addEventListener('click',async function(){
+  if(!current)return;
+  const thisRevision=revision;
+  try{
+   if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('Clipboard unavailable');
+   await navigator.clipboard.writeText(byId('summarytext').value);
+   if(thisRevision===revision)byId('summarystatus').textContent='Estimate summary copied.';
+  }catch(error){
+   if(thisRevision!==revision)return;
+   byId('summarytext').focus();byId('summarytext').select();
+   byId('summarystatus').textContent='Automatic copying is unavailable. The summary is selected so you can copy it manually.';
+  }
+ });
+ byId('printestimate').addEventListener('click',function(){if(current)window.print()});
+ byId('year').textContent=String(new Date().getFullYear());
+ const transferParams=new URLSearchParams(window.location.search);
+ let reviewTransferNotice='';
+ const reviewHours=transferParams.get('reviewHours');
+ const reviewCosts=transferParams.get('reviewCosts');
+ if(reviewHours!==null||reviewCosts!==null){
+  const validHours=reviewHours!==null&&/^(?:0|[1-9]\\d{0,4})(?:\\.\\d{1,2})?$/.test(reviewHours)&&Number.isFinite(Number(reviewHours))&&Number(reviewHours)<=10000;
+  const validCosts=reviewCosts!==null&&/^(?:0|[1-9]\\d{0,6})(?:\\.\\d{1,2})?$/.test(reviewCosts)&&Number.isFinite(Number(reviewCosts))&&Number(reviewCosts)<=1000000;
+  if(validHours&&validCosts){
+   byId('hours').value=Number(reviewHours).toFixed(2);
+   byId('other').value=Number(reviewCosts).toFixed(2);
+   reviewTransferNotice='Actual time and direct expenses from your review have been loaded as a starting point. Check the next job scope, add any overhead allocation separately, and compare several similar jobs before changing your usual assumptions.';
+  }else{
+   reviewTransferNotice='The actual job figures could not be transferred because one or both values were missing or invalid. Check the figures and enter them manually.';
+  }
+ }
+ const overheadToAdd=transferParams.get('addOverhead');
+ let transferApplied=false;
+ let transferNotice='';
+ if(overheadToAdd!==null){
+  const match=overheadToAdd.match(/^(\d{1,7})(?:\.(\d{1,2}))?$/);
+  if(!match){
+   transferNotice='The transferred overhead amount was not valid. Check the other-costs field and enter the allowance manually.';
+  }else{
+   const addedPence=BigInt(match[1])*100n+BigInt((match[2]||'').padEnd(2,'0'));
+   const existingPence=BigInt(Math.round(byId('other').valueAsNumber*100));
+   if(addedPence>100000000n||existingPence+addedPence>100000000n){
+    transferNotice='The overhead amount could not be added because the combined other costs exceed the calculator limit. Check the figures and enter them manually.';
+   }else{
+    byId('other').value=(Number(existingPence+addedPence)/100).toFixed(2);
+    calculate();
+    transferApplied=true;
+    transferNotice='Added '+fmt(addedPence)+' to your existing other job costs. Combined other costs and overhead allowance: '+fmt(existingPence+addedPence)+'. Check this figure before using the estimate.';
+   }
+  }
+ }
+ if(!transferApplied)calculate();
+ if(transferNotice)byId('calcstatus').textContent=transferNotice;
+ else if(reviewTransferNotice)byId('calcstatus').textContent=reviewTransferNotice;
+})();
+</script></body></html>
