@@ -45,11 +45,15 @@ function reviewDifference(label,estimated,actual,unit){
   if(Math.abs(difference)<0.000001)return label+': actual matched the estimate.';
   return label+': '+amount+(difference>0?' above estimate.':' below estimate.');
 }
+function readReviewValue(id){
+  const field=document.getElementById(id);
+  return field.value!==''&&field.checkValidity()?field.valueAsNumber:NaN;
+}
 function updateReviewComparison(){
-  const estimatedHours=document.getElementById('estimated-hours').valueAsNumber;
-  const actualHours=document.getElementById('actual-hours').valueAsNumber;
-  const estimatedCosts=document.getElementById('estimated-costs').valueAsNumber;
-  const actualCosts=document.getElementById('actual-costs').valueAsNumber;
+  const estimatedHours=readReviewValue('estimated-hours');
+  const actualHours=readReviewValue('actual-hours');
+  const estimatedCosts=readReviewValue('estimated-costs');
+  const actualCosts=readReviewValue('actual-costs');
   document.getElementById('review-comparison').textContent=[
     reviewDifference('Time',estimatedHours,actualHours,'hours'),
     reviewDifference('Direct expenses',estimatedCosts,actualCosts,'£')
