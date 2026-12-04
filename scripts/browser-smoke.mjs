@@ -270,7 +270,7 @@ try {
     }
     assert.doesNotMatch(mainText, /Mobile valeters|Gardeners|Independent trades/);
   });
-  await check('cleaning businesses are the first audience and other presets are labelled as demonstrations', async () => {
+  await check('cleaning businesses are the first audience throughout the customer journey', async () => {
     await page.goto(base + '/who-its-for.html');
     assert.match(await page.locator('main').innerText(), /Calderform is starting with independent UK cleaning businesses/i);
     assert.match(await page.locator('main').innerText(), /potential future audiences, not markets Calderform currently claims to serve/i);
@@ -291,8 +291,8 @@ try {
     assert.equal(await page.locator('#other').inputValue(), '12');
     assert.equal(await page.locator('#margin').inputValue(), '25');
     assert.equal(await page.locator('#buffer').inputValue(), '10');
-    assert.equal(await page.getByRole('group', { name: 'Example job presets' }).count(), 1);
-    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.getByRole('group', { name: 'Example cleaning job presets' }).count(), 1);
+    assert.equal(await page.locator('[data-preset="domestic"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#price').textContent(), '£96.80');
     assert.match(await page.locator('#breakdown').textContent(), /Estimated cost: £72\.60/);
     assert.match(await page.locator('#breakdown').textContent(), /Estimated surplus before unentered costs: £24\.20/);
@@ -300,15 +300,33 @@ try {
 
   await check('manual calculator edits clear the selected example preset', async () => {
     await page.goto(base + '/calculator.html');
-    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-preset="domestic"]').getAttribute('aria-pressed'), 'true');
     await page.locator('#hours').fill('3.5');
-    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'false');
+    assert.equal(await page.locator('[data-preset="domestic"]').getAttribute('aria-pressed'), 'false');
     assert.equal(await page.locator('#price').textContent(), '—');
+  });
+
+  await check('calculator presets match the first cleaning customer segment', async () => {
+    await page.goto(base + '/calculator.html');
+    const group = page.getByRole('group', { name: 'Example cleaning job presets' });
+    assert.equal(await group.count(), 1);
+    assert.match(await page.locator('.examples').innerText(), /illustrative only.*not market rates or recommended quotes/i);
+    await page.getByRole('button', { name: 'Deep clean' }).click();
+    assert.equal(await page.locator('#hours').inputValue(), '4.5');
+    assert.equal(await page.locator('#other').inputValue(), '20');
+    assert.equal(await page.locator('[data-preset="deep"]').getAttribute('aria-pressed'), 'true');
+    await page.getByRole('button', { name: 'End-of-tenancy clean' }).click();
+    assert.equal(await page.locator('#hours').inputValue(), '6');
+    assert.equal(await page.locator('#other').inputValue(), '30');
+    assert.equal(await page.locator('[data-preset="endOfTenancy"]').getAttribute('aria-pressed'), 'true');
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
+    assert.equal(await page.locator('#hours').inputValue(), '3');
+    assert.equal(await page.locator('[data-preset="domestic"]').getAttribute('aria-pressed'), 'true');
   });
 
   await check('calculator preset and three what-if scenarios', async () => {
     await page.goto(base + '/calculator.html');
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     assert.equal(await page.locator('#price').textContent(), '£96.80');
     await page.getByRole('button', { name: '30 minutes longer' }).click();
     assert.match(await page.locator('#scenariooutput').textContent(), /£110\.00/);
@@ -324,13 +342,13 @@ try {
     assert.match(await page.locator('#comparison').textContent(), /surplus: £27\.40/);
     await page.getByRole('button', { name: 'Reset example' }).click();
     assert.equal(await page.locator('#price').textContent(), '£96.80');
-    assert.equal(await page.locator('[data-preset="cleaning"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-preset="domestic"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#quote').inputValue(), '');
   });
 
   await check('calculator rejects out-of-range and over-precision inputs', async () => {
     await page.goto(base + '/calculator.html');
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     await page.locator('#margin').fill('91');
     assert.equal(await page.locator('#margin').evaluate(el => el.validity.rangeOverflow), true);
     await page.getByRole('button', { name: 'Calculate my price' }).click();
@@ -371,7 +389,7 @@ try {
 
   await check('cancelling overwrite, delete and clear preserves saved setups', async () => {
     await page.goto(base + '/calculator.html');
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     await page.locator('#templatename').fill('QA protected');
     await page.getByRole('button', { name: 'Save setup' }).click();
     const original = await page.evaluate(() => JSON.parse(localStorage.getItem('calderform-calculator-templates-v1')));
@@ -395,7 +413,7 @@ try {
   });
 
   await check('saved setup survives reload and supports load, delete and clear', async () => {
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     await page.locator('#templatename').fill('QA clean');
     await page.getByRole('button', { name: 'Save setup' }).click();
     assert.match(await page.locator('#savedtemplates').textContent(), /QA clean/);
@@ -406,7 +424,7 @@ try {
     acceptNextDialog(page);
     await page.getByRole('button', { name: 'Delete QA clean' }).click();
     assert.doesNotMatch(await page.locator('#savedtemplates').textContent(), /QA clean/);
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     await page.locator('#templatename').fill('QA clear');
     await page.getByRole('button', { name: 'Save setup' }).click();
     acceptNextDialog(page);
@@ -418,7 +436,7 @@ try {
     await page.goto(base + '/calculator.html');
     const secondPage = await page.context().newPage();
     await secondPage.goto(base + '/calculator.html');
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     await page.locator('#templatename').fill('QA shared');
     await page.getByRole('button', { name: 'Save setup' }).click();
     await secondPage.locator('#savedtemplates [role="listitem"]').getByText('QA shared').waitFor();
@@ -447,7 +465,7 @@ try {
 
   await check('saved setups enforce the five-item cap and allow replacement by name', async () => {
     await page.goto(base + '/calculator.html');
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     for (let i = 1; i <= 5; i++) {
       await page.locator('#templatename').fill('Setup ' + i);
       await page.getByRole('button', { name: 'Save setup' }).click();
@@ -467,7 +485,7 @@ try {
 
   await check('print media shows only the estimate summary', async () => {
     await page.goto(base + '/calculator.html');
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.summary-tools').evaluate(el => getComputedStyle(el).display), 'block');
     const hidden = await page.locator('.calc-panel > :not(.summary-tools)').evaluateAll(els => els.every(el => getComputedStyle(el).display === 'none'));
@@ -481,7 +499,7 @@ try {
       Object.defineProperty(navigator, 'clipboard', { configurable: true, get() { return undefined; } });
     });
     await page.goto(base + '/calculator.html');
-    await page.getByRole('button', { name: 'Cleaning' }).click();
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
     await page.getByRole('button', { name: 'Copy summary' }).click();
     await page.getByText('Automatic copying is unavailable.', { exact: false }).waitFor();
     const selection = await page.locator('#summarytext').evaluate(el => ({
@@ -501,7 +519,7 @@ try {
     const blockedPage = await blocked.newPage();
     await blockedPage.goto(base + '/calculator.html');
     assert.match(await blockedPage.locator('#templatestatus').textContent(), /Saved setups are unavailable/);
-    await blockedPage.getByRole('button', { name: 'Cleaning' }).click();
+    await blockedPage.getByRole('button', { name: 'Domestic clean' }).click();
     assert.equal(await blockedPage.locator('#price').textContent(), '£96.80');
     await blocked.close();
   });
@@ -523,7 +541,7 @@ try {
     quotaPage.on('pageerror', error => pageErrors.push(error.message));
     await quotaPage.goto(base + '/calculator.html');
     assert.match(await quotaPage.locator('#savedtemplates').textContent(), /Existing setup/);
-    await quotaPage.getByRole('button', { name: 'Cleaning' }).click();
+    await quotaPage.getByRole('button', { name: 'Domestic clean' }).click();
     await quotaPage.locator('#templatename').fill('New setup');
     await quotaPage.getByRole('button', { name: 'Save setup' }).click();
     assert.match(await quotaPage.locator('#templatestatus').textContent(), /No saved changes were made/);
