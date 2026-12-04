@@ -205,6 +205,9 @@ if (calculator) {
   if (!/ceilDiv\(H\*R,100n\)/.test(html) || !/ceilDiv\(cost\*10000n,10000n-M\)/.test(html)) {
     fail('calculator.html', 'expected labour and target-margin formula signatures not found');
   }
+  requirePattern(html, /<label for="other">Other job costs and overhead allowance \(£\)<\/label>/, 'calculator.html', 'other-cost field must explicitly include an optional overhead allowance');
+  requirePattern(html, /fair share of ongoing overheads/, 'calculator.html', 'calculator must explain how an overhead allowance can be included');
+  requirePattern(html, /before any overheads, tax or other costs you have not included in the estimate/, 'calculator.html', 'surplus explanation must distinguish entered and unentered costs');
 
   const persist = extractFunction(html, 'persistTemplates');
   const save = extractFunction(html, 'saveTemplate');
@@ -291,7 +294,7 @@ if (pricingGuide) {
   for (const id of ['scope', 'time', 'costs', 'margin', 'quote', 'review']) {
     if (!html.includes('id="' + id + '"')) fail('how-to-price-cleaning-jobs.html', 'missing pricing guide section: ' + id);
   }
-  for (const phrase of ['£69 ÷ (1 − 0.20) = £86.25', 'not net profit or take-home pay', 'not recommended UK rates', 'overheads']) {
+  for (const phrase of ['£69 ÷ (1 − 0.20) = £86.25', 'not net profit or take-home pay', 'not recommended UK rates', 'overheads', 'billable hours', '£300 of monthly overheads', 'avoid counting the same overhead twice', 'Other job costs and overhead allowance']) {
     if (!html.includes(phrase)) fail('how-to-price-cleaning-jobs.html', 'missing or unclear pricing guidance: ' + phrase);
   }
   for (const target of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
@@ -299,6 +302,15 @@ if (pricingGuide) {
   }
   if (!/<h1\b/i.test(html) || !/aria-label=["']On this page["']/.test(html)) fail('how-to-price-cleaning-jobs.html', 'guide heading or contents navigation is missing');
 }
+
+const faq = pageData.get('faq.html');
+if (faq) {
+  const html = faq.html;
+  requirePattern(html, /How do I include business overheads\?/, 'faq.html', 'FAQ must explain overhead allocation');
+  requirePattern(html, /Other job costs and overhead allowance/, 'faq.html', 'FAQ must point to the correct calculator field');
+  requirePattern(html, /how-to-price-cleaning-jobs\.html#costs/, 'faq.html', 'FAQ must link to the overhead allocation guide section');
+}
+
 
 console.log('Calderform multipage static audit');
 console.log('Pages checked: ' + pageData.size + '/' + expectedPages.length);
