@@ -180,6 +180,38 @@ try {
     assert.equal(await page.locator('#quoted-price').inputValue(), '0.00');
   });
 
+  await check('after-job review carries actual hours and direct expenses into a comparable estimate', async () => {
+    await page.goto(base + '/cleaning-job-review.html');
+    const transfer = page.locator('#use-actuals-in-calculator');
+    assert.equal(await transfer.isHidden(), true);
+    await page.locator('#actual-hours').fill('4.25');
+    assert.equal(await transfer.isHidden(), true);
+    await page.locator('#actual-costs').fill('18.60');
+    assert.equal(await transfer.isVisible(), true);
+    assert.match(await transfer.getAttribute('href'), /reviewHours=4\\.25&reviewCosts=18\\.60/);
+    await transfer.click();
+    assert.equal(await page.locator('#hours').inputValue(), '4.25');
+    assert.equal(await page.locator('#other').inputValue(), '18.60');
+    assert.equal(await page.locator('#rate').inputValue(), '18');
+    assert.equal(await page.locator('#margin').inputValue(), '25');
+    assert.equal(await page.locator('#buffer').inputValue(), '10');
+    assert.match(await page.locator('#calcstatus').innerText(), /compare several similar jobs/i);
+  });
+
+  await check('calculator rejects incomplete or invalid review transfers without applying them', async () => {
+    await page.goto(base + '/calculator.html?reviewHours=4.25');
+    assert.equal(await page.locator('#hours').inputValue(), '3');
+    assert.equal(await page.locator('#other').inputValue(), '12');
+    assert.match(await page.locator('#calcstatus').innerText(), /could not be transferred/i);
+    await page.goto(base + '/calculator.html?reviewHours=-1&reviewCosts=18.60');
+    assert.equal(await page.locator('#hours').inputValue(), '3');
+    assert.equal(await page.locator('#other').inputValue(), '12');
+    await page.goto(base + '/calculator.html?reviewHours=10001&reviewCosts=18.60');
+    assert.equal(await page.locator('#hours').inputValue(), '3');
+    await page.goto(base + '/calculator.html?reviewHours=4.25&reviewCosts=1000001');
+    assert.equal(await page.locator('#other').inputValue(), '12');
+  });
+
   await check('quote template has labelled fields, privacy disclosure, print layout and confirmed clear', async () => {
     await page.goto(base + '/cleaning-quote-template.html');
     const fields = page.locator('#quote-sheet input, #quote-sheet select, #quote-sheet textarea');
