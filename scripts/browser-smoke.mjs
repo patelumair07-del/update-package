@@ -188,6 +188,20 @@ try {
     assert.match(guideText, /£300 of monthly overheads ÷ 60 billable hours = £5 per billable hour/i);
     assert.match(guideText, /3 hours would carry a £15 overhead allowance/i);
     assert.match(guideText, /avoid counting the same overhead twice/i);
+    await page.locator('#monthly-overheads').fill('300');
+    await page.locator('#monthly-billable-hours').fill('60');
+    await page.locator('#job-hours').fill('3');
+    await page.getByRole('button', { name: 'Calculate job overhead allowance' }).click();
+    assert.match(await page.locator('#overhead-result').innerText(), /£15\.00/);
+    await page.locator('#monthly-overheads').fill('450');
+    await page.locator('#monthly-billable-hours').fill('75');
+    await page.locator('#job-hours').fill('4');
+    await page.getByRole('button', { name: 'Calculate job overhead allowance' }).click();
+    assert.match(await page.locator('#overhead-result').innerText(), /£24\.00/);
+    await page.locator('#monthly-overheads').fill('0');
+    await page.getByRole('button', { name: 'Calculate job overhead allowance' }).click();
+    assert.match(await page.locator('#overhead-result').innerText(), /£0\.00/);
+    assert.equal(await page.locator('#overhead-form').count(), 1);
     await page.getByRole('link', { name: '4. Set a target margin' }).click();
     assert.equal(new URL(page.url()).hash, '#margin');
     for (const href of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
