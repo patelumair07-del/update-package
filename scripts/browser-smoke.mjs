@@ -259,7 +259,7 @@ try {
 
   await check('homepage presents the five-tool cleaning workflow clearly', async () => {
     await page.goto(base + '/index.html');
-    const mainText = (await page.locator('main').innerText()).replace(/\\s+/g, ' ');
+    const mainText = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     assert.match(mainText, /independent UK cleaning businesses/i);
     assert.match(mainText, /Starting with independent cleaners/i);
     assert.match(mainText, /domestic, deep-clean and end-of-tenancy cleaning businesses/i);
