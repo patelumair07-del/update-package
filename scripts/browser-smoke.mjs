@@ -342,6 +342,26 @@ try {
     assert.equal(await page.locator('#price').textContent(), '—');
   });
 
+  await check('calculator handles zero-cost and maximum-margin boundaries', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.locator('#hours').fill('0');
+    await page.locator('#rate').fill('0');
+    await page.locator('#other').fill('0');
+    await page.locator('#margin').fill('90');
+    await page.locator('#buffer').fill('100');
+    await page.getByRole('button', { name: 'Calculate my price' }).click();
+    assert.equal(await page.locator('#price').textContent(), '£0.00');
+    assert.match(await page.locator('#effective').textContent(), /not applicable/i);
+    await page.locator('#quote').fill('0');
+    assert.match(await page.locator('#comparison').textContent(), /zero price does not cover any job costs/i);
+    await page.locator('#other').fill('12');
+    await page.locator('#margin').fill('0');
+    await page.locator('#buffer').fill('0');
+    await page.getByRole('button', { name: 'Calculate my price' }).click();
+    assert.equal(await page.locator('#price').textContent(), '£12.00');
+    assert.match(await page.locator('#effective').textContent(), /0\.00%/);
+  });
+
   await check('saved setup naming discourages storing identifiable customer details', async () => {
     await page.goto(base + '/calculator.html');
     const name = page.locator('#templatename');
