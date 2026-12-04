@@ -49,7 +49,7 @@
     <div class="template-actions"><button class="small-btn" id="cleartemplates" type="button" disabled>Clear all saved setups</button></div>
     <p class="status" id="templatestatus" role="status">Optional. Saved in this browser profile, not synced to other devices or sent to Calderform. Other tabs in the same profile can see updates. You can delete setups at any time.</p>
    </div>
-   <div class="summary-tools"><h4>Keep a copy of your estimate</h4><p>Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly>Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
+   <div class="summary-tools"><h4>Carry your estimate into a quote</h4><p>After calculating, transfer the suggested price into the quote worksheet. It will remain editable there; review the job scope and confirm the amount before sending anything.</p><p><a class="button button-lime" id="use-price-in-quote" href="cleaning-quote-template.html" hidden>Use suggested price in quote ↗</a></p><h4>Keep a copy of your estimate</h4><p>Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly>Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
    <p class="field-help">This tool provides an estimate, not financial, accounting or tax advice. It does not create job records. Optional saved setups contain only a name and five pricing figures in this browser.</p>
   </div>
  </div>
@@ -133,6 +133,8 @@
   byId('effective').textContent=price===0n?'Effective margin: not applicable':'Effective margin: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
   byId('calcstatus').textContent='Estimate updated. Suggested price: '+fmt(price)+'. Estimated cost including reserve: '+fmt(cost)+'. Estimated surplus before unentered costs: '+fmt(price-cost)+'. Costs and suggested price are rounded up to the nearest penny.';
   byId('summarytext').value=makeSummary(current);
+  byId('use-price-in-quote').href='cleaning-quote-template.html?quotedPrice='+(Number(price)/100).toFixed(2);
+  byId('use-price-in-quote').hidden=false;
   byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
   document.querySelectorAll('[data-scenario]').forEach(function(button){button.disabled=false});
   byId('scenariooutput').textContent='Choose a change to see how it affects your suggested price.';
