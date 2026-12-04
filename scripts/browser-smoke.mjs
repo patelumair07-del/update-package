@@ -275,7 +275,7 @@ try {
     assert.match(await page.locator('main').innerText(), /Calderform is starting with independent UK cleaning businesses/i);
     assert.match(await page.locator('main').innerText(), /potential future audiences, not markets Calderform currently claims to serve/i);
     await page.goto(base + '/products.html');
-    const productsText = await page.locator('main').innerText();
+    const productsText = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     assert.match(productsText, /A connected set of free tools for independent UK cleaning businesses/i);
     assert.match(productsText, /Five practical tools\. One simple workflow/i);
     for (const label of ['Job Pricing Calculator', 'Cleaning Pricing Guide', 'Cleaning Quote Checklist', 'Cleaning Quote Template', 'After-job Review']) {
