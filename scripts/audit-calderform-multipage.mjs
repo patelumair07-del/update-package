@@ -119,8 +119,8 @@ for (const name of expectedPages) {
 
 // The primary navigation may only mark a page active when its link targets that page.
 for (const [name, page] of pageData) {
-  const primaryNav = (page.html.match(/<nav\\b[^>]*id=["']primary-navigation["'][\\s\\S]*?<\\/nav>/i) || [])[0] || '';
-  for (const match of primaryNav.matchAll(/<a\\b[^>]*aria-current=["']page["'][^>]*>/gi)) {
+  const primaryNav = (page.html.match(/<nav\b[^>]*id=["']primary-navigation["'][\s\S]*?<\/nav>/i) || [])[0] || '';
+  for (const match of primaryNav.matchAll(/<a\b[^>]*aria-current=["']page["'][^>]*>/gi)) {
     const href = attr(match[0], 'href');
     if (href && href.split('#')[0].split('?')[0] !== name) {
       fail(name, 'primary navigation marks the wrong page as current: ' + href);
