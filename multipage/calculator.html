@@ -286,20 +286,6 @@
  byId('printestimate').addEventListener('click',function(){if(current)window.print()});
  byId('year').textContent=String(new Date().getFullYear());
  const transferParams=new URLSearchParams(window.location.search);
- let reviewTransferNotice='';
- const reviewHours=transferParams.get('reviewHours');
- const reviewCosts=transferParams.get('reviewCosts');
- if(reviewHours!==null||reviewCosts!==null){
-  const validHours=reviewHours!==null&&/^(?:0|[1-9]\\d{0,4})(?:\\.\\d{1,2})?$/.test(reviewHours)&&Number.isFinite(Number(reviewHours))&&Number(reviewHours)<=10000;
-  const validCosts=reviewCosts!==null&&/^(?:0|[1-9]\\d{0,6})(?:\\.\\d{1,2})?$/.test(reviewCosts)&&Number.isFinite(Number(reviewCosts))&&Number(reviewCosts)<=1000000;
-  if(validHours&&validCosts){
-   byId('hours').value=Number(reviewHours).toFixed(2);
-   byId('other').value=Number(reviewCosts).toFixed(2);
-   reviewTransferNotice='Actual time and direct expenses from your review have been loaded as a starting point. Check the next job scope, add any overhead allocation separately, and compare several similar jobs before changing your usual assumptions.';
-  }else{
-   reviewTransferNotice='The actual job figures could not be transferred because one or both values were missing or invalid. Check the figures and enter them manually.';
-  }
- }
  const overheadToAdd=transferParams.get('addOverhead');
  let transferApplied=false;
  let transferNotice='';
@@ -322,6 +308,5 @@
  }
  if(!transferApplied)calculate();
  if(transferNotice)byId('calcstatus').textContent=transferNotice;
- else if(reviewTransferNotice)byId('calcstatus').textContent=reviewTransferNotice;
 })();
 </script></body></html>
