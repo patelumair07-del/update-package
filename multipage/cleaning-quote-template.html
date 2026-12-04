@@ -47,7 +47,7 @@ const priceTransfer=new URLSearchParams(window.location.search).get('quotedPrice
 const priceField=document.getElementById('quoted-price');
 const transferStatus=document.getElementById('price-transfer-status');
 if(priceTransfer!==null){
- const validPrice=/^(?:0|[1-9]\\d{0,7})(?:\\.\\d{1,2})?$/.test(priceTransfer);
+ const validPrice=/^(?:0|[1-9]\d{0,7})(?:\.\d{1,2})?$/.test(priceTransfer);
  const amount=validPrice?Number(priceTransfer):NaN;
  if(!Number.isFinite(amount)||amount>10000000){
   transferStatus.hidden=false;
