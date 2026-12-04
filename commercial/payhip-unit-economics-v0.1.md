@@ -74,7 +74,7 @@ Let:
 - Pro plan Payhip fee = 0% of (R).
 
 Then:
-- Free → Plus monthly saving = 3% × (R). Upgrade only when that saving exceeds the GBP-converted equivalent of $29/month.
+- Free → Plus monthly saving = 3% × R. Upgrade only when that saving exceeds the GBP-converted equivalent of $29/month.
 - Free → Pro monthly saving = 5% × R. Upgrade only when that saving exceeds the GBP-converted equivalent of $99/month.
 - Plus → Pro monthly saving = 2% × R. Upgrade only when that saving exceeds the GBP-converted equivalent of the $70/month price difference.
 
