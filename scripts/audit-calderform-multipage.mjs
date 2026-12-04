@@ -209,6 +209,9 @@ if (calculator) {
   requirePattern(html, /fair share of ongoing overheads/, 'calculator.html', 'calculator must explain how an overhead allowance can be included');
   requirePattern(html, /before any overheads, tax or other costs you have not included in the estimate/, 'calculator.html', 'surplus explanation must distinguish entered and unentered costs');
   requirePattern(html, /£5 more other costs/, 'calculator.html', 'what-if scenario must use the same other-cost terminology as the calculator field');
+  requirePattern(html, /new URLSearchParams\(window\.location\.search\)/, 'calculator.html', 'calculator must accept a transferred overhead allowance');
+  requirePattern(html, /Added '\+fmt\(addedPence\)\+' to your existing other job costs/, 'calculator.html', 'transferred overhead must be added to, not replace, existing direct costs');
+  requirePattern(html, /existingPence\+addedPence>100000000n/, 'calculator.html', 'overhead transfer must enforce the other-cost field maximum');
 
   const persist = extractFunction(html, 'persistTemplates');
   const save = extractFunction(html, 'saveTemplate');
@@ -306,6 +309,8 @@ if (pricingGuide) {
   }
   requirePattern(html, /ceilDiv\(monthlyPence\*jobHundredths,billableHundredths\)/, 'how-to-price-cleaning-jobs.html', 'overhead allocation must round up to whole pennies');
   requirePattern(html, /Other job costs and overhead allowance/, 'how-to-price-cleaning-jobs.html', 'overhead result must identify the correct calculator field');
+  requirePattern(html, /id="use-overhead"[^>]*href="calculator\.html"[^>]*hidden/, 'how-to-price-cleaning-jobs.html', 'overhead transfer action must be hidden until a calculation is made');
+  requirePattern(html, /calculator\.html\?addOverhead=/, 'how-to-price-cleaning-jobs.html', 'overhead allowance must transfer to the calculator without manual re-entry');
   for (const phrase of ['£69 ÷ (1 − 0.20) = £86.25', 'not net profit or take-home pay', 'not recommended UK rates', 'overheads', 'billable hours', '£300 of monthly overheads', 'avoid counting the same overhead twice', 'Other job costs and overhead allowance']) {
     if (!html.includes(phrase)) fail('how-to-price-cleaning-jobs.html', 'missing or unclear pricing guidance: ' + phrase);
   }
