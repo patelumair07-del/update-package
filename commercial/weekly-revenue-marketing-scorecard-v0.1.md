@@ -33,9 +33,9 @@ Use one row per week. Record actual figures only; leave unknown fields blank rat
 
 ## Illustrative JobDesk target maths
 
-Assumption for planning only: £9.99 customer price including 20% VAT, Payhip Free 5% fee on pre-VAT price, Stripe standard UK card 1.5% + 20p. This produces an estimated £7.56 seller proceeds per order before refunds, disputes, other expenses and tax. The actual account configuration and payment mix may differ.
+Assumption for planning only: £9.99 customer price including 20% VAT, Payhip Free 5% fee on pre-VAT price, Stripe standard UK card 1.5% + 20p. The theoretical calculation is approximately £7.5589 per order, shown as **£7.56 rounded per order** for this scenario table. The table multiplies that rounded per-order estimate; it is not a forecast of exact aggregate settlement amounts. Actual fee and VAT rounding, account configuration and payment mix may differ.
 
-| Monthly purchases | Estimated seller proceeds |
+| Monthly purchases | Estimated seller proceeds using £7.56 rounded per order |
 |---:|---:|
 | 10 | £75.60 |
 | 25 | £189.00 |
@@ -44,7 +44,7 @@ Assumption for planning only: £9.99 customer price including 20% VAT, Payhip Fr
 | 133 | £1,005.48 |
 | 200 | £1,512.00 |
 
-These are proceeds after the assumed Payhip/Stripe fees and VAT element, not net profit or take-home pay.
+These are proceeds after the assumed Payhip/Stripe fees and VAT element, not net profit or take-home pay. Replace this model with actual transaction and payout records when available.
 
 ## Traffic sensitivity — not a forecast
 
