@@ -72,6 +72,23 @@ try {
   });
 
 
+  await check('candidate pages make no third-party network requests', async () => {
+    const externalRequests = [];
+    const origin = new URL(base).origin;
+    const trackRequest = request => {
+      if (new URL(request.url()).origin !== origin) externalRequests.push(request.url());
+    };
+    page.on('request', trackRequest);
+    try {
+      for (const name of pages) {
+        await page.goto(base + '/' + name, { waitUntil: 'networkidle' });
+      }
+    } finally {
+      page.off('request', trackRequest);
+    }
+    assert.deepEqual(externalRequests, [], 'unexpected third-party requests: ' + externalRequests.join(', '));
+  });
+
   await check('quote checklist is labelled, printable and clears only after confirmation', async () => {
     await page.goto(base + '/cleaning-quote-checklist.html');
     const boxes = page.locator('#quote-checklist input[type="checkbox"]');
