@@ -275,6 +275,9 @@ if (review) {
   if (!/id=["']print-review["'][\s\S]*window\.print\(\)/.test(html)) fail('cleaning-job-review.html', 'print/save PDF action is missing');
   if (!/id=["']clear-review["'][\s\S]*window\.confirm/.test(html)) fail('cleaning-job-review.html', 'clear action must require confirmation');
   if (!/Avoid customer names, addresses or other identifying details/.test(html)) fail('cleaning-job-review.html', 'privacy minimisation guidance is missing');
+  requirePattern(html, /Include travel, setup, working, packing and job-related administration/, 'cleaning-job-review.html', 'review time guidance must match the calculator time definition');
+  requirePattern(html, /id="estimated-hours"[^>]*step="0\.01"/, 'cleaning-job-review.html', 'estimated hours must allow hundredth-hour precision');
+  requirePattern(html, /id="actual-hours"[^>]*step="0\.01"/, 'cleaning-job-review.html', 'actual hours must allow hundredth-hour precision');
 }
 
 
