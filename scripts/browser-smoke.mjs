@@ -316,6 +316,9 @@ try {
     assert.match(productsText, /A connected set of free tools for independent UK cleaning businesses/i);
     assert.match(productsText, /Five practical tools\. One simple workflow/i);
     assert.match(productsText, /optional overhead allowance/i);
+    assert.match(productsText, /24 checks · Print or save as PDF/);
+    assert.match(productsText, /20 fields · Print or save as PDF/);
+    assert.match(productsText, /site conditions, service-day arrangements/);
     for (const label of ['Job Pricing Calculator', 'Cleaning Pricing Guide', 'Cleaning Quote Checklist', 'Cleaning Quote Template', 'After-job Review']) {
       assert.ok(productsText.toLowerCase().includes(label.toLowerCase()), label + ' must be listed');
     }
@@ -372,7 +375,7 @@ try {
     assert.equal(await page.locator('#price').textContent(), '£96.80');
     await page.getByRole('button', { name: '30 minutes longer' }).click();
     assert.match(await page.locator('#scenariooutput').textContent(), /£110\.00/);
-    await page.getByRole('button', { name: '£5 more expenses' }).click();
+    await page.getByRole('button', { name: '£5 more other costs' }).click();
     assert.match(await page.locator('#scenariooutput').textContent(), /£104\.14/);
     await page.getByRole('button', { name: '5 points more margin' }).click();
     assert.match(await page.locator('#scenariooutput').textContent(), /£103\.72/);
