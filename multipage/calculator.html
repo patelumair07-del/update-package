@@ -273,22 +273,26 @@
  byId('year').textContent=String(new Date().getFullYear());
  const transferParams=new URLSearchParams(window.location.search);
  const overheadToAdd=transferParams.get('addOverhead');
+ let transferApplied=false;
+ let transferNotice='';
  if(overheadToAdd!==null){
   const match=overheadToAdd.match(/^(\d{1,7})(?:\.(\d{1,2}))?$/);
   if(!match){
-   byId('calcstatus').textContent='The transferred overhead amount was not valid. Check the other-costs field and enter the allowance manually.';
+   transferNotice='The transferred overhead amount was not valid. Check the other-costs field and enter the allowance manually.';
   }else{
    const addedPence=BigInt(match[1])*100n+BigInt((match[2]||'').padEnd(2,'0'));
    const existingPence=BigInt(Math.round(byId('other').valueAsNumber*100));
    if(addedPence>100000000n||existingPence+addedPence>100000000n){
-    byId('calcstatus').textContent='The overhead amount could not be added because the combined other costs exceed the calculator limit. Check the figures and enter them manually.';
+    transferNotice='The overhead amount could not be added because the combined other costs exceed the calculator limit. Check the figures and enter them manually.';
    }else{
     byId('other').value=(Number(existingPence+addedPence)/100).toFixed(2);
     calculate();
-    byId('calcstatus').textContent='Added '+fmt(addedPence)+' to your existing other job costs. Combined other costs and overhead allowance: '+fmt(existingPence+addedPence)+'. Check this figure before using the estimate.';
+    transferApplied=true;
+    transferNotice='Added '+fmt(addedPence)+' to your existing other job costs. Combined other costs and overhead allowance: '+fmt(existingPence+addedPence)+'. Check this figure before using the estimate.';
    }
   }
  }
- if(overheadToAdd===null||byId('calcstatus').textContent==='')calculate();
+ if(!transferApplied)calculate();
+ if(transferNotice)byId('calcstatus').textContent=transferNotice;
 })();
 </script></body></html>
