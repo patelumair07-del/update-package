@@ -122,12 +122,23 @@ try {
       assert.equal(await page.locator('label[for="' + id + '"]').count(), 1);
     }
     await page.locator('#job-reference').fill('TEST-001');
+    await page.locator('#estimated-hours').fill('3.5');
+    await page.locator('#actual-hours').fill('4');
+    await page.locator('#estimated-costs').fill('12');
+    await page.locator('#actual-costs').fill('15.50');
+    assert.match(await page.locator('#review-comparison').textContent(), /Time: 0\.50 hours above estimate/);
+    assert.match(await page.locator('#review-comparison').textContent(), /Direct expenses: £3\.50 above estimate/);
+    await page.locator('#actual-hours').fill('3.5');
+    await page.locator('#actual-costs').fill('12');
+    assert.match(await page.locator('#review-comparison').textContent(), /Time: actual matched the estimate/);
+    assert.match(await page.locator('#review-comparison').textContent(), /Direct expenses: actual matched the estimate/);
     page.once('dialog', dialog => dialog.dismiss());
     await page.getByRole('button', { name: 'Clear worksheet' }).click();
     assert.equal(await page.locator('#job-reference').inputValue(), 'TEST-001');
     page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name: 'Clear worksheet' }).click();
     assert.equal(await page.locator('#job-reference').inputValue(), '');
+    assert.match(await page.locator('#review-comparison').textContent(), /enter both estimated and actual figures/i);
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('header').evaluate(el => getComputedStyle(el).display), 'none');
     assert.notEqual(await page.locator('#review-sheet').evaluate(el => getComputedStyle(el).display), 'none');
