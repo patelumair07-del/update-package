@@ -188,6 +188,7 @@ try {
     assert.match(guideText, /£300 of monthly overheads ÷ 60 billable hours = £5 per billable hour/i);
     assert.match(guideText, /3 hours would carry a £15 overhead allowance/i);
     assert.match(guideText, /avoid counting the same overhead twice/i);
+    assert.equal(await page.locator('#use-overhead').isHidden(), true);
     await page.locator('#monthly-overheads').fill('300');
     await page.locator('#monthly-billable-hours').fill('60');
     await page.locator('#job-hours').fill('3');
@@ -211,12 +212,19 @@ try {
     assert.equal(await page.locator('#other').inputValue(), '27.00');
     assert.match(await page.locator('#calcstatus').innerText(), /Added £15\.00 to your existing other job costs/);
     assert.match(await page.locator('#breakdown').innerText(), /Estimated cost including reserve/);
-    assert.equal(await page.locator('#overhead-form').count(), 1);
+    assert.equal(await page.locator('#calc').count(), 1);
+    await page.goto(base + '/how-to-price-cleaning-jobs.html');
     await page.getByRole('link', { name: '4. Set a target margin' }).click();
     assert.equal(new URL(page.url()).hash, '#margin');
     for (const href of ['calculator.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
       assert.equal(await page.locator('a[href="' + href + '"]').count() > 0, true);
     }
+    await page.goto(base + '/calculator.html?addOverhead=invalid');
+    assert.equal(await page.locator('#other').inputValue(), '12');
+    assert.match(await page.locator('#calcstatus').innerText(), /transferred overhead amount was not valid/i);
+    await page.goto(base + '/calculator.html?addOverhead=1000000');
+    assert.equal(await page.locator('#other').inputValue(), '12');
+    assert.match(await page.locator('#calcstatus').innerText(), /combined other costs exceed the calculator limit/i);
   });
 
   await check('all pages expose consistent document and navigation landmarks', async () => {
