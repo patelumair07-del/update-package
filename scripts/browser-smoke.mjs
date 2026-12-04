@@ -221,9 +221,11 @@ try {
     }
     await page.goto(base + '/calculator.html?addOverhead=invalid');
     assert.equal(await page.locator('#other').inputValue(), '12');
+    assert.equal(await page.locator('#price').innerText(), '£96.80');
     assert.match(await page.locator('#calcstatus').innerText(), /transferred overhead amount was not valid/i);
     await page.goto(base + '/calculator.html?addOverhead=1000000');
     assert.equal(await page.locator('#other').inputValue(), '12');
+    assert.equal(await page.locator('#price').innerText(), '£96.80');
     assert.match(await page.locator('#calcstatus').innerText(), /combined other costs exceed the calculator limit/i);
   });
 
