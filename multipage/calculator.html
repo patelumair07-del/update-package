@@ -68,6 +68,7 @@
  function readValues(){return ids.map(function(id){return byId(id).valueAsNumber})}
  function setStale(){
   current=null;revision++;
+  byId('use-price-in-quote').hidden=true;
   document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});
   byId('price').textContent='—';
   byId('breakdown').textContent='Your inputs have changed. Calculate again to update the result.';
