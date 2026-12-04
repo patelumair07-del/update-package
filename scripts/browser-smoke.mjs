@@ -201,6 +201,16 @@ try {
     await page.locator('#monthly-overheads').fill('0');
     await page.getByRole('button', { name: 'Calculate job overhead allowance' }).click();
     assert.match(await page.locator('#overhead-result').innerText(), /£0\.00/);
+    await page.locator('#monthly-overheads').fill('300');
+    await page.locator('#monthly-billable-hours').fill('60');
+    await page.locator('#job-hours').fill('3');
+    await page.getByRole('button', { name: 'Calculate job overhead allowance' }).click();
+    const transferHref = await page.locator('#use-overhead').getAttribute('href');
+    assert.match(transferHref, /calculator\.html\?addOverhead=15\.00/);
+    await page.getByRole('link', { name: 'Use this allowance in the calculator' }).click();
+    assert.equal(await page.locator('#other').inputValue(), '27.00');
+    assert.match(await page.locator('#calcstatus').innerText(), /Added £15\.00 to your existing other job costs/);
+    assert.match(await page.locator('#breakdown').innerText(), /Estimated cost including reserve/);
     assert.equal(await page.locator('#overhead-form').count(), 1);
     await page.getByRole('link', { name: '4. Set a target margin' }).click();
     assert.equal(new URL(page.url()).hash, '#margin');
