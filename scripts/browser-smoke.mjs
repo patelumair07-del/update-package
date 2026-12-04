@@ -428,6 +428,20 @@ try {
     assert.equal(await page.locator('#quote').inputValue(), '');
   });
 
+  await check('quote comparison explains the gap to the suggested target', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.getByRole('button', { name: 'Domestic clean' }).click();
+    await page.locator('#quote').fill('80');
+    assert.match(await page.locator('#comparison').textContent(), /below your target price/i);
+    assert.match(await page.locator('#comparison').textContent(), /£16\.80 below your suggested target/i);
+    await page.locator('#quote').fill('96.80');
+    assert.match(await page.locator('#comparison').textContent(), /matches your suggested target price/i);
+    await page.locator('#quote').fill('100');
+    assert.match(await page.locator('#comparison').textContent(), /£3\.20 above your suggested target/i);
+    await page.locator('#quote').fill('72.59');
+    assert.match(await page.locator('#comparison').textContent(), /£0\.01 short of covering the costs entered/i);
+  });
+
   await check('calculator rejects out-of-range and over-precision inputs', async () => {
     await page.goto(base + '/calculator.html');
     await page.getByRole('button', { name: 'Domestic clean' }).click();
