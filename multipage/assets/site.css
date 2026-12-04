@@ -26,3 +26,6 @@ footer{background:#111c19;color:#d8e1da;padding:58px 0 24px}.footer-top{display:
 
 /* Keep the calculator-to-quote action hidden until a valid estimate exists. */
 #use-price-in-quote[hidden]{display:none}
+
+/* Keep transfer actions hidden until their required figures are valid. */
+#use-actuals-in-calculator[hidden]{display:none}
