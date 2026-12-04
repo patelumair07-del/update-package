@@ -301,6 +301,11 @@ if (pricingGuide) {
   for (const id of ['scope', 'time', 'costs', 'margin', 'quote', 'review']) {
     if (!html.includes('id="' + id + '"')) fail('how-to-price-cleaning-jobs.html', 'missing pricing guide section: ' + id);
   }
+  for (const id of ['overhead-calculator', 'overhead-form', 'monthly-overheads', 'monthly-billable-hours', 'job-hours', 'overhead-result']) {
+    if (!html.includes('id="' + id + '"')) fail('how-to-price-cleaning-jobs.html', 'missing overhead calculator element: ' + id);
+  }
+  requirePattern(html, /ceilDiv\(monthlyPence\*jobHundredths,billableHundredths\)/, 'how-to-price-cleaning-jobs.html', 'overhead allocation must round up to whole pennies');
+  requirePattern(html, /Other job costs and overhead allowance/, 'how-to-price-cleaning-jobs.html', 'overhead result must identify the correct calculator field');
   for (const phrase of ['£69 ÷ (1 − 0.20) = £86.25', 'not net profit or take-home pay', 'not recommended UK rates', 'overheads', 'billable hours', '£300 of monthly overheads', 'avoid counting the same overhead twice', 'Other job costs and overhead allowance']) {
     if (!html.includes(phrase)) fail('how-to-price-cleaning-jobs.html', 'missing or unclear pricing guidance: ' + phrase);
   }
