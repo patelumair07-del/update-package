@@ -92,13 +92,25 @@
   if(!current){out.textContent='Calculate your updated estimate before comparing a price.';return}
   const quote=BigInt(Math.round(q.valueAsNumber*100));
   const diff=quote-current.cost;
-  let verdict;
-  if(quote===0n)verdict='A zero price does not cover any job costs.';
-  else if(quote<current.cost)verdict='This price is below your estimated costs.';
-  else if(quote<current.price)verdict='This covers estimated costs, but is below your target price.';
-  else verdict='This meets or exceeds your estimated target price.';
+  let verdict, guidance;
+  if(quote===0n){
+   verdict='A zero price does not cover any job costs.';
+   guidance='Do not use this as a paid quote.';
+  }else if(quote<current.cost){
+   verdict='This price is below your estimated costs.';
+   guidance='It is '+fmt(current.cost-quote)+' short of covering the costs entered. Your suggested target price is '+fmt(current.price)+'. Review the scope, costs or price before quoting.';
+  }else if(quote<current.price){
+   verdict='This covers estimated costs, but is below your target price.';
+   guidance='It is '+fmt(current.price-quote)+' below your suggested target. Decide deliberately whether the lower estimated surplus is acceptable before quoting.';
+  }else if(quote===current.price){
+   verdict='This matches your suggested target price.';
+   guidance='It meets the target based on the figures entered. Check that the job scope and costs are complete.';
+  }else{
+   verdict='This meets or exceeds your estimated target price.';
+   guidance='It is '+fmt(quote-current.price)+' above your suggested target. Check that the price is appropriate for the agreed scope and customer.';
+  }
   const margin=quote===0n?'Margin: not applicable.':'Estimated margin: '+(Number(diff)/Number(quote)*100).toFixed(2)+'%.';
-  out.textContent=verdict+' Estimated '+(diff<0n?'shortfall: ':'surplus: ')+fmt(diff<0n?-diff:diff)+'. '+margin;
+  out.textContent=verdict+' Estimated '+(diff<0n?'shortfall: ':'surplus: ')+fmt(diff<0n?-diff:diff)+'. '+margin+' '+guidance;
  }
  function calculate(){
   if(!form.checkValidity()){form.reportValidity();return false}
