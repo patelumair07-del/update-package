@@ -162,12 +162,12 @@ try {
     assert.equal(await transfer.isHidden(), true);
     await page.getByRole('button', { name: 'Domestic clean' }).click();
     assert.equal(await transfer.isVisible(), true);
-    assert.match(await transfer.getAttribute('href'), /quotedPrice=96\\.80/);
+    assert.match(await transfer.getAttribute('href'), /quotedPrice=96\.80/);
     await page.locator('#hours').fill('4');
     assert.equal(await transfer.isHidden(), true, 'a changed estimate must not leave a stale quote-transfer link visible');
     await page.getByRole('button', { name: 'Calculate my price' }).click();
     assert.equal(await transfer.isVisible(), true, 'the transfer link should return after recalculation');
-    assert.doesNotMatch(await transfer.getAttribute('href'), /quotedPrice=96\\.80/);
+    assert.doesNotMatch(await transfer.getAttribute('href'), /quotedPrice=96\.80/);
     await transfer.click();
     assert.equal(await page.locator('#quoted-price').inputValue(), '123.20');
     assert.match(await page.locator('#price-transfer-status').innerText(), /Suggested price transferred from the calculator/i);
