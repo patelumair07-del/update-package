@@ -257,23 +257,31 @@ try {
     assert.ok(rows.some(value => /Estimated surplus\s*£24\.20/.test(value)));
   });
 
-  await check('homepage presents cleaning as the first market throughout the customer journey', async () => {
+  await check('homepage presents the five-tool cleaning workflow clearly', async () => {
     await page.goto(base + '/index.html');
-    const mainText = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-    assert.match(mainText, /A focused starting point for independent UK cleaning businesses/i);
+    const mainText = (await page.locator('main').innerText()).replace(/\\s+/g, ' ');
+    assert.match(mainText, /independent UK cleaning businesses/i);
     assert.match(mainText, /Starting with independent cleaners/i);
     assert.match(mainText, /domestic, deep-clean and end-of-tenancy cleaning businesses/i);
-    assert.match(mainText, /Build a clearer quote for your next cleaning job/i);
+    assert.match(mainText, /One workflow\. Five useful tools/i);
+    assert.equal(await page.locator('main .product-card').count(), 5);
+    for (const href of ['calculator.html', 'how-to-price-cleaning-jobs.html', 'cleaning-quote-checklist.html', 'cleaning-quote-template.html', 'cleaning-job-review.html']) {
+      assert.equal(await page.locator('main a[href="' + href + '"]').count() > 0, true, href + ' must be linked from the homepage');
+    }
     assert.doesNotMatch(mainText, /Mobile valeters|Gardeners|Independent trades/);
   });
-
   await check('cleaning businesses are the first audience and other presets are labelled as demonstrations', async () => {
     await page.goto(base + '/who-its-for.html');
     assert.match(await page.locator('main').innerText(), /Calderform is starting with independent UK cleaning businesses/i);
     assert.match(await page.locator('main').innerText(), /potential future audiences, not markets Calderform currently claims to serve/i);
     await page.goto(base + '/products.html');
-    assert.match(await page.locator('main').innerText(), /The first offer is a free job pricing calculator for independent UK cleaning businesses/i);
-    assert.match(await page.locator('main').innerText(), /Demonstration presets for cleaning, car detailing and freelance-style work/i);
+    const productsText = await page.locator('main').innerText();
+    assert.match(productsText, /A connected set of free tools for independent UK cleaning businesses/i);
+    assert.match(productsText, /Five practical tools\. One simple workflow/i);
+    for (const label of ['Job Pricing Calculator', 'Cleaning Pricing Guide', 'Cleaning Quote Checklist', 'Cleaning Quote Template', 'After-job Review']) {
+      assert.ok(productsText.toLowerCase().includes(label.toLowerCase()), label + ' must be listed');
+    }
+    assert.match(productsText, /JobDesk remains in private testing and is not available to buy/i);
   });
 
   await check('cleaning example is the calculator first-use default', async () => {
