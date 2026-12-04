@@ -408,6 +408,24 @@ try {
     assert.match(await page.locator('#effective').textContent(), /0\.00%/);
   });
 
+  await check('calculator rounds labour, reserve and margin safely to whole pennies', async () => {
+    await page.goto(base + '/calculator.html');
+    await page.locator('#hours').fill('0.01');
+    await page.locator('#rate').fill('0.01');
+    await page.locator('#other').fill('0');
+    await page.locator('#buffer').fill('10');
+    await page.locator('#margin').fill('10');
+    await page.getByRole('button', { name: 'Calculate my price' }).click();
+    assert.equal(await page.locator('#labour-cost').textContent(), '£0.01');
+    assert.equal(await page.locator('#reserve-cost').textContent(), '£0.01');
+    assert.equal(await page.locator('#price').textContent(), '£0.03');
+    assert.match(await page.locator('#breakdown').textContent(), /Estimated cost including reserve: £0\.02/);
+    assert.match(await page.locator('#breakdown').textContent(), /Estimated surplus before unentered costs: £0\.01/);
+    await page.locator('#quote').fill('0.01');
+    assert.match(await page.locator('#comparison').textContent(), /below your estimated costs/i);
+    assert.match(await page.locator('#comparison').textContent(), /shortfall: £0\.01/);
+  });
+
   await check('saved setup naming discourages storing identifiable customer details', async () => {
     await page.goto(base + '/calculator.html');
     const name = page.locator('#templatename');
