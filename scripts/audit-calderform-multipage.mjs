@@ -208,6 +208,7 @@ if (calculator) {
   requirePattern(html, /<label for="other">Other job costs and overhead allowance \(£\)<\/label>/, 'calculator.html', 'other-cost field must explicitly include an optional overhead allowance');
   requirePattern(html, /fair share of ongoing overheads/, 'calculator.html', 'calculator must explain how an overhead allowance can be included');
   requirePattern(html, /before any overheads, tax or other costs you have not included in the estimate/, 'calculator.html', 'surplus explanation must distinguish entered and unentered costs');
+  requirePattern(html, /£5 more other costs/, 'calculator.html', 'what-if scenario must use the same other-cost terminology as the calculator field');
 
   const persist = extractFunction(html, 'persistTemplates');
   const save = extractFunction(html, 'saveTemplate');
