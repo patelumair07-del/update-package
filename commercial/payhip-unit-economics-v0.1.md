@@ -111,3 +111,9 @@ Before JobDesk is made public:
 At £9.99, JobDesk is a low-ticket product. It can be an accessible first purchase, but the business needs enough volume to make it meaningful. Marketing should first prove that the free toolkit attracts the right audience and that people understand the value of JobDesk. Do not spend heavily on ads until the real per-sale contribution, conversion rate and refund rate are known.
 
 A higher price is not automatically better. Any future price change should be based on verified product value, customer response and measured conversion — not on transaction fees alone.
+
+## Actual sales reconciliation
+
+Payhip's Sales Report is the first place to reconcile actual monthly sales. Its report includes UK/EU VAT collected, Stripe/PayPal fees, Payhip fees, products sold and affiliate activity. Access it from the Payhip dashboard under Customers → Sales Report. Reconcile the reported net proceeds against the corresponding bank payout; do not use the illustrative £7.56 figure as a substitute for actual statements.
+
+Official reference: https://help.payhip.com/article/219-sales-report
