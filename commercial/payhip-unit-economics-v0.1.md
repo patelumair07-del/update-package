@@ -75,8 +75,8 @@ Let:
 
 Then:
 - Free → Plus monthly saving = 3% × (R). Upgrade only when that saving exceeds the GBP-converted equivalent of $29/month.
-- Free → Pro monthly saving = 5% × (R). Upgrade only when that saving exceeds the GBP-converted equivalent of $99/month.
-- Plus → Pro monthly saving = 2% × (R). Upgrade only when that saving exceeds the GBP-converted equivalent of the $70/month price difference.
+- Free → Pro monthly saving = 5% × R. Upgrade only when that saving exceeds the GBP-converted equivalent of $99/month.
+- Plus → Pro monthly saving = 2% × R. Upgrade only when that saving exceeds the GBP-converted equivalent of the $70/month price difference.
 
 Stripe/PayPal processing fees remain payable on all Payhip plans. Use actual monthly sales and the actual exchange rate when evaluating an upgrade. Until sales justify it, the Free plan avoids fixed subscription overhead.
 
