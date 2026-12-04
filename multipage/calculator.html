@@ -9,7 +9,7 @@
   </div>
   <div class="calc-panel">
    <div class="panel-top"><h3>Job pricing calculator</h3><span class="free-pill">Free · GBP</span></div>
-   <div class="examples"><strong>Try an example first</strong><p>Choose a type of work, then adjust the figures to match your own job.</p><div class="preset-row" role="group" aria-label="Example job presets"><button class="preset" type="button" data-preset="cleaning" aria-pressed="true">Cleaning</button><button class="preset" type="button" data-preset="detailing" aria-pressed="false">Car detailing</button><button class="preset" type="button" data-preset="freelance" aria-pressed="false">Freelance</button></div></div>
+   <div class="examples"><strong>Try an example first</strong><p>Choose a cleaning job example, then replace the figures with your own. All preset figures are illustrative only — they are not market rates or recommended quotes.</p><div class="preset-row" role="group" aria-label="Example cleaning job presets"><button class="preset" type="button" data-preset="domestic" aria-pressed="true">Domestic clean</button><button class="preset" type="button" data-preset="deep" aria-pressed="false">Deep clean</button><button class="preset" type="button" data-preset="endOfTenancy" aria-pressed="false">End-of-tenancy clean</button></div></div>
    <form id="calc">
     <div class="fields">
      <div class="field"><label for="hours">Time on the job (hours)</label><input id="hours" type="number" min="0" max="10000" step="0.01" value="3" required><small class="field-help">Include all time spent on this job, including setup, working, packing, administration and travel. Count each hour once.</small></div>
@@ -60,7 +60,7 @@
  const form=byId('calc');
  const ids=['hours','rate','other','margin','buffer'];
  const money=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
- const presets={cleaning:[3,18,12,25,10],detailing:[2.5,22,15,30,10],freelance:[5,30,10,25,5]};
+ const presets={domestic:[3,18,12,25,10],deep:[4.5,18,20,25,10],endOfTenancy:[6,18,30,25,10]};
  let current=null;
  let revision=0;
  function fmt(pence){return money.format(Number(pence)/100)}
@@ -246,7 +246,7 @@
  }
  form.addEventListener('input',function(){setStale()});
  form.addEventListener('submit',function(event){event.preventDefault();calculate()});
- form.addEventListener('reset',function(event){event.preventDefault();ids.forEach(function(id){byId(id).value=byId(id).defaultValue});document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.preset==='cleaning'?'true':'false')});byId('quote').value='';calculate()});
+ form.addEventListener('reset',function(event){event.preventDefault();ids.forEach(function(id){byId(id).value=byId(id).defaultValue});document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.preset==='domestic'?'true':'false')});byId('quote').value='';calculate()});
  byId('quote').addEventListener('input',compare);
  document.querySelectorAll('[data-scenario]').forEach(function(button){button.addEventListener('click',function(){runScenario(button.dataset.scenario)})});
  byId('savetemplate').addEventListener('click',saveTemplate);
