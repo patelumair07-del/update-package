@@ -92,7 +92,9 @@ try {
   await check('quote checklist is labelled, printable and clears only after confirmation', async () => {
     await page.goto(base + '/cleaning-quote-checklist.html');
     const boxes = page.locator('#quote-checklist input[type="checkbox"]');
-    assert.equal(await boxes.count(), 19);
+    assert.equal(await boxes.count(), 24);
+    const checklistText = (await page.locator('#quote-checklist').innerText()).toLowerCase();
+    for (const phrase of ['pets, occupants, alarms', 'fragile items, delicate finishes', 'arrival window', 'who supplies equipment', 'how the customer accepts the quote']) assert.ok(checklistText.includes(phrase), phrase);
     for (let i = 0; i < await boxes.count(); i++) {
       const id = await boxes.nth(i).getAttribute('id');
       assert.ok(id);
@@ -149,7 +151,9 @@ try {
   await check('quote template has labelled fields, privacy disclosure, print layout and confirmed clear', async () => {
     await page.goto(base + '/cleaning-quote-template.html');
     const fields = page.locator('#quote-sheet input, #quote-sheet select, #quote-sheet textarea');
-    assert.equal(await fields.count(), 18);
+    assert.equal(await fields.count(), 20);
+    assert.equal(await page.locator('label[for="site-conditions"]').innerText(), 'Pets, occupants, fragile items and site conditions');
+    assert.equal(await page.locator('label[for="service-day"]').innerText(), 'Service-day arrangements and waste');
     for (let i = 0; i < await fields.count(); i++) {
       const id = await fields.nth(i).getAttribute('id');
       assert.ok(id);
