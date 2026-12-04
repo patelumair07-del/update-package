@@ -226,6 +226,13 @@ if (!reviewTransferCalculator.includes("byId('hours').value=Number(reviewHours).
 if (!reviewTransferCalculator.includes('Number(reviewHours)<=10000') || !reviewTransferCalculator.includes('Number(reviewCosts)<=1000000')) fail('calculator.html', 'review transfer must enforce calculator field limits');
 if (fs.existsSync(cssPath) && !read(cssPath).includes('#use-actuals-in-calculator[hidden]{display:none}')) fail('assets/site.css', 'review transfer action must respect its hidden state');
 
+const reviewComparisonPage = pageData.get('cleaning-job-review.html')?.html || '';
+if (!reviewComparisonPage.includes('id="similar-job-comparison"') || !reviewComparisonPage.includes('function median(values)')) fail('cleaning-job-review.html', 'similar-job comparison must calculate a median from completed job records');
+if (!reviewComparisonPage.includes('complete.length<2')) fail('cleaning-job-review.html', 'similar-job comparison must require at least two complete pairs');
+if (!reviewComparisonPage.includes("link.href='calculator.html?reviewHours='")) fail('cleaning-job-review.html', 'similar-job median must transfer typical hours and costs to calculator');
+if (!reviewComparisonPage.includes('hoursField.checkValidity()') || !reviewComparisonPage.includes('costsField.checkValidity()')) fail('cleaning-job-review.html', 'similar-job comparison must validate numeric field constraints');
+if (!reviewComparisonPage.includes('one-off differences')) fail('cleaning-job-review.html', 'similar-job comparison must caution users to review scope and one-off differences');
+
 const calculator = pageData.get('calculator.html');
 if (calculator) {
   const html = calculator.html;
