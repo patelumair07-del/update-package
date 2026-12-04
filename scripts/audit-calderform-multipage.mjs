@@ -239,7 +239,10 @@ if (checklist) {
   const html = checklist.html;
   const controls = [...html.matchAll(/<input\b[^>]*type=["']checkbox["'][^>]*>/gi)].map((m) => m[0]);
   const labels = new Set([...html.matchAll(/<label\b[^>]*for=["']([^"']+)["']/gi)].map((m) => m[1]));
-  if (controls.length !== 19) fail('cleaning-quote-checklist.html', 'expected 19 checklist items, found ' + controls.length);
+  if (controls.length !== 24) fail('cleaning-quote-checklist.html', 'expected 24 checklist items, found ' + controls.length);
+  for (const phrase of ['pets, occupants, alarms', 'fragile items, delicate finishes', 'arrival window', 'who removes or disposes of waste', 'how the customer accepts the quote']) {
+    if (!html.toLowerCase().includes(phrase.toLowerCase())) fail('cleaning-quote-checklist.html', 'missing practical quote check: ' + phrase);
+  }
   for (const tag of controls) {
     const id = attr(tag, 'id');
     if (!id || !labels.has(id)) fail('cleaning-quote-checklist.html', 'checklist checkbox is missing an associated label: ' + tag);
@@ -274,7 +277,10 @@ if (quoteTemplate) {
   const html = quoteTemplate.html;
   const controls = [...html.matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)].map((m) => m[0]);
   const labels = new Set([...html.matchAll(/<label\b[^>]*for=["']([^"']+)["']/gi)].map((m) => m[1]));
-  if (controls.length !== 18) fail('cleaning-quote-template.html', 'expected 18 labelled quote fields, found ' + controls.length);
+  if (controls.length !== 20) fail('cleaning-quote-template.html', 'expected 20 labelled quote fields, found ' + controls.length);
+  for (const phrase of ['Pets, occupants, fragile items and site conditions', 'Service-day arrangements and waste']) {
+    if (!html.includes(phrase)) fail('cleaning-quote-template.html', 'missing quote detail field: ' + phrase);
+  }
   for (const tag of controls) {
     const id = attr(tag, 'id');
     if (!id || !labels.has(id)) fail('cleaning-quote-template.html', 'quote field is missing an associated label: ' + tag);
