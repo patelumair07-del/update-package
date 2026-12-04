@@ -216,6 +216,16 @@ const calculatorPage = pageData.get('calculator.html')?.html || '';
 if (!calculatorPage.includes('id="use-price-in-quote"') || !calculatorPage.includes('id="use-price-in-quote" href="cleaning-quote-template.html" hidden')) fail('calculator.html', 'quote transfer link must remain hidden until an estimate is calculated');
 if (!calculatorPage.includes('quotedPrice=')) fail('calculator.html', 'calculator must pass its calculated price into the quote worksheet');
 
+const reviewPage = pageData.get('cleaning-job-review.html')?.html || '';
+if (!reviewPage.includes('id="use-actuals-in-calculator"') || !reviewPage.includes("reviewHours=") || !reviewPage.includes("reviewCosts=")) fail('cleaning-job-review.html', 'actual job figures must be transferable only after review inputs are completed');
+if (!reviewPage.includes('transfer.hidden=!transferValid')) fail('cleaning-job-review.html', 'review transfer action must stay hidden until both actual figures are valid');
+if (!reviewPage.includes('compare several similar jobs')) fail('cleaning-job-review.html', 'review transfer must caution against changing usual assumptions from one job');
+const reviewTransferCalculator = pageData.get('calculator.html')?.html || '';
+if (!reviewTransferCalculator.includes("transferParams.get('reviewHours')") || !reviewTransferCalculator.includes("transferParams.get('reviewCosts')")) fail('calculator.html', 'calculator must accept reviewed actual hours and costs');
+if (!reviewTransferCalculator.includes("byId('hours').value=Number(reviewHours).toFixed(2)") || !reviewTransferCalculator.includes("byId('other').value=Number(reviewCosts).toFixed(2)")) fail('calculator.html', 'calculator must load actuals into the intended estimate fields');
+if (!reviewTransferCalculator.includes('Number(reviewHours)<=10000') || !reviewTransferCalculator.includes('Number(reviewCosts)<=1000000')) fail('calculator.html', 'review transfer must enforce calculator field limits');
+if (fs.existsSync(cssPath) && !read(cssPath).includes('#use-actuals-in-calculator[hidden]{display:none}')) fail('assets/site.css', 'review transfer action must respect its hidden state');
+
 const calculator = pageData.get('calculator.html');
 if (calculator) {
   const html = calculator.html;
