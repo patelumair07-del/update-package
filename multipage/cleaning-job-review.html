@@ -17,6 +17,11 @@
 <div class="field"><label for="estimated-costs">Estimated direct expenses (£)</label><input id="estimated-costs" type="number" min="0" step="0.01" placeholder="e.g. 12"></div>
 <div class="field"><label for="actual-costs">Actual direct expenses (£)</label><input id="actual-costs" type="number" min="0" step="0.01" placeholder="e.g. 15.50"></div>
 </div></section>
+<div class="compare-box" aria-labelledby="review-comparison-title">
+<h3 id="review-comparison-title">Compare estimate with actual</h3>
+<p>Enter both figures in each pair to see the difference. This is a simple variance check, not a profit calculation.</p>
+<div class="compare-output" id="review-comparison" role="status" aria-live="polite">Add estimated and actual time and expense figures to see what changed.</div>
+</div>
 <section class="review-group"><h3>3. What changed?</h3><div class="review-fields">
 <div class="field"><label for="scope-change">Did the job scope change or take unexpected work?</label><textarea id="scope-change" rows="3" placeholder="Record extra rooms, heavier soiling, access delays or agreed additions."></textarea></div>
 <div class="field"><label for="difference-reason">What explains the difference between estimate and actual?</label><textarea id="difference-reason" rows="3" placeholder="For example: underestimated travel, extra setup time, materials or a change in condition."></textarea></div>
@@ -32,9 +37,31 @@
 @media print{body{background:white!important;color:#111!important;font-size:10pt}.topline,header,footer,.page-hero,.review-actions,.review-end,.skip{display:none!important}.section,.section-white{padding:0!important;background:white!important}.wrap{width:100%!important;max-width:none!important}.section-head{margin:0 0 8pt!important}.section-head h2{font-size:18pt!important}.review-group{break-inside:avoid;padding:8pt 0!important}.review-group h3{font-size:12pt!important}.review-fields{gap:8pt!important}.review-sheet .field{break-inside:avoid}.review-sheet input,.review-sheet select,.review-sheet textarea{border:1px solid #999!important;background:white!important;color:#111!important;min-height:24pt}.review-sheet textarea{min-height:48pt}.review-sheet .field-help{color:#444!important}}
 </style>
 <script>
+const reviewMoney=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+function reviewDifference(label,estimated,actual,unit){
+  if(!Number.isFinite(estimated)||!Number.isFinite(actual))return label+': enter both estimated and actual figures.';
+  const difference=actual-estimated;
+  const amount=unit==='£'?reviewMoney.format(Math.abs(difference)):Math.abs(difference).toFixed(2)+' hours';
+  if(Math.abs(difference)<0.000001)return label+': actual matched the estimate.';
+  return label+': '+amount+(difference>0?' above estimate.':' below estimate.');
+}
+function updateReviewComparison(){
+  const estimatedHours=document.getElementById('estimated-hours').valueAsNumber;
+  const actualHours=document.getElementById('actual-hours').valueAsNumber;
+  const estimatedCosts=document.getElementById('estimated-costs').valueAsNumber;
+  const actualCosts=document.getElementById('actual-costs').valueAsNumber;
+  document.getElementById('review-comparison').textContent=[
+    reviewDifference('Time',estimatedHours,actualHours,'hours'),
+    reviewDifference('Direct expenses',estimatedCosts,actualCosts,'£')
+  ].join(' ');
+}
+['estimated-hours','actual-hours','estimated-costs','actual-costs'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateReviewComparison);
+});
 document.getElementById('print-review').addEventListener('click',()=>window.print());
 document.getElementById('clear-review').addEventListener('click',()=>{
   if(!window.confirm('Clear all entries in this worksheet?')) return;
   document.querySelectorAll('#review-sheet input,#review-sheet select,#review-sheet textarea').forEach(field=>{field.value='';});
+  updateReviewComparison();
 });
 </script><footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">c.</span><span>calderform</span></a><p>Practical digital tools for independent UK service businesses. Clear features, honest product status and no unnecessary complexity.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a href="approach.html">Our approach</a><a href="who-its-for.html">Who it's for</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy (draft)</a><a href="terms.html">Terms (draft)</a><a href="refunds.html">Refunds (draft)</a><a href="calculator.html">Free calculator ↗</a><a href="cleaning-quote-checklist.html">Cleaning quote checklist</a><a href="cleaning-job-review.html">After-job review</a><a href="cleaning-quote-template.html">Cleaning quote template</a><a href="how-to-price-cleaning-jobs.html">How to price cleaning jobs</a></nav></div><div class="footer-note"><span>Pre-launch website draft. Policy pages are not final and must be reviewed before public launch or paid sales. No paid product is currently available. © Calderform.</span><span>Independent tools. Clear numbers.</span></div></div></footer><script src="assets/site.js" defer></script></body></html>
