@@ -117,6 +117,26 @@ for (const name of expectedPages) {
   report.push({ page: name, title, canonicalUrl });
 }
 
+// The primary navigation may only mark a page active when its link targets that page.
+for (const [name, page] of pageData) {
+  const primaryNav = (page.html.match(/<nav\\b[^>]*id=["']primary-navigation["'][\\s\\S]*?<\\/nav>/i) || [])[0] || '';
+  for (const match of primaryNav.matchAll(/<a\\b[^>]*aria-current=["']page["'][^>]*>/gi)) {
+    const href = attr(match[0], 'href');
+    if (href && href.split('#')[0].split('?')[0] !== name) {
+      fail(name, 'primary navigation marks the wrong page as current: ' + href);
+    }
+  }
+}
+
+// Keep the first-customer proposition narrow and concrete until adjacent markets are validated.
+const audiencePage = pageData.get('who-its-for.html')?.html || '';
+for (const phrase of ['Regular domestic cleans', 'Deep cleans', 'End-of-tenancy work', 'Solo cleaners and small teams']) {
+  if (!audiencePage.includes(phrase)) fail('who-its-for.html', 'first-customer use case missing: ' + phrase);
+}
+if (/Possible future audiences|mobile valeters &amp; detailers|Gardeners &amp; grounds care/.test(audiencePage)) {
+  fail('who-its-for.html', 'unvalidated adjacent markets are presented in the first-customer section');
+}
+
 const titles = report.map((x) => x.title);
 const canonicals = report.map((x) => x.canonicalUrl);
 if (new Set(titles).size !== titles.length) fail('site', 'page titles are not unique');
