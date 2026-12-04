@@ -287,6 +287,7 @@ try {
     assert.ok(rows.some(value => /Job expenses\s*£12\.00/.test(value)));
     assert.ok(rows.some(value => /Cost reserve\s*£6\.60/.test(value)));
     assert.ok(rows.some(value => /Estimated surplus\s*£24\.20/.test(value)));
+    assert.match(await page.locator('main').innerText(), /any overhead allowance/i);
   });
 
   await check('homepage presents the five-tool cleaning workflow clearly', async () => {
@@ -310,6 +311,7 @@ try {
     const productsText = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     assert.match(productsText, /A connected set of free tools for independent UK cleaning businesses/i);
     assert.match(productsText, /Five practical tools\. One simple workflow/i);
+    assert.match(productsText, /optional overhead allowance/i);
     for (const label of ['Job Pricing Calculator', 'Cleaning Pricing Guide', 'Cleaning Quote Checklist', 'Cleaning Quote Template', 'After-job Review']) {
       assert.ok(productsText.toLowerCase().includes(label.toLowerCase()), label + ' must be listed');
     }
@@ -321,6 +323,8 @@ try {
     assert.equal(await page.locator('#hours').inputValue(), '3');
     assert.equal(await page.locator('label[for="other"]').innerText(), 'Other job costs and overhead allowance (£)');
     assert.match(await page.locator('#other').evaluate(el => el.parentElement.innerText), /fair share of ongoing overheads/i);
+    assert.match(await page.locator('.result-explainer').innerText(), /other entered costs, any overhead allowance and reserve/i);
+    assert.match(await page.locator('.result-explainer').innerText(), /other costs you have not included in the estimate/i);
     assert.equal(await page.locator('#rate').inputValue(), '18');
     assert.equal(await page.locator('#other').inputValue(), '12');
     assert.equal(await page.locator('#margin').inputValue(), '25');
