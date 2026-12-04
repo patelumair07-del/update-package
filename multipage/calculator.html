@@ -274,7 +274,7 @@
  const transferParams=new URLSearchParams(window.location.search);
  const overheadToAdd=transferParams.get('addOverhead');
  if(overheadToAdd!==null){
-  const match=overheadToAdd.match(/^(\\d{1,7})(?:\\.(\\d{1,2}))?$/);
+  const match=overheadToAdd.match(/^(\d{1,7})(?:\.(\d{1,2}))?$/);
   if(!match){
    byId('calcstatus').textContent='The transferred overhead amount was not valid. Check the other-costs field and enter the allowance manually.';
   }else{
