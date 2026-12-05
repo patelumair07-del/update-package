@@ -8,7 +8,7 @@
 
 ## Result
 
-**10 tests passed, 0 failed.**
+**12 tests passed, 0 failed.** The suite also checks 1,920 deterministic input combinations against pricing invariants.
 
 The suite exercises the same shared calculation module loaded by the homepage calculator. It no longer tests a separately reimplemented formula.
 
@@ -21,6 +21,8 @@ Coverage:
 - Wrong argument count
 - Non-numeric and non-finite values
 - Values outside each configured input limit
+- Pricing invariants across a deterministic 1,920-case input grid
+- Maximum configured inputs without numeric overflow
 
 ## Implementation notes
 
