@@ -326,6 +326,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <footer class="site-footer">
  <div class="wrap"><div class="footer-top"><div><a class="brand footer-brand" href="#"><span class="brand-mark">c.</span><span>calderform</span></a><p class="footer-copy">Practical digital tools for independent UK service businesses. Built around clarity, useful work and honest trade.</p></div><div class="footer-links"><a href="#calculator">Free calculator</a><a href="#tools">Our tools</a><a href="#principles">Our principles</a><a href="#faq">FAQs</a><a href="mailto:patel.umair07@gmail.com?subject=Calderform%20privacy%20enquiry">Privacy contact</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Calderform. All rights reserved.</span><span>Public beta 0.20 · Only the free calculator is available.</span></div></div>
 </footer>
+<script src="/calculator-core.js"></script>
 <script>
 'use strict';
 (function(){
@@ -337,7 +338,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
  let current=null;
  let revision=0;
  function fmt(pence){return money.format(Number(pence)/100)}
- function ceilDiv(a,b){return (a+b-1n)/b}
  function readValues(){return ids.map(function(id){return byId(id).valueAsNumber})}
  function setStale(){
   current=null;revision++;
@@ -373,14 +373,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   if(!form.checkValidity()){form.reportValidity();return false}
   const vals=readValues();
   if(!vals.every(Number.isFinite)){byId('calcstatus').textContent='Check each field and enter a valid number.';return false}
-  const scaled=vals.map(function(v){return BigInt(Math.round(v*100))});
-  const H=scaled[0],R=scaled[1],O=scaled[2],M=scaled[3],B=scaled[4];
-  const labour=ceilDiv(H*R,100n);
-  const base=labour+O;
-  const cost=ceilDiv(base*(10000n+B),10000n);
-  const reserve=cost-base;
-  const price=ceilDiv(cost*10000n,10000n-M);
-  current={H:H,R:R,O:O,M:M,B:B,labour:labour,cost:cost,reserve:reserve,price:price};
+  let result;
+  try{
+   result=window.CalderformCalculator.calculate(vals);
+  }catch(error){
+   byId('calcstatus').textContent='Check each field and enter a valid number.';
+   return false;
+  }
+  current=result;
+  const H=result.H,R=result.R,O=result.O,M=result.M,B=result.B;
+  const labour=result.labour,cost=result.cost,reserve=result.reserve,price=result.price;
   revision++;
   byId('price').textContent=fmt(price);
   byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus: '+fmt(price-cost);

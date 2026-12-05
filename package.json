@@ -1,0 +1,12 @@
+{
+  "name": "calderform-calculator-core",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Dependency-free regression tests for the Calderform job pricing calculator",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
