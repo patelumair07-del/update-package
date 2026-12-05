@@ -53,7 +53,7 @@ Before settling on a price, think through the time involved and the direct costs
 **Caption:**  
 A clearer quote starts with a clearer picture of the job.  
 Write down working time, travel and setup, direct costs, included work and exclusions, plus access and site conditions. The details differ from job to job — a checklist helps you avoid relying on memory.  
-**CTA after approval:** Use the Calderform Cleaning Quote Checklist.
+**CTA after approval:** Try the free Job Pricing Calculator.
 
 **Comment prompt:** “What would you add to this checklist?”
 
@@ -68,7 +68,7 @@ Write down working time, travel and setup, direct costs, included work and exclu
 
 **Caption:**  
 When a job takes longer than expected, record what happened before changing every future quote. Compare estimated and actual time and direct expenses. Note changes in condition, access or agreed scope. Look for patterns across similar jobs.  
-**CTA after approval:** Use the Calderform After-job Review worksheet.
+**CTA after approval:** Try the free Job Pricing Calculator.
 
 **Comment prompt:** “What usually causes a job to run over your estimate?”
 
@@ -81,7 +81,7 @@ When a job takes longer than expected, record what happened before changing ever
 
 **Caption:**  
 Travel, setup, packing away and job-related admin can all affect the time involved in a job. Make your assumptions visible and consistent.  
-**CTA after approval:** Work through the free Job Pricing Calculator.
+**CTA after approval:** Try the free Job Pricing Calculator.
 
 **Comment prompt:** “Do you include travel and setup in your estimates?”
 
@@ -98,7 +98,7 @@ Travel, setup, packing away and job-related admin can all affect the time involv
 
 **Caption:**  
 Similar duration does not always mean identical work. Compare the scope, condition, access, travel and direct costs before using another job as a reference.  
-**CTA after approval:** Prepare the next quote with the Calderform toolkit.
+**CTA after approval:** Try the free Job Pricing Calculator.
 
 **Comment prompt:** “Which changes the job most for you: condition, scope or access?”
 
