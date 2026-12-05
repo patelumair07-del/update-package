@@ -64,3 +64,18 @@ The PR is not merged or deployed. No production settings or deployments were cha
 ### Revised traffic decision
 
 The homepage and embedded calculator are publicly reachable, so the verified campaign destination is `https://calderform.netlify.app/#calculator` — not `/calculator.html`. Before publishing, correct the canonical metadata and finish a live interactive browser smoke test. The browser automation test could not start because its connected wallet balance is negative; this was not retried.
+
+### Static calculation cross-check
+
+The public `main` branch source contains the calculator logic. Independently applying its rounding formula to the values 3 hours, £18/hour, £12 other costs, 25% target margin and 10% reserve gives:
+- Labour allowance: £54.00
+- Base entered cost: £66.00
+- Reserve: £6.60
+- Estimated cost including reserve: £72.60
+- Suggested selling price at 25% margin: £96.80
+
+This is a source-level arithmetic cross-check, not a live browser interaction test. The interactive browser smoke test remains unverified because the connected automation wallet could not start a run.
+
+### Metricool publishing connection re-check
+
+Metricool's available scheduler supports publishing/scheduling to Facebook, Instagram, LinkedIn, Pinterest, YouTube, TikTok, X, Bluesky, Threads and Google Business Profile. However, the only connected brand currently returned is `um41r_p4t3l_213`, with the personal account's Facebook, Instagram, LinkedIn, TikTok and YouTube identities. Its timezone is Europe/London. Do not use this brand for Calderform content. No Calderform-owned business brand is connected yet.
