@@ -79,3 +79,40 @@ test('zero target margin leaves suggested price equal to estimated cost', functi
   assert.equal(result.price, 2500n);
   assert.equal(result.surplus, 0n);
 });
+
+test('preserves pricing invariants across a deterministic input grid', function () {
+  const hours = [0, 0.01, 0.1, 1.25, 12.5, 100];
+  const rates = [0, 0.01, 8.75, 20, 100];
+  const otherCosts = [0, 0.01, 12.34, 1000];
+  const margins = [0, 12.5, 50, 90];
+  const reserves = [0, 5, 25, 100];
+  let cases = 0;
+
+  for (const h of hours) {
+    for (const rate of rates) {
+      for (const other of otherCosts) {
+        for (const margin of margins) {
+          for (const reserve of reserves) {
+            const result = calculate([h, rate, other, margin, reserve]);
+            assert.ok(result.labour >= 0n);
+            assert.ok(result.cost >= result.base);
+            assert.equal(result.reserve, result.cost - result.base);
+            assert.ok(result.price >= result.cost);
+            assert.equal(result.surplus, result.price - result.cost);
+            assert.ok(result.surplus * 10000n >= result.price * result.M);
+            cases++;
+          }
+        }
+      }
+    }
+  }
+
+  assert.equal(cases, 1920);
+});
+
+test('accepts the configured maximum values without numeric overflow', function () {
+  const result = calculate([10000, 100000, 1000000, 90, 100]);
+  assert.ok(result.labour > 0n);
+  assert.ok(result.cost >= result.base);
+  assert.ok(result.price >= result.cost);
+});
