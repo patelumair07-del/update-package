@@ -79,3 +79,14 @@ This is a source-level arithmetic cross-check, not a live browser interaction te
 ### Metricool publishing connection re-check
 
 Metricool's available scheduler supports publishing/scheduling to Facebook, Instagram, LinkedIn, Pinterest, YouTube, TikTok, X, Bluesky, Threads and Google Business Profile. However, the only connected brand currently returned is `um41r_p4t3l_213`, with the personal account's Facebook, Instagram, LinkedIn, TikTok and YouTube identities. Its timezone is Europe/London. Do not use this brand for Calderform content. No Calderform-owned business brand is connected yet.
+
+
+## Additional preparation — 5 December 2026, evening
+
+The owner has asked for continued preparation while they decide whether to begin posting today, tomorrow or later. This is a hold on publication timing, not a cancellation of the campaign.
+
+- Added `marketing/social-comment-community-response-playbook-v0.1.md` to the campaign branch. It provides approved replies for common pricing questions, tax/VAT boundaries, calculator support issues, privacy concerns and moderation escalation.
+- Started a three-frame Instagram Story design in Canva. It is still generating in Canva's design workflow; it must be checked for exactly three separate pages and legible mobile-safe text before it is called ready.
+- Re-checked Metricool. The only returned brand remains `um41r_p4t3l_213`, owned by the user's personal profile. No Calderform business brand is connected. No post has been scheduled or published.
+- The campaign remains organic-only. No DMs, outreach, customer recruitment, paid ads or spending.
+- The owner has explicitly said they will decide when to post. Do not infer a date or schedule posts in advance.
