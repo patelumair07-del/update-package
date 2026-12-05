@@ -42,3 +42,25 @@ Reviewed `multipage/index.html` and `multipage/calculator.html` on branch `calde
 ## Next verification
 
 Re-check the live public domain against the candidate branch after the website release is separately cleared. Confirm the calculator route works on mobile and desktop, and verify the social scheduler is connected to Calderform-owned business accounts before scheduling the first post.
+
+## Live public-site verification update — 5 December 2026
+
+A live fetch of `https://calderform.netlify.app/` succeeded and returned the current single-page Calderform homepage with the Job Pricing Calculator embedded on the same page.
+
+- The public homepage labels the calculator “Available now · Free” / “Public beta”.
+- The page describes browser-only calculation and says entered figures are not saved or sent.
+- The calculator section is reachable at `https://calderform.netlify.app/#calculator`.
+- The standalone route `https://calderform.netlify.app/calculator.html` returns HTTP 404. Do not use that URL.
+- The homepage's canonical and Open Graph URL metadata incorrectly point to `https://update-package.netlify.app/`.
+- The public page has no visible Privacy / Terms / Refunds pages in its footer; it includes a privacy-contact mailto route. The FAQ says feedback route is still being developed.
+
+### Corrective code change opened
+
+Draft PR #21 updates only the canonical and Open Graph URL values to the public Calderform domain:
+https://github.com/patelumair07-del/update-package/pull/21
+
+The PR is not merged or deployed. No production settings or deployments were changed.
+
+### Revised traffic decision
+
+The homepage and embedded calculator are publicly reachable, so the verified campaign destination is `https://calderform.netlify.app/#calculator` — not `/calculator.html`. Before publishing, correct the canonical metadata and finish a live interactive browser smoke test. The browser automation test could not start because its connected wallet balance is negative; this was not retried.
