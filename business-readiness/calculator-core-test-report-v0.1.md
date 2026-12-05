@@ -33,13 +33,13 @@ The input bounds in the core mirror the HTML controls:
 - Target margin: 0–90%
 - Reserve: 0–100%
 
-A GitHub Actions workflow now runs `npm test` for relevant pull requests and pushes.
+A GitHub Actions workflow is configured to run `npm test` for relevant pull requests and pushes. The first observed run (ID `47569510168`) completed with a failed job. The job response exposed no step details or log URL, and the log-download endpoint returned 404, so the failure cause could not be established from the available evidence. This is an infrastructure/CI status blocker until a useful run or log is available; it must not be described as a passing CI run.
 
 ## What this does not prove
 
 - It is not a real-browser test of the rendered page.
 - It does not verify the script request succeeds on the live host.
 - It does not test keyboard navigation, screen readers, responsive layout, clipboard permissions, printing, browser storage or cross-browser behaviour.
-- The GitHub Actions result must be checked after the PR is opened; workflow configuration alone is not evidence that CI ran.
+- The local Node test run passed, but GitHub Actions is currently **not green**. The first workflow run failed without exposing step-level details or logs. Do not infer that the code tests failed, and do not claim CI passed. Resolve the CI execution/logging issue and obtain a successful run before treating CI as verified.
 
 **Release status remains HOLD.** Do not merge or deploy based on this unit suite alone.
