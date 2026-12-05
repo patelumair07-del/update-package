@@ -90,3 +90,10 @@ The owner has asked for continued preparation while they decide whether to begin
 - Re-checked Metricool. The only returned brand remains `um41r_p4t3l_213`, owned by the user's personal profile. No Calderform business brand is connected. No post has been scheduled or published.
 - The campaign remains organic-only. No DMs, outreach, customer recruitment, paid ads or spending.
 - The owner has explicitly said they will decide when to post. Do not infer a date or schedule posts in advance.
+
+
+### Copy accuracy review — 5 December 2026, evening
+
+A review of the seven-post production pack found references to supporting worksheets/checklists that have not been verified as publicly available products. Those CTAs have been replaced with the verified free Job Pricing Calculator CTA, or removed where no CTA is needed. The campaign must not imply that an unbuilt downloadable resource exists.
+
+The social comment playbook also makes the calculator's boundaries explicit: estimates based on user-entered assumptions, not a guarantee of net profit, not a tax/VAT calculator and not a universal market-rate recommendation. The playbook is internal and does not authorise private contact.
