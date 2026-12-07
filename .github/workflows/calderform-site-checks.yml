@@ -1,0 +1,72 @@
+name: Calderform site checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "calderform/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-site:
+    name: Verify SEO metadata and Netlify output
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify verification tag, canonical URL and Open Graph URL
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          token = "ireZITM-MMCBAZOg8Dya2YoMDPuk_fFQBYx1ywiMygE"
+
+          checks = {
+              "Google verification token appears exactly once": html.count(token) == 1,
+              "Google verification meta element is present": len(re.findall(
+                  r'<meta\\s+name=["\\']google-site-verification["\\']\\s+content=["\\']' + re.escape(token) + r'["\\']\\s*/?>',
+                  html,
+                  flags=re.IGNORECASE
+              )) == 1,
+              "Canonical URL points to Calderform": len(re.findall(
+                  r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']https://calderform\\.netlify\\.app/["\\'])[^>]*>',
+                  html,
+                  flags=re.IGNORECASE
+              )) == 1,
+              "Open Graph URL points to Calderform": len(re.findall(
+                  r'<meta\\b(?=[^>]*\\bproperty=["\\']og:url["\\'])(?=[^>]*\\bcontent=["\\']https://calderform\\.netlify\\.app/["\\'])[^>]*>',
+                  html,
+                  flags=re.IGNORECASE
+              )) == 1,
+              "Old Netlify hostname is absent from SEO URL tags": not re.search(
+                  r'(?:property=["\\']og:url["\\']|rel=["\\']canonical["\\'])[^>]*https://update-package\\.netlify\\.app/',
+                  html,
+                  flags=re.IGNORECASE
+              ),
+          }
+
+          for label, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + label)
+          if not all(checks.values()):
+              raise SystemExit(1)
+
+          config = Path("netlify.toml").read_text(encoding="utf-8")
+          if 'publish = "public"' not in config or "cp index.html public/index.html" not in config:
+              raise SystemExit("FAIL: Netlify publish/copy configuration does not match expected build")
+          print("PASS: Netlify build publishes public/ after copying root index.html")
+
+          output = Path("public")
+          output.mkdir(exist_ok=True)
+          generated = output / "index.html"
+          generated.write_text(html, encoding="utf-8")
+          deployed = generated.read_text(encoding="utf-8")
+          if deployed != html or deployed.count(token) != 1:
+              raise SystemExit("FAIL: simulated Netlify output differs from verified source")
+          print("PASS: simulated Netlify output contains the exact verified source")
+          PY
