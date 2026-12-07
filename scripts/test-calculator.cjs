@@ -57,6 +57,13 @@ for (const id of ids) if (!elements[id]) elements[id] = new Element(id);
 elements.copyestimate.disabled = true;
 elements.printestimate.disabled = true;
 
+// The proposed-price field is optional in the real HTML form. Native browser
+// constraint validation treats an empty optional number input as valid.
+elements.quote.checkValidity = function () {
+  if (this.value.trim() === "") return true;
+  return Element.prototype.checkValidity.call(this);
+};
+
 const names = ["cleaning", "detailing", "freelance"];
 const presetButtons = names.map(name => { const e = new Element(name); e.dataset.preset = name; return e; });
 const presetLinks = names.map(name => { const e = new Element(name); e.dataset.loadPreset = name; return e; });
@@ -83,7 +90,7 @@ function setValues(values) {
 function submit() { form.dispatch("submit"); }
 
 test("default inputs produce £125.00", () => assert.equal(elements.price.textContent, "£125.00"));
-test("cleaning preset produces £96.80", () => { presetButtons[0].dispatch("click"); assert.equal(elements.price.textContent, "£96.80"); });
+test("cleaning preset produces £96.80 and updates its pressed state", () => { presetButtons[0].dispatch("click"); assert.equal(elements.price.textContent, "£96.80"); assert.equal(presetButtons[0].attributes["aria-pressed"], "true"); });
 test("detailing preset produces £110.00", () => { presetButtons[1].dispatch("click"); assert.equal(elements.price.textContent, "£110.00"); });
 test("freelance preset produces £224.00", () => { presetButtons[2].dispatch("click"); assert.equal(elements.price.textContent, "£224.00"); });
 test("zero-cost and zero-margin boundary produces £0.00", () => {
@@ -108,6 +115,19 @@ test("reset restores defaults and recalculates", () => {
   form.dispatch("reset");
   assert.equal(elements.price.textContent, "£125.00");
   assert.equal(elements.hours.value, "4");
+});
+test("optional blank proposed price shows the correct prompt", () => {
+  elements.quote.value = "";
+  elements.quote.dispatch("input");
+  assert.equal(elements.comparison.textContent, "Enter a proposed price to compare.");
+});
+test("proposed-price comparison uses the current estimate and becomes stale after edits", () => {
+  elements.quote.value = "150";
+  elements.quote.dispatch("input");
+  assert.match(elements.comparison.textContent, /meets or exceeds your estimated target price/);
+  elements.hours.value = "2";
+  form.dispatch("input");
+  assert.equal(elements.comparison.textContent, "Calculate your updated estimate before comparing a price.");
 });
 test("invalid margin is rejected without replacing last valid result", () => {
   elements.margin.value = "91"; submit();
