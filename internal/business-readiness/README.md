@@ -26,8 +26,9 @@ This review covers the current public Calderform website and the free Job Pricin
 - `technical-privacy-audit.md` — source-level review of the current public calculator, Netlify configuration and separate unpublished prototypes.
 - `jobdesk-pilot-readiness.md` — internal evidence gate for any future JobDesk pilot; JobDesk remains on HOLD.
 - `customer-discovery-guide.md` — interview prompts, evidence standards and decision gates for validating the pricing problem without implying that JobDesk is available.
+- `first-offer-positioning-brief.md` — current product promise, unvalidated customer-segment hypotheses, offer directions and marketing claim guardrails.
 
-These are internal drafts and research aids. Do not publish them or treat them as legal advice. Do not open a JobDesk pilot until its separate readiness gate is satisfied.
+These are internal drafts and research aids. Do not publish them or treat them as legal advice. Do not open a JobDesk pilot until its separate readiness gate is satisfied. Segment and pricing assumptions in the positioning brief are hypotheses, not market findings.
 
 ## Prototype boundary
 
