@@ -1,0 +1,51 @@
+# Calderform business-readiness review
+
+Status: internal working draft — not published and not legal advice.
+Prepared: 7 December 2026.
+
+## Scope
+
+This review covers the current public Calderform website and the free Job Pricing Calculator. It deliberately does not open JobDesk for sale, add a contact form, add analytics, collect calculator entries, or change the live website.
+
+## Current facts verified from the repository
+
+- The public site is a static HTML page.
+- The only currently available product is the free Job Pricing Calculator.
+- The site says calculator entries are calculated in the browser and are not saved or sent.
+- The calculator has no account, checkout, payment, enquiry or submission flow.
+- The public footer currently exposes `patel.umair07@gmail.com` as a privacy-enquiry mailto address.
+- The site currently says that a feedback route is still being developed.
+- Netlify publishes `public/`; the build command copies root `index.html` to `public/index.html`.
+- No standalone public privacy, terms, contact, support or complaints pages exist on `main`.
+
+## Drafts in this folder
+
+- `privacy-notice-draft.md` — privacy notice based on the current product and site behaviour.
+- `website-terms-draft.md` — limited terms for the free calculator and informational website.
+- `contact-support-complaints-draft.md` — contact and complaint-handling procedure.
+
+These are internal drafts. Do not publish them until the outstanding facts below are confirmed.
+
+## Release blockers to resolve
+
+1. Confirm the legal identity of the operator: individual/sole trader or registered company, and the exact name to display.
+2. Confirm a suitable geographical business/contact address for public legal disclosures. Do not publish a private residential address without deciding that deliberately.
+3. Confirm that the existing Gmail address is controlled, actively monitored and suitable for customer support, privacy requests and complaints.
+4. Confirm Netlify account/site settings, server-log access and retention, and the relevant data-processing/privacy terms.
+5. Run a live cookie and third-party request check on production. The repository review alone cannot prove what the deployed hosting layer sets.
+6. Decide and document retention periods for support emails and any complaint records.
+7. Complete the ICO data protection fee self-assessment and pay only if the ICO says a fee is due.
+8. Review the final notices against the actual operator details and processing before publication.
+
+## Proposed low-friction approach
+
+Keep the free calculator client-side and avoid adding forms, analytics, accounts or payment collection until there is a clear business need and the privacy documentation is ready. Use a monitored email route for support rather than adding a form that would collect and store more data.
+
+## Official guidance consulted
+
+- ICO, [How to write a privacy notice and what goes in it](https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/how-to-write-a-privacy-notice-and-what-goes-in-it/)
+- ICO, [Privacy information checklist](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/checklists/)
+- GOV.UK, [Online selling: information to provide](https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling)
+- GOV.UK, [Distance selling rules](https://www.gov.uk/online-and-distance-selling-for-businesses)
+
+The current website does not accept orders or payments. Revisit the consumer-contract requirements before any paid product, subscription, download or service is offered.
