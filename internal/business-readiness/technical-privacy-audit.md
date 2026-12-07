@@ -31,7 +31,8 @@ The repository also contains files under `multipage/`, including a separate calc
 The multipage calculator has materially different behaviour from the live single-page calculator:
 - it includes an optional “Save setup” feature using browser `localStorage`;
 - its page copy discloses that saved setup names and pricing figures remain in that browser profile;
-- it listens for browser storage events to reflect changes across tabs.
+- it listens for browser storage events to reflect changes across tabs;
+- it references `assets/site.css`, but no `multipage/assets/` directory is present in the reviewed repository tree, so the prototype's supporting stylesheet path is not currently supplied.
 
 These prototype files must not be treated as part of the current public site's data flow. They also must not be published or linked from the live homepage until their functionality, storage disclosures, supporting assets, accessibility and privacy wording have been reviewed together. The main site's “not saved” statement applies to the current single-page calculator, not to this separate prototype.
 
@@ -63,7 +64,7 @@ These are configuration declarations, not proof that the live response currently
 - Reviewed Netlify publish and build configuration.
 - Confirmed main's public directory currently has no crawler files.
 - Inspected the separate `multipage/` prototypes and confirmed that the calculator uses `localStorage`; it is not linked from the current homepage and is outside the Netlify publish directory.
-- Independently cross-checked the calculator's BigInt/ceiling-division formula against seven cases: default inputs, all three presets, zero-cost boundary, one-penny rounding and the 90% margin boundary. All seven expected arithmetic outputs matched. A dependency-free Node regression harness with nine interaction tests has also been added to draft PR #25, covering presets, calculation, stale-result handling, reset and invalid input. The harness has not yet been executed by GitHub Actions because the job fails before runner allocation; do not count those nine tests as passed until a runner executes them.
+- Independently cross-checked the calculator's BigInt/ceiling-division formula against seven cases: default inputs, all three presets, zero-cost boundary, one-penny rounding and the 90% margin boundary. All seven expected arithmetic outputs matched. A dependency-free Node regression harness with twelve interaction tests has also been added to draft PR #25, covering presets, calculation, proposed-price comparison, stale-result handling, reset and invalid input. The latest GitHub Actions job terminated with no workflow steps recorded. The harness has not yet been executed by CI; do not count those twelve tests as passed until a runner executes them.
 
 ## 7. Required follow-up before privacy notice publication
 
