@@ -24,7 +24,18 @@ Source reviewed: `main` root `index.html`, `public/index.html` and `netlify.toml
 - Copying an estimate uses the browser Clipboard API only after the visitor presses the copy button. Printing uses the browser print interface only after the visitor presses the print button.
 - A footer `mailto:` link opens the visitor's email client if selected; it does not silently submit an email.
 
-## 3. Hosting and browser limitations
+## 3. Unpublished multipage prototypes
+
+The repository also contains files under `multipage/`, including a separate calculator and cleaning-job review worksheet. They are not part of the current Netlify publish directory, and the current homepage contains no links to them.
+
+The multipage calculator has materially different behaviour from the live single-page calculator:
+- it includes an optional “Save setup” feature using browser `localStorage`;
+- its page copy discloses that saved setup names and pricing figures remain in that browser profile;
+- it listens for browser storage events to reflect changes across tabs.
+
+These prototype files must not be treated as part of the current public site's data flow. They also must not be published or linked from the live homepage until their functionality, storage disclosures, supporting assets, accessibility and privacy wording have been reviewed together. The main site's “not saved” statement applies to the current single-page calculator, not to this separate prototype.
+
+## 4. Hosting and browser limitations
 
 This review only describes the repository source. It does **not** establish:
 - whether the deployed Netlify response sets cookies or other browser storage;
@@ -35,7 +46,7 @@ This review only describes the repository source. It does **not** establish:
 
 Do not publish an absolute claim such as “the website collects no data” or “the website uses no cookies” based on this source review alone.
 
-## 4. Security headers currently configured
+## 5. Security headers currently configured
 
 The reviewed `netlify.toml` configures:
 - `X-Content-Type-Options: nosniff`
@@ -44,16 +55,17 @@ The reviewed `netlify.toml` configures:
 
 These are configuration declarations, not proof that the live response currently sends them. Verify the deployed response before making public security claims.
 
-## 5. Independent static and calculation checks completed
+## 6. Independent static and calculation checks completed
 
 - Confirmed root and public homepage source are the same Git blob in the reviewed main revision.
 - Searched public homepage source for storage, cookie, network submission and third-party embed patterns listed above.
 - Reviewed the calculator submit, copy and print handlers.
 - Reviewed Netlify publish and build configuration.
 - Confirmed main's public directory currently has no crawler files.
+- Inspected the separate `multipage/` prototypes and confirmed that the calculator uses `localStorage`; it is not linked from the current homepage and is outside the Netlify publish directory.
 - Independently cross-checked the calculator's BigInt/ceiling-division formula against seven cases: default inputs, all three presets, zero-cost boundary, one-penny rounding and the 90% margin boundary. All seven expected arithmetic outputs matched. A dependency-free Node regression harness with nine interaction tests has also been added to draft PR #25, covering presets, calculation, stale-result handling, reset and invalid input. The harness has not yet been executed by GitHub Actions because the job fails before runner allocation; do not count those nine tests as passed until a runner executes them.
 
-## 6. Required follow-up before privacy notice publication
+## 7. Required follow-up before privacy notice publication
 
 1. Inspect the live production domain in a clean browser profile.
 2. Record response headers, cookies, local/session storage, IndexedDB and all network requests before and after using the calculator.
@@ -62,6 +74,6 @@ These are configuration declarations, not proof that the live response currently
 5. Inspect Netlify account settings, applicable data-processing terms, subprocessors, log access and retention.
 6. Update the privacy notice only from the verified live behaviour and confirmed provider terms.
 
-## 7. Release boundary
+## 8. Release boundary
 
 This document is internal only. It does not change public HTML, calculator behaviour, Netlify configuration, customer data collection or deployment. The Google verification, canonical URL, Open Graph URL, `robots.txt` and `sitemap.xml` changes remain in draft PR #25 and are not live.
