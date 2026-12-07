@@ -76,9 +76,9 @@ jobs:
               raise SystemExit(1)
 
           config = Path("netlify.toml").read_text(encoding="utf-8")
-          if 'publish = "public"' not in config or "cp index.html public/index.html" not in config:
+          if 'publish = "public"' not in config or "node scripts/test-calculator.cjs && cp index.html public/index.html" not in config:
               raise SystemExit("FAIL: Netlify publish/copy configuration does not match expected build")
-          print("PASS: Netlify build publishes public/ after copying root index.html")
+          print("PASS: Netlify build runs calculator regression tests before publishing public/")
 
           with TemporaryDirectory() as temp:
               output = Path(temp) / "public"
