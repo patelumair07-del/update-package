@@ -1,6 +1,6 @@
 [build]
   publish = "public"
-  command = "cp index.html public/index.html"
+  command = "node scripts/test-calculator.cjs && cp index.html public/index.html"
 
 [[headers]]
   for = "/*"
