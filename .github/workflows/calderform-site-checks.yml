@@ -17,6 +17,9 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Run calculator regression tests
+        run: node scripts/test-calculator.cjs
+
       - name: Verify SEO metadata, crawler files and Netlify output
         shell: bash
         run: |
