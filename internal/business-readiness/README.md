@@ -23,8 +23,13 @@ This review covers the current public Calderform website and the free Job Pricin
 - `privacy-notice-draft.md` — privacy notice based on the current product and site behaviour.
 - `website-terms-draft.md` — limited terms for the free calculator and informational website.
 - `contact-support-complaints-draft.md` — contact and complaint-handling procedure.
+- `technical-privacy-audit.md` — source-level review of the current public calculator, Netlify configuration and separate unpublished prototypes.
 
 These are internal drafts. Do not publish them until the outstanding facts below are confirmed.
+
+## Prototype boundary
+
+The repository's separate `multipage/` calculator prototype includes browser `localStorage` for saved setups. It is not linked from the current homepage and is outside Netlify's current `public/` publish directory. Do not publish it or reuse the current homepage's “not saved” wording for it without a separate privacy, usability and release review.
 
 ## Release blockers to resolve
 
