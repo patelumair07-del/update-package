@@ -24,6 +24,7 @@ This review covers the current public Calderform website and the free Job Pricin
 - `website-terms-draft.md` — limited terms for the free calculator and informational website.
 - `contact-support-complaints-draft.md` — contact and complaint-handling procedure.
 - `technical-privacy-audit.md` — source-level review of the current public calculator, Netlify configuration and separate unpublished prototypes.
+- `jobdesk-pilot-readiness.md` — internal evidence gate for any future JobDesk pilot; JobDesk remains on HOLD.
 
 These are internal drafts. Do not publish them until the outstanding facts below are confirmed.
 
