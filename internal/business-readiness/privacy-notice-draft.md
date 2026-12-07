@@ -1,0 +1,81 @@
+# Calderform privacy notice — internal draft
+
+**Status: NOT APPROVED FOR PUBLICATION.** This draft must be completed against the real operator identity, hosting configuration and retention practices before it is linked from the live site.
+
+Last reviewed: 7 December 2026.
+
+## 1. Who is responsible?
+
+Calderform is the trading name shown on the website. The legal identity of the person or entity operating Calderform has not yet been confirmed for this notice.
+
+**Before publication:** insert the operator's full legal name and an appropriate geographical contact address. The current website footer exposes this email address for privacy enquiries: [patel.umair07@gmail.com](mailto:patel.umair07@gmail.com). Confirm that it is controlled and actively monitored before relying on it.
+
+## 2. What information does the calculator collect?
+
+The current Job Pricing Calculator runs in the visitor's browser. Its inputs are used to calculate an estimate on that device. The current implementation does not submit those figures to Calderform, create an account, or save the figures to a Calderform database. The visitor can copy or print the estimate themselves.
+
+Do not describe this as a guarantee that no technical data is processed anywhere: the website still has to be delivered over the internet, and the hosting provider may process technical request data.
+
+## 3. Website hosting and technical information
+
+The public website is hosted using Netlify. The hosting provider may process technical information needed to deliver, secure and troubleshoot the site, such as request and device/network information.
+
+**Before publication:** inspect the actual Netlify account configuration and applicable contract/privacy terms. Confirm what technical logs are generated, who can access them, their retention period, and whether any international transfers or subprocessors are relevant. Do not invent a retention period or claim that Netlify does not process personal data.
+
+## 4. Messages sent by email
+
+If a visitor emails Calderform, the message may contain their email address, name and any information they choose to include. The information is used to read and respond to the enquiry, handle a support request or complaint, and keep records where reasonably necessary.
+
+The public site currently links to a Gmail address. If this remains the support channel, Google and the email service configuration must be reflected accurately in the final recipient/processor description.
+
+**Before publication:** choose a retention period for routine enquiries and a separate period for complaints or records that must be retained for legal reasons. Delete messages securely when no longer needed, subject to any applicable legal hold or obligation.
+
+## 5. Lawful basis
+
+The lawful basis must be recorded for each actual processing purpose before publication. A likely basis for responding to a message initiated by a visitor is taking steps at their request or legitimate interests, depending on the nature of the request. Do not publish a blanket lawful-basis claim without checking the actual processing and purpose.
+
+No marketing mailing list, newsletter signup or marketing form is currently offered by the site. Do not use an enquiry email address for unrelated marketing without a separate lawful basis and any required consent.
+
+## 6. Who may receive information?
+
+Based on the current design, the relevant service providers to verify are:
+- Netlify, for website hosting and delivery;
+- Google/Gmail, if the existing Gmail address remains the support mailbox.
+
+No payment processor or analytics provider is intentionally integrated into the current static site. Recheck the deployed site and account configuration before relying on this statement.
+
+## 7. Cookies and similar technologies
+
+The repository's current page code does not intentionally add analytics or advertising scripts. This code review does not prove that the deployed site or hosting layer sets no cookies or similar technologies.
+
+**Before publication:** run a live browser inspection on the production domain, record each cookie/local-storage item and third-party request, identify its purpose, and add consent controls if any non-essential storage/access requires consent. Do not claim “no cookies” until this has been checked.
+
+## 8. How long information is kept
+
+Calculator entries are not intentionally transmitted to or stored by Calderform.
+
+For email messages and technical hosting data, exact retention periods are not yet confirmed. Set and document those periods before publication. Keep information only for as long as needed for the stated purpose and applicable legal obligations.
+
+## 9. Your rights and complaints
+
+Depending on the circumstances, people may have rights to access, correct, erase, restrict or object to the use of their personal information, and to data portability. These rights are not absolute and depend on the applicable legal basis and circumstances.
+
+Privacy requests should be sent to the confirmed privacy contact address. The final notice should explain that people can complain to the UK Information Commissioner's Office (ICO): [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
+
+## 10. Changes
+
+The final published notice should show its effective date and be updated when the site's data practices, providers or contact details change.
+
+---
+
+## Publication checklist
+
+- [ ] Insert legal operator name and suitable geographical address.
+- [ ] Verify the support/privacy mailbox is controlled and monitored.
+- [ ] Confirm Netlify terms, configuration, subprocessors, log access and retention.
+- [ ] Confirm Google/Gmail processing and any relevant transfer information.
+- [ ] Perform live cookie/storage and third-party request inspection.
+- [ ] Decide and record email and complaint retention periods.
+- [ ] Record lawful basis for each actual processing purpose.
+- [ ] Check whether the operator must pay the ICO data protection fee.
+- [ ] Final review against ICO guidance and actual operations.
