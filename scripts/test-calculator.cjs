@@ -128,6 +128,7 @@ test("proposed-price comparison uses the current estimate and becomes stale afte
   elements.hours.value = "2";
   form.dispatch("input");
   assert.equal(elements.comparison.textContent, "Calculate your updated estimate before comparing a price.");
+  form.dispatch("reset");
 });
 test("invalid margin is rejected without replacing last valid result", () => {
   elements.margin.value = "91"; submit();
