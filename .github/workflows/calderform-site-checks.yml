@@ -22,33 +22,23 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
+          from tempfile import TemporaryDirectory
+          from shutil import copyfile
 
           html = Path("index.html").read_text(encoding="utf-8")
           token = "ireZITM-MMCBAZOg8Dya2YoMDPuk_fFQBYx1ywiMygE"
-
           checks = {
               "Google verification token appears exactly once": html.count(token) == 1,
-              "Google verification meta element is present": len(re.findall(
-                  r'<meta\\s+name=["\\']google-site-verification["\\']\\s+content=["\\']' + re.escape(token) + r'["\\']\\s*/?>',
-                  html,
-                  flags=re.IGNORECASE
-              )) == 1,
-              "Canonical URL points to Calderform": len(re.findall(
-                  r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']https://calderform\\.netlify\\.app/["\\'])[^>]*>',
-                  html,
-                  flags=re.IGNORECASE
-              )) == 1,
-              "Open Graph URL points to Calderform": len(re.findall(
-                  r'<meta\\b(?=[^>]*\\bproperty=["\\']og:url["\\'])(?=[^>]*\\bcontent=["\\']https://calderform\\.netlify\\.app/["\\'])[^>]*>',
-                  html,
-                  flags=re.IGNORECASE
-              )) == 1,
-              "Old Netlify hostname is absent from SEO URL tags": not re.search(
-                  r'(?:property=["\\']og:url["\\']|rel=["\\']canonical["\\'])[^>]*https://update-package\\.netlify\\.app/',
-                  html,
-                  flags=re.IGNORECASE
-              ),
+              "Exact Google verification meta tag is present": html.count(
+                  '<meta name="google-site-verification" content="' + token + '" />'
+              ) == 1,
+              "Canonical URL points to Calderform": html.count(
+                  '<link rel="canonical" href="https://calderform.netlify.app/">'
+              ) == 1,
+              "Open Graph URL points to Calderform": html.count(
+                  '<meta property="og:url" content="https://calderform.netlify.app/">'
+              ) == 1,
+              "Old hostname is absent from the HTML": "https://update-package.netlify.app/" not in html,
           }
 
           for label, passed in checks.items():
@@ -61,12 +51,11 @@ jobs:
               raise SystemExit("FAIL: Netlify publish/copy configuration does not match expected build")
           print("PASS: Netlify build publishes public/ after copying root index.html")
 
-          output = Path("public")
-          output.mkdir(exist_ok=True)
-          generated = output / "index.html"
-          generated.write_text(html, encoding="utf-8")
-          deployed = generated.read_text(encoding="utf-8")
-          if deployed != html or deployed.count(token) != 1:
-              raise SystemExit("FAIL: simulated Netlify output differs from verified source")
+          with TemporaryDirectory() as temp:
+              generated = Path(temp) / "index.html"
+              copyfile("index.html", generated)
+              deployed = generated.read_text(encoding="utf-8")
+              if deployed != html or deployed.count(token) != 1:
+                  raise SystemExit("FAIL: simulated Netlify output differs from verified source")
           print("PASS: simulated Netlify output contains the exact verified source")
           PY
