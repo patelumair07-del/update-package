@@ -44,13 +44,14 @@ The reviewed `netlify.toml` configures:
 
 These are configuration declarations, not proof that the live response currently sends them. Verify the deployed response before making public security claims.
 
-## 5. Independent static checks completed
+## 5. Independent static and calculation checks completed
 
 - Confirmed root and public homepage source are the same Git blob in the reviewed main revision.
 - Searched public homepage source for storage, cookie, network submission and third-party embed patterns listed above.
 - Reviewed the calculator submit, copy and print handlers.
 - Reviewed Netlify publish and build configuration.
 - Confirmed main's public directory currently has no crawler files.
+- Independently cross-checked the calculator's documented BigInt/ceiling-division formula against five representative cases: default inputs, the cleaning preset, zero-cost boundary, one-penny rounding and the 90% margin boundary. All five expected arithmetic outputs matched. This was a formula-level check, not an end-to-end browser interaction test.
 
 ## 6. Required follow-up before privacy notice publication
 
