@@ -51,7 +51,7 @@ These are configuration declarations, not proof that the live response currently
 - Reviewed the calculator submit, copy and print handlers.
 - Reviewed Netlify publish and build configuration.
 - Confirmed main's public directory currently has no crawler files.
-- Independently cross-checked the calculator's documented BigInt/ceiling-division formula against five representative cases: default inputs, the cleaning preset, zero-cost boundary, one-penny rounding and the 90% margin boundary. All five expected arithmetic outputs matched. This was a formula-level check, not an end-to-end browser interaction test.
+- Independently cross-checked the calculator's BigInt/ceiling-division formula against seven cases: default inputs, all three presets, zero-cost boundary, one-penny rounding and the 90% margin boundary. All seven expected arithmetic outputs matched. A dependency-free Node regression harness with nine interaction tests has also been added to draft PR #25, covering presets, calculation, stale-result handling, reset and invalid input. The harness has not yet been executed by GitHub Actions because the job fails before runner allocation; do not count those nine tests as passed until a runner executes them.
 
 ## 6. Required follow-up before privacy notice publication
 
