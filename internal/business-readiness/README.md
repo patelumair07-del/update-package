@@ -18,15 +18,16 @@ This review covers the current public Calderform website and the free Job Pricin
 - Netlify publishes `public/`; the build command copies root `index.html` to `public/index.html`.
 - No standalone public privacy, terms, contact, support or complaints pages exist on `main`.
 
-## Drafts in this folder
+## Drafts and internal tools in this folder
 
 - `privacy-notice-draft.md` — privacy notice based on the current product and site behaviour.
 - `website-terms-draft.md` — limited terms for the free calculator and informational website.
 - `contact-support-complaints-draft.md` — contact and complaint-handling procedure.
 - `technical-privacy-audit.md` — source-level review of the current public calculator, Netlify configuration and separate unpublished prototypes.
 - `jobdesk-pilot-readiness.md` — internal evidence gate for any future JobDesk pilot; JobDesk remains on HOLD.
+- `customer-discovery-guide.md` — interview prompts, evidence standards and decision gates for validating the pricing problem without implying that JobDesk is available.
 
-These are internal drafts. Do not publish them until the outstanding facts below are confirmed.
+These are internal drafts and research aids. Do not publish them or treat them as legal advice. Do not open a JobDesk pilot until its separate readiness gate is satisfied.
 
 ## Prototype boundary
 
