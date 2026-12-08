@@ -221,3 +221,11 @@ The owner explicitly approved making the public Calderform beta indexable on Goo
 
 ### Release rule
 The indexing decision is now settled: index the public beta. This is not production-release approval. Keep PR #25 draft and unmerged until the preview can be inspected and the build/test gate has credible evidence. Obtain explicit approval before merging or publishing to production. Once the production homepage serves the exact verification tag, the owner can use the HTML-tag method in Search Console and press Verify.
+
+
+### Follow-up inspection attempt
+- A browser automation attempt was made against the PR preview to inspect its access-protection state and, if available, its rendered metadata.
+- The automation did not start because the separate TinyFish wallet balance was below zero (`-$0.056`). No payment was made and no browser session ran.
+- The connected browser tab reader also reported that the originating browser context is unavailable.
+- These are inspection-tool access limitations, not evidence of a Netlify build failure.
+- The current test source contains 16 named test cases (four source/accessibility checks and twelve calculator behaviour checks). The earlier "17" count included the test helper declaration and was not the number of cases.
