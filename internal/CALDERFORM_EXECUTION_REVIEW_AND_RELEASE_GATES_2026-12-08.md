@@ -318,3 +318,18 @@ The PR #25 deploy preview still returns HTTP 401 to the available inspection ser
 
 ### Release state
 PR #25 remains draft and unmerged. Production remains untouched. Do not press Verify in Search Console until the production homepage serves the exact verification meta tag and the production canonical/robots/sitemap outputs are corrected.
+
+
+## 16. Independent calculator arithmetic property check — 8 December 2026
+
+A separate arithmetic check was run against the integer-pence formula visible in the homepage source. It did not execute the page's DOM code or replace the Node regression suite.
+
+- Evaluated 10,000 deterministic input combinations within the calculator's declared input bounds.
+- Checked that labour is rounded up to the smallest whole penny that covers the time × hourly-value product.
+- Checked that the contingency-adjusted cost is rounded up correctly.
+- Checked that the suggested selling price is the smallest whole-penny amount meeting the selected target margin.
+- Checked that the displayed reserve equals the difference between contingency-adjusted cost and pre-reserve cost.
+
+Result: all 10,000 generated cases satisfied the arithmetic invariants.
+
+This is useful formula-level evidence only. It does not establish that the browser UI, form validation, copy/print actions, mobile layout or hosted build work correctly. The actual Node test harness still needs execution in a functioning runtime.
