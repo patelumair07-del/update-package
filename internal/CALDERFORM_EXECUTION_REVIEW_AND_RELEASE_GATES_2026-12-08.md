@@ -261,3 +261,17 @@ The audit also confirmed separately that the test file contains exactly 16 named
 - Production still serves the old canonical/OG hostname and has no confirmed robots.txt or sitemap.
 
 No production change was made.
+
+
+## 13. CI runner fallback experiment — 8 December 2026
+
+To test whether the failure was specific to the `ubuntu-latest` runner image, the workflow was temporarily changed to `ubuntu-22.04` and committed as `cdb4ff2da50b3f693ee9d8501afff602f58d104b`.
+
+The resulting workflow run `48072060329` failed in the same way:
+- Job `147497196918` concluded failure.
+- GitHub returned no workflow steps.
+- The job log URL was null and log retrieval was unavailable.
+
+This makes an Ubuntu-image-specific problem less likely. It still does not identify the exact GitHub Actions infrastructure cause, and it does not show that any test command ran.
+
+The experiment did not improve observability, so the temporary runner pin was reverted. The workflow is back on `ubuntu-latest` in commit `6bf029ab4e4fa9ea5457b11b74a4771d12aa8e5b`. No test gate was removed or weakened.
