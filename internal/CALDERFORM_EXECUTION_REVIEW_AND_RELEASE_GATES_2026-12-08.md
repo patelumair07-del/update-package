@@ -235,7 +235,7 @@ The indexing decision is now settled: index the public beta. This is not product
 
 A fresh read-only audit was run directly against the latest fetched branch files. This is a separate source-level check, not a claim that GitHub Actions or the full Node test suite ran.
 
-### Results: 14/14 source checks passed
+### Results: 13/13 source/build assertions passed, plus test inventory confirmed
 1. Heading outline begins with H1 and the next higher-level heading is H2.
 2. Main calculator cost label explicitly includes overheads.
 3. Helper text explains a fair share of regular overheads.
@@ -249,9 +249,10 @@ A fresh read-only audit was run directly against the latest fetched branch files
 11. No noindex directive is present.
 12. robots.txt allows crawling.
 13. robots.txt references the Calderform sitemap.
-14. Sitemap lists exactly the canonical homepage; Netlify build configuration runs the regression harness before publishing (the last two configuration assertions were checked as part of the same audit).
+14. Sitemap lists exactly the canonical homepage.
+15. Netlify build configuration runs the regression harness before publishing.
 
-The audit also confirmed that the test file contains exactly 16 named cases. The 12 calculator behaviour tests have a previously recorded local Node/DOM-shim pass; the four static test cases have not yet been run through that Node harness.
+The audit also confirmed separately that the test file contains exactly 16 named cases. The 12 calculator behaviour tests have a previously recorded local Node/DOM-shim pass; the four static test cases have not yet been run through that Node harness.
 
 ### Remaining limits
 - This does not prove browser rendering, mobile usability, clipboard or print behaviour.
