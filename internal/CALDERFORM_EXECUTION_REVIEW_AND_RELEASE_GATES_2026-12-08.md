@@ -140,3 +140,34 @@ Post-change source audit:
 - Broken in-page anchors: 0.
 
 The new Node regression checks have been committed but have **not** executed in GitHub Actions because the hosted job again failed before runner assignment (run `48054325124`, job `147435772976`; runner/step data unavailable). The source-level checks above were performed against the fetched branch files. Do not report the expanded Node suite as passing until it runs successfully in a Node environment.
+
+
+## 9. Production and preview re-audit — 8 December 2026
+
+A fresh read-only fetch was performed against the public production host and the conventional Netlify PR preview address.
+
+### Production response
+- Homepage resolves at `https://calderform.netlify.app/` and still serves the Public beta homepage.
+- The extracted page metadata reports canonical URL `https://update-package.netlify.app/`.
+- Open Graph `og:url` also reports `https://update-package.netlify.app/`.
+- The live homepage still contains the illustrative pricing-card `h3`, so the accessibility heading adjustment on the PR branch is not in production.
+- `/robots.txt`: HTTP 404.
+- `/sitemap.xml`: HTTP 404.
+
+### Preview response
+- Attempted `https://deploy-preview-25--calderform.netlify.app/`.
+- Fetch returned HTTP 401 Unauthorized. The preview's actual rendered output could not be inspected.
+- Do not infer that the preview build failed; this only establishes that the read-only fetcher could not access it.
+
+### Latest hosted CI observation
+- Run ID: `48054385430`.
+- Job ID: `147435981609`.
+- Job status: completed / failure.
+- Job logs URL: null; steps: null.
+- The run does not provide evidence that the workflow's Node or Python checks executed.
+
+### Release implications
+- The production canonical and Open Graph metadata are still inconsistent with the intended Calderform hostname.
+- Production crawler endpoints are still absent.
+- PR #25 contains source-level corrections, but the preview is not independently verified and the live site has not changed.
+- Keep PR #25 draft and unmerged. Do not deploy or change indexing policy until the owner confirms whether search indexing should be enabled now or deferred.
