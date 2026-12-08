@@ -413,3 +413,25 @@ A new PR workflow run was present on the current branch when checked:
 This is consistent with the earlier pre-step failure pattern. It does not establish that any calculator assertion failed or that the workflow commands executed. No rerun was triggered and no workflow changes were made.
 
 **Decision:** preserve the test gate, do not repeat blind retries, and keep PR #25 draft/unmerged. The next useful CI diagnostic remains evidence from GitHub Actions annotations or account/repository runner-policy settings. Production remains unchanged.
+
+
+## 20. Calculator regression expansion — 8 December 2026
+
+The committed regression harness now contains **22 named cases**: four static/accessibility checks and 18 calculator interaction cases.
+
+Six additional cases cover:
+- fractional labour below one penny, rounded up correctly;
+- a 100% contingency reserve on a one-penny base cost;
+- proposed prices below estimated costs, including the one-penny shortfall;
+- proposed prices that cover costs but remain below the target;
+- proposed prices exactly equal to the target; and
+- a zero proposed price.
+
+### Focused verification
+- Executed the actual inline calculator JavaScript in a custom mock-DOM harness: **20/20 checks passed**. This covered all 18 interaction cases represented in the committed suite plus two supplementary checks for clipboard output and print invocation.
+- Rechecked the branch source/configuration: **10/10 focused assertions passed**, including 22 named regression cases, the preset-state fix, unique IDs, labelled controls, in-page anchors, JS syntax, canonical/OG metadata, verification token, robots/sitemap alignment and the Netlify test-before-publish gate.
+- This does **not** mean the committed Node test file itself ran under Node, and it is not real-browser, mobile or hosted CI evidence.
+- The hosted GitHub Actions environment remains an unresolved pre-step failure. Do not label it as a calculator test failure.
+
+Latest test expansion commit: `66f88c7f372d50d62784b5be67801fe2c201feda`.
+PR #25 remains draft/unmerged. No production deployment or release approval has been made.
