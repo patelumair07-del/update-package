@@ -12,7 +12,7 @@ permissions:
 jobs:
   verify-site:
     name: Verify SEO metadata and Netlify output
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Check out source
         uses: actions/checkout@v4
