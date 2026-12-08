@@ -165,5 +165,38 @@ test("invalid margin is rejected without replacing last valid result", () => {
   assert.equal(elements.price.textContent, "£125.00");
 });
 
+test("fractional labour below one penny rounds up to one penny", () => {
+  setValues({ hours: 0.01, rate: 0.01, other: 0, margin: 0, buffer: 0 }); submit();
+  assert.equal(elements["labour-cost"].textContent, "£0.01");
+  assert.equal(elements.price.textContent, "£0.01");
+});
+test("100% contingency reserve doubles a one-penny base cost", () => {
+  setValues({ hours: 0, rate: 0, other: 0.01, margin: 0, buffer: 100 }); submit();
+  assert.equal(elements["reserve-cost"].textContent, "£0.01");
+  assert.equal(elements.price.textContent, "£0.02");
+});
+test("proposed price below estimated costs reports a shortfall", () => {
+  form.dispatch("reset");
+  elements.quote.value = "99.99"; elements.quote.dispatch("input");
+  assert.match(elements.comparison.textContent, /below your estimated costs/);
+  assert.match(elements.comparison.textContent, /shortfall: £0.01/);
+});
+test("proposed price covering costs but below target is distinguished", () => {
+  form.dispatch("reset");
+  elements.quote.value = "110"; elements.quote.dispatch("input");
+  assert.match(elements.comparison.textContent, /covers estimated costs, but is below your target price/);
+});
+test("proposed price equal to target is accepted", () => {
+  form.dispatch("reset");
+  elements.quote.value = "125"; elements.quote.dispatch("input");
+  assert.match(elements.comparison.textContent, /meets or exceeds your estimated target price/);
+});
+test("zero proposed price reports no cost coverage", () => {
+  form.dispatch("reset");
+  elements.quote.value = "0"; elements.quote.dispatch("input");
+  assert.match(elements.comparison.textContent, /A zero price does not cover any job costs/);
+});
+
+
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));
