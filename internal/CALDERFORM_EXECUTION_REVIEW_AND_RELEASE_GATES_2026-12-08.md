@@ -120,3 +120,23 @@ No legal identity, postal address, phone number, support email, refund policy or
 7. Re-review every change, rerun all available tests, and record evidence against the exact commit.
 
 **Conclusion:** Calculator regression coverage has materially improved. The remaining blockers are hosted CI runner allocation, preview/production verification, indexing intent, real-browser QA and business trust/legal readiness. No release approval is implied.
+
+
+## 8. Homepage accessibility structure follow-up
+
+During a source-level structural audit of the homepage, the illustrative pricing card used an `h3` immediately after the page's `h1`, before the next `h2`. This created a skipped heading level in the document outline even though the card title was decorative content rather than a new page section.
+
+Change made on this branch:
+- Replaced the illustrative card's `h3` with a styled paragraph, preserving its visual presentation without incorrectly inserting a section heading.
+- Added three regression checks to `scripts/test-calculator.cjs`:
+  1. the first heading after the page `h1` must be an `h2`;
+  2. every input, textarea and select must have an associated label;
+  3. IDs must be unique and in-page links must resolve to existing IDs.
+
+Post-change source audit:
+- Heading sequence now begins H1 → H2 → H3, without the previous hero-card skip.
+- Duplicate IDs: 0.
+- Unlabelled form controls: 0.
+- Broken in-page anchors: 0.
+
+The new Node regression checks have been committed but have **not** executed in GitHub Actions because the hosted job again failed before runner assignment (run `48054325124`, job `147435772976`; runner/step data unavailable). The source-level checks above were performed against the fetched branch files. Do not report the expanded Node suite as passing until it runs successfully in a Node environment.
