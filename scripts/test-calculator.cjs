@@ -11,7 +11,7 @@ const source = html.slice(open + 8, close);
 class Element {
   constructor(id, value = "") {
     this.id = id;
-    this.value = String(value);
+    this._value = String(value);
     this.defaultValue = String(value);
     this.textContent = "";
     this.disabled = false;
@@ -20,6 +20,8 @@ class Element {
     this.listeners = {};
     this.validity = { badInput: false };
   }
+  get value() { return this._value; }
+  set value(value) { this._value = String(value); }
   addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); }
   dispatch(type, extra = {}) {
     const event = { preventDefault() {}, ...extra };
@@ -49,6 +51,7 @@ for (const [id, min, max, step] of [
 ]) Object.assign(elements[id], { min, max, step });
 
 const form = new Element("calc");
+elements.calc = form;
 form.checkValidity = () => ["hours", "rate", "other", "margin", "buffer"].every(id => elements[id].checkValidity());
 form.reportValidity = () => {};
 const ids = ["calcstatus", "price", "breakdown", "labour-cost", "other-cost", "reserve-cost",
