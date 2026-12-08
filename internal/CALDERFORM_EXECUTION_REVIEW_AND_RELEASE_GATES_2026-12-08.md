@@ -171,3 +171,24 @@ A fresh read-only fetch was performed against the public production host and the
 - Production crawler endpoints are still absent.
 - PR #25 contains source-level corrections, but the preview is not independently verified and the live site has not changed.
 - Keep PR #25 draft and unmerged. Do not deploy or change indexing policy until the owner confirms whether search indexing should be enabled now or deferred.
+
+
+## 10. Calculator cost-input clarity improvement — 8 December 2026
+
+### Issue found
+The pricing guide already advised users to include a fair share of overheads, but the calculator's main cost field referred only to products, travel and other costs. That mismatch could lead users to omit recurring business overheads when estimating a job.
+
+### Change made
+- Updated the field label to `Products, travel, overheads and other costs (£)`.
+- Updated its helper text to explicitly tell users to include job expenses and a fair share of regular overheads, excluding their own labour.
+- Added a regression assertion to `scripts/test-calculator.cjs` requiring both the field label and helper wording.
+
+### Verification
+- Fetched the committed homepage source from the development branch and confirmed both revised strings are present.
+- Fetched the committed calculator test source and confirmed the new regression assertion is present.
+- The change is wording-only; calculator arithmetic, input IDs, default values, and stored data shape were not changed.
+- The new regression assertion has not been executed locally or in hosted CI. The connected Desktop Commander device is offline, and GitHub Actions continues to fail before exposing job steps or logs. Treat this as source-verified, not runtime-tested.
+
+### Release status
+- No production deployment or PR merge was performed.
+- Public wording improvement is queued with the existing draft release, pending the outstanding indexing decision and successful build/test/preview verification.
