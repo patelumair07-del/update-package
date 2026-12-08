@@ -296,3 +296,25 @@ A read-only inspection of the current branch homepage source (`index.html`, 431 
 
 ### Practical consequence
 The free calculator currently appears to process its entered figures in the browser rather than submitting them to a Calderform application backend. The privacy notice still needs accurate information about the hosting provider, infrastructure logs, retention, contact details and any account-level telemetry before it can be finalized.
+
+
+## 15. Latest CI and live-site recheck — 8 December 2026
+
+### Latest observed workflow run
+- Head commit: `7ae4d76d5e329a305b1f4fc97a56bb33eaa7e58b`.
+- Workflow run: `48072216081` (run number 58).
+- Job: `147497746028`.
+- Job conclusion: failure.
+- GitHub returned `steps: null` and `logs_url: null`; the log endpoint remains unavailable.
+- No test output is present. The failure cannot be attributed to a test assertion from this evidence.
+
+### Production recheck
+The public homepage is reachable and still serves Calderform content, but its reported canonical and Open Graph URLs remain `https://update-package.netlify.app/`, not the approved Calderform hostname. The production `/robots.txt` and `/sitemap.xml` endpoints both still return HTTP 404.
+
+The live homepage copy says calculator figures are processed in the browser and are not saved or submitted; it also acknowledges that hosting providers may process technical request information. This is consistent with the source inventory of the calculator page, but does not establish the hosting provider's precise log fields or retention period.
+
+### Preview recheck
+The PR #25 deploy preview still returns HTTP 401 to the available inspection service. Its rendered output remains unverified.
+
+### Release state
+PR #25 remains draft and unmerged. Production remains untouched. Do not press Verify in Search Console until the production homepage serves the exact verification meta tag and the production canonical/robots/sitemap outputs are corrected.
