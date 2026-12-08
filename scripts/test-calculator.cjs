@@ -91,6 +91,10 @@ test("homepage heading outline does not skip from H1 to H3", () => {
   const nextHeading = headings.slice(firstH1 + 1).find(level => level > 1);
   assert.equal(nextHeading, 2, "first heading after the H1 should be an H2");
 });
+test("calculator explicitly prompts users to include regular overheads", () => {
+  assert.match(html, /Products, travel, overheads and other costs/);
+  assert.match(html, /fair share of regular overheads/);
+});
 test("homepage form controls have associated labels", () => {
   const controls = [...html.matchAll(/<(?:input|textarea|select)\b[^>]*>/gi)].map(match => match[0]);
   const labelTargets = [...html.matchAll(/<label\b[^>]*for="([^"]+)"/gi)].map(match => match[1]);
