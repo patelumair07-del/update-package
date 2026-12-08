@@ -372,3 +372,22 @@ An account owner or repository administrator needs to inspect:
 If those checks show no restriction, provide GitHub Support with run IDs `48073821870` and earlier examples, job ID `147503384136`, the UTC timestamps from the run page, and the exact symptom: completed failure, zero steps, null logs URL. Only GitHub can inspect the server-side runner dispatch/provisioning telemetry.
 
 **Decision:** preserve the workflow unchanged and do not spend more effort modifying calculator code to address a job that never starts. Resume CI diagnosis once account/repository policy evidence is available. PR #25 remains draft and unmerged; production remains untouched.
+
+
+## 18. Follow-up CI run on the latest recorded PR head — 8 December 2026
+
+After the previous diagnostic note was committed, GitHub automatically ran the workflow again for the updated PR head.
+
+- PR head at inspection: `3d4e1a8fcc06cfb12d7c10370fedf571579a0d73`.
+- Workflow run: `48074859055` (run number 64).
+- Job ID: `147507026793`.
+- Run conclusion: failure.
+- Job conclusion: failure.
+- Job-steps API: empty array.
+- Job log URL: null; no job log artifact was retrievable.
+
+This confirms the pre-step failure pattern continued on the latest PR head. It does not identify the root cause. The next evidence-bearing action is to inspect the check-run annotations for job/check-run ID `147507026793` in GitHub's web interface or through an authenticated API route with check-runs permission. The available repository connector rejects the check-run annotation endpoint, so no annotation text has been observed here.
+
+A useful escalation packet for GitHub Support is: repository `patelumair07-del/update-package` (private), workflow `Calderform site checks`, runner label `ubuntu-latest`, run IDs `48073821870` and `48074859055`, job IDs `147503384136` and `147507026793`, plus the zero-step / missing-log symptom. Ask Support to identify the pre-run rejection or hosted-runner dispatch reason. Do not add spending or change repository visibility merely as a diagnostic shortcut.
+
+**Decision unchanged:** no more source/workflow edits aimed at this symptom until annotations or account/repository settings identify a cause. Keep PR #25 draft/unmerged and production unchanged.
