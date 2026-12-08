@@ -403,7 +403,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   byId('quote').value='';
   calculate();
  }
- form.addEventListener('input',function(){setStale()});
+ form.addEventListener('input',function(){document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});setStale()});
  form.addEventListener('submit',function(event){event.preventDefault();calculate()});
  form.addEventListener('reset',function(event){event.preventDefault();ids.forEach(function(id){byId(id).value=byId(id).defaultValue});document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});byId('quote').value='';calculate()});
  byId('quote').addEventListener('input',compare);
