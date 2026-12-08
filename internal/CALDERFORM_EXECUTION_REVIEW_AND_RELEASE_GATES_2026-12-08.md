@@ -192,3 +192,32 @@ The pricing guide already advised users to include a fair share of overheads, bu
 ### Release status
 - No production deployment or PR merge was performed.
 - Public wording improvement is queued with the existing draft release, pending the outstanding indexing decision and successful build/test/preview verification.
+
+
+## 11. Search indexing decision and release recheck — 8 December 2026
+
+### Owner decision
+The owner explicitly approved making the public Calderform beta indexable on Google now. This supersedes the earlier unresolved indexing-decision note in section 9.
+
+### Current source policy
+- Branch homepage contains the exact Google Search Console verification meta tag once.
+- Branch canonical URL and Open Graph URL both point to `https://calderform.netlify.app/`.
+- Branch `public/robots.txt` allows crawling and references the Calderform sitemap.
+- Branch `public/sitemap.xml` is valid-looking XML and lists only the canonical homepage.
+- No `noindex` directive was found in the branch homepage head.
+
+### Fresh production and preview checks
+- Production homepage still reports canonical and Open Graph URLs at `https://update-package.netlify.app/`.
+- Production `/robots.txt` returns HTTP 404.
+- Production `/sitemap.xml` returns HTTP 404.
+- Conventional PR preview homepage, robots file and sitemap each returned HTTP 401 to the available inspection service. The actual preview output remains unverified; do not call this a failed build.
+- PR #25 remains open, draft and unmerged. It is 25 commits ahead of main, with no commits behind at this comparison point.
+
+### Latest CI result
+- PR workflow run: `48069520416`.
+- Job: `147488316003`.
+- Job concluded failure; GitHub returned zero steps and no retrievable job log content.
+- The failure still does not establish that the Node regression suite or Python SEO checks executed. Do not weaken the build gate or claim tests passed.
+
+### Release rule
+The indexing decision is now settled: index the public beta. This is not production-release approval. Keep PR #25 draft and unmerged until the preview can be inspected and the build/test gate has credible evidence. Obtain explicit approval before merging or publishing to production. Once the production homepage serves the exact verification tag, the owner can use the HTML-tag method in Search Console and press Verify.
