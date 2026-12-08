@@ -333,3 +333,42 @@ A separate arithmetic check was run against the integer-pence formula visible in
 Result: all 10,000 generated cases satisfied the arithmetic invariants.
 
 This is useful formula-level evidence only. It does not establish that the browser UI, form validation, copy/print actions, mobile layout or hosted build work correctly. The actual Node test harness still needs execution in a functioning runtime.
+
+
+
+## 17. Hosted CI pre-execution failure investigation — 8 December 2026
+
+A further diagnostic pass was performed against the latest recorded workflow failure rather than changing the workflow commands.
+
+### Latest job evidence
+- Workflow run: `48073821870` (run number 62).
+- Job ID: `147503384136`.
+- Job status: completed.
+- Job conclusion: failure.
+- GitHub Actions job API returned `steps: null` in the run summary.
+- A separate job-steps request returned an empty array.
+- The job log URL was null.
+- The workflow file was fetched from the PR branch and its YAML/step definitions are present: checkout, Node calculator regression tests, then Python SEO/crawler/build-output checks.
+- The configured runner is back on `ubuntu-latest`.
+
+### Diagnosis boundary
+The job object exists, but no configured or implicit setup/completion steps were returned. Therefore the workflow's checkout, Node and Python commands did not execute in this run. This is a pre-step execution failure, not a demonstrated application/test failure.
+
+A current GitHub Community report describes a closely matching symptom pattern (job fails immediately, runner ID 0, empty runner name, no steps and no logs). Community discussion suggests checking Actions billing/spending limits, repository or organization Actions restrictions, and GitHub Support if those settings are clear. This is diagnostic precedent, not proof of the cause in this repository.
+
+### What was and was not changed
+- No workflow edits were made during this diagnostic pass.
+- No blind rerun was triggered.
+- No build gate or test was removed.
+- No repository setting was changed because the available GitHub connector does not expose repository Actions policy, account billing usage, runner assignment diagnostics or check-run annotations.
+- No account-level restriction or billing issue is asserted without access to those settings.
+
+### Next diagnostic action
+An account owner or repository administrator needs to inspect:
+1. Repository Settings → Actions → General: whether Actions and GitHub-hosted runners are permitted, and any organization-level policy inherited by the repository.
+2. Account Settings → Billing and licensing → Usage/Budgets: Actions minutes, spending limits and any payment-related restriction for the run dates.
+3. The failed run's summary annotations, if GitHub exposes a reason above/below the job graph.
+
+If those checks show no restriction, provide GitHub Support with run IDs `48073821870` and earlier examples, job ID `147503384136`, the UTC timestamps from the run page, and the exact symptom: completed failure, zero steps, null logs URL. Only GitHub can inspect the server-side runner dispatch/provisioning telemetry.
+
+**Decision:** preserve the workflow unchanged and do not spend more effort modifying calculator code to address a job that never starts. Resume CI diagnosis once account/repository policy evidence is available. PR #25 remains draft and unmerged; production remains untouched.
