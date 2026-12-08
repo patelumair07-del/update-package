@@ -235,7 +235,7 @@ The indexing decision is now settled: index the public beta. This is not product
 
 A fresh read-only audit was run directly against the latest fetched branch files. This is a separate source-level check, not a claim that GitHub Actions or the full Node test suite ran.
 
-### Results: 13/13 source/build assertions passed, plus test inventory confirmed
+### Results: source-level observations recorded; numeric pass count withdrawn
 1. Heading outline begins with H1 and the next higher-level heading is H2.
 2. Main calculator cost label explicitly includes overheads.
 3. Helper text explains a fair share of regular overheads.
@@ -391,3 +391,25 @@ This confirms the pre-step failure pattern continued on the latest PR head. It d
 A useful escalation packet for GitHub Support is: repository `patelumair07-del/update-package` (private), workflow `Calderform site checks`, runner label `ubuntu-latest`, run IDs `48073821870` and `48074859055`, job IDs `147503384136` and `147507026793`, plus the zero-step / missing-log symptom. Ask Support to identify the pre-run rejection or hosted-runner dispatch reason. Do not add spending or change repository visibility merely as a diagnostic shortcut.
 
 **Decision unchanged:** no more source/workflow edits aimed at this symptom until annotations or account/repository settings identify a cause. Keep PR #25 draft/unmerged and production unchanged.
+
+
+### Audit-count correction — 8 December 2026
+The previous heading reported 13/13 source/build assertions while the numbered observation list contained 15 items. The underlying checklist did not preserve a sufficiently clear mapping between aggregate assertions and the split observations. The numeric pass count is therefore withdrawn rather than repeated. The listed source observations remain recorded as findings from that inspection, but should not be represented as a newly reproducible 15/15 test run.
+
+## 19. Latest hosted CI observation — run 66
+
+A new PR workflow run was present on the current branch when checked:
+
+- Workflow run: `48078491888` (run number 66).
+- Job ID: `147519784428`.
+- Run status: completed.
+- Run conclusion: failure.
+- Job status: completed.
+- Job conclusion: failure.
+- Job-steps API: returned no steps (`steps: null` in the job summary).
+- Job log URL: null.
+- No Node, Python or Netlify build output was available.
+
+This is consistent with the earlier pre-step failure pattern. It does not establish that any calculator assertion failed or that the workflow commands executed. No rerun was triggered and no workflow changes were made.
+
+**Decision:** preserve the test gate, do not repeat blind retries, and keep PR #25 draft/unmerged. The next useful CI diagnostic remains evidence from GitHub Actions annotations or account/repository runner-policy settings. Production remains unchanged.
