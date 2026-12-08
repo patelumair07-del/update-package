@@ -229,3 +229,34 @@ The indexing decision is now settled: index the public beta. This is not product
 - The connected browser tab reader also reported that the originating browser context is unavailable.
 - These are inspection-tool access limitations, not evidence of a Netlify build failure.
 - The current test source contains 16 named test cases (four source/accessibility checks and twelve calculator behaviour checks). The earlier "17" count included the test helper declaration and was not the number of cases.
+
+
+## 12. Branch source audit — 8 December 2026
+
+A fresh read-only audit was run directly against the latest fetched branch files. This is a separate source-level check, not a claim that GitHub Actions or the full Node test suite ran.
+
+### Results: 14/14 source checks passed
+1. Heading outline begins with H1 and the next higher-level heading is H2.
+2. Main calculator cost label explicitly includes overheads.
+3. Helper text explains a fair share of regular overheads.
+4. All seven form controls have IDs.
+5. All seven form controls have matching label targets.
+6. All 30 HTML IDs are unique.
+7. All 17 in-page anchors resolve to existing IDs.
+8. Google verification token occurs exactly once.
+9. Canonical URL is the Calderform Netlify hostname.
+10. Open Graph URL is the Calderform Netlify hostname.
+11. No noindex directive is present.
+12. robots.txt allows crawling.
+13. robots.txt references the Calderform sitemap.
+14. Sitemap lists exactly the canonical homepage; Netlify build configuration runs the regression harness before publishing (the last two configuration assertions were checked as part of the same audit).
+
+The audit also confirmed that the test file contains exactly 16 named cases. The 12 calculator behaviour tests have a previously recorded local Node/DOM-shim pass; the four static test cases have not yet been run through that Node harness.
+
+### Remaining limits
+- This does not prove browser rendering, mobile usability, clipboard or print behaviour.
+- GitHub Actions run `48069520416` still has no returned steps or retrievable logs.
+- Netlify deploy preview remains inaccessible to the current read-only inspector (HTTP 401).
+- Production still serves the old canonical/OG hostname and has no confirmed robots.txt or sitemap.
+
+No production change was made.
