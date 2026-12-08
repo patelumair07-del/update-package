@@ -134,9 +134,10 @@ test("90% margin boundary remains finite", () => {
   setValues({ hours: 1, rate: 10, other: 0, margin: 90, buffer: 0 }); submit();
   assert.equal(elements.price.textContent, "£100.00");
 });
-test("editing inputs marks results stale and disables copy/print", () => {
+test("manual edits clear preset selection and disable stale-result actions", () => {
   elements.hours.value = "2"; form.dispatch("input");
   assert.equal(elements.price.textContent, "—");
+  assert.ok(presetButtons.every(button => button.attributes["aria-pressed"] === "false"));
   assert.equal(elements.copyestimate.disabled, true);
   assert.equal(elements.printestimate.disabled, true);
 });
