@@ -85,23 +85,23 @@ vm.runInNewContext(source, { document, navigator, window, Intl, BigInt, Number, 
 const tests = [];
 function test(name, fn) { fn(); tests.push(name); }
 test("homepage heading outline does not skip from H1 to H3", () => {
-  const headings = [...html.matchAll(/<h([1-6])\\b[^>]*>/gi)].map(match => Number(match[1]));
+  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
   const firstH1 = headings.indexOf(1);
   assert.notEqual(firstH1, -1, "homepage should contain an H1");
   const nextHeading = headings.slice(firstH1 + 1).find(level => level > 1);
   assert.equal(nextHeading, 2, "first heading after the H1 should be an H2");
 });
 test("homepage form controls have associated labels", () => {
-  const controls = [...html.matchAll(/<(?:input|textarea|select)\\b[^>]*>/gi)].map(match => match[0]);
-  const labelTargets = [...html.matchAll(/<label\\b[^>]*for="([^"]+)"/gi)].map(match => match[1]);
+  const controls = [...html.matchAll(/<(?:input|textarea|select)\b[^>]*>/gi)].map(match => match[0]);
+  const labelTargets = [...html.matchAll(/<label\b[^>]*for="([^"]+)"/gi)].map(match => match[1]);
   for (const control of controls) {
-    const id = (control.match(/\\bid="([^"]+)"/i) || [])[1];
+    const id = (control.match(/\bid="([^"]+)"/i) || [])[1];
     assert.ok(id, "every form control should have an id");
     assert.ok(labelTargets.includes(id), "form control " + id + " should have an associated label");
   }
 });
 test("homepage has unique IDs and no broken in-page links", () => {
-  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, "IDs should be unique");
   const missing = [...html.matchAll(/href="#([^"]+)"/g)].map(match => match[1]).filter(id => !ids.includes(id));
   assert.deepEqual([...new Set(missing)], [], "in-page links should point to existing IDs");
