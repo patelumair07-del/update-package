@@ -275,3 +275,24 @@ The resulting workflow run `48072060329` failed in the same way:
 This makes an Ubuntu-image-specific problem less likely. It still does not identify the exact GitHub Actions infrastructure cause, and it does not show that any test command ran.
 
 The experiment did not improve observability, so the temporary runner pin was reverted. The workflow is back on `ubuntu-latest` in commit `6bf029ab4e4fa9ea5457b11b74a4771d12aa8e5b`. No test gate was removed or weakened.
+
+
+## 14. Public calculator privacy/data-flow source inventory — 8 December 2026
+
+A read-only inspection of the current branch homepage source (`index.html`, 431 lines) was completed to establish what the public calculator itself appears to collect or transmit.
+
+### Confirmed from the inspected homepage source
+- Calculator inputs cover hours, hourly value, other costs, target margin, optional buffer and optional proposed price.
+- Calculation and estimate rendering are performed by the page's embedded JavaScript.
+- No `localStorage`, `sessionStorage`, `document.cookie`, analytics tags, tracking pixels, third-party script sources, `fetch()`, `XMLHttpRequest`, or `sendBeacon()` references were found in the inspected homepage.
+- There is no customer account, signup, checkout or contact form in this page.
+- Copy and print actions use the browser clipboard and print interfaces.
+- The footer includes a privacy-enquiry mail link to a personal mailbox. Before business launch, decide whether to retain it or replace it with a dedicated business contact address. Do not publish a legal identity or postal address until the owner confirms the correct details.
+
+### Important limitations
+- This is a source-level inventory of the homepage only. It does not establish what Netlify or other hosting infrastructure records in access logs, what the browser/network stack transmits, or whether account-level hosting telemetry is enabled.
+- The page's apparent lack of analytics code is not proof that the hosting platform collects no operational data.
+- This does not constitute a completed privacy notice or legal-compliance assessment.
+
+### Practical consequence
+The free calculator currently appears to process its entered figures in the browser rather than submitting them to a Calderform application backend. The privacy notice still needs accurate information about the hosting provider, infrastructure logs, retention, contact details and any account-level telemetry before it can be finalized.
