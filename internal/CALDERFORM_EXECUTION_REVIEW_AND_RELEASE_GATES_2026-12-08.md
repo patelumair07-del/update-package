@@ -1,0 +1,122 @@
+# Calderform — Execution Review and Release Gates
+**Date:** 8 December 2026  
+**Repository:** `patelumair07-del/update-package`  
+**Branch:** `calderform/google-search-console-verification-2026-12-07`  
+**Status:** Internal evidence record. Not a release approval.
+
+## 1. Current delivery state
+
+| Area | Evidence-backed state | Release consequence |
+|---|---|---|
+| Free Job Pricing Calculator | 12/12 local Node/DOM-shim behaviour tests pass against the calculator JavaScript extracted from the branch homepage | Stronger regression evidence; real-browser/mobile/copy/print/accessibility checks remain open |
+| SEO and crawler changes | Verification meta tag, canonical/OG URL, `public/robots.txt`, and `public/sitemap.xml` are present on the development branch | Not live until an approved deployment; Search Console ownership not confirmed |
+| GitHub Actions | Run 48047727216 failed in ~2 seconds; job 147413129019 has runner ID 0, empty runner name and zero steps | Runner allocation/provisioning failure; workflow test code did not execute in hosted CI |
+| Netlify build gating | Build command runs Node calculator tests before copying homepage to `public/` | Configuration/source inspected; production deploy and successful preview build not confirmed |
+| Production site | Public beta homepage remains the previously inspected live version; live `/robots.txt` and `/sitemap.xml` returned 404 at inspection | No claim of SEO deployment or production verification |
+| Legal/trust pages | Existing homepage has privacy-related explanation, but complete dedicated privacy, terms, support, complaints and contact routes are not established | Do not activate paid sales or collect customer data |
+| JobDesk | Private testing only | HOLD; not for sale |
+
+## 2. Calculator regression evidence
+
+The corrected dependency-free Node harness now:
+- registers the simulated form in the document lookup map;
+- coerces assigned input values to strings, matching browser input behaviour more closely;
+- runs the actual inline calculator script extracted from the branch homepage.
+
+**Local result: 12/12 pass** on Node.js v22.16.0.
+
+Coverage:
+1. default estimate;
+2. cleaning preset and pressed state;
+3. detailing preset;
+4. freelance preset;
+5. zero-cost/zero-margin boundary;
+6. one-penny rounding;
+7. 90% margin boundary;
+8. stale-result invalidation and copy/print disabling;
+9. reset;
+10. blank optional proposed-price prompt;
+11. proposed-price comparison and stale invalidation;
+12. invalid margin rejection without replacing the last valid result.
+
+Limitations: this is not a real browser DOM. It does not prove actual clipboard permissions, print layout, browser validation fidelity, responsive layout, keyboard/screen-reader usability, or production equivalence.
+
+## 3. GitHub Actions diagnosis
+
+Latest run:
+- Run ID: `48047727216`
+- Job ID: `147413129019`
+- Commit: `f9767a8b13a765cd95021c2b2f8acbb14599edf9`
+- Workflow: `.github/workflows/calderform-site-checks.yml`
+- Workflow state: active
+- Job conclusion: failure
+- Runner ID: `0`
+- Runner name: empty
+- Steps: empty
+- Runtime: approximately two seconds
+
+This is evidence that GitHub did not assign a hosted runner to the job. It is not evidence that Node tests or SEO checks failed. Do not repeat blind reruns or weaken the test workflow to disguise the infrastructure failure. Recheck runner allocation on a later commit or after GitHub Actions availability is restored. Keep the build gate in place.
+
+## 4. Indexing decision — unresolved
+
+The development branch currently allows crawling and points to a one-URL sitemap. An earlier source-readiness review had flagged the need to confirm a pre-launch noindex safeguard.
+
+Before merge, the owner must decide whether the public beta should be discoverable through search engines now or remain noindex until commercial readiness. Do not infer this decision from the existence of a public website.
+
+If indexing is approved:
+- inspect the actual Deploy Preview;
+- confirm production URL and canonical host;
+- confirm crawler files and verification tag on the deployed response;
+- then obtain explicit production deployment approval;
+- only after production serves the verification tag should Search Console ownership be checked.
+
+If indexing is not approved:
+- revise crawler policy on the branch;
+- test the resulting headers and HTML on the preview;
+- ensure the sitemap and robots directives do not conflict with the intended noindex policy.
+
+## 5. Business readiness gates
+
+### Required before a paid launch
+- Confirm the legal trading identity and the correct business contact route.
+- Publish accurate privacy information, including controller identity, purposes, lawful bases, retention, processors, user rights and contact route as applicable.
+- Publish clear terms, product description, delivery method, cancellation/refund information and support/complaints route.
+- Verify consumer-facing claims against the actual product.
+- Confirm payment, tax and record-keeping arrangements before accepting money.
+- Complete real-device usability and accessibility testing.
+- Establish a support process and defect response process.
+- Obtain evidence from voluntary customer discovery; do not treat compliments, views or hypothetical interest as purchase validation.
+
+No legal identity, postal address, phone number, support email, refund policy or compliance status is invented in this record. These must be confirmed from the owner and reviewed before publication.
+
+### Calculator public-beta guardrails
+- Keep it free and usable without an account.
+- Keep claims limited to what the calculator actually calculates.
+- Explain that the suggested price is an estimate based on user-entered values, not a guarantee of market price or profit.
+- Explain margin versus markup accurately.
+- Do not add analytics, forms, payment flows or data collection without explicit approval and a privacy review.
+
+### JobDesk
+- Remains private HOLD.
+- No sales listing, payment activation or public launch.
+- Complete real-browser save/reopen, export, backup/restore, multi-tab, print, accessibility and mobile tests before reconsidering release.
+
+## 6. Change control
+
+- PR #25 remains draft and unmerged.
+- No production deployment was performed.
+- No sales, payment, banking, analytics or customer-data collection settings were changed.
+- No paid tools or subscriptions were activated.
+- The current SEO branch must not be merged until indexing intent is resolved, the preview is inspected, and production release is explicitly approved.
+
+## 7. Next execution sequence
+
+1. Resolve the indexing policy.
+2. Inspect the Netlify Deploy Preview and verify the built output.
+3. Continue diagnosing the GitHub hosted-runner allocation failure without removing CI protections.
+4. Add/verify dedicated business trust pages only after confirmed business details and policy decisions are available.
+5. Run calculator real-browser desktop/mobile, keyboard, copy and print tests.
+6. Keep JobDesk on HOLD until its exact release candidate passes its full browser QA board.
+7. Re-review every change, rerun all available tests, and record evidence against the exact commit.
+
+**Conclusion:** Calculator regression coverage has materially improved. The remaining blockers are hosted CI runner allocation, preview/production verification, indexing intent, real-browser QA and business trust/legal readiness. No release approval is implied.
