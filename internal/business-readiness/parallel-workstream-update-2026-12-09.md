@@ -197,3 +197,34 @@ These are source-level checks on the draft branch. They do not establish that th
 - The model shows the effect of Stripe's fixed 20p fee on low-value transactions and provides contribution/break-even formulas. It does not set a product price or assume VAT status.
 - Netlify's free tier currently has a hard monthly credit limit; Calderform's actual account plan/usage/auto-recharge still needs checking in the Netlify dashboard.
 - No payment account, billing or checkout settings were changed.
+
+
+## Live production and outreach verification — 9 December 2026
+
+### Fresh read-only production check
+
+A live fetch of https://calderform.netlify.app/ returned HTTP 200. The production page is still the older version and exposes these unresolved issues:
+
+- The Open Graph URL still points to https://update-package.netlify.app/ rather than the Calderform hostname.
+- The calculator's live field label still says “Products, travel and other costs” and does not include the overhead wording added on the candidate branch.
+- https://calderform.netlify.app/robots.txt returns HTTP 404.
+- https://calderform.netlify.app/sitemap.xml returns HTTP 404.
+- The live FAQ still says the feedback route is being developed; the page does not expose a usable public feedback route in the extracted content.
+
+The draft PR #25 source contains the canonical/OG correction and crawler files, but they are not live. No production change or deployment was made. The mobile screenshot endpoint returned a signed image URL, but the image could not be retrieved for visual inspection; mobile visual acceptance therefore remains unverified.
+
+### Latest hosted CI evidence
+
+The latest PR #25 workflow run visible at this checkpoint is 48303587616. Its job completed as failure and the jobs endpoint returned steps=null. No usable job logs were exposed. This still does not establish whether the test command itself passed or failed. Do not retry the same runner-image experiment without new diagnostic evidence.
+
+### Gmail outreach check
+
+Read-only Gmail search confirmed the three existing contacts received follow-ups on 9 December 2026: Fine Finish Auto Detailing, The Kept Home and Daz Valeting. No replies from those contacts were found. No further follow-up should be sent because each message stated that no further chasing would take place.
+
+### Release and customer-discovery implications
+
+- Keep PR #25 draft/unmerged until a real preview build and browser review can be completed.
+- Do not merge or deploy production without explicit owner approval.
+- Keep JobDesk private HOLD.
+- Pause repeat contact with the three existing prospects; pursue alternative consent-based routes to interviews rather than sending more reminders.
+- The next evidence milestone remains five completed conversations across at least two segments and three observed calculator usability sessions. Neither milestone is met.
