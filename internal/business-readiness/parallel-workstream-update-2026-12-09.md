@@ -164,3 +164,21 @@ These are source-level checks on the draft branch. They do not establish that th
 - Completed interviews from this batch: 0.
 - New practitioner discussions reviewed: 2.
 - New product builds approved: 0.
+
+
+## Failure workaround and portfolio expansion — 9 December 2026
+
+### Website/CI workaround
+- Pinned the PR #25 GitHub Actions runner to ubuntu-22.04 and added an initial diagnostic step with runner, Node and Python version output.
+- The push run 48302994775 and PR run 48303009104 both failed before any step appeared. A further run 48303262491 after website metadata updates did the same. All returned steps=null and logs_url=null.
+- No test assertion output exists. The exact cause is still unconfirmed. A dedicated runbook is now in this PR. The Netlify build command remains a second independent gate, but no deploy-preview build has yet verified it.
+- Added a branded SVG favicon and Twitter summary metadata plus Open Graph site name to the PR #25 homepage. Root and publish copies were checked byte-for-byte identical; source checks confirmed one canonical URL and no old hostname. This is not a live deployment.
+
+### More customer discovery candidates
+- Added West Yorkshire Handyman, Mow & Glow and Yorkshire Property Works as fresh, individually checked research candidates, each with a public business contact route.
+- The new list deliberately distinguishes a small mixed-trade provider, a Batley exterior-cleaning operation and a multi-person maintenance team. Team size is not inferred where the site does not establish it.
+- No additional messages were sent. The two previously approved research invitations remain the only new messages sent in this batch.
+
+### Product evidence counter-check
+- Added counter-evidence from Window Cleaning Forums (26 February 2020): one operator preferred spreadsheets for a three-van business, another kept a paper diary, while others preferred cloud software.
+- The product hypothesis must account for both adoption preferences. A replacement CRM is not justified; a small workflow bridge is only worth testing if operators repeatedly identify the same friction.
