@@ -101,3 +101,12 @@ The existing `job-cost-review.html` prototype was inspected from the QA branch (
 - **Static/syntax:** previous Node syntax and duplicate-ID scans remain recorded.
 - **Browser acceptance:** still blocked/unverified. The core tests do not exercise real DOM events, storage permissions, downloads, print rendering, responsive layout or assistive technology.
 - **Release status:** private HOLD remains. No PR merge, public deployment, sales or customer access.
+
+
+## Reproducibility improvement
+
+The regression harness previously defaulted to a root-level `jobdesk.html` path that is not present in this repository tree. It now defaults to the tracked private baseline at `internal/jobdesk/jobdesk-v0.10.html`, while preserving the optional command-line path override and `JOBDESK_HTML` environment override.
+
+- Harness default-path change committed and fetched back from the PR branch.
+- Re-executed all 21 existing test cases against the tracked source after the harness change: **21/21 passed**.
+- This is a reproducibility fix; it does not convert the blocked browser checks into passed tests.
