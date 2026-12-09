@@ -131,3 +131,36 @@ These are source-level checks on the draft branch. They do not establish that th
 3. Recheck the live canonical, Open Graph URL, robots and sitemap only after an approved deployment.
 4. Establish a real feedback/contact route and decide whether to remove the platform badge through the correct Netlify setting.
 5. Review whether every prototype needs to be listed on the public homepage before the business has a usable feedback channel and evidence for each concept.
+
+
+## Further execution update — 9 December 2026
+
+### Customer outreach
+- Sent the prepared research invitation to Detail Matters (matt@detailmattersvaleting.co.uk).
+- Sent the prepared research invitation to ASM Property Services (handyandyuk@live.co.uk).
+- Both sends returned Gmail SENT labels. No reply was found in the follow-up inbox search at this checkpoint.
+- Added a separate evidence log with the messages, response status, follow-up boundaries and two additional practitioner discussions.
+
+### Additional workflow evidence
+- Reviewed the UK Plumbers Forums discussion “Keeping everything organised” (1 September 2018). One sole trader described fragmented enquiry/quote/scheduling records across notebooks, Google Calendar/Tasks and accounting software, with some small jobs being forgotten. This is historical directional evidence, not proof of current demand.
+- Reviewed a PistonHeads sole-trader time-management discussion (January 2023) describing daily admin routines, one trusted capture method and calendar/reminder workflows.
+- Product hypotheses remain unapproved. Interview operators about the last real job and current workaround before building.
+
+### Legal and trust readiness
+- Reviewed official GOV.UK online-selling guidance, the Consumer Contracts Regulations 2013 Schedule 2 and the Electronic Commerce Regulations 2002.
+- Added a legal-readiness checklist covering operator identity, geographical address, monitored contact route, pre-contract information, digital-content cancellation consent where applicable, durable confirmation, support/complaints and ICO assessment.
+- Corrected the internal README: the live homepage scrape does not expose a visible email/contact/feedback route, despite an older repository note claiming a public Gmail link. The live FAQ says the feedback route is still being developed.
+- No legal compliance claim is made; no legal draft has been published.
+
+### CI retry
+- The failing PR #25 site-check run was retried through GitHub Actions.
+- The rerun again failed before exposing any workflow steps. The latest job response had steps=null, no logs_url, and the logs endpoint returned a 404 BlobNotFound.
+- This points to a runner/job initialisation or hosted Actions diagnostics problem, not a demonstrated failure in the calculator assertions. It remains unresolved; do not report CI as passing.
+- PR #25 remains draft and unmerged. No production deployment occurred.
+
+### Current evidence counts
+- New outreach invitations sent in this batch: 2.
+- Confirmed replies from this batch: 0.
+- Completed interviews from this batch: 0.
+- New practitioner discussions reviewed: 2.
+- New product builds approved: 0.
