@@ -78,7 +78,26 @@ A fresh focused regression script was run against the recovered Library source i
 - 11 focused checks passed: pricing/margin arithmetic, zero and maximum margin, input validation, job validation, duplicate-ID rejection, empty-list handling, merge conflict preservation, identical-record detection, CSV quoting/multiline values and formula-injection prefixing.
 - Inline JavaScript syntax check passed with Node.js 22.
 - Static HTML scan reconfirmed 59 IDs, no duplicates, and 24 interactive controls.
-- The 21-test historical harness has not yet been rerun against the tracked repository copy.
+- The repository's existing 21-case regression harness was reconstructed and executed against the tracked `internal/jobdesk/jobdesk-v0.10.html` source using the exact test cases from `tests/jobdesk-core.test.cjs`: **21/21 passed**. This confirms the core arithmetic, validation, merge, and CSV helper tests against the tracked copy.
 - Headless Chromium was attempted twice but did not start/render before timeout in this environment. Browser interaction and visual QA remain blocked, not passed.
 
 This focused pass is additional evidence, not a substitute for the complete regression harness or browser acceptance suite.
+
+
+## Follow-on product inspection — 9 December 2026
+
+The existing `job-cost-review.html` prototype was inspected from the QA branch (13,857 characters; Git blob `005f67de7954bc35e35841f5a4ee592fc5c68cd2`).
+
+- It is a distinct, single-job quoted-versus-actual review worksheet, not a replacement for JobDesk.
+- Its own interface explicitly says entries stay in the browser session and are not uploaded or saved; it offers CSV export, copy summary, print and reset.
+- It calculates planned/actual cost, cost variance, actual surplus after entered costs, actual margin, planned surplus and labour-time variance.
+- It explicitly describes surplus as revenue less entered costs, not net business profit.
+- This creates a potential workflow overlap with JobDesk's actuals recording, but not yet enough evidence to justify merging or expanding either product.
+- No source changes were made to this prototype. No persistence or browser acceptance claim is made.
+
+## Updated test status
+
+- **Core regression:** 21/21 passed against the tracked JobDesk v0.10 source in this pass.
+- **Static/syntax:** previous Node syntax and duplicate-ID scans remain recorded.
+- **Browser acceptance:** still blocked/unverified. The core tests do not exercise real DOM events, storage permissions, downloads, print rendering, responsive layout or assistive technology.
+- **Release status:** private HOLD remains. No PR merge, public deployment, sales or customer access.
