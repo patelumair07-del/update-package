@@ -41,7 +41,7 @@ Illustrative Stripe fee formula for a standard UK card:
 | £30.00 | £0.65 | £29.35 | 2.17% |
 | £50.00 | £0.95 | £49.05 | 1.90% |
 
-Rounded to nearest penny for customer-facing illustrations. This is not a complete margin calculation. It excludes VAT/tax treatment, refunds, disputes, platform subscriptions, support, acquisition, development and any other operating cost.
+Amounts are shown to three decimal places where the formula produces fractional pence; actual settlement rounding and fee treatment must be checked against the processor's transaction records. This is not a complete margin calculation. It excludes VAT/tax treatment, refunds, disputes, platform subscriptions, support, acquisition, development and any other operating cost.
 
 **Implication:** very low one-off prices are disproportionately affected by the fixed transaction fee. Calderform should not price a future paid product at £1–£3 merely to appear cheap without modelling support and acquisition costs.
 
