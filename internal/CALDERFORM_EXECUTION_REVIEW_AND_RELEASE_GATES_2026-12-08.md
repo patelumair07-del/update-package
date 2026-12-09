@@ -435,3 +435,43 @@ Six additional cases cover:
 
 Latest test expansion commit: `66f88c7f372d50d62784b5be67801fe2c201feda`.
 PR #25 remains draft/unmerged. No production deployment or release approval has been made.
+
+
+## 11. Expanded boundary regression tests and in-memory execution workaround — 9 December 2026
+
+### New regression coverage committed
+Seven cases were added to `scripts/test-calculator.cjs`:
+1. Negative hours are rejected without replacing the last valid estimate.
+2. Hours above the configured maximum are rejected.
+3. Non-numeric input is rejected.
+4. Fractional values that violate the 0.01 step are rejected.
+5. Proposed quotes reject negative and over-precision values.
+6. Maximum allowed inputs remain finite and calculate exactly.
+7. Reset clears a previously entered proposed quote.
+
+### Execution workaround
+Because GitHub Actions repeatedly fails before starting any step and the connected Chromebook terminal is offline, the exact committed test script was executed inside an isolated V8 JavaScript environment. A minimal shim supplied only the Node built-ins the script requires (`assert`, `fs.readFileSync` and `vm.runInNewContext`); the actual inline calculator JavaScript was extracted from the current GitHub branch homepage and executed by the test harness.
+
+**Result: 29/29 tests passed** against the current branch source. This includes all 22 existing cases and the seven new boundary cases. Exact fetched source identifiers:
+- Homepage blob: `3d74ecb030e52d6843757eaa8f2d85f621363850`
+- Test script blob: `cfa790717ef8835f374a4813e7e9a8679ac215a7`
+
+This is a meaningful execution workaround, but it is not a Node CLI run, hosted GitHub Actions run, Netlify build or real-browser test. Do not mislabel it as any of those.
+
+### Source/configuration verification
+A separate source check against the same branch passed all 12 assertions:
+- root and `public/index.html` byte-for-byte identical;
+- favicon exists and is linked;
+- Twitter summary card, title and description exist;
+- Open Graph site name exists;
+- exactly one canonical URL exists;
+- old hostname absent;
+- robots.txt references the canonical sitemap;
+- sitemap contains the canonical homepage;
+- Netlify build command retains the Node test gate.
+
+### Latest hosted CI result
+After the runner pin and diagnostic step, run `48303262491` / job `148300880780` again failed with `steps: null` and `logs_url: null`. No hosted test output exists.
+
+### Release consequence
+The calculator has stronger regression evidence and all 29 tests pass in the V8 workaround environment. Keep the PR draft and unmerged until a genuine Netlify deploy-preview build and browser acceptance review are completed. Production remains unchanged.
