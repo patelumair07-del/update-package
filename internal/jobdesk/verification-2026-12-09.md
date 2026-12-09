@@ -160,3 +160,14 @@ After adding the explanatory cost-variance note to each job card:
 - Full inline JobDesk JavaScript syntax compilation: passed.
 - Scope & Change Record regression harness: **28/28 passed**; full inline JavaScript syntax compilation passed.
 - No real-browser interaction, responsive visual review, print preview or assistive-technology acceptance was completed. These remain open release gates.
+
+### Scope & Change Record copied-summary defect fix — 9 December 2026
+
+A source review found that the copy-summary formatter joined fields with the literal characters backslash-n rather than actual line breaks. The clipboard output would therefore appear as one line containing visible escape sequences.
+
+- Corrected the formatter to join with actual newline characters.
+- Added a regression test that executes the real formatter and checks both the expected line break and absence of literal escape text.
+- Re-executed the complete Scope & Change Record harness against the updated HTML: **29/29 passed** in the isolated V8 environment with minimal Node built-in shims.
+- Test-file JavaScript syntax compilation passed.
+- This is not a normal Node CLI, browser clipboard-permission or real-browser test. Actual clipboard interaction and visual output remain unverified.
+- No JobDesk feature or public site was changed. Scope & Change Record remains private research-only.
