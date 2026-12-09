@@ -70,3 +70,15 @@ The prior headless Chromium attempt timed out before rendering. That remains blo
 3. Run exact-file browser lifecycle tests when a working browser runtime is available.
 4. Fix only reproducible defects; rerun regression after each change.
 5. Keep v1.1 quoted-vs-actual variance work gated on customer evidence.
+
+## Fresh verification pass — 9 December 2026
+
+A fresh focused regression script was run against the recovered Library source in the working environment.
+
+- 11 focused checks passed: pricing/margin arithmetic, zero and maximum margin, input validation, job validation, duplicate-ID rejection, empty-list handling, merge conflict preservation, identical-record detection, CSV quoting/multiline values and formula-injection prefixing.
+- Inline JavaScript syntax check passed with Node.js 22.
+- Static HTML scan reconfirmed 59 IDs, no duplicates, and 24 interactive controls.
+- The 21-test historical harness has not yet been rerun against the tracked repository copy.
+- Headless Chromium was attempted twice but did not start/render before timeout in this environment. Browser interaction and visual QA remain blocked, not passed.
+
+This focused pass is additional evidence, not a substitute for the complete regression harness or browser acceptance suite.
