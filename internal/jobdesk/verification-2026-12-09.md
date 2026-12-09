@@ -14,8 +14,9 @@ The exact Library source has now been copied into this private repository under 
 
 - Source file: `internal/jobdesk/jobdesk-v0.10.html`
 - Original Library filename: `jobdesk.html`
-- Source size: 28,477 bytes
-- SHA-256: `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`
+- Original Library artifact size: 28,477 bytes
+- Original Library artifact SHA-256: `952dfbbde560a59618f347c04287806e80eb9b51862dce3c0db4269d510a3be0`
+- Repository copy: 28,443 UTF-8 bytes after text retrieval/line-ending normalisation; this is a text-normalised copy, not a byte-identical archive. The original Library artifact remains the hash reference.
 - Existing regression harness: `tests/jobdesk-core.test.cjs`
 
 ## Verification performed on the exact source
@@ -24,7 +25,7 @@ The exact Library source has now been copied into this private repository under 
 - `node --check` passed for the complete inline script.
 - 59 HTML IDs found; no duplicate IDs.
 - 24 form/input/select/textarea/button controls found by static scan.
-- The source hash matches the previously recorded 26 November source hash exactly.
+- The original Library artifact hash matches the previously recorded 26 November source hash exactly. The tracked repository copy is text-normalised; its own blob SHA is recorded by GitHub and must not be confused with the original artifact hash.
 - Existing historical report records 21/21 core regression tests passing against this source at that checkpoint.
 
 ## Product surface confirmed in source
