@@ -21,12 +21,13 @@ const recordEnd = match[1].indexOf('function preparePrint(){', recordStart);
 assert.ok(recordStart >= 0 && recordEnd > recordStart, 'record text formatter should exist');
 const recordSource = match[1].slice(recordStart, recordEnd);
 const makeRecordText = new Function('rows', '$', 'money', 'ScopeChangeCore', recordSource + '\nreturn recordText;');
-const recordText = makeRecordText(
+const recordFormatter = makeRecordText(
   () => [{description:'Additional materials',amountText:'12.50'}],
   id => ({value:id === 'jobLabel' ? 'Driveway job' : ''}),
   pence => '£' + (pence / 100).toFixed(2),
   core
 );
+const recordText = recordFormatter({base:25000,delta:1250,total:26250});
 let passed = 0;
 function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
 
