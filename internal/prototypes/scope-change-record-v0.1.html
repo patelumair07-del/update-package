@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Scope & Change Record · Calderform prototype</title>
+<style>
+:root{color-scheme:light;--ink:#142b29;--muted:#536460;--line:#d5dfd8;--paper:#f4f6f2;--white:#fff;--green:#155548;--pale:#eff5ef;--accent:#d8f27b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#102b29;color:white;padding:18px max(18px,calc((100% - 1060px)/2);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}header strong{font-size:20px}header small{color:#c7e9d4}main{max-width:1060px;margin:auto;padding:24px 18px 54px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#5d7568}h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-1.7px;margin:9px 0}h2{font-size:19px;margin:0 0 12px}.intro{color:var(--muted);max-width:720px;margin:8px 0 22px}.notice{border:1px solid #d9dfc6;background:#f7f9e9;padding:12px 14px;border-radius:10px;color:#48533b;font-size:13px;margin:16px 0}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{display:block;font-size:13px;font-weight:700;color:#31483c}input,textarea{display:block;width:100%;min-width:0;margin-top:5px;border:1px solid #b9c9c1;border-radius:8px;padding:10px 11px;font:inherit;color:var(--ink);background:#fbfdfb}textarea{min-height:88px;resize:vertical}input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #d8f27b;outline-offset:2px}.wide{grid-column:1/-1}.change-list{display:grid;gap:10px;margin:12px 0}.change-row{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:8px;align-items:end;padding:12px;background:#f6f8f4;border:1px solid var(--line);border-radius:10px}.change-row label{font-size:12px}.change-row input{font-size:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{font:inherit;cursor:pointer;border:1px solid #b9c9c1;border-radius:9px;padding:10px 13px;background:white;color:var(--ink);font-weight:700}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}.remove{padding:9px 11px;color:#8c2929}.summary{position:sticky;top:16px}.total{background:#102b29;color:white;border-radius:12px;padding:17px;margin:12px 0}.total small{color:#c7e9d4}.total strong{display:block;color:var(--accent);font-size:clamp(30px,5vw,42px);letter-spacing:-1.5px}.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.line strong{white-space:nowrap}.muted{color:var(--muted);font-size:12px}.status{min-height:20px;color:var(--muted);font-size:13px;margin-top:12px}.bad{color:#a12525}.fine{color:#25613d}#printSheet{display:none}.screen-only{display:block}footer{max-width:1060px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:12px}@media(max-width:760px){.layout{grid-template-columns:1fr}.summary{position:static}}@media(max-width:520px){main{padding:18px 12px 40px}.panel{padding:15px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.change-row{grid-template-columns:1fr 1fr}.change-row label:first-child{grid-column:1/-1}.change-row .remove{grid-column:1/-1;width:100%}}@media print{body{background:white;color:#111;font-size:12pt}header,.screen-only,footer{display:none!important}main{max-width:none;padding:0}#printSheet{display:block!important}#printSheet h1{font-size:25pt}#printSheet h2{margin-top:18pt}#printSheet .print-total{font-size:24pt;font-weight:800;border:1px solid #777;padding:12pt;margin:14pt 0}#printSheet .print-block{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #bbb;padding:8pt 0}#printSheet .print-table{width:100%;border-collapse:collapse;margin:10pt 0}#printSheet .print-table td,#printSheet .print-table th{border-bottom:1px solid #bbb;padding:6pt;text-align:left}#printSheet .disclaimer{font-size:9pt;color:#444;margin-top:20pt}}
+</style>
+</head>
+<body>
+<header><strong>calderform. / Scope & Change Record</strong><small>PRIVATE PRODUCT PROTOTYPE · v0.1</small></header>
+<main>
+<div class="screen-only">
+<p class="eyebrow">A focused workflow experiment</p>
+<h1>Make the work clear. Record what changes.</h1>
+<p class="intro">Set out what an agreed job includes, what it excludes and how later changes affect the quoted amount. This prototype creates a print-ready record; it does not store or send your information.</p>
+<div class="notice"><strong>Prototype boundary:</strong> This is a research prototype, not a contract, legal document, invoice or proof that a customer accepted a change. Agree scope, price and any required terms with the customer separately before work proceeds.</div>
+<div class="layout">
+<section class="panel" aria-labelledby="detailsTitle">
+<h2 id="detailsTitle">Original job</h2>
+<div class="fields">
+<label class="wide">Job reference or short label<input id="jobLabel" maxlength="80" value="Example job" autocomplete="off"></label>
+<label>Original quoted amount (£)<input id="baseAmount" inputmode="decimal" value="250.00" maxlength="14"></label>
+<label>Quote date<input id="quoteDate" type="date"></label>
+<label class="wide">Work included<textarea id="included" maxlength="1200" placeholder="List the work included in the original amount"></textarea></label>
+<label class="wide">Exclusions<textarea id="excluded" maxlength="800" placeholder="List anything not included"></textarea></label>
+<label class="wide">Assumptions or access requirements<textarea id="assumptions" maxlength="800" placeholder="For example: access, preparation or customer-supplied items"></textarea></label>
+</div>
+<div class="line" style="margin-top:20px"><strong>Changes requested after the original quote</strong><span class="muted">Signed amounts: add or credit</span></div>
+<p class="muted">Record each change separately. Enter a positive amount for additional work or a negative amount for a credit. Keep descriptions factual and specific.</p>
+<div id="changeList" class="change-list" aria-live="polite"></div>
+<button id="addChange" type="button">+ Add a change</button>
+<div class="actions">
+<button id="print" class="primary" type="button">Prepare print record</button>
+<button id="copy" type="button">Copy summary</button>
+<button id="reset" type="button">Reset example</button>
+</div>
+<p id="status" class="status" role="status">Edit the example or enter your own test figures.</p>
+</section>
+<aside class="panel summary" aria-labelledby="summaryTitle">
+<h2 id="summaryTitle">Revised amount</h2>
+<div class="total"><small>Original quote plus recorded changes</small><strong id="revisedTotal">£250.00</strong></div>
+<div class="line"><span>Original amount</span><strong id="baseOutput">£250.00</strong></div>
+<div class="line"><span>Net change</span><strong id="changeOutput">£0.00</strong></div>
+<div class="line"><span>Number of changes</span><strong id="changeCount">0</strong></div>
+<p class="muted">This is an arithmetic summary of the amounts entered. It does not determine tax, VAT, overhead, profit, payment status or whether a change has been accepted.</p>
+</aside>
+</div>
+</div>
+<section id="printSheet" aria-label="Printable scope and change record">
+<p class="eyebrow">Calderform · Scope & Change Record</p>
+<h1 id="pJobLabel"></h1>
+<p id="pDate"></p>
+<div class="print-total">Revised quoted amount: <span id="pTotal"></span></div>
+<table class="print-table"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="pChanges"></tbody></table>
+<h2>Original work included</h2><div class="print-block" id="pIncluded"></div>
+<h2>Exclusions</h2><div class="print-block" id="pExcluded"></div>
+<h2>Assumptions / access</h2><div class="print-block" id="pAssumptions"></div>
+<p class="disclaimer">This is a scope and change record prepared from the information entered. It is not a contract, invoice, tax calculation or legal advice. It does not prove acceptance or authorisation. Confirm the final scope, price, applicable taxes and any required customer approval separately before proceeding.</p>
+</section>
+</main>
+<footer>Private research prototype. Data stays in this page session and is not saved to browser storage or transmitted by this tool. Do not enter personal, payment or confidential customer information.</footer>
+<script>
+'use strict';
+const ScopeChangeCore=(()=>{
+ const MAX_PENCE=100000000;
+ function parseMoney(value){
+  const s=String(value??'').trim();
+  if(!/^-?\\d+(?:\\.\\d{1,2})?$/.test(s))return null;
+  const negative=s.startsWith('-'),unsigned=negative?s.slice(1):s,parts=unsigned.split('.');
+  const whole=Number(parts[0]),fraction=Number(((parts[1]||'')+'00').slice(0,2));
+  if(!Number.isSafeInteger(whole))return null;
+  const pence=whole*100+fraction;
+  if(!Number.isSafeInteger(pence)||pence>MAX_PENCE)return null;
+  return negative?-pence:pence;
+ }
+ function calculate(basePence,changes){
+  if(!Number.isSafeInteger(basePence)||basePence<0||basePence>MAX_PENCE||!Array.isArray(changes)||changes.length>100)return {valid:false,reason:'invalid-input',base:basePence,delta:0,total:null};
+  let delta=0;
+  for(const item of changes){
+   if(!item||typeof item.description!=='string'||!item.description.trim()||item.description.trim().length>200||!Number.isSafeInteger(item.amountPence)||Math.abs(item.amountPence)>MAX_PENCE)return {valid:false,reason:'invalid-change',base:basePence,delta,total:null};
+   delta+=item.amountPence;
+   if(!Number.isSafeInteger(delta)||Math.abs(delta)>MAX_PENCE)return {valid:false,reason:'limit-exceeded',base:basePence,delta,total:null};
+  }
+  const total=basePence+delta;
+  if(total<0)return {valid:false,reason:'negative-total',base:basePence,delta,total};
+  if(total>MAX_PENCE)return {valid:false,reason:'limit-exceeded',base:basePence,delta,total};
+  return {valid:true,reason:null,base:basePence,delta,total};
+ }
+ return Object.freeze({MAX_PENCE,parseMoney,calculate});
+})();
+window.ScopeChangeCore=ScopeChangeCore;
+const $=id=>document.getElementById(id);
+const money=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
+let rowCount=0;
+function rows(){return [...$('changeList').querySelectorAll('.change-row')].map(row=>({description:row.querySelector('[data-description]').value.trim(),amountText:row.querySelector('[data-amount]').value}));}
+function current(){
+ const base=ScopeChangeCore.parseMoney($('baseAmount').value),changes=rows().map(r=>({description:r.description,amountPence:ScopeChangeCore.parseMoney(r.amountText)}));
+ if(base===null||changes.some(c=>c.amountPence===null))return {valid:false,reason:'invalid-input'};
+ return ScopeChangeCore.calculate(base,changes);
+}
+function render(){
+ const base=ScopeChangeCore.parseMoney($('baseAmount').value),changes=rows(),calc=current();
+ $('baseOutput').textContent=base===null?'—':money(base);
+ $('changeCount').textContent=String(changes.length);
+ $('changeOutput').textContent=calc.valid?money(calc.delta):'—';
+ $('revisedTotal').textContent=calc.valid?money(calc.total):'Check entries';
+ $('revisedTotal').classList.toggle('bad',!calc.valid);
+ $('print').disabled=$('copy').disabled=!calc.valid||!$('jobLabel').value.trim();
+ return calc;
+}
+function addChange(description='',amount='0.00'){
+ if($('changeList').children.length>=20){$('status').textContent='Maximum 20 change entries in this prototype.';return;}
+ const row=document.createElement('div');row.className='change-row';
+ const descLabel=document.createElement('label');descLabel.textContent='Change description';
+ const desc=document.createElement('input');desc.type='text';desc.maxLength=200;desc.required=true;desc.dataset.description='true';desc.value=description;desc.placeholder='e.g. Additional materials';
+ descLabel.append(desc);
+ const amountLabel=document.createElement('label');amountLabel.textContent='Amount change (£)';
+ const input=document.createElement('input');input.type='text';input.inputMode='decimal';input.maxLength=14;input.dataset.amount='true';input.value=amount;input.setAttribute('aria-label','Signed amount change in pounds');
+ amountLabel.append(input);
+ const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='Remove';remove.setAttribute('aria-label','Remove change entry');remove.addEventListener('click',()=>{row.remove();render()});
+ row.append(descLabel,amountLabel,remove);$('changeList').append(row);
+ desc.addEventListener('input',render);input.addEventListener('input',render);render();desc.focus();
+}
+function recordText(calc){
+ const data=rows();
+ return [
+ 'SCOPE & CHANGE RECORD',
+ 'Job: '+$('jobLabel').value.trim(),
+ 'Date: '+($('quoteDate').value||'Not supplied'),
+ 'Original amount: '+money(calc.base),
+ 'Recorded changes:',
+ ...(data.length?data.map((x,i)=>(i+1)+'. '+x.description+' — '+money(ScopeChangeCore.parseMoney(x.amountText))):['No changes recorded']),
+ 'Net change: '+money(calc.delta),
+ 'Revised quoted amount: '+money(calc.total),
+ '',
+ 'WORK INCLUDED', $('included').value.trim()||'Not supplied',
+ '',
+ 'EXCLUSIONS', $('excluded').value.trim()||'Not supplied',
+ '',
+ 'ASSUMPTIONS / ACCESS', $('assumptions').value.trim()||'Not supplied',
+ '',
+ 'This is a scope and change record, not a contract, invoice, tax calculation or proof of customer acceptance. Confirm scope, price, applicable taxes and any required approval separately.'
+ ].join('\\n');
+}
+function preparePrint(){
+ const calc=render();
+ if(!calc.valid||!$('jobLabel').value.trim()){$('status').textContent='Check the job label and all amounts before preparing the record.';return false;}
+ $('pJobLabel').textContent=$('jobLabel').value.trim();$('pDate').textContent='Record prepared: '+new Date().toLocaleDateString('en-GB')+($('quoteDate').value?' · Original quote date: '+$('quoteDate').value:'');
+ $('pTotal').textContent=money(calc.total);$('pIncluded').textContent=$('included').value.trim()||'Not supplied';$('pExcluded').textContent=$('excluded').value.trim()||'Not supplied';$('pAssumptions').textContent=$('assumptions').value.trim()||'Not supplied';
+ const body=$('pChanges');body.textContent='';
+ const entries=rows();
+ if(!entries.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=2;td.textContent='No changes recorded';tr.append(td);body.append(tr);}
+ else for(const entry of entries){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=entry.description;b.textContent=money(ScopeChangeCore.parseMoney(entry.amountText));tr.append(a,b);body.append(tr);}
+ $('status').textContent='Print record prepared. Use your browser print dialog to print or save as PDF.';return true;
+}
+$('addChange').addEventListener('click',()=>addChange());
+$('baseAmount').addEventListener('input',render);$('jobLabel').addEventListener('input',render);
+$('print').addEventListener('click',()=>{if(preparePrint())window.print()});
+$('copy').addEventListener('click',async()=>{const calc=render();if(!calc.valid||!$('jobLabel').value.trim())return;try{await navigator.clipboard.writeText(recordText(calc));$('status').textContent='Summary copied.';}catch{$('status').textContent='Clipboard unavailable. Use Prepare print record instead.';}});
+$('reset').addEventListener('click',()=>{$('jobLabel').value='Example job';$('baseAmount').value='250.00';$('quoteDate').value='';$('included').value='';$('excluded').value='';$('assumptions').value='';$('changeList').textContent='';$('status').textContent='Example restored.';render();});
+render();
+</script>
+</body>
+</html>
