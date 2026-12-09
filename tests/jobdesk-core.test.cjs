@@ -86,4 +86,23 @@ test('CSV prefixes formula-like text', () => {
   assert.equal(core.csv('  @SUM(A1:A2)'), '"\'  @SUM(A1:A2)"');
   assert.equal(core.csv('\t=cmd'), '"\'\t=cmd"');
 });
+
+test('actual revenue above the safe storage ceiling is rejected', () => assert.equal(core.validJob({...jobB,actual:{revenue:100000000001,cost:1}}), false));
+test('actual revenue must be a safe integer in pence', () => assert.equal(core.validJob({...jobB,actual:{revenue:1.5,cost:1}}), false));
+test('actuals require both revenue and cost', () => assert.equal(core.validJob({...jobB,actual:{revenue:100}}), false));
+test('job label longer than 80 characters is rejected', () => assert.equal(core.validJob({...jobA,name:'x'.repeat(81)}), false));
+test('whitespace-only job label is rejected', () => assert.equal(core.validJob({...jobA,name:'   '}), false));
+test('estimate with wrong number of input values is rejected', () => assert.equal(core.validJob({...jobA,v:[1,2,3]}), false));
+test('job list above 1,000 records is rejected', () => assert.equal(core.validList(Array.from({length:1001},(_,i)=>({...jobA,id:'job-'+i}))), false));
+test('two incoming records with same ID invalidate a merge', () => assert.throws(() => core.planMerge([], [jobA,{...jobA,name:'Second version'}])));
+test('same ID with different actuals is treated as a conflict and current record is preserved', () => {
+  const current={...jobB,actual:{revenue:12000,cost:7000}};
+  const incoming={...jobB,actual:{revenue:13000,cost:7000}};
+  const r=core.planMerge([current],[incoming]);
+  assert.equal(r.conflicts,1); assert.equal(r.next[0].actual.revenue,12000);
+});
+test('same ID with identical actuals is counted as identical', () => {
+  const r=core.planMerge([jobB],[{...jobB,actual:{...jobB.actual}}]);
+  assert.equal(r.identical,1); assert.equal(r.added,0); assert.equal(r.conflicts,0);
+});
 process.stdout.write('\n' + passed + ' tests passed.\n');
