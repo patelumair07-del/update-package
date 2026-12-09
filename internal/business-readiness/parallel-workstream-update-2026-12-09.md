@@ -101,3 +101,33 @@ Work concurrently, with one concrete deliverable per stream:
 6. Operations: close the contact/legal facts that can be confirmed privately; keep unresolved legal advice and hosting terms visibly blocked.
 
 **Bottom line:** the current evidence argues against building another generic CRM or calculator. Calderform should compete through a narrow, demonstrably better workflow, or not build it.
+
+
+## Live-site audit and website candidate correction — 9 December 2026
+
+A fresh read-only inspection of the public domain returned HTTP 200 and confirmed the current page content. It also exposed issues that should be tracked separately from the draft candidate:
+
+- The live homepage's Open Graph URL still points to the old `update-package.netlify.app` hostname, despite the public page loading at `calderform.netlify.app`.
+- The live `/robots.txt` and `/sitemap.xml` both return HTTP 404.
+- The FAQ says Calderform is still developing its feedback route; this is a real trust/feedback gap, not merely a missing policy document.
+- The footer contains a Netlify-branded promotional badge. The reviewed repository HTML does not contain that badge, so its origin must be checked in Netlify configuration/injected platform UI rather than blindly editing page source.
+- The current live page lists JobDesk, Job Scope & Change Pack, Quote Follow-up Tracker and Job Cost Review Sheet with differing statuses. These status descriptions are candid, but the number of visible concepts may create an impression of a larger product range than is actually usable.
+
+The draft PR #25 already had the correct canonical and Open Graph URLs in its root source, but its `public/index.html` copy was stale and did not match the source that the Netlify build copies into the publish directory. The publish-directory copy has now been aligned to the root homepage.
+
+Verified branch checks after the change:
+- Root `index.html` and `public/index.html` are byte-for-byte identical.
+- Exactly one canonical URL and one Open Graph URL point to `https://calderform.netlify.app/`.
+- The obsolete `update-package.netlify.app` hostname is absent from the homepage source.
+- `robots.txt` points to the sitemap on the Calderform domain.
+- The sitemap contains the canonical Calderform homepage.
+
+These are source-level checks on the draft branch. They do not establish that the live domain has changed. PR #25 remains draft/unmerged and production remains unchanged. The latest observed hosted GitHub Actions run before this correction failed with no steps and no log URL; no new workflow run was returned immediately after the file update.
+
+### Immediate website follow-up
+
+1. Obtain the actual GitHub Actions runner/check-run diagnostic; do not keep blindly rerunning a workflow whose job never exposes steps or logs.
+2. Inspect a genuine Deploy Preview when an authenticated preview route is available.
+3. Recheck the live canonical, Open Graph URL, robots and sitemap only after an approved deployment.
+4. Establish a real feedback/contact route and decide whether to remove the platform badge through the correct Netlify setting.
+5. Review whether every prototype needs to be listed on the public homepage before the business has a usable feedback channel and evidence for each concept.
