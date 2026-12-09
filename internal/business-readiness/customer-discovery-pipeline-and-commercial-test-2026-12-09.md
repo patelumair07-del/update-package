@@ -151,3 +151,32 @@ These are additional candidates only. No contact has been made with them as part
 
 ### Suggested interview balance
 To avoid a biased sample, aim for at least one mixed-trade operator, one recurring exterior-cleaning operator and one multi-person service business, alongside the existing detailing and property-maintenance invitations. Ask each about a recent job, not hypothetical software features. Do not build a product unless the same costly friction recurs independently within a clearly defined segment.
+
+
+## Outreach checkpoint — 9 December 2026
+
+A read-only Gmail review was completed after the latest follow-ups.
+
+### Existing research contacts
+
+| Contact | Original invitation | Follow-up | Reply status at review |
+|---|---:|---:|---|
+| Fine Finish Auto Detailing | 28 Nov 2026 | 9 Dec 2026 | No reply found |
+| The Kept Home | 28 Nov 2026 | 9 Dec 2026 | No reply found |
+| Daz Valeting | 26 Nov 2026 | 9 Dec 2026 | No reply found |
+
+Each follow-up explicitly said this is research rather than a sales approach and that no further chasing would take place. Do not send another follow-up to these contacts unless they reply or the owner explicitly asks to reopen contact.
+
+### New West Yorkshire prospects
+
+The three prospects listed above (West Yorkshire Handyman, Mow & Glow and Yorkshire Property Works) remain research candidates only. No invitation has been sent to them. Their team sizes/workflows remain unverified except that Yorkshire Property Works describes a team of tradespeople.
+
+### Current discovery status
+
+- Follow-ups sent in this checkpoint: 3.
+- Replies found: 0.
+- Completed interviews confirmed: 0.
+- New prospects contacted: 0.
+- Product build decisions justified by this outreach: 0.
+
+Non-response is not rejection and is not evidence of demand. Pause outbound messages briefly and prioritise other routes to genuine practitioner conversations, such as existing personal/business networks or consent-based introductions. Keep JobDesk private HOLD.
