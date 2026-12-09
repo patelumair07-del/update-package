@@ -1,10 +1,11 @@
 'use strict';
 // Dependency-free regression tests against the actual functions in jobdesk.html.
 // Usage: node tests/jobdesk-core.test.cjs [path/to/jobdesk.html]
+// Default: tracked private baseline at internal/jobdesk/jobdesk-v0.10.html
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const sourcePath = process.argv[2] || process.env.JOBDESK_HTML || require('node:path').join(__dirname, '..', 'jobdesk.html');
+const sourcePath = process.argv[2] || process.env.JOBDESK_HTML || require('node:path').join(__dirname, '..', 'internal', 'jobdesk', 'jobdesk-v0.10.html');
 const source = fs.readFileSync(sourcePath, 'utf8');
 
 function extract(start, end) {
