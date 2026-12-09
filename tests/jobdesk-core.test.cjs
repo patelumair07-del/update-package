@@ -25,11 +25,12 @@ const validJob = extract('function validJob(j){', '}function validList');
 const validList = extract('function validList(x){', '}function cleanJobs');
 const sameJob = extract('function sameJob(a,b){', '}function planMerge');
 const planMerge = extract('function planMerge(current,incoming){', '}let importEpoch');
+const varianceStats = extract('function varianceStats(j){', '}function renderPerformance');
 const csvStart = source.indexOf('function csv(x){');
 const csvEnd = source.indexOf("$('export')", csvStart);
 assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
 const csv = source.slice(csvStart, csvEnd);
-const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv], '({calc,valid,validJob,validList,planMerge,csv})');
+const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv, varianceStats], '({calc,valid,validJob,validList,planMerge,csv,varianceStats})');
 let passed = 0;
 function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
 
@@ -62,6 +63,24 @@ test('unsupported precision rejected', () => assert.equal(core.valid([4.1,20,15,
 test('NaN and Infinity rejected', () => { assert.equal(core.valid([NaN,20,15,5,10,20]), false); assert.equal(core.valid([Infinity,20,15,5,10,20]), false); });
 const jobA = {id:'job-1',name:'Driveway detail',v:baseline,actual:null};
 const jobB = {id:'job-2',name:'Interior clean',v:[2,20,5,3,10,20],actual:{revenue:10000,cost:7000}};
+
+test('actual cost variance is positive when job exceeds estimated cost', () => {
+  const r=core.varianceStats({...jobA,actual:{revenue:15000,cost:12000}});
+  assert.equal(r.estimated,11000); assert.equal(r.actual,12000); assert.equal(r.variance,1000);
+});
+test('actual cost variance is negative when job costs less than estimate', () => {
+  const r=core.varianceStats({...jobA,actual:{revenue:15000,cost:9000}});
+  assert.equal(r.variance,-2000);
+});
+test('actual cost variance stays unrecorded for estimate-only jobs', () => {
+  const r=core.varianceStats(jobA);
+  assert.equal(r.actual,null); assert.equal(r.variance,null); assert.equal(r.estimated,11000);
+});
+test('job cards expose actual cost and cost variance labels', () => {
+  assert.match(source,/\['Actual cost',variance\.actual\]/);
+  assert.match(source,/\['Cost variance',variance\.variance\]/);
+});
+
 test('valid estimate-only job accepted', () => assert.equal(core.validJob(jobA), true));
 test('valid job with actuals accepted', () => assert.equal(core.validJob(jobB), true));
 test('invalid job ID rejected', () => assert.equal(core.validJob({...jobA,id:'../bad'}), false));
