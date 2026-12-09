@@ -45,4 +45,11 @@ test('rendered user text is assigned through textContent, not innerHTML', () => 
 test('print disclaimer avoids contract or acceptance claims', () => { assert.match(html,/not a contract, legal document, invoice/); assert.match(html,/does not prove acceptance or authorisation/); });
 test('responsive and print styles are present', () => { assert.match(html,/@media\(max-width:760px\)/); assert.match(html,/@media print/); });
 
+
+test('multiple additions and credits produce the correct net change', () => {
+  const r=core.calculate(25000,[{description:'Extra materials',amountPence:4500},{description:'Removed task',amountPence:-1000}]);
+  assert.equal(r.valid,true); assert.equal(r.delta,3500); assert.equal(r.total,28500);
+});
+test('change description above 200 characters is rejected', () => assert.equal(core.calculate(1000,[{description:'x'.repeat(201),amountPence:100}]).valid,false));
+test('UI caps the number of editable changes at 20', () => assert.match(match[1],/children\.length>=20/));
 process.stdout.write('\n' + passed + ' tests passed.\n');
