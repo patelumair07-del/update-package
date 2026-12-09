@@ -132,3 +132,22 @@ If contribution is zero or negative, do not scale acquisition. If support time g
 3. Aim for five completed conversations across at least two segments; record non-response separately from rejection.
 4. Do not build the print-first weekly sheet or quote tracker until interviews show a repeated gap.
 5. Keep JobDesk private HOLD. Do not invite these prospects to use it.
+
+
+## Fresh West Yorkshire discovery prospects — checked 9 December 2026
+
+These are additional candidates only. No contact has been made with them as part of this update. Do not treat them as customers, referrals or evidence of demand. Do not send a batch message; personalise each invitation and respect the published channel.
+
+| Business | Segment / evidence from public pages | Public contact route | Research angle | Qualification caveat |
+|---|---|---|---|---|
+| West Yorkshire Handyman | Mixed handyman/property maintenance: repairs, electrical fittings, flat-pack, painting, plumbing and general maintenance across West Yorkshire. | wyhandyman@outlook.com; https://www.wyhandyman.co.uk/contact-us/; 07988 381533 | How enquiries become quotes and how small reactive jobs are fitted around larger work. | Website speaks in plural but does not establish team size. Treat as a small-provider candidate, not confirmed sole trader. |
+| Mow & Glow | Batley-based exterior cleaning, with pressure washing, gutter cleaning and soffit/fascia work. Its own About page says it has grown through word of mouth and repeat customers; contact page separates general, quote/job and invoice queries. | enquiries@mowandglow.co.uk (quotes/job enquiries); info@mowandglow.co.uk (general); https://www.mowandglow.co.uk/contact | Quote intake, quote response, repeat work, job scheduling and how admin is divided. | Team size and exact workflow are not established. Use the quotes mailbox only for a relevant research invitation; do not send to all addresses. |
+| Yorkshire Property Works | Multi-trade property maintenance across West Yorkshire for homeowners, landlords and letting agents; About page explicitly describes a team of tradespeople. | yorkshirepropertyworks@gmail.com; https://www.yorkshirepropertyworks.co.uk/contact | Compare team coordination, quote-to-scheduled-job hand-off and landlord/reactive maintenance. | Likely a team operation, not a solo operator. Useful as a contrasting segment rather than a direct sole-trader proxy. |
+
+### Sources checked
+- West Yorkshire Handyman homepage/contact: https://www.wyhandyman.co.uk/ and https://www.wyhandyman.co.uk/contact-us/
+- Mow & Glow About/contact: https://www.mowandglow.co.uk/about and https://www.mowandglow.co.uk/contact
+- Yorkshire Property Works About/contact: https://www.yorkshirepropertyworks.co.uk/about and https://www.yorkshirepropertyworks.co.uk/contact
+
+### Suggested interview balance
+To avoid a biased sample, aim for at least one mixed-trade operator, one recurring exterior-cleaning operator and one multi-person service business, alongside the existing detailing and property-maintenance invitations. Ask each about a recent job, not hypothetical software features. Do not build a product unless the same costly friction recurs independently within a clearly defined segment.
