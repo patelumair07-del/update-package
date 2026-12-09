@@ -1,0 +1,103 @@
+# Calderform — parallel workstream update
+**Date:** 9 December 2026  
+**Status:** Internal execution note. Research signals and work status only; not a launch approval.
+
+## Operating decision
+
+Calderform must progress across several workstreams at once without confusing activity with traction. The company remains a broad digital-tools business under the promise **“Practical digital tools for better business.”** JobDesk is one product candidate, not the entire portfolio.
+
+Run these streams in parallel:
+1. Public website and free calculator readiness.
+2. JobDesk reliability and release evidence.
+3. Portfolio discovery for additional practical tools.
+4. Customer discovery and usability observation.
+5. Brand, content and distribution.
+6. Legal, support and commercial operations.
+
+Do not open more infrastructure projects unless they remove a measured blocker. Do not merge, deploy, publish policy drafts, activate payments, open JobDesk or contact customers without the required approval.
+
+## Workstream status on 9 December
+
+| Workstream | Current evidence | Next action | Gate / blocker |
+|---|---|---|---|
+| Website / free calculator | PR #25 remains open, draft and unmerged. Current observed GitHub Actions run 48087977959 failed; job 147553593757 returned no steps and no log URL. Previous branch-level calculator checks exist, but no hosted execution evidence. Production was previously observed with stale canonical/OG metadata and missing robots/sitemap files. | Resolve runner/account/repository-policy issue from GitHub-side diagnostics; independently inspect a genuine Deploy Preview; then test live homepage, calculator, mobile layout, metadata, headers and crawler files. | No production merge/deploy until preview and hosted checks are credible and owner approves. |
+| JobDesk | PR #27 open, draft and unmerged. v0.10 source tracked privately. 21/21 core cases passed in the reconstructed test run. Real-browser storage, import/export, print and mobile checks remain outstanding. | Add explicit failure-path tests for storage denial/quota, malformed startup data, interrupted/oversized import, merge conflicts and print/export; arrange a real browser session before calling acceptance complete. | Private HOLD. No sales, pilot or public access. |
+| Portfolio / next products | Existing portfolio strategy warns that cleaning and detailing software is crowded. Current scan adds direct practitioner evidence and newer competing products (see below). | Keep a ranked opportunity backlog, but validate pain before coding. Explore printable operations tools, quote follow-up and actual-vs-estimated job review as hypotheses—not approved builds. | No new product build until repeated pain and a reachable segment are demonstrated. |
+| Customer discovery | Three individual follow-up emails were sent on 9 December to previously contacted operators. No replies or interviews are verified in the records reviewed. Existing guide and West Yorkshire prospect shortlist remain available. | Record replies if they arrive; use one respectful follow-up limit; identify fresh permission-based community routes and conduct 5 interviews plus 3 observed calculator sessions. | Do not count outreach sent, email opens, compliments or survey hypotheticals as validation. |
+| Brand / content / distribution | X has two launch/product posts. TikTok video 1 was posted; video 2 asset exists, posting unconfirmed. Instagram setup and design work are in progress; no verified post analytics were available. Metricool returned no connected brand data in this check. | Keep Calderform's broad positioning; create distinct educational content for different business problems. Capture actual post/reach/watch-time/profile/link metrics manually until analytics access exists. | Do not claim reach, growth or conversions without platform evidence. No posts are scheduled/published here. |
+| Legal / support / operations | PR #26 holds draft privacy, terms, support/complaints, technical privacy audit and readiness material. | Confirm legal operator identity, lawful public contact address, monitored mailbox owner, hosting/log terms, live cookies/requests, complaint handling and ICO fee self-assessment. | Draft policies are not approved for publication. |
+
+## New market signals reviewed
+
+### 1. Window-cleaning operators: workflow fit and switching costs
+
+A June 2026 discussion on the UK Window Cleaning Forums asked operators what they use to manage rounds, jobs and customers.
+
+Useful direct practitioner observations:
+- One operator said a long-used legacy tool's weekly jobs and prices printed onto one A4 sheet were valuable because the sheet gave a quick view of the day's/week's progress.
+- Another said Cleaner Planner met their needs and they did not want to switch.
+- A Squeegee user described new-customer/job creation as involving too many save steps and reported some awkward job-completion UI behaviour, but said these annoyances were not enough to trigger a switch.
+- Another operator described a painful migration of hundreds of customer records, followed by time savings from automated invoicing and payment requests.
+- A respondent raised MTD data export/bridging as a concern, but that is not evidence Calderform should build tax software.
+
+Source: https://windowcleaningforums.co.uk/threads/how-do-you-actually-keep-track-of-your-round-app-spreadsheet-notepad.40986/ (2–5 June 2026)
+
+Interpretation: ease of switching, migration cost, trusted support and a printable one-page workflow can matter as much as feature count. The A4 sheet is one operator's request, not validated demand.
+
+### 2. Mobile detailing: the basic feature set is crowded
+
+Current vendor pages surfaced in this scan advertise substantial overlap:
+- AutoBook: free limited plan; paid Solo £25/month and Business £75/month, with quotes, bookings, deposits, invoices, vehicle records and follow-ups. https://www.autobook.pro/
+- DetailBook: Essentials £25/month and Pro £50/month, with service areas, vehicle-size pricing, reminders and deposits. https://detailbook.co.uk/mobile-valeting-software.html
+- The Valet App: Solo £19/month and Team £39/month, with booking, customer/vehicle history, payments, invoices and repeat-customer reminders. https://www.thevaletapp.co.uk/valeters
+- Automate advertises an all-in-one booking platform from £49/month. https://getautomate.io/
+
+These are vendor claims and list prices, not independently verified product quality or customer demand. They make a generic detailing CRM, booking tool or calculator a weak entry point.
+
+### 3. Property maintenance / trades: established all-in-one alternatives
+
+Official product pages surfaced in this scan:
+- Powered Now advertises a sole-trader Business plan at £28/month plus VAT (with annual discount), including quotes, invoices, customer/job management, diary, job sheets, expense tracking and MTD support; higher plans add team and automation features. https://powerednow.com/pricing/
+- ServiceM8 advertises a free tier and paid UK plans from £25/month, with job-based limits and scheduling, quoting, invoicing and offline-related features. https://www.servicem8.com/uk/pricing
+- Tradify offers per-user plans and quote/job/invoice workflows. https://www.tradifyhq.com/uk/pricing
+
+This makes a broad “all your business admin in one app” proposition unrealistic for a small new entrant.
+
+### 4. Cross-segment signal: admin and follow-up friction
+
+A March 2026 survey of 167 UK small-business owner-operators, reported by Electrical Times, found quoting/invoicing and payment chasing among the most frequently named admin tasks. The sample was small and mixed-industry, and the survey was published by an automation consultancy, so treat it as directional rather than representative market proof.
+
+Source: https://www.electricaltimes.co.uk/uk-tradespeople-losing-ten-working-weeks-a-year-to-admin-they-could-automate-survey-finds/
+
+## Product opportunity hypotheses — not build approvals
+
+| Candidate | Why investigate | Why it may fail | Cheapest validation |
+|---|---|---|---|
+| Print-first weekly job/round sheet | A practitioner explicitly valued one A4 sheet for quick weekly visibility. | One anecdote; many established tools may already print schedules; likely niche-specific. | Ask 5 operators to show their current weekly sheet/route view and identify what is missing. |
+| Quote follow-up tracker | Quote follow-up and invoicing are recurring admin themes in trades discussions. | Existing CRMs and job tools already automate follow-up; standalone tracker may create duplicate entry. | Observe how 3 operators currently track sent quotes and what gets forgotten. |
+| Quoted-vs-actual job review | Adjacent to JobDesk's existing estimate and actuals model; could help identify recurring under/over-runs. | Competitors already advertise reporting; current JobDesk captures only total actual revenue/cost, not category-level variance. | Ask owners to walk through one anonymised completed job and show what they wish they knew afterwards. |
+| Repeat-job price review / increase planner | Recurring service businesses periodically change prices and need to preserve customer relationships. | Existing scheduling products may include bulk price changes; risk of becoming a generic template. | Ask operators to describe their last price increase and the actual admin steps. |
+| Customer-data migration/cleanup utility | Forum discussion shows migration of hundreds of records can be painful. | High support burden, many formats, data protection risk and strong incumbent import tools. | Ask 3 operators who recently switched software to show the anonymised migration steps. |
+
+**Decision:** no new product is approved for development from this evidence. The most promising next experiment is a low-fidelity print-first weekly job sheet and a quote follow-up workflow walkthrough, because both can be tested without building software. Keep the existing JobDesk quoted-vs-actual idea in the validation queue.
+
+## Evidence standards and next checkpoints
+
+- Keep practitioner reports, vendor claims, survey findings and Calderform hypotheses separate.
+- Record the source, date, segment, current workaround, consequence, frequency and contradictory evidence for every interview.
+- Do not collect customer personal data or invoices for discovery.
+- Before selecting a product, require a repeated problem across independent operators and a practical task test—not merely positive comments.
+- For content, track published status and actual platform metrics separately.
+- For website/legal work, verify the live service rather than inferring behaviour from source code alone.
+
+## Next execution cycle
+
+Work concurrently, with one concrete deliverable per stream:
+1. Website: obtain a useful diagnosis for the pre-step GitHub Actions failure and inspect the preview route.
+2. JobDesk: extend the core suite with failure-path cases and document what can only be verified in a browser.
+3. Portfolio: produce low-fidelity print-first and quote-follow-up test artefacts only after customer workflow evidence is collected.
+4. Discovery: progress new, individually researched prospects and permission-based channels; do not resend to the same three recent contacts.
+5. Marketing: prepare a balanced content batch covering pricing, quote follow-up and practical admin; no publication without approval.
+6. Operations: close the contact/legal facts that can be confirmed privately; keep unresolved legal advice and hosting terms visibly blocked.
+
+**Bottom line:** the current evidence argues against building another generic CRM or calculator. Calderform should compete through a narrow, demonstrably better workflow, or not build it.
