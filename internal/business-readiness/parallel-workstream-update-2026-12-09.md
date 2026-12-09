@@ -190,3 +190,10 @@ These are source-level checks on the draft branch. They do not establish that th
 - A separate source/configuration audit passed 12/12 checks for homepage copy parity, favicon/social metadata, canonical URL, robots/sitemap and Netlify test gate.
 - This is an in-memory V8 execution workaround, not a Node CLI run, Netlify build, hosted CI success or real-browser acceptance. Exact limitations are recorded in PR #25's execution review.
 - Pinning the hosted runner to ubuntu-22.04 did not resolve the pre-step failure, so it has been reverted to ubuntu-latest. The diagnostic startup step and timeout remain. No further blind runner-image changes are planned.
+
+
+### Commercial economics
+- Researched current public Netlify and Stripe UK pricing and added an initial unit-economics model.
+- The model shows the effect of Stripe's fixed 20p fee on low-value transactions and provides contribution/break-even formulas. It does not set a product price or assume VAT status.
+- Netlify's free tier currently has a hard monthly credit limit; Calderform's actual account plan/usage/auto-recharge still needs checking in the Netlify dashboard.
+- No payment account, billing or checkout settings were changed.
