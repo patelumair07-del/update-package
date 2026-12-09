@@ -182,3 +182,11 @@ These are source-level checks on the draft branch. They do not establish that th
 ### Product evidence counter-check
 - Added counter-evidence from Window Cleaning Forums (26 February 2020): one operator preferred spreadsheets for a three-van business, another kept a paper diary, while others preferred cloud software.
 - The product hypothesis must account for both adoption preferences. A replacement CRM is not justified; a small workflow bridge is only worth testing if operators repeatedly identify the same friction.
+
+
+### Calculator QA workaround — completed
+- The exact committed `scripts/test-calculator.cjs` was executed in an isolated V8 environment using minimal shims for its Node built-ins. The actual inline calculator JavaScript was extracted from the current PR #25 homepage and executed.
+- **29/29 tests passed**, including seven new invalid-input, range, precision, maximum-boundary and reset cases.
+- A separate source/configuration audit passed 12/12 checks for homepage copy parity, favicon/social metadata, canonical URL, robots/sitemap and Netlify test gate.
+- This is an in-memory V8 execution workaround, not a Node CLI run, Netlify build, hosted CI success or real-browser acceptance. Exact limitations are recorded in PR #25's execution review.
+- Pinning the hosted runner to ubuntu-22.04 did not resolve the pre-step failure, so it has been reverted to ubuntu-latest. The diagnostic startup step and timeout remain. No further blind runner-image changes are planned.
