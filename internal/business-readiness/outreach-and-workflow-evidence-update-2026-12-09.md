@@ -1,0 +1,90 @@
+# Calderform — outreach and workflow evidence update
+**Prepared:** 9 December 2026  
+**Status:** Internal operating record. No public release.
+
+## Outreach execution
+
+Two individually personalised research invitations were sent from the connected Calderform Gmail account on 9 December 2026:
+
+| Business | Recipient | Subject | Status |
+|---|---|---|---|
+| Detail Matters | matt@detailmattersvaleting.co.uk | Quick research question about running a mobile detailing business | Sent |
+| ASM Property Services | handyandyuk@live.co.uk | Short research chat about managing quotes and jobs | Sent |
+
+The messages requested an optional 10–15 minute conversation about existing workflows. They explicitly stated this was research, not a sales pitch, and did not request customer records or confidential information.
+
+No reply is confirmed at the time of this update. A sent message is not a conversation, interview, lead conversion or evidence of demand.
+
+Earlier invitations to Fine Finish Auto Detailing, The Kept Home and Daz Valeting were also previously sent. A Gmail search found the outgoing messages, but no confirmed responses. Do not send another message to those three businesses in this outreach batch.
+
+### Follow-up rule
+
+- Wait at least five working days before considering a single brief follow-up.
+- Only follow up if there is no response and the public contact channel permits ordinary business correspondence.
+- Do not follow up after a decline or request not to be contacted.
+- No repeated texts, calls or multi-channel chasing.
+- Log replies and completed interviews separately.
+
+## Additional practitioner evidence
+
+### UK Plumbers Forums — “Keeping everything organised”
+
+Source: https://ukplumbersforums.co.uk/threads/keeping-everything-organised.102917/  
+Thread date: 1 September 2018. This is historical practitioner discussion, not current market sizing.
+
+A sole-trader plumber described:
+- Using Google Calendar and accounting software, while writing enquiry details on an A5 pad.
+- Transferring information again to a larger A4 pad for quotes, then typing quotes into accounting software.
+- Struggling to plan smaller reactive jobs around larger booked projects.
+- Sometimes forgetting small jobs because details were split across multiple notebooks and digital tools.
+- Previously valuing a workflow that could convert a won quote into a calendar appointment and later into an invoice.
+
+Other participants described a mixed approach: paper pads for small jobs, phone calendars/notes, and dedicated software for invoices and records.
+
+**What this supports:** fragmentation between enquiry capture, quote records, schedule and job completion is a credible workflow hypothesis in at least one trade discussion.
+
+**What it does not support:** current prevalence, willingness to pay, product-market fit, or a conclusion that this specific workflow remains unsolved in 2026. The discussion is old and operators already mentioned products such as Powered Now and gas-engineer software.
+
+### PistonHeads — self-employed time management discussion
+
+Source: https://www.pistonheads.com/gassing/topic.asp?f=92&h=0&t=2017283  
+Discussion began 13 January 2023.
+
+Participants described the value of consistent admin routines, one trusted capture method, scheduled daily admin time, calendar reminders and email-to-self workflows. This is a general sole-trader discussion, not evidence of a specific Calderform product gap.
+
+**Interpretation:** the best solution may be a small repeatable process or a paper/digital bridge rather than another software platform. Interview questions must explore why current tools are retained, not assume that fragmented tools mean customers want to switch.
+
+## Revised discovery questions
+
+For each interview, ask the operator to walk through one recent real job from first enquiry to completion:
+1. Where did the enquiry first arrive?
+2. How did you make sure it was not forgotten while you were working?
+3. Where did the quote live after it was sent?
+4. How did you decide whether and when to follow up?
+5. What happened when the customer accepted?
+6. How did the job enter the schedule?
+7. Where did actual time/materials/costs get recorded?
+8. Which part involved copying information between tools?
+9. Which part is already handled well by software or a routine?
+10. What would make a new tool not worth adopting?
+
+Ask about the last specific occurrence and frequency, not hypothetical feature preferences.
+
+## Product decision status
+
+- Print-first weekly schedule: still a hypothesis; one old forum post and the prior window-cleaning discussion are not sufficient validation.
+- Quote follow-up tracker: still a hypothesis; must establish whether operators already use reminders, inbox labels, booking software or accounting packages effectively.
+- Quoted-versus-actual review: remains in validation queue; JobDesk already includes some actuals capture, so avoid duplicate product development.
+- Generic CRM, invoicing, booking or calendar replacement: not approved.
+
+No new product is approved for full development.
+
+## Current evidence count
+
+- Fresh outreach invitations sent in this batch: 2.
+- Confirmed replies from this batch: 0.
+- Completed interviews from this batch: 0.
+- New direct practitioner discussions reviewed in this update: 2.
+- Product build decisions approved from this evidence: 0.
+
+Keep these counts separate from historic outreach and do not present forum posts as customer interviews.
