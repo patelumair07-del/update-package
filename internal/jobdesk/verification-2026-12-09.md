@@ -110,3 +110,32 @@ The regression harness previously defaulted to a root-level `jobdesk.html` path 
 - Harness default-path change committed and fetched back from the PR branch.
 - Re-executed all 21 existing test cases against the tracked source after the harness change: **21/21 passed**.
 - This is a reproducibility fix; it does not convert the blocked browser checks into passed tests.
+
+
+## Product engineering checkpoint — 9 December 2026
+
+### JobDesk regression expansion
+
+The tracked v0.10 source was rechecked after extending its dependency-free regression harness.
+
+- 10 additional tests now cover actual-value safe-integer and upper-bound validation, missing actual fields, overlong/blank job labels, malformed estimate arrays, the 1,000-job list ceiling, duplicate incoming IDs, and preservation of conflicting records with different actuals.
+- The full harness executed against the tracked source in an isolated V8 environment with minimal shims for Node built-ins: **31/31 passed**.
+- This is not a normal Node CLI run, CI run or browser acceptance test.
+- No JobDesk runtime source changes were made in this checkpoint. JobDesk remains private HOLD.
+
+### Scope & Change Record prototype v0.1
+
+A separate private prototype was added at `internal/prototypes/scope-change-record-v0.1.html`, with regression tests at `tests/scope-change-record.test.cjs`.
+
+- 25/25 tests passed in an isolated V8 environment.
+- The full inline script passed syntax compilation.
+- The core arithmetic uses integer pence, rejects unsupported decimal precision and amount limits, supports signed changes/credits, and rejects a negative revised total.
+- The UI is capped at 20 change entries.
+- The prototype has no local/session storage or network submission, and user content is rendered through textContent.
+- Print and copy summaries are implemented in source.
+
+**Unverified:** real-browser interaction, mobile visual QA, browser print/PDF output, clipboard permission behaviour, keyboard/screen-reader audit and cross-browser compatibility. The V8 tests are not a substitute for these checks.
+
+### Product boundary
+
+Scope & Change Record is a private research prototype, not a new public product. It is distinct from the free pricing calculator and JobDesk, but its demand is unvalidated. Keep it private until discovery demonstrates a repeated problem and users can complete the workflow unaided. Do not merge it into JobDesk or launch it based only on prototype completion.
