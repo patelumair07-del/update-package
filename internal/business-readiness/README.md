@@ -13,8 +13,8 @@ This review covers the current public Calderform website and the free Job Pricin
 - The only currently available product is the free Job Pricing Calculator.
 - The site says calculator entries are calculated in the browser and are not saved or sent.
 - The calculator has no account, checkout, payment, enquiry or submission flow.
-- The public footer currently exposes `patel.umair07@gmail.com` as a privacy-enquiry mailto address.
-- The site currently says that a feedback route is still being developed.
+- The live homepage scrape on 9 December 2026 exposed no direct email, contact form or feedback link; its FAQ says the feedback route is still being developed.
+- The earlier repository description of a public Gmail privacy-enquiry link is therefore stale and must not be relied on until rechecked against the deployed page.
 - Netlify publishes `public/`; the build command copies root `index.html` to `public/index.html`.
 - No standalone public privacy, terms, contact, support or complaints pages exist on `main`.
 
