@@ -104,3 +104,8 @@ After adding the favicon and social metadata, source checks returned:
 - Exactly one canonical URL remains and the old hostname is absent.
 
 These checks were run against GitHub-fetched source content in the inspection script. They are not an executed Netlify build, hosted test suite or browser acceptance run.
+
+
+## Runner pin reverted
+
+The pinned ubuntu-22.04 attempt did not change the pre-step failure. The workflow has therefore been returned to the maintained ubuntu-latest image while retaining the startup diagnostic step and 10-minute timeout. This avoids keeping an older runner pin that provided no benefit. The failure remains unresolved.
