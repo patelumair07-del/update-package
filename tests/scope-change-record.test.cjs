@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = process.argv[2] || require('node:path').join(__dirname, '..', 'internal', 'prototypes', 'scope-change-record-v0.1.html');
 const html = fs.readFileSync(path, 'utf8');
-const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+const match = html.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(match, 'prototype should contain one inline script');
 assert.doesNotThrow(() => new Function(match[1]), 'inline script should parse');
 const coreStart = match[1].indexOf('const ScopeChangeCore=(()=>{');
@@ -17,7 +17,7 @@ const sandbox = { window: {} };
 vm.runInNewContext(coreSource, sandbox);
 const core = sandbox.window.ScopeChangeCore;
 let passed = 0;
-function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\\n'); }
+function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
 
 test('zero pounds parses to zero pence', () => assert.equal(core.parseMoney('0'), 0));
 test('one penny parses exactly', () => assert.equal(core.parseMoney('0.01'), 1));
@@ -40,9 +40,9 @@ test('more than 100 changes is rejected by calculation boundary', () => assert.e
 test('aggregate amount beyond limit is rejected', () => assert.equal(core.calculate(core.MAX_PENCE,[{description:'Over limit',amountPence:1}]).valid,false));
 test('job label and scope fields are present', () => { assert.match(html,/id="jobLabel"/); assert.match(html,/id="included"/); assert.match(html,/id="excluded"/); assert.match(html,/id="assumptions"/); });
 test('print and copy actions are present', () => { assert.match(html,/id="print"/); assert.match(html,/id="copy"/); assert.match(html,/window\.print\(\)/); });
-test('prototype does not write to browser storage or transmit data', () => { assert.doesNotMatch(html,/localStorage|sessionStorage|fetch\\s*\\(|XMLHttpRequest|sendBeacon/); });
-test('rendered user text is assigned through textContent, not innerHTML', () => { assert.match(match[1],/\.textContent=/); assert.doesNotMatch(match[1],/\.innerHTML\\s*=/); });
+test('prototype does not write to browser storage or transmit data', () => { assert.doesNotMatch(html,/localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|sendBeacon/); });
+test('rendered user text is assigned through textContent, not innerHTML', () => { assert.match(match[1],/\.textContent=/); assert.doesNotMatch(match[1],/\.innerHTML\s*=/); });
 test('print disclaimer avoids contract or acceptance claims', () => { assert.match(html,/not a contract, legal document, invoice/); assert.match(html,/does not prove acceptance or authorisation/); });
-test('responsive and print styles are present', () => { assert.match(html,/@media\\(max-width:760px\\)/); assert.match(html,/@media print/); });
+test('responsive and print styles are present', () => { assert.match(html,/@media\(max-width:760px\)/); assert.match(html,/@media print/); });
 
-process.stdout.write('\\n' + passed + ' tests passed.\\n');
+process.stdout.write('\n' + passed + ' tests passed.\n');
