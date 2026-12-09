@@ -198,5 +198,57 @@ test("zero proposed price reports no cost coverage", () => {
 });
 
 
+
+test("negative hours are rejected without replacing the last valid estimate", () => {
+  form.dispatch("reset");
+  const last = elements.price.textContent;
+  elements.hours.value = "-1";
+  submit();
+  assert.equal(elements.price.textContent, last);
+});
+test("hours above the configured maximum are rejected", () => {
+  form.dispatch("reset");
+  const last = elements.price.textContent;
+  elements.hours.value = "10000.01";
+  submit();
+  assert.equal(elements.price.textContent, last);
+});
+test("non-numeric input is rejected", () => {
+  form.dispatch("reset");
+  const last = elements.price.textContent;
+  elements.hours.value = "not-a-number";
+  submit();
+  assert.equal(elements.price.textContent, last);
+});
+test("fractional values that violate the 0.01 step are rejected", () => {
+  form.dispatch("reset");
+  const last = elements.price.textContent;
+  elements.hours.value = "1.001";
+  submit();
+  assert.equal(elements.price.textContent, last);
+});
+test("proposed quote rejects negative and over-precision values", () => {
+  form.dispatch("reset");
+  elements.quote.value = "-1";
+  elements.quote.dispatch("input");
+  assert.match(elements.comparison.textContent, /Enter a valid non-negative price/);
+  elements.quote.value = "10.123";
+  elements.quote.dispatch("input");
+  assert.match(elements.comparison.textContent, /Enter a valid non-negative price/);
+});
+test("maximum allowed inputs remain finite and calculate exactly", () => {
+  setValues({ hours: 10000, rate: 100000, other: 1000000, margin: 90, buffer: 100 });
+  submit();
+  assert.equal(elements.price.textContent, "£20,020,000,000.00");
+});
+test("reset clears a previously entered proposed quote", () => {
+  form.dispatch("reset");
+  elements.quote.value = "150";
+  elements.quote.dispatch("input");
+  form.dispatch("reset");
+  assert.equal(elements.quote.value, "");
+  assert.equal(elements.price.textContent, "£125.00");
+});
+
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));
