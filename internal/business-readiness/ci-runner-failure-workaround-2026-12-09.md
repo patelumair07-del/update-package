@@ -1,0 +1,83 @@
+# Calderform — CI runner failure workaround
+**Prepared:** 9 December 2026  
+**Status:** Internal engineering record. No merge or production deployment.
+
+## Observed failure
+
+The PR #25 GitHub Actions workflow creates a workflow run and a job, but the job response consistently reports:
+- status: completed
+- conclusion: failure
+- steps: null
+- logs_url: null
+
+The GitHub job-log endpoint has returned a missing log object (BlobNotFound). No checkout, diagnostic, Node test or Python verification output is available.
+
+This is materially different from a test assertion failure. There is no evidence that the test command ran.
+
+## Workaround attempted
+
+Changed .github/workflows/calderform-site-checks.yml on the PR branch:
+- Replaced ubuntu-latest with pinned ubuntu-22.04.
+- Added a 10-minute job timeout.
+- Added an initial diagnostic step that prints runner OS/architecture, Node version, Python version and workspace path.
+
+Commit:  ba7da33736f7b526a42c6fc15ea2e3eea79d8632
+
+Both the push-triggered run and pull-request-triggered run were observed:
+- Push run: 48302994775
+- Pull request run: 48303009104
+
+Both failed with steps=null and logs_url=null. The runner-image pin did not resolve the failure. No test result can be inferred.
+
+## Root-cause assessment
+
+Most likely failure layer: hosted runner allocation/initialisation or GitHub Actions job setup before step execution.
+
+Not established:
+- Whether the failure is a GitHub-wide incident, repository/account configuration, billing/minute limit, runner image issue or integration/API reporting problem.
+- Whether the Node regression suite passes on the latest commit.
+- Whether the Netlify build preview passes.
+
+GitHub's public incident history records a resolved Actions disruption on 7 December 2026. This is background only; it does not prove the current failures share that cause:
+https://www.githubstatus.com/history
+
+## Safe fallback paths
+
+### A. Netlify build gate — already configured
+netlify.toml currently runs:
+`node scripts/test-calculator.cjs && cp index.html public/index.html`
+
+This is an independent execution path: a Netlify build should fail before copying/publishing the candidate homepage if the Node suite fails. It is not yet verified on a deploy preview for this PR. Do not call it passed until a real build log confirms the test output and build completion.
+
+### B. Local Node execution — use when a networked terminal is available
+From the repository root:
+```bash
+node --version
+node scripts/test-calculator.cjs
+```
+Expected successful output ends with a PASS summary and the named case list. Record the exact commit SHA, Node version, case count and output. Do not describe a local mock-DOM run as real-browser testing.
+
+### C. Hosted runner retry policy
+Do not repeatedly rerun identical jobs. After a meaningful interval or once GitHub reports service recovery:
+1. Retry one workflow run.
+2. Check whether the diagnostic step starts.
+3. If it starts, distinguish checkout, Node test, Python/SEO checks and Netlify output simulation.
+4. If it again has no steps/logs, stop changing test code and investigate repository Actions settings, billing/usage and runner availability in the GitHub UI.
+
+### D. Alternative runner image
+Pinned ubuntu-22.04 has already failed before steps. Do not keep rotating standard Ubuntu aliases without evidence. A different OS or larger runner may have different availability but can incur higher cost or require different shell setup; do not switch blindly.
+
+## Release gate
+
+Do not merge PR #25 or deploy production until at least one of these produces auditable output:
+- GitHub Actions completes all steps successfully; or
+- A genuine Netlify deploy preview completes the build command and exposes its logs, followed by a separate browser review.
+
+The local test evidence remains useful but does not replace a real build or browser acceptance test.
+
+## Next actions
+
+1. Inspect GitHub repository Actions settings and usage/billing in the GitHub UI if hosted jobs continue to fail before step startup.
+2. Obtain one Netlify Deploy Preview for the PR branch without changing production.
+3. If preview build passes, manually inspect calculator behaviour and metadata on the preview.
+4. Keep the production site unchanged until the user explicitly approves the release.
