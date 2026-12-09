@@ -124,4 +124,8 @@ test('same ID with identical actuals is counted as identical', () => {
   const r=core.planMerge([jobB],[{...jobB,actual:{...jobB.actual}}]);
   assert.equal(r.identical,1); assert.equal(r.added,0); assert.equal(r.conflicts,0);
 });
+test('job cards explain the meaning of positive cost variance', () => {
+  assert.match(source,/Cost variance = actual total cost minus estimated cost/);
+  assert.match(source,/Positive values indicate an overrun/);
+});
 process.stdout.write('\n' + passed + ' tests passed.\n');
