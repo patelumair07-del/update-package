@@ -27,6 +27,10 @@ This review covers the current public Calderform website and the free Job Pricin
 - `jobdesk-pilot-readiness.md` — internal evidence gate for any future JobDesk pilot; JobDesk remains on HOLD.
 - `customer-discovery-guide.md` — interview prompts, evidence standards and decision gates for validating the pricing problem without implying that JobDesk is available.
 - `first-offer-positioning-brief.md` — current product promise, unvalidated customer-segment hypotheses, offer directions and marketing claim guardrails.
+- `customer-discovery-pipeline-and-commercial-test-2026-12-09.md` — individually checked discovery prospects, outreach drafts and commercial validation criteria.
+- `outreach-and-workflow-evidence-update-2026-12-09.md` — records two invitations sent, current reply count and additional practitioner workflow evidence.
+- `content-batch-01-2026-12-09.md` — four Calderform educational content drafts; not approved or published.
+- `uk-digital-business-legal-readiness-2026-12-09.md` — official UK digital-business issue-spotting and future paid-product release gates.
 
 These are internal drafts and research aids. Do not publish them or treat them as legal advice. Do not open a JobDesk pilot until its separate readiness gate is satisfied. Segment and pricing assumptions in the positioning brief are hypotheses, not market findings.
 
