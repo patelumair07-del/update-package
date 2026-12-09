@@ -139,3 +139,15 @@ A separate private prototype was added at `internal/prototypes/scope-change-reco
 ### Product boundary
 
 Scope & Change Record is a private research prototype, not a new public product. It is distinct from the free pricing calculator and JobDesk, but its demand is unvalidated. Keep it private until discovery demonstrates a repeated problem and users can complete the workflow unaided. Do not merge it into JobDesk or launch it based only on prototype completion.
+
+
+### JobDesk individual-job variance view
+
+A focused product improvement was implemented in the private v0.10 source:
+- Each saved job now shows actual total cost and cost variance alongside quoted price, estimated cost and actual surplus.
+- Cost variance is defined as actual total cost minus estimated cost. Positive values indicate the job cost more than estimated; negative values indicate lower recorded cost.
+- Estimate-only jobs correctly show actual cost and variance as not recorded.
+- The pure `varianceStats` helper has three arithmetic/state tests; the UI metric labels have a static regression assertion.
+- The expanded JobDesk harness now passes **35/35** in the isolated V8 shim environment.
+
+This is an internal product improvement, not a public release. No real-browser layout check has been performed; the additional metric may need visual tuning on narrow screens. JobDesk remains private HOLD.
