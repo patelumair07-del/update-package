@@ -81,3 +81,26 @@ The local test evidence remains useful but does not replace a real build or brow
 2. Obtain one Netlify Deploy Preview for the PR branch without changing production.
 3. If preview build passes, manually inspect calculator behaviour and metadata on the preview.
 4. Keep the production site unchanged until the user explicitly approves the release.
+
+
+## Follow-up attempt — after pinned runner and diagnostics
+
+A subsequent metadata/favicon change triggered another push run:
+- Run: 48303262491
+- Job: 148300880780
+- Conclusion: failure
+- Steps: null
+- Logs URL: null
+
+This is the third observed failure after the runner pin/diagnostic attempt, and it still provides no test output. Do not change the calculator code to address this infrastructure symptom.
+
+## Additional source checks on the current PR branch
+
+After adding the favicon and social metadata, source checks returned:
+- Root and publish homepage are byte-for-byte identical.
+- `public/favicon.svg` exists and is linked from the homepage.
+- Twitter summary card, title and description tags exist.
+- Open Graph site name exists.
+- Exactly one canonical URL remains and the old hostname is absent.
+
+These checks were run against GitHub-fetched source content in the inspection script. They are not an executed Netlify build, hosted test suite or browser acceptance run.
