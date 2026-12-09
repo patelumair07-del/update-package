@@ -151,3 +151,12 @@ A focused product improvement was implemented in the private v0.10 source:
 - The expanded JobDesk harness now passes **35/35** in the isolated V8 shim environment.
 
 This is an internal product improvement, not a public release. No real-browser layout check has been performed; the additional metric may need visual tuning on narrow screens. JobDesk remains private HOLD.
+
+
+### Final regression checkpoint — 9 December 2026
+
+After adding the explanatory cost-variance note to each job card:
+- JobDesk regression harness: **36/36 passed** in the isolated V8 shim execution.
+- Full inline JobDesk JavaScript syntax compilation: passed.
+- Scope & Change Record regression harness: **28/28 passed**; full inline JavaScript syntax compilation passed.
+- No real-browser interaction, responsive visual review, print preview or assistive-technology acceptance was completed. These remain open release gates.
