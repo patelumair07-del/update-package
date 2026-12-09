@@ -180,3 +180,43 @@ The three prospects listed above (West Yorkshire Handyman, Mow & Glow and Yorksh
 - Product build decisions justified by this outreach: 0.
 
 Non-response is not rejection and is not evidence of demand. Pause outbound messages briefly and prioritise other routes to genuine practitioner conversations, such as existing personal/business networks or consent-based introductions. Keep JobDesk private HOLD.
+
+
+## Additional UK trades workflow evidence — 9 December 2026
+
+A further small set of public practitioner discussions was reviewed. These are qualitative leads, not representative market research.
+
+### 1. On-site quote construction and cost lookup
+
+A UK phone/electronics repair side-business owner described taking details on paper/email, transferring quotes to a spreadsheet, checking parts costs in another spreadsheet, then using a phone calculator to add parts and labour while on site. They said this could take around five minutes and that a £34/month option felt expensive; some other products did not cater to sole traders. A respondent disclosed that they were building a competing app, so their product recommendation is excluded from independent evidence.
+
+Source: https://www.diynot.com/diy/threads/quoting-on-site-what-do-you-actually-use.660164/ (thread started 20 August 2026; accessed 9 December 2026).
+
+### 2. Small-trade admin is not one universal problem
+
+A UK Business Forums thread about quoting tools included:
+- A solo operator describing notes, photos and quotes completed later at home.
+- A respondent describing a builder who uses a phone because apps felt too complicated.
+- Another respondent arguing that the real issue may be process complexity and rework, not missing features; their suggested lightweight workflow used phone notes/photos and a reusable quote template.
+- A later participant noting that some small traders may struggle to market and monetise a simple app.
+
+Source: https://www.ukbusinessforums.co.uk/threads/what-apps-are-trades-using-for-quoting-jobs-now.430559/ (started 19 March 2026; accessed 9 December 2026).
+
+### 3. Admin burden varies by operator and current setup
+
+A Reddit discussion in r/ukplumbing began with a UK handyman describing quoting, chasing, invoicing and expenses as a burden. Replies showed materially different setups: one small plumbing business reported low admin after moving bookkeeping/VAT to an accountant; another still found quoting difficult and used a job-specific checklist; others described accounting software, mileage tracking, AI-assisted quotes or custom workflows. Several replies contained product recommendations, referrals or commercial interests and are not treated as neutral endorsements.
+
+Source: https://www.reddit.com/r/ukplumbing/comments/1s2apus/does_anyone_have_any_hacks_to_decrease_the_admin/ (accessed 9 December 2026).
+
+### What this changes — and what it does not
+
+The evidence strengthens a narrow hypothesis worth testing: some one-person operators may need a faster way to combine reusable labour/material line items into an on-site quote without adopting a full CRM. It does **not** prove that Calderform should build that product, that the problem is common, or that a user will pay for it.
+
+The interviews should now explicitly compare:
+1. Quoting from scratch versus reusable price/parts lists.
+2. On-site quoting versus preparing quotes later.
+3. Time lost switching between notes, stock/price lists and calculators.
+4. Whether the operator already has a satisfactory workaround.
+5. Whether the problem is frequent and costly enough to justify another tool.
+
+Do not expand JobDesk or start a separate quote builder from this evidence alone. The next gate remains five completed conversations across at least two segments and three observed calculator usability sessions. Preserve contradictory evidence and do not infer demand from forum posts.
