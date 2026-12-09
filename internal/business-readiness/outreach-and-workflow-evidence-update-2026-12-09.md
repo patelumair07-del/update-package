@@ -88,3 +88,27 @@ No new product is approved for full development.
 - Product build decisions approved from this evidence: 0.
 
 Keep these counts separate from historic outreach and do not present forum posts as customer interviews.
+
+
+## Counter-evidence: many operators already have a system that works
+
+### Window Cleaning Forums — “Keeping track of customers and booking people in” (26 February 2020)
+Source: https://windowcleaningforums.co.uk/threads/keeping-track-of-customers-and-booking-people-in.31583/
+
+This discussion is useful because it contains conflicting operator views:
+- One operator said a spreadsheet worked well for a three-van business and rejected third-party apps due to concern about losing control of customer records.
+- Another described a paper diary and manually transposing repeat visits as a reliable process.
+- Other participants preferred cloud software, citing scheduling, invoices, payment tracking and customer history.
+- A user who tried several methods said Aworka was simpler and more efficient for their operation.
+
+**Commercial implication:** there is no single workflow preference. A new product must not assume that paper-first or software-first is universally better. Data ownership, offline reliability, migration effort, recurring subscription cost and switching risk are real adoption barriers. A lightweight export/print layer may be more acceptable than asking operators to replace their existing records, but that remains an untested hypothesis.
+
+This is 2020 discussion evidence and should not be used as a 2026 market-size or prevalence claim.
+
+### Updated discovery test
+During interviews, deliberately recruit at least:
+- One operator who prefers paper/spreadsheets and does not want cloud software.
+- One operator already using a dedicated field-service or trade platform.
+- One operator using a mixed workflow (calendar + messages + spreadsheet/accounting tool).
+
+Compare the problem frequency and switching barriers. If existing tools already solve the workflow, stop pursuing that product hypothesis.
