@@ -475,3 +475,42 @@ After the runner pin and diagnostic step, run `48303262491` / job `148300880780`
 
 ### Release consequence
 The calculator has stronger regression evidence and all 29 tests pass in the V8 workaround environment. Keep the PR draft and unmerged until a genuine Netlify deploy-preview build and browser acceptance review are completed. Production remains unchanged.
+
+## Live production audit — 10 December 2026, second pass
+
+A fresh Firecrawl fetch of the public homepage and both crawler endpoints was completed after the latest PR review.
+
+### Confirmed live output
+- `https://calderform.netlify.app/` returns HTTP 200 and serves the Calderform homepage.
+- The homepage metadata still reports Open Graph URL `https://update-package.netlify.app/`. The PR branch root `index.html` and `public/index.html` both contain the corrected Calderform URL and no old hostname.
+- `https://calderform.netlify.app/robots.txt` returns HTTP 404.
+- `https://calderform.netlify.app/sitemap.xml` returns HTTP 404.
+- The PR branch contains both crawler files. `robots.txt` points to the Calderform sitemap; the sitemap contains the canonical homepage.
+- The public homepage says the free Job Pricing Calculator is the only currently available product and that no paid products or purchases are open.
+- The public page also describes JobDesk as private testing, the Job Scope & Change Pack as a research prototype, the Quote Follow-up Tracker as a concept and the Job Cost Review Sheet as not publicly available. The page explicitly warns that these are not available to buy.
+- The public FAQ says the feedback route is still being developed. No working public feedback/contact route was found in the homepage links.
+- A Netlify promotional footer badge is visible in the live page. It does not appear in the fetched source snippet for the homepage; investigate the site plan/platform injection setting rather than deleting unrelated source content.
+
+### Branch/source comparison
+The current PR branch was fetched directly:
+- `index.html` and `public/index.html` are identical (same Git blob SHA).
+- The source includes the exact Google verification token once, corrected canonical/OG URL, and favicon/social metadata.
+- `public/robots.txt` and `public/sitemap.xml` exist in the branch.
+- `netlify.toml` publishes `public/` and runs `node scripts/test-calculator.cjs` before copying the verified root homepage into the publish directory.
+
+This source state is not reflected in the current production output. Do not claim the SEO changes are live.
+
+### Preview access and deployment evidence
+- Netlify's PR check for deploy ID `6b1a70057b41be20095db8f9` reported the header rule succeeded, no redirect rules were processed, and changed files had already been uploaded by a previous deploy with the same commit.
+- The Netlify deploy detail page returned HTTP 401 to the available read-only inspector and required account login. A public preview URL and rendered preview output were not recovered.
+- The GitHub verification job `149040488279` failed with no steps and no log URL. A separate job-steps request returned an empty array. No workflow command output is available.
+- Therefore, the existence of Netlify check events is confirmed, but a successful full build, preview URL, preview page content and real preview browser acceptance remain unverified.
+
+### Current release blockers
+1. Production still has the old Open Graph URL and missing crawler endpoints.
+2. Public feedback/support route is not ready.
+3. Netlify preview cannot yet be inspected from the available unauthenticated route.
+4. Hosted GitHub Actions verification still fails before any step is exposed.
+5. Legal operator identity, business contact details, privacy/terms/complaints and hosting-log disclosures remain unresolved.
+
+No production change, merge, publication or Search Console verification was performed. Keep PR #25 draft and unmerged until the owner can inspect a real preview, approve the release and resolve the public trust route. The public calculator's existing browser test evidence does not substitute for preview acceptance.
