@@ -220,3 +220,82 @@ The interviews should now explicitly compare:
 5. Whether the problem is frequent and costly enough to justify another tool.
 
 Do not expand JobDesk or start a separate quote builder from this evidence alone. The next gate remains five completed conversations across at least two segments and three observed calculator usability sessions. Preserve contradictory evidence and do not infer demand from forum posts.
+
+## Additional operator evidence — 10 December 2026
+
+A further review focused on the difference between operators who are satisfied with paper/spreadsheets and those who pay for job-management software. These are qualitative public forum accounts, not a representative survey or proof of willingness to buy.
+
+### 1. Round management: the market is already crowded and existing users are not all dissatisfied
+
+A June 2026 Window Cleaning Forums discussion was started by a developer explicitly researching whether there was a gap in round-management software. Treat the thread starter's framing as market-research solicitation, not independent demand evidence. The replies are more useful:
+
+- One operator asked for a feature that prints a full week's jobs and prices onto one A4 sheet, because they liked carrying a single paper overview.
+- Another said Cleaner Planner was already satisfactory, worked smoothly and cost £15/month, and they did not want to switch.
+- Other respondents named numerous existing products, including Squeegee, Cleaner Planner, Overture, George, Get Soapy, aWorka and others.
+- One respondent said adding hundreds of customer records during migration was painful, while the resulting automated invoicing, payment requests and reminders reduced admin.
+- Another said creating a new customer/job in Squeegee involved too many save steps, but the friction was not enough to justify switching.
+
+Source: https://windowcleaningforums.co.uk/threads/how-do-you-actually-keep-track-of-your-round-app-spreadsheet-notepad.40986/ (started 2 June 2026).
+
+**Interpretation:** Do not build another general round-management platform. A printable weekly sheet is a specific workflow preference expressed by one operator, not yet a validated product opportunity. Existing software has meaningful switching and migration advantages once populated.
+
+### 2. Paper and spreadsheets remain deliberate choices, not automatically signs of a problem
+
+In a February 2026 thread about tracking recurring work and unpaid jobs:
+
+- One operator described writing out upcoming work monthly and keeping a separate dated list of unpaid jobs.
+- Another said they had used spreadsheets for 27 years, did not want customer information dependent on a third-party provider and had no difficulty tracking due work or payments.
+- Another used a spreadsheet because it was simple, cheap and effective.
+- A software user valued automatic invoicing and reminders, but still had to match payments manually and did not find the higher-tier bank matching especially easy.
+
+Source: https://windowcleaningforums.co.uk/threads/work-tracking.40779/ (started 24 February 2026).
+
+A separate April 2024 record-keeping discussion shows similarly varied practice: spreadsheets on phones, weekly totals, printed A4 sheets and simple paper records all appear. Some operators prefer daily entry; others batch updates weekly.
+
+Source: https://windowcleaningforums.co.uk/threads/record-keeping.38904/ (started 17 April 2024).
+
+**Interpretation:** The right question is not "how do we move paper users online?" It is "where does the current method actually fail, and what is the smallest intervention that preserves the operator's preferred workflow?" Offline access, exportability, ownership and backup are product requirements to investigate, not marketing claims.
+
+### 3. Quote preparation: reusable price libraries already solve a real but narrow workflow for some trades
+
+A UK Plumbers Forums discussion about bathroom estimates (November 2018) includes one plumber who used a spreadsheet of previous jobs and reusable material prices. They described copying a similar job, adjusting quantities, adding labour and producing a Word quote in around half an hour. Another plumber said they otherwise spent hours thinking through a quote and looking up prices manually.
+
+Source: https://ukplumbersforums.co.uk/threads/bathroom-estimate-template.104110/ (started 6 November 2018; older evidence, so use as a workflow example rather than a current market-size signal).
+
+**Interpretation:** Reusable line items and a repeatable quote structure may reduce effort for some job types. However, the spreadsheet itself was already an effective workaround. Any Calderform tool would need to prove a clear improvement over a reusable spreadsheet and the operator's existing accounting/quoting package.
+
+### 4. Quote follow-up is a genuine disagreement, not a universal pain
+
+In a March 2026 window-cleaning discussion, operators gave different answers:
+- Some do not chase non-responsive customers, especially when they are busy or believe silence signals poor-fit customers.
+- Others send one short text a few days later to confirm the quote arrived, partly because emails can land in spam.
+- Commercial quotes involving site visits and significant preparation time were viewed differently from quick residential prices.
+- One operator described stopping follow-up because they no longer had time.
+
+Source: https://windowcleaningforums.co.uk/threads/customers-going-quiet-after-receiving-quotes.40801/ (started 10 March 2026).
+
+A July 2023 discussion similarly contains both "do not chase" and "follow up once" approaches, with workload and need for new work affecting the decision.
+
+Source: https://windowcleaningforums.co.uk/threads/follow-up-on-quotes-that-were-not-accepted.38067/ (started 20 July 2023).
+
+**Interpretation:** Do not assume every operator wants automated quote chasing. A lightweight reminder may help some businesses, but others intentionally avoid chasing. Interview the operator about their policy, quote volume and time spent before considering a feature.
+
+### Evidence quality and exclusions
+
+- The forum posts above are first-hand practitioner accounts, but self-selected, qualitative and not independently audited.
+- The June 2026 round-management thread was initiated by a developer seeking market feedback. The original post is not counted as evidence of demand; only specific operator replies are used, with the solicitation context disclosed.
+- A June 2026 UK plumbers forum thread explicitly soliciting answers about quote follow-up had only a small number of replies and included promotional-looking material. It is not used as a primary basis for a product decision.
+- Vendor pricing and feature claims are not treated as proof of product quality or customer demand.
+- No forum post establishes Calderform's conversion rate, addressable market, or willingness to pay.
+
+### Revised product decision
+
+No new product is approved for development from this evidence.
+
+1. **Do not build** a generic cleaning-round CRM, scheduler or customer database. The market is crowded and some operators are strongly satisfied with existing tools or their own spreadsheets.
+2. **Keep the A4 weekly sheet** as a research hypothesis only. Ask operators who already use printouts what they include, how they update them and what they still have to do manually. Test whether a print view from an existing source is enough before considering a standalone product.
+3. **Keep quote follow-up** as a segment-dependent hypothesis. Determine whether operators actually want reminders, who owns follow-up and whether the time spent is material.
+4. **Investigate reusable quote line items** only with trades that repeatedly quote similar work. Compare a spreadsheet, their current software and a simple prototype on the same anonymised example.
+5. **Preserve user control** in any future product: easy export, transparent local/remote storage, reliable backups and no forced migration should be tested as core acceptance criteria.
+
+The next validation step is not another build. Conduct and record five completed interviews across at least two service segments, then observe three operators completing the same narrowly defined workflow. If no repeated costly friction appears, stop or change direction. Keep JobDesk private HOLD.
