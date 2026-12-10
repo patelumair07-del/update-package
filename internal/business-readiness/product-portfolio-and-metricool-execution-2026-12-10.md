@@ -33,7 +33,7 @@ Owner priority from 10 December 2026: actively progress JobDesk, TaxDesk, Parcel
 
 ### Metricool operating model
 - Use Metricool as the planning, scheduling and analytics workspace once the Calderform-owned social profiles are confirmed.
-- The connected Metricool brand currently returned is labelled `um41r_p4t3l_213` and contains Instagram, Facebook, LinkedIn personal profile, TikTok and YouTube connections. This does not establish that it is a Calderform-owned brand. Do not publish, schedule or edit posts to it until account ownership and intended brand are confirmed.
+- The existing connected Metricool brand is separate from Calderform. The owner has explicitly clarified that Calderform will use separate accounts. Do not access, edit, schedule or publish to the existing personal brand. Do not assume any account handles, IDs or ownership until the separate Calderform profiles are created and connected.
 - Prepare content drafts only: product education, calculator demonstrations, behind-the-scenes development, customer-problem questions and release notes.
 - No fake testimonials, customer counts, savings, guarantees, compliance claims or claims that private products are available.
 - Measure reach, saves, meaningful replies, profile/link clicks and qualified enquiries; use format-specific metrics and compare like-for-like periods.
@@ -88,3 +88,44 @@ A product moves from concept to build only after customer evidence. A product mo
 - JobDesk remains the clear first build because there is already a private working prototype and an identifiable workflow to test.
 - TaxDesk and ParcelDesk remain discovery tracks, not approved build commitments. The market evidence confirms important regulatory and competitive constraints, not product-market fit.
 - The free Job Pricing Calculator remains the only public product. Do not present TaxDesk, ParcelDesk or JobDesk as available products.
+
+
+### Separate Calderform social-account launch pack — 10 December 2026
+
+**Account structure:** create and connect five distinct Calderform-owned profiles in Metricool: Instagram, Facebook, TikTok, LinkedIn and YouTube. These are separate from the existing personal-account brand. Do not reuse its connections, credentials, audience or analytics. No handles or account IDs have been assumed.
+
+**Profile copy — drafts only**
+
+- **Instagram bio:** Practical digital tools for better business. Starting with a free job pricing calculator. Building around real business needs.
+- **Facebook about:** Calderform builds practical digital tools to help independent businesses manage everyday work and make clearer decisions. Try the free Job Pricing Calculator. Other products remain in research or private testing until they are genuinely ready.
+- **TikTok bio:** Practical business tools. Real workflows. Free job pricing calculator.
+- **LinkedIn company description:** Calderform develops practical digital products for independent businesses. We focus on clear, useful workflows that help operators price work, understand costs and manage everyday tasks. Our current public product is a free browser-based Job Pricing Calculator; other products are being researched or privately tested.
+- **YouTube channel description:** Practical digital tools for better business. Follow product walkthroughs, pricing explainers and honest development updates from Calderform. The free Job Pricing Calculator is currently available; other products will be announced only when ready.
+
+**Two-week starter calendar — relative days, not scheduled**
+
+| Day | Core idea | Instagram | Facebook | TikTok | LinkedIn | YouTube |
+|---|---|---|---|---|---|---|
+| 1 | Introduce Calderform | Brand carousel | Intro post | 20-sec founder/brand explainer | Company introduction | Short channel trailer |
+| 3 | Explain margin vs markup | 4-slide explainer | Plain-language post | Whiteboard-style short | Practical pricing post | 2–3 min explainer |
+| 5 | Demonstrate free calculator | Screen-record Reel | Calculator walkthrough | Fast screen-record demo | Product walkthrough | 60–90 sec demo |
+| 8 | Explain how to include overheads | Saveable checklist | Checklist post | One practical example | Costing explainer | Short tutorial |
+| 10 | JobDesk research transparency | Prototype status graphic | Research update + question | “What creates job admin?” prompt | Private-prototype update | Short development update |
+| 12 | TaxDesk / ParcelDesk discovery | Poll-style question slides | Ask one workflow question | Short question-led video | Discovery post for small operators | Community post / short |
+
+**Channel adaptation rules**
+- Instagram: concise visuals, carousels and short demonstrations; use alt text and avoid tiny on-image text.
+- Facebook: plain-language explanations, useful context and genuine discussion prompts.
+- TikTok: hook quickly, demonstrate one point and use captions; do not imply unreleased products can be used.
+- LinkedIn: explain the business problem, the practical insight and what is being tested; avoid exaggerated startup language.
+- YouTube: prioritise searchable tutorials and clear demonstrations; title videos around the task being solved, not hype.
+
+**Metricool setup and measurement**
+1. Create each Calderform profile separately on its platform and confirm the business owns the login/recovery route.
+2. Connect only those five Calderform profiles to a new Calderform Metricool brand.
+3. Check each connection by confirming the displayed profile name, avatar and platform before scheduling anything.
+4. Add approved destination links and profile descriptions; do not use placeholder handles.
+5. Keep all six initial captions as drafts until the corresponding product status and destination are rechecked.
+6. Review reach, watch time/completion where available, saves, meaningful comments, profile visits, link clicks and qualified enquiries after the first two weeks. Compare each platform against its own baseline; do not combine unlike metrics.
+
+**Publication gate:** this calendar and profile copy are internal drafts. No social account has been created or connected by this work, and nothing has been scheduled or published. The owner must confirm the separate accounts and approve each post before scheduling.
