@@ -9,22 +9,22 @@ const start = html.indexOf('function persist(next){');
 const end = html.indexOf('function showUIFailure(){', start);
 assert.ok(start >= 0 && end > start, 'persist function exists');
 const persistSource = html.slice(start, end);
-const makeHarness = new Function('initial','storage','renderers', \`
-let raw=initial.raw,data=initial.data,writable=initial.writable,probeBlocked=initial.probeBlocked;
-const key='calderform-jobdesk-v1';
-const canWrite=()=>writable&&!probeBlocked;
-const validList=x=>Array.isArray(x);
-const cleanJobs=x=>x.map(v=>({...v}));
-const localStorage=storage;
-const $=id=>({textContent:''});
-const renderEstimate=renderers.renderEstimate||(()=>{});
-const renderJobs=renderers.renderJobs||(()=>{});
-const showUIFailure=renderers.showUIFailure||(()=>{});
-\${persistSource}
-return {persist,state:()=>({raw,data,writable,probeBlocked})};
-\`);
+const makeHarness = new Function('initial','storage','renderers',
+  "let raw=initial.raw,data=initial.data,writable=initial.writable,probeBlocked=initial.probeBlocked;\n"+
+  "const key='calderform-jobdesk-v1';\n"+
+  "const canWrite=()=>writable&&!probeBlocked;\n"+
+  "const validList=x=>Array.isArray(x);\n"+
+  "const cleanJobs=x=>x.map(v=>({...v}));\n"+
+  "const localStorage=storage;\n"+
+  "const $=id=>({textContent:''});\n"+
+  "const renderEstimate=renderers.renderEstimate||(()=>{});\n"+
+  "const renderJobs=renderers.renderJobs||(()=>{});\n"+
+  "const showUIFailure=renderers.showUIFailure||(()=>{});\n"+
+  persistSource+
+  "\nreturn {persist,state:()=>({raw,data,writable,probeBlocked})};"
+);
 let passed=0;
-function test(name,fn){fn();passed++;process.stdout.write('PASS '+name+'\\n');}
+function test(name,fn){fn();passed++;process.stdout.write('PASS '+name+'\n');}
 test('successful save writes, reads back and updates in-memory data',()=>{
   const storage={value:null,getItem(){return this.value},setItem(k,v){this.value=v}};
   const h=makeHarness({raw:null,data:[],writable:true,probeBlocked:false},storage,{});
@@ -76,4 +76,4 @@ test('display failure after save invokes emergency UI guard without discarding c
   assert.equal(guarded,true);
   assert.equal(h.state().data.length,1);
 });
-process.stdout.write('\\n'+passed+' tests passed.\\n');
+process.stdout.write('\n'+passed+' tests passed.\n');
