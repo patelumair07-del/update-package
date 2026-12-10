@@ -110,6 +110,20 @@ test("homepage has unique IDs and no broken in-page links", () => {
   const missing = [...html.matchAll(/href="#([^"]+)"/g)].map(match => match[1]).filter(id => !ids.includes(id));
   assert.deepEqual([...new Set(missing)], [], "in-page links should point to existing IDs");
 });
+test("keyboard users receive visible focus indicators", () => {
+  assert.match(html, /a:focus-visible,button:focus-visible,input:focus-visible/);
+  assert.match(html, /outline:\\s*3px solid/);
+});
+test("reduced-motion preference disables non-essential animation", () => {
+  assert.match(html, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(html, /animation:none!important/);
+  assert.match(html, /scroll-behavior:auto/);
+});
+test("calculation and comparison feedback use polite live regions", () => {
+  assert.match(html, /id="result" aria-live="polite"/);
+  assert.match(html, /id="calcstatus" class="status" role="status"/);
+  assert.match(html, /id="comparison" role="status" aria-live="polite"/);
+});
 function setValues(values) {
   for (const [id, value] of Object.entries(values)) {
     elements[id].value = String(value);
