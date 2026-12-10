@@ -47,3 +47,16 @@ The live page currently has no visible email address, contact form or feedback l
 The current free calculator is not a paid digital download and has no checkout. The paid-download cancellation flow is therefore a future launch gate, not a feature to add to the current free calculator without a real commercial reason.
 
 No claim is made that Calderform is legally compliant. This document is a checklist of issues to verify against the actual operating entity, product and implementation.
+
+
+## ICO fee and regulator-address recheck — 10 December 2026
+
+The ICO's current official guidance was rechecked after the earlier legal-readiness note.
+
+- The ICO states that organisations, including sole traders, that use personal information generally need to pay the data protection fee unless an exemption applies. Complete the official [fee self-assessment](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/) rather than assuming either payment or exemption.
+- Current published annual tiers are £52 (tier 1), £78 (tier 2) and £3,763 (tier 3). The tier depends on staff numbers, turnover and organisation type. A £5 direct-debit discount is available. Do not assign Calderform a tier until the actual operator's circumstances are known. Source: [ICO guide to the data protection fee](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee).
+- The ICO's current fee page states that the head office relocated from Wilmslow to Manchester in September 2026 and asks organisations to update references to its address in privacy notices and other materials. Any Calderform privacy notice draft that reproduces an old ICO postal address must be checked before publication. Source: [ICO data protection fee information](https://ico.org.uk/for-organisations/data-protection-fee/).
+- This research does not establish whether Calderform is a controller, which exemption (if any) applies, whether a fee is due, or what tier would apply. Those decisions depend on the real operating entity and its actual personal-information processing.
+
+### Updated release gate
+Before the privacy notice is published, recheck all ICO contact/address references against the current ICO site, complete the ICO self-assessment for the real operator, and retain the result. Do not claim ICO registration or exemption until confirmed.
