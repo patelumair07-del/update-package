@@ -70,3 +70,21 @@ Publishing checklist for every draft: confirm the correct Calderform-owned socia
 
 ### Definition of progress
 A product moves from concept to build only after customer evidence. A product moves from private test to public launch only after product QA, support/legal readiness, a tested website path and explicit owner approval. Marketing posts remain drafts until separately approved for publication.
+
+
+### Product research findings — 10 December 2026
+
+**TaxDesk — opportunity and risk**
+- HMRC says Making Tax Digital for Income Tax began from 6 April 2026 for qualifying income over £50,000; the threshold reduces to over £30,000 from 6 April 2027 and over £20,000 from 6 April 2028. Qualifying income is gross self-employment and property income, not profit. Sources: [HMRC software guidance](https://www.gov.uk/guidance/choose-the-right-software-for-making-tax-digital-for-income-tax), [HMRC first-use timetable](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/using-making-tax-digital-for-income-tax-for-the-first-time).
+- Compatible MTD software must create/store/correct digital records, send quarterly updates and support the annual tax return. HMRC has a software finder listing recognised products; a generic calculator or CSV export must not be marketed as MTD-compatible. Source: [HMRC software finder](https://www.gov.uk/guidance/find-software-that-works-with-making-tax-digital-for-income-tax).
+- Strategic recommendation: do **not** begin by building an HMRC submission product. Explore a narrow tax-record preparation/organisation workflow for a defined UK sole-trader segment, with transparent exports and no tax advice, tax-return filing or MTD compatibility claims. Before any MTD route, assess API/recognition requirements, digital-link rules, security, retention, support and specialist tax review.
+
+**ParcelDesk — opportunity and competition**
+- Ofcom's 2025/26 SME research reports that, among surveyed Royal Mail business users, 93% considered delivery to the recipient's door important, 92% proof of receipt/delivery, 91% proof of postage/dispatch, 90% tracking, 89% consistent UK pricing, 88% on-time guarantees and 84% low cost. Source: [Ofcom SME Postal Users Survey 2025/26](https://www.ofcom.org.uk/siteassets/resources/documents/postal-services/monitoring-reports/2025-26/post-monitoring-report-2026-sme-business-research-report.pdf).
+- There are already established carrier portals and multi-carrier products. Royal Mail itself offers Click & Drop and third-party integrations; market listings include Sendcloud, Shiptheory, Veeqo and Linnworks. Sources: [Royal Mail shipping solutions](https://www.royalmail.com/business/parcels/shipping-solutions), [Royal Mail partners](https://www.royalmail.com/business/parcels/shipping-solutions/third-party-partners).
+- Strategic recommendation: avoid building another label-buying/carrier-aggregation platform as the first version. Investigate whether a narrow dispatch register, proof-of-postage archive, delivery-exception follow-up or returns tracker solves a gap for small sellers who do not need a full order-management suite. Do not select one until interviews confirm a recurring workflow and willingness to pay.
+
+**Implication for the portfolio**
+- JobDesk remains the clear first build because there is already a private working prototype and an identifiable workflow to test.
+- TaxDesk and ParcelDesk remain discovery tracks, not approved build commitments. The market evidence confirms important regulatory and competitive constraints, not product-market fit.
+- The free Job Pricing Calculator remains the only public product. Do not present TaxDesk, ParcelDesk or JobDesk as available products.
