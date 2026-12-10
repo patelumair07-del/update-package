@@ -194,3 +194,13 @@ Expanded the regression harness with four checks against the actual copied-summa
 - Included work, exclusions and assumptions sections are present.
 
 The complete harness now passes **39/39** in an isolated V8 environment with minimal Node built-in shims. The harness also compiles the complete inline JavaScript before exercising the pure calculation module and formatter. This is not a normal Node CLI run or browser clipboard acceptance test. Real clipboard permission behaviour, browser rendering, print output and assistive-technology testing remain open.
+
+
+### JobDesk regression recheck — 10 December 2026
+
+Re-fetched the current tracked v0.10 HTML and its committed test harness from the PR branch and re-executed the exact 36-case harness in an isolated V8 environment with minimal Node built-in shims.
+
+- **36/36 passed**, including estimate arithmetic, validation, actual-cost variance, backup merge conflict handling, CSV escaping and formula-injection prefixing.
+- The run used the fetched source and test file at the current PR head; no JobDesk runtime source changes were made in this recheck.
+- This remains an isolated V8 shim run, not normal Node CLI, CI or browser acceptance.
+- Storage lifecycle, import/export file handling, mobile layout, print output and assistive-technology task completion remain unverified. JobDesk remains private HOLD.
