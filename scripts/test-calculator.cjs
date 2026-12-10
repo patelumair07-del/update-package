@@ -119,6 +119,12 @@ function setValues(values) {
 function submit() { form.dispatch("submit"); }
 
 test("default inputs produce £125.00", () => assert.equal(elements.price.textContent, "£125.00"));
+test("generated estimate summary uses real line breaks", () => {
+  const summary = elements.summarytext.value;
+  assert.ok(summary.startsWith("CALDERFORM — JOB PRICE ESTIMATE"));
+  assert.ok(summary.includes("\n"), "summary should contain actual line breaks");
+  assert.ok(!summary.includes("\\n"), "summary should not contain literal backslash-n text");
+});
 test("cleaning preset produces £96.80 and updates its pressed state", () => { presetButtons[0].dispatch("click"); assert.equal(elements.price.textContent, "£96.80"); assert.equal(presetButtons[0].attributes["aria-pressed"], "true"); });
 test("detailing preset produces £110.00", () => { presetButtons[1].dispatch("click"); assert.equal(elements.price.textContent, "£110.00"); });
 test("freelance preset produces £224.00", () => { presetButtons[2].dispatch("click"); assert.equal(elements.price.textContent, "£224.00"); });
