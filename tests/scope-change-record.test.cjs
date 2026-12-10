@@ -84,4 +84,20 @@ test('trimmed non-empty change descriptions are accepted', () => {
   assert.equal(r.valid,true); assert.equal(r.total,1100);
 });
 
+
+test('copied summary identifies the job label', () => assert.ok(recordText.includes('Job: Driveway job')));
+test('copied summary includes original, net-change and revised amounts', () => {
+  assert.ok(recordText.includes('Original amount: £250.00'));
+  assert.ok(recordText.includes('Net change: £12.50'));
+  assert.ok(recordText.includes('Revised quoted amount: £262.50'));
+});
+test('copied summary includes the change description and amount', () => {
+  assert.ok(recordText.includes('1. Additional materials — £12.50'));
+});
+test('copied summary includes the included, excluded and assumptions sections', () => {
+  assert.ok(recordText.includes('WORK INCLUDED'));
+  assert.ok(recordText.includes('EXCLUSIONS'));
+  assert.ok(recordText.includes('ASSUMPTIONS / ACCESS'));
+});
+
 process.stdout.write('\n' + passed + ' tests passed.\n');
