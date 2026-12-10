@@ -204,3 +204,16 @@ Re-fetched the current tracked v0.10 HTML and its committed test harness from th
 - The run used the fetched source and test file at the current PR head; no JobDesk runtime source changes were made in this recheck.
 - This remains an isolated V8 shim run, not normal Node CLI, CI or browser acceptance.
 - Storage lifecycle, import/export file handling, mobile layout, print output and assistive-technology task completion remain unverified. JobDesk remains private HOLD.
+
+
+## Additional isolated QA pass — 10 December 2026
+
+The tracked v0.10 source was fetched again and its pure calculation/data helpers were extracted for a deterministic V8 test pass. No application source was changed.
+
+- **20,000 deterministic input combinations** were checked against finite/safe-integer outputs, price-at-least-cost and margin bounds: all passed.
+- Additional edge checks passed for CSV formula-like values prefixed by carriage return, line feed, Unicode whitespace and mixed spaces/tabs.
+- Actual revenue/cost safe-integer upper bound and rejection above that bound passed.
+- Performance aggregation and estimate-to-actual cost-variance checks passed.
+- Total assertions in this additional pass: **40,008 passed**.
+
+**Important boundary:** this was isolated V8 execution of extracted pure functions. It did not run the complete Node CLI harness, DOM events, real localStorage, browser refresh/reopen, real file download/import, clipboard permissions, print preview, responsive rendering, keyboard-only navigation or screen-reader tasks. Those remain unverified. No JobDesk source changes, customer access, launch or release approval.
