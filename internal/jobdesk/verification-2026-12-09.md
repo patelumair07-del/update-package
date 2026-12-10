@@ -183,3 +183,14 @@ A focused accessibility review found that the revised quoted amount changed dyna
 - This is not a normal Node CLI run, real-browser screen-reader test, mobile visual test, print-preview test or clipboard-permission test. Those remain unverified.
 - Updated source and test commits: `2dc129ed1dcbf85e53468976d73027136539afd8` and `d484a1d946d5d5f5187341d875694351fac09f07`.
 - Scope & Change Record remains a private discovery prototype. JobDesk remains private HOLD. No public release, merge or deployment.
+
+
+### Scope & Change Record copied-output coverage — 10 December 2026
+
+Expanded the regression harness with four checks against the actual copied-summary formatter:
+- Job label is included.
+- Original amount, net change and revised amount are included.
+- Each recorded change description and amount is included.
+- Included work, exclusions and assumptions sections are present.
+
+The complete harness now passes **39/39** in an isolated V8 environment with minimal Node built-in shims. The harness also compiles the complete inline JavaScript before exercising the pure calculation module and formatter. This is not a normal Node CLI run or browser clipboard acceptance test. Real clipboard permission behaviour, browser rendering, print output and assistive-technology testing remain open.
