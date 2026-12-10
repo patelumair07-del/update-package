@@ -112,10 +112,10 @@ test("homepage has unique IDs and no broken in-page links", () => {
 });
 test("keyboard users receive visible focus indicators", () => {
   assert.match(html, /a:focus-visible,button:focus-visible,input:focus-visible/);
-  assert.match(html, /outline:\\s*3px solid/);
+  assert.match(html, /outline:\s*3px solid/);
 });
 test("reduced-motion preference disables non-essential animation", () => {
-  assert.match(html, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(html, /prefers-reduced-motion:\s*reduce/);
   assert.match(html, /animation:none!important/);
   assert.match(html, /scroll-behavior:auto/);
 });
