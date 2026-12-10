@@ -30,7 +30,7 @@ const csvStart = source.indexOf('function csv(x){');
 const csvEnd = source.indexOf("$('export')", csvStart);
 assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
 const csv = source.slice(csvStart, csvEnd);
-const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv, varianceStats], '({calc,valid,validJob,validList,planMerge,csv,varianceStats})');
+const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv, varianceStats], '({calc,valid,validJob,validList,planMerge,csv,varianceStats,exportRows})');
 let passed = 0;
 function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
 
@@ -104,6 +104,22 @@ test('CSV prefixes formula-like text', () => {
   assert.equal(core.csv('=1+1'), '"\'=1+1"');
   assert.equal(core.csv('  @SUM(A1:A2)'), '"\'  @SUM(A1:A2)"');
   assert.equal(core.csv('\t=cmd'), '"\'\t=cmd"');
+});
+test('CSV preserves negative numeric amounts as numeric cells', () => {
+  assert.equal(core.csv(-12.34), '"-12.34"');
+});
+test('CSV still neutralises negative formula-like text', () => {
+  assert.equal(core.csv('-cmd'), '"\'-cmd"');
+});
+test('CSV export includes cost variance and actual surplus columns', () => {
+  const rows=core.exportRows([jobA,{...jobB,actual:{revenue:10000,cost:9000}}]);
+  assert.equal(rows[0][5],'Cost variance GBP'); assert.equal(rows[0][6],'Actual surplus GBP');
+  assert.equal(rows[1][5],''); assert.equal(rows[1][6],'');
+  assert.equal(rows[2][5],37.2); assert.equal(rows[2][6],10);
+});
+test('CSV export keeps estimate-only actual fields blank', () => {
+  const rows=core.exportRows([jobA]);
+  assert.equal(rows[1][3],''); assert.equal(rows[1][4],''); assert.equal(rows[1][5],''); assert.equal(rows[1][6],'');
 });
 
 test('actual revenue above the safe storage ceiling is rejected', () => assert.equal(core.validJob({...jobB,actual:{revenue:100000000001,cost:1}}), false));
