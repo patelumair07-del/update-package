@@ -171,3 +171,15 @@ A source review found that the copy-summary formatter joined fields with the lit
 - Test-file JavaScript syntax compilation passed.
 - This is not a normal Node CLI, browser clipboard-permission or real-browser test. Actual clipboard interaction and visual output remain unverified.
 - No JobDesk feature or public site was changed. Scope & Change Record remains private research-only.
+
+### Scope & Change Record accessibility and boundary follow-up — 10 December 2026
+
+A focused accessibility review found that the revised quoted amount changed dynamically but was not explicitly exposed as a live announcement to assistive technology.
+
+- Added `aria-live="polite"` and `aria-atomic="true"` to the revised amount output so recalculations are announced without interrupting the user.
+- Added six regression cases: polite announcement presence, atomic announcement, negative one-penny parsing, exact maximum amount acceptance, over-limit rejection and trimmed non-empty change descriptions.
+- Re-ran the exact committed Scope & Change Record test harness against the fetched HTML in an isolated V8 environment with minimal Node built-in shims: **35/35 passed**.
+- Full inline prototype JavaScript syntax compilation passed.
+- This is not a normal Node CLI run, real-browser screen-reader test, mobile visual test, print-preview test or clipboard-permission test. Those remain unverified.
+- Updated source and test commits: `2dc129ed1dcbf85e53468976d73027136539afd8` and `d484a1d946d5d5f5187341d875694351fac09f07`.
+- Scope & Change Record remains a private discovery prototype. JobDesk remains private HOLD. No public release, merge or deployment.
