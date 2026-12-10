@@ -514,3 +514,31 @@ This source state is not reflected in the current production output. Do not clai
 5. Legal operator identity, business contact details, privacy/terms/complaints and hosting-log disclosures remain unresolved.
 
 No production change, merge, publication or Search Console verification was performed. Keep PR #25 draft and unmerged until the owner can inspect a real preview, approve the release and resolve the public trust route. The public calculator's existing browser test evidence does not substitute for preview acceptance.
+
+
+## Live production audit — 10 December 2026, third pass
+
+A fresh JavaScript-rendered fetch was performed against the public homepage and both crawler endpoints. This is a live content/metadata fetch, not a visual browser acceptance test.
+
+### Confirmed live output
+- Homepage: `https://calderform.netlify.app/` resolves and returns the Calderform page.
+- The live canonical URL is still `https://update-package.netlify.app/`.
+- The live Open Graph URL is still `https://update-package.netlify.app/`.
+- `/robots.txt` returns HTTP 404.
+- `/sitemap.xml` returns HTTP 404.
+- The live page continues to state that the free Job Pricing Calculator is the only available product; paid products are not open for purchase.
+- The live page's FAQ still says the feedback route is being developed. The public page extraction did not expose a customer feedback route.
+
+### Candidate configuration compared with live output
+- Current PR #25 branch: `calderform/google-search-console-verification-2026-12-07`.
+- Current branch head checked: `690aa752a8583a055e7dc7a2709d06e0dc27bb04`.
+- Candidate `netlify.toml` publishes `public/` and runs `node scripts/test-calculator.cjs && cp index.html public/index.html`.
+- Candidate workflow runs on PRs targeting `main` and pushes to `main` / `calderform/**`, on `ubuntu-latest`, with a first diagnostic step before checkout.
+- The candidate homepage/crawler files have not been reflected in the live site. The precise Netlify site-to-repository/branch configuration and the successful deploy commit remain unverified; do not assume that the current PR branch is the production deploy branch.
+
+### CI retry and browser-test limitation
+- A rerun was attempted for the failing workflow. The new job again exposed zero steps and no usable log output. This supports a pre-step runner/setup failure, but does not identify its root cause.
+- A real-browser acceptance run was attempted against the public homepage, but the automation service refused to start because its separate wallet balance was -$0.05. No browser session ran. Do not report browser acceptance as completed.
+
+### Release consequence
+The candidate fixes remain unshipped and the live production defects remain open. Next evidence required: confirm the Netlify site's connected repository, production branch and deploy commit; obtain an authenticated deploy preview/build log; then test the preview in a real browser. Keep PR #25 draft and unmerged. Do not change production or claim SEO/crawler fixes are live.
