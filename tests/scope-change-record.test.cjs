@@ -69,4 +69,19 @@ test('multiple additions and credits produce the correct net change', () => {
 });
 test('change description above 200 characters is rejected', () => assert.equal(core.calculate(1000,[{description:'x'.repeat(201),amountPence:100}]).valid,false));
 test('UI caps the number of editable changes at 20', () => assert.match(match[1],/children\.length>=20/));
+
+test('revised amount is announced politely when calculations update', () => {
+  assert.match(html, /id="revisedTotal"[^>]*aria-live="polite"/);
+});
+test('revised amount announcement is atomic', () => {
+  assert.match(html, /id="revisedTotal"[^>]*aria-atomic="true"/);
+});
+test('negative one-penny credit preserves its sign', () => assert.equal(core.parseMoney('-0.01'), -1));
+test('maximum supported amount is accepted exactly', () => assert.equal(core.parseMoney('1000000.00'), 100000000));
+test('amount one penny above maximum is rejected', () => assert.equal(core.parseMoney('1000000.01'), null));
+test('trimmed non-empty change descriptions are accepted', () => {
+  const r=core.calculate(1000,[{description:'  Extra work  ',amountPence:100}]);
+  assert.equal(r.valid,true); assert.equal(r.total,1100);
+});
+
 process.stdout.write('\n' + passed + ' tests passed.\n');
