@@ -46,5 +46,27 @@ Owner priority from 10 December 2026: actively progress JobDesk, TaxDesk, Parcel
 4. TaxDesk and ParcelDesk problem discovery questions, clearly labelled concepts under research.
 5. Calderform principles: practical tools, clarity, user control and exportability.
 
+### Metricool-ready draft captions (not scheduled or published)
+
+**Draft 1 — Calderform introduction**
+> Calderform is building practical digital tools for better business. The aim is simple: make everyday work clearer, easier to manage and easier to make decisions about. We're starting with a free Job Pricing Calculator and researching what independent businesses actually need next. Follow along as we build, test and improve.
+
+**Draft 2 — pricing education / calculator**
+> A job price should account for more than materials. Your time, travel, other costs and a sensible contingency all matter. Calderform's free Job Pricing Calculator helps you work through an estimate in your browser. It is a planning aid, not accounting or tax advice. Try it at calderform.netlify.app.
+
+**Draft 3 — JobDesk research update**
+> We're researching better ways for independent service businesses to keep track of jobs, estimates and actual costs. JobDesk is currently a private prototype, not an available product. We're testing the workflow before deciding what belongs in a real release. What part of managing a job creates the most admin for you?
+
+**Draft 4 — TaxDesk discovery**
+> Small businesses handle tax-related records in different ways. Before building anything, we want to understand the real workflow: what records are hardest to keep organised, what gets missed, and which tools are already working well? TaxDesk is a concept under research, not a tax service or available product.
+
+**Draft 5 — ParcelDesk discovery**
+> For small sellers and businesses that send parcels, where does the process become frustrating: preparing shipments, tracking deliveries, handling returns or keeping customers updated? We're researching the problem before deciding whether ParcelDesk should exist. Share the part that takes up the most time.
+
+**Draft 6 — product principles**
+> Useful software should make work clearer, not trap your information. We're prioritising straightforward workflows, clear calculations, user control and practical ways to keep your own records. That's the standard we're using while researching Calderform's next tools.
+
+Publishing checklist for every draft: confirm the correct Calderform-owned social profile, verify the destination link, check the current product availability and wording, add suitable original media/alt text, preview each network's formatting, then obtain explicit approval before scheduling or publishing.
+
 ### Definition of progress
 A product moves from concept to build only after customer evidence. A product moves from private test to public launch only after product QA, support/legal readiness, a tested website path and explicit owner approval. Marketing posts remain drafts until separately approved for publication.
