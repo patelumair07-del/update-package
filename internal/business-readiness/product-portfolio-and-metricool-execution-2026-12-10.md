@@ -129,3 +129,37 @@ A product moves from concept to build only after customer evidence. A product mo
 6. Review reach, watch time/completion where available, saves, meaningful comments, profile visits, link clicks and qualified enquiries after the first two weeks. Compare each platform against its own baseline; do not combine unlike metrics.
 
 **Publication gate:** this calendar and profile copy are internal drafts. No social account has been created or connected by this work, and nothing has been scheduled or published. The owner must confirm the separate accounts and approve each post before scheduling.
+
+
+### JobDesk competitive and customer-problem recheck — 10 December 2026
+
+**Decision:** keep JobDesk private HOLD. Do not expand it into a general job-management suite or set a price from desk research. The current category is more crowded than the earlier product brief made explicit.
+
+**Independent operator evidence (qualitative only)**
+- A UK phone/electronics repair side-business owner described a concrete quoting workflow: paper/email quote, then spreadsheet entry, parts-price lookup in another spreadsheet, and a phone calculator for labour + parts. They said the process took around five minutes and some job-management options felt too expensive or unsuitable for a sole trader. Source: [DIYnot forum discussion, 20 August 2026](https://www.diynot.com/diy/threads/quoting-on-site-what-do-you-actually-use.660164/).
+- The same discussion contains competing explanations: some operators regard a few minutes per quote as acceptable; others say a reusable parts list plus labour rate removes repeated lookup. One respondent promoted their own product, so that recommendation is not independent validation.
+- A UK self-employed carpenter described evening admin (quotes, invoices, ordering and research) as a burden and described using a spreadsheet for repeat-job materials and profit/loss. A different business described using printed quick-quote prompts for office time, fuel and other forgotten costs. Source: [UK Workshop discussion, February 2022](https://www.ukworkshop.co.uk/threads/how-do-you-do-it-your-business.135355/). This is older, qualitative evidence, not proof of current demand.
+- These examples support investigating repeated quote setup and after-job cost visibility, but they do not prove that the current JobDesk feature set solves either problem well enough to earn payment.
+
+**Competitor reality**
+- Tract Base publicly describes a UK £4.99/month Android product with customers, quotes, scheduling, job tracking, labour/materials, expenses, invoices, payments, reminders, PDF templates, backup/export and on-device/offline records. Source: [Tract Base official site](https://tractbase.app/).
+- The market also includes fuller suites with job costing, quotes, invoices, offline operation and exports. The previous scan found Jobivo, ServiceM8, Estimark, FESK, Gafferly and others; features and prices vary, so do not present this as an exhaustive or independently tested competitor ranking.
+- A very low-priced local-first competitor weakens the idea that “simple, offline and affordable” alone is a defensible differentiator. Competing on feature count or lowest price is not recommended.
+
+**Revised JobDesk validation hypothesis**
+1. Test whether a narrow operator segment needs a lightweight **estimate-to-actual review** after completing work, without needing a full CRM, diary, customer database or invoicing suite.
+2. Ask operators to show the last completed job where estimated costs differed from actual costs. Capture how they reconstructed labour, materials, travel, consumables and revenue, and what decision changed as a result.
+3. Test whether the existing one-total actual-cost field is too coarse. Do not add itemised expenses, receipt capture, time tracking or price books until observed workflows show which input is essential.
+4. Compare the current local-first prototype with the operator's existing spreadsheet/paper and the product they already pay for. A feature gap matters only if it causes a recurring, costly workaround.
+5. If interviewees already solve the problem adequately in spreadsheets or existing suites, stop or reposition JobDesk rather than adding more features.
+
+**Validation questions for the five-interview gate**
+- Show me the last job you quoted and completed. Where did the actual figures come from?
+- What did you expect to spend, what did you actually spend, and how do you know?
+- When did you last discover a job had taken longer or cost more than expected?
+- What do you do with that information on the next similar job?
+- Which tools or paper records already hold these figures? What do you dislike enough to change?
+- Would a standalone review tool fit your workflow, or would it create another place to enter the same information?
+
+**Evidence limitations**
+Forum posts are self-selected and anecdotal; the 2026 DIYnot thread includes self-promotional replies. Official competitor pages describe vendor-claimed features, not independent product testing. No market size, conversion rate, willingness-to-pay figure or product-market fit is established. The next valid evidence must come from actual operator interviews and observed workflows.
