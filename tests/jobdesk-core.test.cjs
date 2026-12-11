@@ -166,7 +166,12 @@ test('CSV escapes commas, quotes and newlines', () => {
   const cell=core.csv('Detail, "premium"\nsecond line');
   assert.equal(cell, '"Detail, ""premium""\nsecond line"');
 });
-test('CSV document includes a UTF-8 BOM and preserves non-ASCII labels', () => {\n  const out=core.csvDocument([['Job','Quoted GBP'],['Café — façade','12.50']]);\n  assert.equal(out.charCodeAt(0),0xFEFF);\n  assert.match(out,/Café — façade/);\n  assert.match(out,/\\r\\n/);\n});\ntest('CSV prefixes formula-like text', () => {
+test('CSV document includes a UTF-8 BOM and preserves non-ASCII labels', () => {
+  const out=core.csvDocument([['Job','Quoted GBP'],['Café — façade','12.50']]);
+  assert.equal(out.charCodeAt(0),0xFEFF);
+  assert.match(out,/Café — façade/);
+  assert.match(out,/\r\n/);
+});\ntest('CSV prefixes formula-like text', () => {
   assert.equal(core.csv('=1+1'), '"\'=1+1"');
   assert.equal(core.csv('  @SUM(A1:A2)'), '"\'  @SUM(A1:A2)"');
   assert.equal(core.csv('\t=cmd'), '"\'\t=cmd"');
