@@ -60,3 +60,31 @@ The ICO's current official guidance was rechecked after the earlier legal-readin
 
 ### Updated release gate
 Before the privacy notice is published, recheck all ICO contact/address references against the current ICO site, complete the ICO self-assessment for the real operator, and retain the result. Do not claim ICO registration or exemption until confirmed.
+
+## Operator structure update — 11 December 2026
+
+The owner has stated that Calderform operates under the owner's own name and is not being operated through a limited company.
+
+**Working legal position:** an individual sole trader operating under their own legal name and using **Calderform** as a trading name. This is the appropriate working model for these internal drafts, but do not describe the owner as HMRC-registered unless that has separately been confirmed. GOV.UK states that a sole trader can trade under their own name or a trading name, can start without registering, and must register for Self Assessment if trading income exceeds £1,000 in a tax year. See:
+- https://www.gov.uk/become-sole-trader
+- https://www.gov.uk/become-sole-trader/choose-your-business-name
+
+### Draft disclosure structure — internal only
+
+> [Full legal name] is a sole trader operating under the trading name Calderform.  
+> Business establishment address: [geographical business address to be confirmed].  
+> Email: calderform.digital@gmail.com.
+
+Do not publish this wording until the exact legal name and appropriate geographical address have been confirmed and the wording has been checked against the actual service and applicable rules. Do not describe Calderform as a limited company, use Ltd, or invent a company number.
+
+Regulation 6 of the Electronic Commerce Regulations requires an information-society service provider to make its name, geographical establishment address and effective contact details easily, directly and permanently accessible: https://www.legislation.gov.uk/uksi/2002/2013/regulation/6. The current Government guidance on the Provision of Services Regulations also describes disclosure of business name, legal status/form, geographic address and direct contact details where those regulations apply: https://assets.publishing.service.gov.uk/media/6ae9efaac4e9914878121f41/guidance-on-the-provision-of-services-regulations.pdf.
+
+### Remaining legal-identity actions
+
+1. Confirm the exact spelling of the owner's full legal name for official business documents.
+2. Decide which genuine geographical business address can be used for public business disclosures. Do not substitute a mailbox or email address for a geographical address. Do not publish a home address until privacy implications and any legitimate alternative have been checked.
+3. Confirm whether and when Self Assessment registration is required based on actual trading income; do not infer registration status from the trading name.
+4. Complete the ICO fee self-assessment based on the actual personal-data processing. Sole-trader status alone does not establish an exemption.
+5. Keep all public legal notices unpublished until the identity and address fields are resolved and the live site is checked.
+
+**Owner instruction:** no customer interviews. The current business-development route must use existing product signals, opt-in feedback, genuine inbound enquiries and public market evidence instead.
