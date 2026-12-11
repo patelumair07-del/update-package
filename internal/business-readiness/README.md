@@ -56,7 +56,7 @@ The repository's separate `multipage/` calculator prototype includes browser `lo
 
 ## Proposed low-friction approach
 
-Keep the free calculator client-side and avoid adding forms, analytics, accounts or payment collection until there is a clear business need and the privacy documentation is ready. Use a monitored email route for support rather than adding a form that would collect and store more data.
+Keep the free calculator client-side and avoid adding forms, analytics, accounts or payment collection until there is a clear business need and the privacy documentation is ready. Use an email contact route rather than adding a form that would collect and store more data. The owner has access to the mailbox and can see incoming messages, but no checking routine or response-time commitment has been agreed; do not describe it as continuously monitored.
 
 ## Official guidance consulted
 
