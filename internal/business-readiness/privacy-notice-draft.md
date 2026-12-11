@@ -8,7 +8,7 @@ Last reviewed: 7 December 2026.
 
 Calderform is the trading name shown on the website. The legal identity of the person or entity operating Calderform has not yet been confirmed for this notice.
 
-**Before publication:** insert the operator's full legal name and an appropriate geographical contact address. The current website footer exposes this email address for privacy enquiries: [patel.umair07@gmail.com](mailto:patel.umair07@gmail.com). Confirm that it is controlled and actively monitored before relying on it.
+**Before publication:** insert the operator's full legal name and an appropriate geographical contact address. The selected contact mailbox is [calderform.digital@gmail.com](mailto:calderform.digital@gmail.com). Confirm that it is controlled, accessible and actively monitored before relying on it. The website candidate change is still a draft and has not been published.
 
 ## 2. What information does the calculator collect?
 
@@ -26,7 +26,7 @@ The public website is hosted using Netlify. The hosting provider may process tec
 
 If a visitor emails Calderform, the message may contain their email address, name and any information they choose to include. The information is used to read and respond to the enquiry, handle a support request or complaint, and keep records where reasonably necessary.
 
-The public site currently links to a Gmail address. If this remains the support channel, Google and the email service configuration must be reflected accurately in the final recipient/processor description.
+The selected support channel is a Gmail address. If it is used, Google and the email service configuration must be reflected accurately in the final recipient/processor description.
 
 **Before publication:** choose a retention period for routine enquiries and a separate period for complaints or records that must be retained for legal reasons. Delete messages securely when no longer needed, subject to any applicable legal hold or obligation.
 
@@ -40,7 +40,7 @@ No marketing mailing list, newsletter signup or marketing form is currently offe
 
 Based on the current design, the relevant service providers to verify are:
 - Netlify, for website hosting and delivery;
-- Google/Gmail, if the existing Gmail address remains the support mailbox.
+- Google/Gmail, if the selected Gmail address is used as the support mailbox.
 
 No payment processor or analytics provider is intentionally integrated into the current static site. Recheck the deployed site and account configuration before relying on this statement.
 
@@ -71,7 +71,7 @@ The final published notice should show its effective date and be updated when th
 ## Publication checklist
 
 - [ ] Insert legal operator name and suitable geographical address.
-- [ ] Verify the support/privacy mailbox is controlled and monitored.
+- [ ] Verify the selected support/privacy mailbox is controlled, accessible and monitored.
 - [ ] Confirm Netlify terms, configuration, subprocessors, log access and retention.
 - [ ] Confirm Google/Gmail processing and any relevant transfer information.
 - [ ] Perform live cookie/storage and third-party request inspection.
