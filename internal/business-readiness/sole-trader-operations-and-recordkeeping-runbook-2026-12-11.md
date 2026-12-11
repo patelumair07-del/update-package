@@ -106,7 +106,11 @@ Keep business records for at least five years after the 31 January submission de
 
 Retention guidance: https://www.gov.uk/self-employed-records/how-long-to-keep-your-records
 
-This runbook does not calculate tax, National Insurance, VAT, allowable expenses, pre-trading expenditure or Self Assessment registration status. The owner must check the current rules and register when legally required. The fact that Calderform uses a sole-trader model does not establish that Self Assessment registration has been completed.
+For an individual, HMRC's trading allowance is up to £1,000 of gross trading income per tax year. If gross trading income is more than £1,000, HMRC says to register for Self Assessment; the usual deadline is 5 October in the tax year after the one in which the income arose. Gross income is measured before expenses. At £1,000 or less, there can still be circumstances requiring a return (for example, certain claims or other Self Assessment criteria), so do not treat the allowance as a blanket exemption. Keep records even where the allowance applies.
+
+HMRC guidance: https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income
+
+This runbook does not calculate tax, National Insurance, VAT, allowable expenses, pre-trading expenditure or determine Calderform's actual Self Assessment registration status. The owner must compare actual gross trading income and circumstances with current HMRC rules. The fact that Calderform uses a sole-trader model does not establish that Self Assessment registration has been completed.
 
 ## 6. Business and personal money
 
@@ -158,7 +162,7 @@ Record date, affected product/version, impact, action taken, whether users need 
 - [ ] Add only genuine historical business transactions and supporting evidence; do not backfill guesses.
 - [ ] Check whether the bank account being used permits business transactions.
 - [ ] Choose a weekly reconciliation day.
-- [ ] Complete the ICO data protection fee self-assessment separately; this runbook does not determine exemption or fee tier.
+- [ ] Complete the ICO data protection fee self-assessment separately; this runbook does not determine exemption or fee tier. ICO guidance says a PO Box or alternative address can be supplied instead of a home address for the public ICO register; assess website/legal disclosure requirements separately before relying on that address.
 - [ ] Review Self Assessment registration obligations against actual taxable income and trading circumstances.
 - [ ] Review the process after the first month and simplify anything that is not useful.
 
@@ -169,3 +173,6 @@ Record date, affected product/version, impact, action taken, whether users need 
 - HMRC, [Business records overview](https://www.gov.uk/self-employed-records)
 - Business.gov.uk, [Getting a business bank account](https://www.business.gov.uk/support/accounting-tax-cashflow/getting-a-business-bank-account/)
 - ICO, [Data protection fee self-assessment](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/)
+- ICO, [Data protection fee self-assessment and exemptions](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/)
+- GOV.UK, [Trading and property income allowances](https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income)
+- GOV.UK, [Pay a data protection fee — public register address information](https://www.gov.uk/data-protection-register-notify-ico-personal-data)
