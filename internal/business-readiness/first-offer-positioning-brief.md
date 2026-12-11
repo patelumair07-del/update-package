@@ -20,13 +20,13 @@ Examples to investigate, not assume as validated:
 - Small property-maintenance operators
 - Independent trades and repair services
 
-Do not target every small business at once. The first test should compare two or three segments and identify where pricing is frequent, cost inputs are understandable, and the current workaround is visibly frustrating.
+Do not target every small business at once. Use public competitor scope/pricing, independently documented reviews and complaints, existing calculator behaviour where privacy-safe, and genuine unsolicited inbound signals to compare two or three segments. Do not present the segment hypotheses as validated.
 
 ## Problem hypothesis
 
 Some owner-operators may price from memory, rough hourly estimates, notes or spreadsheets. They may overlook travel, materials, preparation, overhead, contingency or the value of their own time.
 
-This is a hypothesis. Validate it with recent job examples and current workarounds. Do not claim that all small businesses underprice their work.
+This remains a hypothesis. Look for repeated, independently documented examples of current workarounds and consequences in public evidence or genuine inbound messages. Do not claim that all small businesses underprice their work.
 
 ## Positioning for the existing free calculator
 
@@ -114,20 +114,15 @@ Avoid:
 - "All-in-one business management."
 - Any claim that JobDesk is live, available, secure for production or accepting customers.
 
-## Suggested validation milestones
+## Historical validation milestones — superseded
 
-1. Compare at least two customer segments through recent-job interviews.
-2. Identify one repeated problem with concrete examples and consequences.
-3. Observe several independent people using the free calculator without coaching.
-4. Check whether they return to it for another real pricing task.
-5. Only then test whether a specific adjacent workflow is worth solving.
-6. Before charging, establish product scope, support effort, pricing evidence, legal disclosures, data handling and operational reliability.
+The interview-led milestones previously listed here are retained in the document history but are not part of the active Calderform plan. The owner has decided not to conduct customer interviews. Do not recruit interviewees or make interviews a prerequisite for business development.
 
-A small convenience sample can guide the next experiment. It cannot establish UK-wide demand.
+The active no-interview evidence route is set out in the owner direction update below. It relies on public market evidence, existing privacy-safe product signals and genuine unsolicited inbound contact. This can inform decisions but cannot establish willingness to pay on its own.
 
 ## Go/no-go rule
 
-Continue with the calculator as a free acquisition and learning tool while it is reliable and useful. Do not rush a paid launch. If interviews show that users already price confidently and do not experience a meaningful recurring problem, accept that evidence and change the target segment or proposition instead of inventing extra features.
+Continue with the calculator as a free acquisition and learning tool while it is reliable and useful. Do not rush a paid launch. If available public evidence and genuine inbound signals consistently fail to support a meaningful recurring problem, do not invent extra features to justify a paid product.
 
 ## Owner direction update — 11 December 2026
 
