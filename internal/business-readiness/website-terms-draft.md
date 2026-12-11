@@ -36,7 +36,7 @@ Nothing in these terms is intended to exclude or restrict liability where the la
 
 ## 7. Contact
 
-The current public footer exposes [patel.umair07@gmail.com](mailto:patel.umair07@gmail.com) for privacy enquiries. Confirm that this mailbox is monitored and approve it as the general contact route before publication. Add the operator's legal identity and geographical address before this page is made public.
+The selected general contact route is [calderform.digital@gmail.com](mailto:calderform.digital@gmail.com). Confirm that the mailbox is monitored and available for support and complaints before publication. The website candidate currently uses this address in an unmerged draft. Add the operator's legal identity and geographical address before this page is made public.
 
 ## 8. Governing law
 
