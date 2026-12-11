@@ -25,10 +25,10 @@ This review covers the current public Calderform website and the free Job Pricin
 - `contact-support-complaints-draft.md` — contact and complaint-handling procedure.
 - `technical-privacy-audit.md` — source-level review of the current public calculator, Netlify configuration and separate unpublished prototypes.
 - `jobdesk-pilot-readiness.md` — internal evidence gate for any future JobDesk pilot; JobDesk remains on HOLD.
-- `customer-discovery-guide.md` — interview prompts, evidence standards and decision gates for validating the pricing problem without implying that JobDesk is available.
+- `customer-discovery-guide.md` — retained historical research material only; interview-led validation is not part of the active plan.
 - `first-offer-positioning-brief.md` — current product promise, unvalidated customer-segment hypotheses, offer directions and marketing claim guardrails.
-- `customer-discovery-pipeline-and-commercial-test-2026-12-09.md` — individually checked discovery prospects, outreach drafts and commercial validation criteria.
-- `outreach-and-workflow-evidence-update-2026-12-09.md` — records two invitations sent, current reply count and additional practitioner workflow evidence.
+- `customer-discovery-pipeline-and-commercial-test-2026-12-09.md` — retained historical research; prospect outreach is not an active workstream.
+- `outreach-and-workflow-evidence-update-2026-12-09.md` — historical record of earlier invitations and practitioner evidence; do not continue interview recruitment.
 - `content-batch-01-2026-12-09.md` — four Calderform educational content drafts; not approved or published.
 - `uk-digital-business-legal-readiness-2026-12-09.md` — official UK digital-business issue-spotting and future paid-product release gates.
 - `ci-runner-failure-workaround-2026-12-09.md` — documented runner workaround, evidence from retries and fallback verification route.
@@ -63,3 +63,24 @@ Keep the free calculator client-side and avoid adding forms, analytics, accounts
 - GOV.UK, [Distance selling rules](https://www.gov.uk/online-and-distance-selling-for-businesses)
 
 The current website does not accept orders or payments. Revisit the consumer-contract requirements before any paid product, subscription, download or service is offered.
+
+
+## Owner direction and active commercial evidence — 11 December 2026
+
+The owner has explicitly decided that Calderform will **not conduct customer interviews**. This supersedes interview counts, workflow-observation targets and invitation/recruitment tasks in older planning records. Preserve those records as history; do not treat them as current acceptance criteria.
+
+Use this alternative evidence route:
+1. Review only privacy-safe aggregate product behaviour where it already exists; do not add invasive analytics or personal-data collection just to manufacture metrics.
+2. Record genuine inbound product enquiries, support issues, feature requests and unsolicited feedback from the Calderform mailbox. Separate requests to buy from general praise or questions.
+3. Review public competitor pricing, feature scope and independently documented complaints. Label vendor claims, individual anecdotes and independent evidence separately.
+4. Use organic performance from Calderform-owned social accounts only after the accounts are independently created and connected. Reach and engagement are distribution signals, not proof of willingness to pay.
+5. Keep optional product feedback low-friction and avoid collecting contact details unless a person asks for a reply. Do not describe a feedback route as live until deployed and tested.
+
+Desk research can narrow or reject product hypotheses; it cannot by itself prove willingness to pay. No cold outreach, interview recruitment, paid product build, JobDesk pilot or launch is authorised by this evidence route.
+
+## Confirmed operating facts
+
+- The owner confirms Calderform operates under their own name and not through a limited company. The working model is an individual sole trader using Calderform as a trading name.
+- The owner confirms access to `calderform.digital@gmail.com` and can see incoming messages. A checking routine and response-time commitment have not been agreed; do not promise an SLA.
+- The exact full legal name and suitable geographical establishment address remain outstanding for public legal disclosures. Do not publish incomplete legal identity details or a residential address without a deliberate decision.
+- JobDesk remains private HOLD. TaxDesk and ParcelDesk remain discovery-only. The free Job Pricing Calculator remains the only public product.
