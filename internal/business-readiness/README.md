@@ -33,6 +33,7 @@ This review covers the current public Calderform website and the free Job Pricin
 - `uk-digital-business-legal-readiness-2026-12-09.md` — official UK digital-business issue-spotting and future paid-product release gates.
 - `ci-runner-failure-workaround-2026-12-09.md` — documented runner workaround, evidence from retries and fallback verification route.
 - `initial-commercial-cost-and-pricing-model-2026-12-09.md` — current Netlify/Stripe cost references and illustrative transaction-fee economics; no product price approved.
+- `sole-trader-operations-and-recordkeeping-runbook-2026-12-11.md` — internal ledger structure, weekly/monthly close, evidence retention, support tracking and sole-trader operating boundaries.
 
 These are internal drafts and research aids. Do not publish them or treat them as legal advice. Do not open a JobDesk pilot until its separate readiness gate is satisfied. Segment and pricing assumptions in the positioning brief are hypotheses, not market findings.
 
