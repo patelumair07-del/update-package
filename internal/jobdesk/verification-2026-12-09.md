@@ -257,3 +257,18 @@ After correcting the test helper boundary and moving shared fixtures before test
 - The run used the exact fetched source blob and exact fetched test-file blob at this branch head.
 - This is an isolated V8 shim execution of the complete test file, not a normal Node CLI run, hosted CI run or real-browser acceptance test.
 - No JobDesk application source changes were made. Browser import/export, storage lifecycle, mobile, keyboard/screen-reader and print acceptance remain outstanding. JobDesk remains private HOLD.
+
+
+### Backup restore handler simulations — 11 December 2026
+
+The actual asynchronous restore event handler was extracted from the fetched v0.10 source and exercised with controlled file, confirmation and storage-persistence doubles.
+
+- Oversized file (>2 MB): rejected before parsing or writing.
+- Malformed JSON: rejected; existing records unchanged.
+- Unsupported backup version: rejected; existing records unchanged.
+- Merge cancellation: existing records unchanged; no write.
+- Merge success: new record added; one write.
+- Replace cancellation: existing records unchanged; no write.
+- Replace confirmation: existing records replaced by the backup; one write.
+
+**7/7 controlled restore-handler scenarios passed.** These simulations exercised the real handler logic but did not use an actual browser File object, file picker, downloaded backup, browser confirmation dialog or real localStorage. Spreadsheet opening, real file round-trip, malformed/oversized file UX, mobile layout and accessibility remain open. No application source changes were needed; JobDesk remains private HOLD.
