@@ -2,13 +2,13 @@
 
 **Status: NOT APPROVED FOR PUBLICATION.** This draft must be completed against the real operator identity, hosting configuration and retention practices before it is linked from the live site.
 
-Last reviewed: 7 December 2026.
+Last reviewed: 11 December 2026.
 
 ## 1. Who is responsible?
 
 Calderform is the trading name shown on the website. The owner has confirmed that Calderform operates under the owner's own name, not through a limited company. Working model: an individual sole trader using Calderform as a trading name. Insert the exact full legal name and geographical establishment address before publication; do not describe the operator as a company.
 
-**Before publication:** insert the operator's full legal name and an appropriate geographical contact address. The selected contact mailbox is [calderform.digital@gmail.com](mailto:calderform.digital@gmail.com). Confirm that it is controlled, accessible and actively monitored before relying on it. The website candidate change is still a draft and has not been published.
+**Before publication:** insert the operator's full legal name and an appropriate geographical contact address. The owner confirms access to [calderform.digital@gmail.com](mailto:calderform.digital@gmail.com) and confirms incoming messages are visible. A regular checking routine and response-time commitment have not been agreed. Do not promise an SLA or imply continuous monitoring. The website candidate change is still a draft and has not been published.
 
 ## 2. What information does the calculator collect?
 
@@ -71,7 +71,8 @@ The final published notice should show its effective date and be updated when th
 ## Publication checklist
 
 - [ ] Insert legal operator name and suitable geographical address.
-- [ ] Verify the selected support/privacy mailbox is controlled, accessible and monitored.
+- [x] Owner-confirmed access to the selected support/privacy mailbox; incoming messages are visible.
+- [ ] Agree a realistic checking routine before publishing any response-time commitment.
 - [ ] Confirm Netlify terms, configuration, subprocessors, log access and retention.
 - [ ] Confirm Google/Gmail processing and any relevant transfer information.
 - [ ] Perform live cookie/storage and third-party request inspection.
