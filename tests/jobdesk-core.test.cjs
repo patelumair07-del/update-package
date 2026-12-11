@@ -64,6 +64,9 @@ function makePersistHarness(overrides = {}) {
 }
 
 const baseline = [4,20,15,5,10,20];
+const jobA = {id:'job-1',name:'Driveway detail',v:baseline,actual:null};
+const jobB = {id:'job-2',name:'Interior clean',v:[2,20,5,3,10,20],actual:{revenue:10000,cost:7000}};
+
 let passed = 0;
 function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
 test('storage persistence writes and verifies before updating in-memory data', () => {
@@ -125,8 +128,6 @@ test('negative input rejected', () => assert.equal(core.valid([4,-1,15,5,10,20])
 test('input above documented maximum rejected', () => assert.equal(core.valid([10001,20,15,5,10,20]), false));
 test('unsupported precision rejected', () => assert.equal(core.valid([4.1,20,15,5,10,20]), false));
 test('NaN and Infinity rejected', () => { assert.equal(core.valid([NaN,20,15,5,10,20]), false); assert.equal(core.valid([Infinity,20,15,5,10,20]), false); });
-const jobA = {id:'job-1',name:'Driveway detail',v:baseline,actual:null};
-const jobB = {id:'job-2',name:'Interior clean',v:[2,20,5,3,10,20],actual:{revenue:10000,cost:7000}};
 
 test('actual cost variance is positive when job exceeds estimated cost', () => {
   const r=core.varianceStats({...jobA,actual:{revenue:15000,cost:12000}});
