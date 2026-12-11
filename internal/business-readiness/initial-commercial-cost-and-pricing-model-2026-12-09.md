@@ -13,7 +13,9 @@ Sources:
 - https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/
 - https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/
 
-**Action:** verify Calderform's actual Netlify team/site plan, usage and auto-recharge setting in the account. Public pricing does not prove which plan Calderform currently uses. Do not upgrade solely for vanity or analytics.
+**Current pricing recheck — 11 December 2026:** Netlify's current public pricing page lists Free at $0 with 300 monthly credits and a hard limit; Free has no auto-recharge and cannot incur usage charges. Reaching the limit pauses projects until the next billing cycle. Personal is currently shown from $9/month with 1,000 credits; Pro from $20/month with a 3,000-credit starting tier. Existing accounts created before 4 September 2025 may keep legacy plans, so the public table cannot identify Calderform's actual billing arrangement. Current Free plan observability includes one-day history; function and edge-function log retention are shown as 24 hours. These are plan-level summaries, not proof of the settings or data retention on Calderform's site. Source: https://www.netlify.com/pricing/ and https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/.
+
+**Action:** verify Calderform's actual Netlify team/site plan, usage, project settings and any applicable legacy-plan terms in the account. Public pricing does not prove which plan Calderform currently uses. Do not upgrade solely for vanity or analytics.
 
 ### Payment processing
 
