@@ -30,7 +30,7 @@ const csvStart = source.indexOf('function csv(x){');
 const csvEnd = source.indexOf('function csvDocument', csvStart);
 assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
 const csv = source.slice(csvStart, csvEnd);
-const csvDocumentSource = extract('function csvDocument(rows){', "$('export')");
+const csvDocumentSource = extract('function csvDocument(rows){', "}$('export')");
 const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv, csvDocumentSource, varianceStats], '({calc,valid,validJob,validList,planMerge,csv,csvDocument,varianceStats})');
 
 // Storage-write guard tests: execute the actual persist() function with a controlled
