@@ -247,3 +247,13 @@ A follow-up review found a test-harness defect in the six-test storage expansion
 - The complete Node CLI harness has still not been executed after the correction. No 42/42 full-suite claim is made. No hosted CI run was associated with this commit.
 
 This correction supersedes the earlier implication that the six tests had been successfully incorporated into a functioning test runner. JobDesk remains private HOLD; browser acceptance and full CLI execution remain outstanding.
+
+
+### Full JobDesk regression re-run after harness correction — 11 December 2026
+
+After correcting the test helper boundary and moving shared fixtures before test execution, the complete committed test file was executed against the fetched tracked v0.10 source in an isolated V8 environment with minimal shims for Node built-ins.
+
+- **42/42 tests passed**, including all six storage persistence guard scenarios.
+- The run used the exact fetched source blob and exact fetched test-file blob at this branch head.
+- This is an isolated V8 shim execution of the complete test file, not a normal Node CLI run, hosted CI run or real-browser acceptance test.
+- No JobDesk application source changes were made. Browser import/export, storage lifecycle, mobile, keyboard/screen-reader and print acceptance remain outstanding. JobDesk remains private HOLD.
