@@ -117,3 +117,12 @@ JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only. The 
 The proposed £15 Job Review Workbook is **paused and not approved for build**. Direct review of [Joqiva's free four-sheet job-costing workbook](https://www.joqiva.co.uk/resources/job-costing-spreadsheet) and [SoloDesks' free planned-versus-actual workbook](https://solodesks.com/templates/job-costing-spreadsheet) found that both already cover most of the proposed scope, including cost breakdowns, owner labour/overheads, variance review and next-quote learning.
 
 Do not build or sell a near-copy. The earlier proposal is superseded. Keep the free calculator as the only public product, JobDesk private HOLD, and TaxDesk/ParcelDesk discovery-only. Continue searching for a distinct problem; if none is supported, do not force a paid offer.
+
+
+### Second-pass commercial decision — 11 December 2026
+
+A second search across four adjacent workflow areas (gardener waste records, domestic-trade scope-change approvals, photo handover packs and promised-payment follow-up) found no candidate that currently clears the evidence and differentiation bar. Free/manual substitutes and established paid tools are strong; some options add disproportionate regulatory, privacy or support burdens.
+
+**Current decision: no paid product build is justified.** The Job Review Workbook proposal is paused and superseded. Do not build, price, pre-sell or enable checkout for it or the adjacent concepts.
+
+The free Job Pricing Calculator remains the only public product. JobDesk stays private HOLD; TaxDesk and ParcelDesk remain discovery-only. Reopen a candidate only after repeated independent evidence of a narrow gap, evidence of an existing workaround cost/paid behaviour, and a low-support product scope. No interviews or cold outreach.
