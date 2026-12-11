@@ -3,7 +3,7 @@
 Owner priority from 10 December 2026: actively progress JobDesk, TaxDesk, ParcelDesk and the wider product portfolio while completing business readiness and validating demand.
 
 ### Product order
-1. **JobDesk — first priority.** Keep the existing prototype private. Run focused usability and workflow tests with independent operators; harden core job records, estimates, actual-cost tracking, backups/exports and scope-change records. No sales or customer access until explicitly approved.
+1. **JobDesk — first priority.** Keep the existing prototype private. Use existing prototype QA, internal scenario testing, public competitor evidence and genuine unsolicited inbound signals to decide what to harden. No interviews, cold outreach, sales or customer access.
 2. **TaxDesk — second priority, discovery first.** Define the exact user, jurisdiction, tax problem and boundary between record-keeping/estimation and regulated tax advice. Do not generate tax calculations or compliance claims until requirements are researched and independently checked.
 3. **ParcelDesk — third priority, discovery first.** Identify the specific parcel workflow and customer segment (e.g. small online sellers, local retailers, or dispatch operators) before choosing features. Validate shipment tracking, label/admin or returns pain points rather than assuming a generic parcel dashboard is wanted.
 4. **Other products — evidence-led pipeline.** Keep the free Job Pricing Calculator as the only public product. Treat quote follow-up, reusable quote line items, scope/change records and A4 job sheets as hypotheses until observed workflows support them.
@@ -17,18 +17,26 @@ Owner priority from 10 December 2026: actively progress JobDesk, TaxDesk, Parcel
 - Do not claim legal contract, invoice, tax or customer-acceptance functionality.
 - Do not merge PR #27, expose the prototype to customers or sell it without explicit owner approval.
 
-### Customer validation
-- Complete at least five discovery interviews across two or more service-business segments.
-- Observe at least three real workflows.
-- Test the free calculator with three people.
-- Record problem frequency, current workaround, time/cost impact, urgency, existing alternatives and willingness to pay.
-- Do not approve a new paid build unless multiple independent operators describe the same meaningful recurring problem.
+### Commercial evidence — no-interview approach
+
+The owner has decided not to conduct customer interviews or cold outreach. Do not schedule interviews, recruit participants, ask operators to demonstrate workflows, or use interview counts as release gates.
+
+Use evidence that arrives through existing channels or is publicly available:
+1. **Genuine inbound signals:** review messages sent to the Calderform mailbox. Classify them as support requests, product questions, feature requests, explicit purchase enquiries or general comments. Do not treat praise or curiosity as buying intent.
+2. **Existing product behaviour:** use privacy-safe aggregate usage only if it already exists and is accessible. Do not add analytics, tracking or personal-data collection merely to create demand metrics.
+3. **Public market evidence:** compare current competitor pricing, feature scope, independent reviews and repeated complaints. Separate vendor claims, individual anecdotes and stronger independent evidence.
+4. **Organic distribution:** once Calderform-owned accounts are separately connected, review platform-native reach, saves, meaningful replies, profile visits and link clicks. These are distribution signals, not proof of willingness to pay.
+5. **Low-friction product feedback:** use a feedback route only after it is deployed and tested. Do not require contact details; collect an email only when someone asks for a reply.
+
+For each signal, record its source, date, product, problem described, existing alternative, whether the person explicitly requested a paid solution, and any follow-up needed. Avoid storing unnecessary personal or sensitive information.
+
+Desk research can reject weak ideas and identify competitive constraints; it cannot prove willingness to pay. Do not approve a paid build from likes, views, hypothetical survey answers, isolated praise or a single anecdote. Require repeated independent evidence of the same costly problem, or a genuine unsolicited request for a paid solution, before considering a narrowly scoped offer. This is an evidence threshold, not a claim that demand has been validated.
 
 ### Website and business readiness
 - Obtain an authenticated Netlify Deploy Preview URL and build log; do not guess preview URLs.
 - Verify canonical/OG metadata, robots.txt and sitemap.xml in the preview, then mobile/desktop/keyboard/print acceptance.
 - Resolve GitHub Actions runner failure from runner/account diagnostics rather than blind reruns.
-- Confirm actual operator identity, business contact address, monitored support mailbox, hosting/log retention, ICO fee self-assessment and final legal review.
+- Confirm actual operator identity, suitable geographical business address, a realistic support-mailbox checking routine, hosting/log retention, ICO fee self-assessment and final legal review.
 - Keep PRs #25–#27 draft/unmerged; no production deployment or public policy publication without explicit approval.
 
 ### Metricool operating model
@@ -69,7 +77,7 @@ Owner priority from 10 December 2026: actively progress JobDesk, TaxDesk, Parcel
 Publishing checklist for every draft: confirm the correct Calderform-owned social profile, verify the destination link, check the current product availability and wording, add suitable original media/alt text, preview each network's formatting, then obtain explicit approval before scheduling or publishing.
 
 ### Definition of progress
-A product moves from concept to build only after customer evidence. A product moves from private test to public launch only after product QA, support/legal readiness, a tested website path and explicit owner approval. Marketing posts remain drafts until separately approved for publication.
+A product moves from concept to build only after repeated, independent non-interview evidence supports a specific recurring problem. A product moves from private test to public launch only after product QA, support/legal readiness, a tested website path and explicit owner approval. Marketing posts remain drafts until separately approved for publication.
 
 
 ### Product research findings — 10 December 2026
@@ -162,7 +170,7 @@ A product moves from concept to build only after customer evidence. A product mo
 - Would a standalone review tool fit your workflow, or would it create another place to enter the same information?
 
 **Evidence limitations**
-Forum posts are self-selected and anecdotal; the 2026 DIYnot thread includes self-promotional replies. Official competitor pages describe vendor-claimed features, not independent product testing. No market size, conversion rate, willingness-to-pay figure or product-market fit is established. The next valid evidence must come from actual operator interviews and observed workflows.
+Forum posts are self-selected and anecdotal; the 2026 DIYnot thread includes self-promotional replies. Official competitor pages describe vendor-claimed features, not independent product testing. No market size, conversion rate, willingness-to-pay figure or product-market fit is established. The next valid evidence must come from repeated independent inbound signals, existing privacy-safe product behaviour, and credible public competitor/customer evidence.
 
 
 ### TaxDesk and ParcelDesk discovery recheck — 10 December 2026
@@ -172,14 +180,14 @@ Forum posts are self-selected and anecdotal; the 2026 DIYnot thread includes sel
 - This is strong official evidence of a record-keeping transition problem in the surveyed population, but it does not prove demand for another product. It also does not establish that the people using paper/spreadsheets want to replace them with a standalone tool.
 - A January 2026 UK plumbing forum post describes Excel CIS tracking, paper receipts and concern about subscription costs; another respondent describes a spreadsheet-bridging tool already used for quarterly submissions. Treat this as anecdotal and unverified, not market-size evidence. Source: [UK Plumbers Forums discussion](https://ukplumbersforums.co.uk/threads/td-software-for-sole-traders-recommendations.137078/).
 - Official HMRC developer guidance states that it is no longer accepting production credential access requests for new 2026–27 quarterly-update products because the market window for those products has closed (developer guide updated 15 September 2026). Source: [HMRC MTD for Income Tax end-to-end service guide](https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/).
-- Strategic decision: **do not build a new MTD submission product for the 2026–27 cycle**. TaxDesk remains discovery-only. A possible future direction is a carefully scoped record organisation / accountant hand-off workflow, but only if interviews reveal a gap not already served by spreadsheets, bridging products, bookkeeping software or accountants. No tax calculations, tax advice, submission or MTD compatibility claims.
+- Strategic decision: **do not build a new MTD submission product for the 2026–27 cycle**. TaxDesk remains discovery-only. A possible future direction is a carefully scoped record organisation / accountant hand-off workflow, but only if repeated independent inbound or public evidence points to a gap not already served by spreadsheets, bridging products, bookkeeping software or accountants. No tax calculations, tax advice, submission or MTD compatibility claims.
 
 **ParcelDesk — recurring pain is evidence and exception handling, not simply labels**
 - eBay seller discussions describe non-delivery disputes, tracking not updating, proof-of-postage problems, claims rejected despite evidence, platform-controlled courier options and difficulty reconciling combined orders/dispatch. Sources: [eBay UK seller discussion on lost/late Royal Mail parcels](https://community.ebay.co.uk/forum/seller-central-14/topic/royal-mail-losing-packages-and-late-deliveries-its-crazy-28010/), [eBay Simple Delivery discussion](https://community.ebay.co.uk/forum/seller-central-14/topic/simple-delivery-is-awful-17288/), [eBay seller board discussion, 2 November 2026](https://community.ebay.co.uk/forum/business-seller-board-12/topic/postage-delays-item-not-received-cases-ebays-response-57558/).
 - Another seller describes the practical friction of obtaining proof of postage for low-value items and the delay of queueing at a Post Office; the eBay forum thread also includes explanations that proof depends on whether each item was actually scanned/booked for collection. Source: [eBay UK collection-service discussion](https://community.ebay.co.uk/t5/Postage/Royal-Mail-collection-service/td-p/7573362).
 - These are self-selected complaints and do not establish that a third-party app can solve carrier or marketplace policy failures. The platforms/carriers already own label creation, shipment events and parts of the claim workflow.
 - Strategic decision: **do not build another label-buying or tracking aggregator**. Test a narrow seller-owned dispatch evidence log: order reference, carrier/service, dispatch date, proof-of-postage file/reference, tracking link/number, exception status, customer contact and claim outcome. Its value would be helping a seller retrieve their own evidence and follow up unresolved exceptions, not promising delivery or overriding a marketplace.
-- Before any build, interview small sellers who send repeat low-value parcels and those who sell across multiple marketplaces. Observe one actual dispatch batch and one real exception/claim workflow. Confirm whether evidence is currently scattered across email, platform pages, receipts and spreadsheets, and whether a separate log would reduce effort rather than duplicate the seller's existing platform.
+- Before any build, require repeated independent public evidence or genuine unsolicited inbound requests from repeat sellers. Check whether the described evidence is scattered across email, platform pages, receipts and spreadsheets, and whether a separate log would reduce effort rather than duplicate the seller's existing platform. Public anecdotes alone are insufficient.
 - Keep ParcelDesk discovery-only. No API integrations, carrier partnerships, delivery guarantees or paid product scope are approved.
 
 **Updated portfolio decision**
