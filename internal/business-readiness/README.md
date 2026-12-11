@@ -13,8 +13,8 @@ This review covers the current public Calderform website and the free Job Pricin
 - The only currently available product is the free Job Pricing Calculator.
 - The site says calculator entries are calculated in the browser and are not saved or sent.
 - The calculator has no account, checkout, payment, enquiry or submission flow.
-- The live homepage scrape on 9 December 2026 exposed no direct email, contact form or feedback link; its FAQ says the feedback route is still being developed.
-- The earlier repository description of a public Gmail privacy-enquiry link is therefore stale and must not be relied on until rechecked against the deployed page.
+- The live homepage was last checked on 9 December 2026 and exposed no direct email, contact form or feedback link; its FAQ said the feedback route was still being developed.
+- PR #25 now contains a draft-only update to the contact FAQ and footer using `calderform.digital@gmail.com`. It remains unmerged and unpublished; the live page must not be described as having this route until a deployment is explicitly approved and verified.
 - Netlify publishes `public/`; the build command copies root `index.html` to `public/index.html`.
 - No standalone public privacy, terms, contact, support or complaints pages exist on `main`.
 
@@ -44,7 +44,7 @@ The repository's separate `multipage/` calculator prototype includes browser `lo
 
 1. Confirm the legal identity of the operator: individual/sole trader or registered company, and the exact name to display.
 2. Confirm a suitable geographical business/contact address for public legal disclosures. Do not publish a private residential address without deciding that deliberately.
-3. Confirm that the existing Gmail address is controlled, actively monitored and suitable for customer support, privacy requests and complaints.
+3. Confirm that `calderform.digital@gmail.com` is controlled, actively monitored and suitable for customer support, privacy requests and complaints. The address has been selected, but monitoring has not been verified.
 4. Confirm Netlify account/site settings, server-log access and retention, and the relevant data-processing/privacy terms.
 5. Run a live cookie and third-party request check on production. The repository review alone cannot prove what the deployed hosting layer sets.
 6. Decide and document retention periods for support emails and any complaint records.
