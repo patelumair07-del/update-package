@@ -27,7 +27,7 @@ const sameJob = extract('function sameJob(a,b){', '}function planMerge');
 const planMerge = extract('function planMerge(current,incoming){', '}let importEpoch');
 const varianceStats = extract('function varianceStats(j){', '}function renderPerformance');
 const csvStart = source.indexOf('function csv(x){');
-const csvEnd = source.indexOf("$('export')", csvStart);
+const csvEnd = source.indexOf('function csvDocument', csvStart);
 assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
 const csv = source.slice(csvStart, csvEnd);
 const csvDocumentSource = extract('function csvDocument(rows){', "$('export')");
