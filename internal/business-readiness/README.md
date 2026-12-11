@@ -103,3 +103,10 @@ Observed in the candidate source:
 - The candidate still has no privacy-notice or website-terms link. The internal drafts are not yet approved for publication.
 
 Release boundary: do not describe this as a live privacy audit, do not infer hosting-log retention or cookies from this source review, and do not publish until the legal identity/address and actual processing details are resolved. A production browser check and Netlify configuration/processor review remain outstanding.
+
+
+## Current commercial direction — 11 December 2026
+
+A public-market reassessment now favours testing one calculator-adjacent Job Review Workbook before expanding JobDesk. The workbook would be a one-off guided review of estimated versus actual job costs and the next quote adjustment. Free substitutes already exist, so differentiation and paid demand are unproven. A £15 price is only a hypothesis. The workbook is not built, approved, available or authorised for sale.
+
+JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only. The full evidence, competitor sources, scope and proposed 90-day transaction gates are in product-portfolio-and-metricool-execution-2026-12-10.md and first-offer-positioning-brief.md. No interviews, cold outreach, public pricing, checkout, paid advertising or launch.
