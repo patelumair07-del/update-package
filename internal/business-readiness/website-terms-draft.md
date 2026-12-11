@@ -8,7 +8,7 @@ Last reviewed: 7 December 2026.
 
 Calderform provides information and practical digital tools for independent service businesses. At the date of this draft, the only product described as available is the free Job Pricing Calculator. JobDesk and the other products shown on the website are not available to buy.
 
-The operator's full legal identity and geographical contact address must be inserted before publication.
+Working model: [full legal name], sole trader operating under the trading name Calderform. The owner has confirmed operation under their own name, not through a limited company. Insert and verify the exact legal name and geographical establishment address before publication; do not use a company name or company number.
 
 ## 2. Using the calculator
 
