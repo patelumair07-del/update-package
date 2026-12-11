@@ -192,3 +192,54 @@ Forum posts are self-selected and anecdotal; the 2026 DIYnot thread includes sel
 - TaxDesk: discovery-only; new MTD submission route is not a viable immediate build path given HMRC's stated closure of production credential requests for new 2026–27 quarterly update products.
 - ParcelDesk: discovery-only; investigate dispatch evidence and exception follow-up, not label purchasing/tracking aggregation.
 - These are research-led hypotheses, not launch commitments or validated product-market fit.
+
+
+### Red-team commercial review — 11 December 2026
+
+**Decision:** keep JobDesk as the first product candidate, but narrow its commercial hypothesis to one workflow: compare an estimated job's cost with the actual cost after completion, then make the variance understandable. This is a candidate wedge, not validated demand.
+
+#### What the tracked prototype actually does
+
+Static review of `internal/jobdesk/jobdesk-v0.10.html` on branch `calderform/jobdesk-v010-source-baseline-2026-12-09` (blob SHA `5ac305602bed16cad46f3ad90bb8aec9febb031b`) confirms the private prototype includes:
+- Job estimates from labour, materials, travel/other costs, contingency and target margin.
+- Local browser job records with edit/delete and actual revenue/cost entry.
+- Job-level estimated-versus-actual cost variance, plus summary performance metrics.
+- CSV export, JSON backup, validated merge/replace restore and a printable customer-facing estimate.
+- No account, cloud sync, CRM, calendar, payment or server submission flow in this source.
+
+This is source inspection, not browser acceptance or production security certification. JobDesk remains private HOLD.
+
+#### Red-team weaknesses and risks
+
+1. **Not differentiated by feature count.** Job estimates, records, exports and printable quotes are common in existing job-management tools. A longer feature list is not a moat.
+2. **The narrow value proposition is still unproven.** Estimate-to-actual cost variance is a plausible reason to return after each job, but no verified evidence yet shows a defined segment repeatedly needs this enough to pay.
+3. **Local-first creates both value and risk.** No account or cloud sync lowers setup friction and limits server-side data collection, but records depend on the browser/device and can be lost if storage is cleared or the user changes environment. Backups and recovery must be exceptionally clear.
+4. **Actuals can be misleading if entered inconsistently.** The prototype tells users to include labour consistently, but it cannot verify that their actual-cost inputs are complete or comparable with estimates. Performance summaries are only as reliable as the data entered.
+5. **Print estimates can be mistaken for formal quotes.** The prototype labels them indicative and excludes internal costs, but the wording and layout still need real-browser/print review. Do not market them as contracts, invoices or legal documents.
+6. **The current evidence is not launch evidence.** Isolated regression passes and static inspection do not prove storage persistence, backup round-trips, responsive usability, accessibility or willingness to pay.
+
+#### Scope decision
+
+- Keep the existing estimate → save job → record actuals → review variance loop.
+- Do not expand into CRM, customer databases, scheduling, invoicing, payment collection, team accounts, cloud sync or carrier/tax integrations without repeated evidence that one is essential to the chosen workflow.
+- Do not merge separate scope/change or margin-review prototypes into JobDesk merely because they exist. Treat overlap as a product-scope risk, not a reason to bundle features.
+- Do not begin TaxDesk or ParcelDesk implementation in parallel. TaxDesk remains regulatory discovery; ParcelDesk remains problem/competition discovery.
+- Keep the free Job Pricing Calculator public and separate from JobDesk.
+
+#### Evidence threshold without interviews
+
+Advance the JobDesk commercial hypothesis only when one of these appears:
+- Multiple independent inbound requests describing the same estimate-to-actual tracking problem; or
+- Repeated, privacy-safe use of the existing workflow alongside unsolicited requests for a paid capability; or
+- Strong public evidence of a recurring, costly gap in existing products, supported by more than isolated anecdotes.
+
+Record source, date, problem, current workaround and whether the signal explicitly indicates purchase intent. Do not infer purchase intent from likes, views, general praise or competitor feature lists. Desk research can justify a small experiment; it cannot establish product-market fit.
+
+#### Immediate execution order
+
+1. Preserve v0.10 and its saves; make no runtime changes unless a reproducible test or browser review exposes a real defect.
+2. Close the highest-risk QA gaps: real browser storage lifecycle, JSON backup/restore round-trip, CSV opening/formula safety, mobile layout, keyboard access and print output.
+3. Only after QA, decide whether the estimate-to-actual workflow is clear enough for a tightly controlled future test. Any external pilot still requires separate owner approval and privacy/support readiness.
+4. Do not add payment integration or publish pricing before there is a specific paid outcome to offer.
+
+**Truth check:** JobDesk has a substantial prototype and passing isolated regression evidence. It does not yet have verified product-market fit, a validated target segment, proven willingness to pay, browser acceptance or approval to launch.
