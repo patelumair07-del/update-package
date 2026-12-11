@@ -233,3 +233,17 @@ The private regression harness now includes six additional tests that execute th
 The six scenarios were also exercised directly against the fetched v0.10 source in a controlled JavaScript simulation: **6/6 passed**. The updated test file was fetched back from GitHub and passed a JavaScript syntax compilation check.
 
 **Boundary:** these are deterministic storage-double simulations. The full Node CLI regression harness has not been run after this addition, and no real browser storage lifecycle, quota, private-browsing, refresh/reopen or cross-tab browser test is claimed. JobDesk remains private HOLD.
+
+
+### Regression harness runner correction — 11 December 2026
+
+A follow-up review found a test-harness defect in the six-test storage expansion: the test() helper's closing brace was misplaced, causing the storage cases to be nested inside the helper rather than registered as top-level tests. A syntax-only check did not detect this execution/registration defect.
+
+- Corrected the helper boundary so each test executes and reports independently.
+- Moved shared job fixtures before the first test invocation to avoid temporal-dead-zone access.
+- Corrected the read-back-mismatch simulation so the initial pre-write read returns the original stored value and only the post-write verification read returns the mismatch. This ensures the scenario exercises the intended read-back guard rather than the pre-write concurrency guard.
+- Re-fetched the corrected test file from GitHub; JavaScript syntax compilation passed.
+- Re-executed the six actual persist() scenarios directly against the fetched v0.10 source using a controlled storage double: **6/6 passed**.
+- The complete Node CLI harness has still not been executed after the correction. No 42/42 full-suite claim is made. No hosted CI run was associated with this commit.
+
+This correction supersedes the earlier implication that the six tests had been successfully incorporated into a functioning test runner. JobDesk remains private HOLD; browser acceptance and full CLI execution remain outstanding.
