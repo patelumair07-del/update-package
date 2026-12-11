@@ -1,0 +1,169 @@
+# Calderform — sole-trader operating and recordkeeping runbook
+
+**Prepared:** 11 December 2026  
+**Status:** Internal operating draft. Not tax, legal or accounting advice.  
+**Operator model:** Individual sole trader using Calderform as a trading name, as confirmed by the owner. This is not a limited company.
+
+## Purpose
+
+Create a small, repeatable operating routine before Calderform accepts payments. The aim is accurate records, clear separation of business and personal activity, prompt handling of genuine enquiries, and a reliable view of whether the business is becoming commercially viable.
+
+This is an operating process, not a new software build. A protected spreadsheet and a secure folder are sufficient at the current low-transaction stage.
+
+## 1. Financial records to retain
+
+HMRC says a self-employed person must keep records of all sales and income, business expenses, relevant VAT/PAYE records if applicable, and personal income. Records should be accurate and business transactions identifiable.
+
+Keep the underlying evidence, not just a monthly total:
+- Sales invoices, receipts, payment processor statements and bank records.
+- Supplier invoices and receipts for business purchases.
+- Hosting, domain, software and subscription invoices.
+- Refund, chargeback and payment-fee records if payments are introduced.
+- Evidence for business travel or other claimed expenses where relevant.
+- Records of money introduced from personal funds and money withdrawn for personal use.
+- Any grants or other business income, if applicable.
+- A note explaining unusual, corrected or refunded transactions.
+
+Do not record personal purchases as business expenses merely because they were paid from an account used for business. Where a cost has mixed personal/business use, retain the evidence and establish the allowable business proportion before claiming it.
+
+HMRC recordkeeping guidance: https://www.gov.uk/self-employed-records/what-records-to-keep
+
+## 2. Simple ledger structure
+
+Maintain one transaction row per movement. Suggested columns:
+
+| Field | What to enter |
+|---|---|
+| Transaction ID | Internal unique reference |
+| Date | Date money entered or left the account |
+| Type | Income / Expense / Refund / Owner funds introduced / Owner withdrawal |
+| Category | Hosting, domain, software, advertising, payment fee, sale, etc. |
+| Description | Short factual explanation |
+| Counterparty | Supplier or payer name; avoid unnecessary personal data |
+| Gross amount | Amount paid or received |
+| VAT amount | Only where supported by a valid VAT record and relevant |
+| Net amount | Amount excluding VAT where applicable |
+| Payment method | Bank transfer, card, processor, cash |
+| Evidence reference | Filename or secure storage reference |
+| Product | Calculator / JobDesk / TaxDesk / ParcelDesk / General |
+| Reconciled | Yes / No |
+| Notes | Correction or context |
+
+Keep owner contributions and personal withdrawals separate from sales and operating expenses. They are not customer revenue or ordinary supplier costs.
+
+Suggested expense categories:
+- Hosting and infrastructure
+- Domain and email
+- Software and subscriptions
+- Payment processing (only when relevant)
+- Advertising and promotion
+- Professional advice
+- Equipment and peripherals
+- Other business costs (explain in notes)
+
+Do not create fictional transactions to populate the ledger. If there has been no income or expenditure in a period, record no transactions rather than inventing entries.
+
+## 3. Weekly close — 15 minutes
+
+Once a week:
+1. Collect receipts and invoices from the week.
+2. Enter every business-related money movement in the ledger.
+3. Save the supporting document using a consistent filename, for example `2026-12-11_supplier-purpose_12.00_GBP.pdf`.
+4. Match ledger entries to the relevant bank or payment statement.
+5. Mark each row reconciled only after checking the evidence.
+6. Record missing receipts or unexplained differences as open actions; do not silently guess.
+7. Review new Calderform enquiries and support issues separately from financial records.
+
+Use a secure backup location. Do not store passwords, full payment-card details or unnecessary customer information in the ledger.
+
+## 4. Monthly business review
+
+At month end, calculate:
+- Total customer income received.
+- Refunds and payment reversals.
+- Operating expenses by category.
+- Net cash movement from business activity.
+- Owner funds introduced and owner withdrawals (shown separately).
+- Outstanding supplier bills or customer amounts due, if using an accounting method that tracks them.
+- Enquiry count by type: purchase intent, product question, support issue, complaint, feature request, other.
+- Product incidents and unresolved support issues.
+- Any recurring cost that can be cancelled or reduced.
+
+Do not call revenue "profit". Do not treat owner contributions as sales. Do not treat likes, views or compliments as customers or sales leads.
+
+## 5. Accounting method and tax boundary
+
+Sole traders may be able to use cash basis accounting or traditional accounting, depending on eligibility and circumstances. Cash basis generally records income and expenses when money is received or paid; traditional accounting generally records them when earned or owed. Do not select or change the method solely for convenience without checking current HMRC eligibility and the consequences for Calderform's actual circumstances.
+
+Official guidance:
+- Business records: https://www.gov.uk/self-employed-records
+- Cash basis and traditional accounting overview: https://www.gov.uk/simpler-income-tax-cash-basis
+- Records to keep: https://www.gov.uk/self-employed-records/what-records-to-keep
+
+Keep business records for at least five years after the 31 January submission deadline for the relevant tax year, subject to longer periods where an enquiry or other rule applies. For a late return, HMRC's retention rule differs; check the current guidance for the relevant case.
+
+Retention guidance: https://www.gov.uk/self-employed-records/how-long-to-keep-your-records
+
+This runbook does not calculate tax, National Insurance, VAT, allowable expenses, pre-trading expenditure or Self Assessment registration status. The owner must check the current rules and register when legally required. The fact that Calderform uses a sole-trader model does not establish that Self Assessment registration has been completed.
+
+## 6. Business and personal money
+
+A sole trader is not legally required in every case to have a separate business bank account. However, separating business transactions makes reconciliation and tax records substantially easier. Before using any personal account for business transactions, check that the bank's terms permit it.
+
+Do not imply that Calderform is a separate legal person or limited company. Record owner funds introduced and personal withdrawals transparently.
+
+Guidance: https://www.business.gov.uk/support/accounting-tax-cashflow/getting-a-business-bank-account/
+
+## 7. Enquiries, support and complaints
+
+Use the Calderform mailbox for genuine inbound contact. Keep a minimal register with:
+- Date received
+- Enquiry category
+- Product involved
+- Status (new / investigating / awaiting reply / resolved)
+- Date resolved
+- Short non-sensitive summary
+
+Do not copy full email threads or personal details into general business trackers. Keep the original email in the mailbox with access restricted. Do not promise a response time until the owner has chosen and can consistently meet one.
+
+For complaints, record the issue, what was checked, the decision, any remedy/refund considered, and closure date. Do not delete relevant records while a complaint or dispute is unresolved.
+
+## 8. Product and operational incidents
+
+Maintain a short incident record for:
+- Calculator errors or misleading outputs
+- Data loss or unexpected browser storage behaviour
+- Security/privacy incidents
+- Broken links or unavailable support route
+- Payment/refund failures if payments are later enabled
+
+Record date, affected product/version, impact, action taken, whether users need to be notified, and verification after the fix. Do not put passwords, card details or unnecessary personal data in incident notes.
+
+## 9. Current Calderform constraints
+
+- Free Job Pricing Calculator is the only public product.
+- JobDesk remains private HOLD; no customer access, sale or public pilot.
+- TaxDesk and ParcelDesk remain discovery-only.
+- No checkout, payment processor or subscription is currently approved/configured.
+- No customer interviews or cold outreach. Commercial evidence comes from genuine inbound contact, privacy-safe existing product behaviour, public market evidence and organic performance from Calderform-owned accounts once they exist.
+- Do not add analytics or new personal-data collection merely to create business metrics.
+- Do not publish legal drafts, change the live site, merge PRs or deploy production without explicit owner approval.
+
+## 10. First setup checklist
+
+- [ ] Create a private ledger using the fields in section 2.
+- [ ] Create a private evidence folder with restricted access.
+- [ ] Add only genuine historical business transactions and supporting evidence; do not backfill guesses.
+- [ ] Check whether the bank account being used permits business transactions.
+- [ ] Choose a weekly reconciliation day.
+- [ ] Complete the ICO data protection fee self-assessment separately; this runbook does not determine exemption or fee tier.
+- [ ] Review Self Assessment registration obligations against actual taxable income and trading circumstances.
+- [ ] Review the process after the first month and simplify anything that is not useful.
+
+## Sources
+
+- HMRC, [What records to keep](https://www.gov.uk/self-employed-records/what-records-to-keep)
+- HMRC, [How long to keep records](https://www.gov.uk/self-employed-records/how-long-to-keep-your-records)
+- HMRC, [Business records overview](https://www.gov.uk/self-employed-records)
+- Business.gov.uk, [Getting a business bank account](https://www.business.gov.uk/support/accounting-tax-cashflow/getting-a-business-bank-account/)
+- ICO, [Data protection fee self-assessment](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/)
