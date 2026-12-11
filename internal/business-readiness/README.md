@@ -15,6 +15,7 @@ This review covers the current public Calderform website and the free Job Pricin
 - The calculator has no account, checkout, payment, enquiry or submission flow.
 - The live homepage was last checked on 9 December 2026 and exposed no direct email, contact form or feedback link; its FAQ said the feedback route was still being developed.
 - PR #25 now contains a draft-only update to the contact FAQ and footer using `calderform.digital@gmail.com`. It remains unmerged and unpublished; the live page must not be described as having this route until a deployment is explicitly approved and verified.
+- A fresh static review of PR #25's `public/index.html` confirms the candidate contains the Calderform Gmail `mailto:` route and no old personal Gmail address, but it does not link to a privacy notice or website terms. The privacy/terms drafts remain internal and are not approved for publication. This is a release blocker to resolve before the candidate is presented as business-ready.
 - Netlify publishes `public/`; the build command copies root `index.html` to `public/index.html`.
 - No standalone public privacy, terms, contact, support or complaints pages exist on `main`.
 
