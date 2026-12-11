@@ -197,3 +197,14 @@ Sources: [Joqiva](https://www.joqiva.co.uk/resources/job-costing-spreadsheet), [
 A £15 Calderform workbook with the same outcome would have no demonstrated reason to be purchased over free alternatives. Do not spend the proposed two founder-days, build the workbook, publish a price or enable checkout unless a distinct problem and outcome can first be evidenced.
 
 The earlier proposed workbook scope and transaction gates are retained as history but are superseded by this pause. The next step is further problem/competitor analysis, not implementation. If no defensible gap emerges, keep the portfolio small rather than manufacture a paid offer.
+
+
+## Second-pass opportunity search — 11 December 2026
+
+The proposed Job Review Workbook remains paused. A second public-source search examined gardener waste-transfer records, domestic-trade scope-change approval, photo handover packs and promised-payment follow-up. **None currently supports a defensible Calderform paid product.** Each has meaningful examples of workflow friction but also free/manual substitutes, established paid tools, or disproportionate support/regulatory risk.
+
+Decision: no paid product build, public price, pre-sale or checkout is justified now. This supersedes the prior workbook proposal and its two-founder-day preparation cap.
+
+Reopen only when public evidence shows all three: repeated independent accounts from the exact UK buyer segment explaining why free substitutes fail; evidence of an existing workaround cost or actual purchase for that narrow task; and a small product that fixes the gap without high support, sensitive hosted data or ongoing legal interpretation. No interviews, cold outreach or recruitment.
+
+Keep the free calculator public, JobDesk private HOLD, and TaxDesk/ParcelDesk discovery-only. Sources and evidence limitations are recorded in the portfolio execution document.
