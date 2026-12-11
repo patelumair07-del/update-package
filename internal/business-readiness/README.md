@@ -28,6 +28,7 @@ This review covers the current public Calderform website and the free Job Pricin
 - `jobdesk-pilot-readiness.md` — internal evidence gate for any future JobDesk pilot; JobDesk remains on HOLD.
 - `customer-discovery-guide.md` — retained historical research material only; interview-led validation is not part of the active plan.
 - `first-offer-positioning-brief.md` — current product promise, unvalidated customer-segment hypotheses, offer directions and marketing claim guardrails.
+- `product-portfolio-and-metricool-execution-2026-12-10.md` — product priorities and decision gates for JobDesk, TaxDesk and ParcelDesk; current no-interview commercial evidence route; separate Calderform social-account operating rules and unpublished content drafts.
 - `customer-discovery-pipeline-and-commercial-test-2026-12-09.md` — retained historical research; prospect outreach is not an active workstream.
 - `outreach-and-workflow-evidence-update-2026-12-09.md` — historical record of earlier invitations and practitioner evidence; do not continue interview recruitment.
 - `content-batch-01-2026-12-09.md` — four Calderform educational content drafts; not approved or published.
