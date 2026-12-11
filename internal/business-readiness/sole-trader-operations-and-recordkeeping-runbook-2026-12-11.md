@@ -35,7 +35,8 @@ Maintain one transaction row per movement. Suggested columns:
 | Field | What to enter |
 |---|---|
 | Transaction ID | Internal unique reference |
-| Date | Date money entered or left the account |
+| Transaction date | Date money entered or left the account |
+| Invoice/bill date | Date invoiced or billed, retained for reference and for any traditional-accounting treatment |
 | Type | Income / Expense / Refund / Owner funds introduced / Owner withdrawal |
 | Category | Hosting, domain, software, advertising, payment fee, sale, etc. |
 | Description | Short factual explanation |
@@ -93,11 +94,12 @@ Do not call revenue "profit". Do not treat owner contributions as sales. Do not 
 
 ## 5. Accounting method and tax boundary
 
-Sole traders may be able to use cash basis accounting or traditional accounting, depending on eligibility and circumstances. Cash basis generally records income and expenses when money is received or paid; traditional accounting generally records them when earned or owed. Do not select or change the method solely for convenience without checking current HMRC eligibility and the consequences for Calderform's actual circumstances.
+For tax years from 2024–25, cash basis is the default method for most sole traders and partnerships without corporate partners. Under cash basis, income and expenses are generally recorded when money is received or paid. A business can elect to use traditional accounting instead, and certain trades or circumstances are excluded from cash basis. Traditional accounting generally records income and expenses when earned or owed. Do not elect to change the method solely for convenience without checking current HMRC rules and the consequences for Calderform's actual circumstances.
 
 Official guidance:
 - Business records: https://www.gov.uk/self-employed-records
-- Cash basis and traditional accounting overview: https://www.gov.uk/simpler-income-tax-cash-basis
+- Cash basis overview and default method: https://www.gov.uk/simpler-income-tax-cash-basis
+- Who can use cash basis: https://www.gov.uk/simpler-income-tax-cash-basis/who-can-use-cash-basis
 - Records to keep: https://www.gov.uk/self-employed-records/what-records-to-keep
 
 Keep business records for at least five years after the 31 January submission deadline for the relevant tax year, subject to longer periods where an enquiry or other rule applies. For a late return, HMRC's retention rule differs; check the current guidance for the relevant case.
