@@ -90,7 +90,7 @@ A product moves from concept to build only after repeated, independent non-inter
 **ParcelDesk — opportunity and competition**
 - Ofcom's 2025/26 SME research reports that, among surveyed Royal Mail business users, 93% considered delivery to the recipient's door important, 92% proof of receipt/delivery, 91% proof of postage/dispatch, 90% tracking, 89% consistent UK pricing, 88% on-time guarantees and 84% low cost. Source: [Ofcom SME Postal Users Survey 2025/26](https://www.ofcom.org.uk/siteassets/resources/documents/postal-services/monitoring-reports/2025-26/post-monitoring-report-2026-sme-business-research-report.pdf).
 - There are already established carrier portals and multi-carrier products. Royal Mail itself offers Click & Drop and third-party integrations; market listings include Sendcloud, Shiptheory, Veeqo and Linnworks. Sources: [Royal Mail shipping solutions](https://www.royalmail.com/business/parcels/shipping-solutions), [Royal Mail partners](https://www.royalmail.com/business/parcels/shipping-solutions/third-party-partners).
-- Strategic recommendation: avoid building another label-buying/carrier-aggregation platform as the first version. Investigate whether a narrow dispatch register, proof-of-postage archive, delivery-exception follow-up or returns tracker solves a gap for small sellers who do not need a full order-management suite. Do not select one until interviews confirm a recurring workflow and willingness to pay.
+- Strategic recommendation: avoid building another label-buying/carrier-aggregation platform as the first version. Investigate whether a narrow dispatch register, proof-of-postage archive, delivery-exception follow-up or returns tracker solves a gap for small sellers who do not need a full order-management suite. Do not select one until repeated independent public evidence or genuine unsolicited inbound requests support a recurring workflow and a plausible paid need.
 
 **Implication for the portfolio**
 - JobDesk remains the clear first build because there is already a private working prototype and an identifiable workflow to test.
@@ -154,20 +154,17 @@ A product moves from concept to build only after repeated, independent non-inter
 - The market also includes fuller suites with job costing, quotes, invoices, offline operation and exports. The previous scan found Jobivo, ServiceM8, Estimark, FESK, Gafferly and others; features and prices vary, so do not present this as an exhaustive or independently tested competitor ranking.
 - A very low-priced local-first competitor weakens the idea that “simple, offline and affordable” alone is a defensible differentiator. Competing on feature count or lowest price is not recommended.
 
-**Revised JobDesk validation hypothesis**
-1. Test whether a narrow operator segment needs a lightweight **estimate-to-actual review** after completing work, without needing a full CRM, diary, customer database or invoicing suite.
-2. Ask operators to show the last completed job where estimated costs differed from actual costs. Capture how they reconstructed labour, materials, travel, consumables and revenue, and what decision changed as a result.
-3. Test whether the existing one-total actual-cost field is too coarse. Do not add itemised expenses, receipt capture, time tracking or price books until observed workflows show which input is essential.
-4. Compare the current local-first prototype with the operator's existing spreadsheet/paper and the product they already pay for. A feature gap matters only if it causes a recurring, costly workaround.
-5. If interviewees already solve the problem adequately in spreadsheets or existing suites, stop or reposition JobDesk rather than adding more features.
+**Revised JobDesk evidence hypothesis — no interviews**
 
-**Validation questions for the five-interview gate**
-- Show me the last job you quoted and completed. Where did the actual figures come from?
-- What did you expect to spend, what did you actually spend, and how do you know?
-- When did you last discover a job had taken longer or cost more than expected?
-- What do you do with that information on the next similar job?
-- Which tools or paper records already hold these figures? What do you dislike enough to change?
-- Would a standalone review tool fit your workflow, or would it create another place to enter the same information?
+1. Use the existing private prototype and its documented QA results to identify what the product demonstrably does and what remains untested. Internal tests establish reliability, not market demand.
+2. Compare the estimate-to-actual review workflow with current competitor products, spreadsheet templates and public operator discussions. Treat forum posts as anecdotes and vendor feature lists as claims, not independent proof.
+3. Monitor genuine unsolicited inbound messages and product feedback for repeated requests about comparing estimated and actual job costs. Separate explicit purchase enquiries from general questions or praise.
+4. If the same problem does not recur across independent sources, do not add features to manufacture a market. Keep JobDesk on HOLD or narrow the concept further.
+5. Do not expose the private prototype, invite pilot users, sell access or collect customer records without separate explicit approval.
+
+**Evidence capture rubric**
+
+For each relevant signal, record the source and date, product area, exact problem described, current workaround or paid alternative, how often the source says it occurs, practical consequence, whether a paid solution was explicitly requested, and confidence/limitations. Keep personal information out of the research log unless strictly necessary.
 
 **Evidence limitations**
 Forum posts are self-selected and anecdotal; the 2026 DIYnot thread includes self-promotional replies. Official competitor pages describe vendor-claimed features, not independent product testing. No market size, conversion rate, willingness-to-pay figure or product-market fit is established. The next valid evidence must come from repeated independent inbound signals, existing privacy-safe product behaviour, and credible public competitor/customer evidence.
