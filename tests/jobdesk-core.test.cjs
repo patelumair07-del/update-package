@@ -31,8 +31,72 @@ const csvEnd = source.indexOf("$('export')", csvStart);
 assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
 const csv = source.slice(csvStart, csvEnd);
 const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv, varianceStats], '({calc,valid,validJob,validList,planMerge,csv,varianceStats})');
+
+// Storage-write guard tests: execute the actual persist() function with a controlled
+// localStorage double. These are deterministic simulations, not browser acceptance.
+const cleanJobsSource = source.slice(source.indexOf('function cleanJobs(jobs){'), source.indexOf('let raw=null;'));
+const persistSource = source.slice(source.indexOf('function persist(next){'), source.indexOf('function showUIFailure'));
+function makePersistHarness(overrides = {}) {
+  const store = new Map([['calderform-jobdesk-v1', '[]']]);
+  let writes = 0;
+  const localStorage = {
+    getItem(key) {
+      return overrides.getItem ? overrides.getItem(key, store) : (store.has(key) ? store.get(key) : null);
+    },
+    setItem(key, value) {
+      writes++;
+      if (overrides.setItem) return overrides.setItem(key, value, store);
+      store.set(key, String(value));
+    }
+  };
+  const code = [
+    "const key='calderform-jobdesk-v1'; let data=[],raw='[]',writable=true,probeBlocked=" + Boolean(overrides.probeBlocked) + ";",
+    "const canWrite=()=>writable&&!probeBlocked;",
+    constants, valid, validJob, validList, cleanJobsSource, persistSource,
+    "({persist,state:()=>({data,raw,writable,probeBlocked})})"
+  ].join('\n');
+  const app = vm.runInNewContext(code, {
+    Intl, BigInt, Math, Number, String, Array, Map, Set, JSON, localStorage,
+    renderJobs: () => {}, renderEstimate: () => {}, showUIFailure: () => {},
+    $: () => ({textContent: ''})
+  });
+  return {app, store, get writes() { return writes; }};
+}
+
 let passed = 0;
-function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
+function test(name, fn) { fn(); passed++; 
+test('storage persistence writes and verifies before updating in-memory data', () => {
+  const h=makePersistHarness(), r=h.app.persist([jobA]), state=h.app.state();
+  assert.equal(r,true); assert.equal(state.data.length,1);
+  assert.equal(state.raw,h.store.get('calderform-jobdesk-v1'));
+});
+test('storage persistence refuses to overwrite a concurrent external change', () => {
+  const h=makePersistHarness({getItem:(key,store)=>key==='calderform-jobdesk-v1'?'external-change':(store.has(key)?store.get(key):null)});
+  assert.equal(h.app.persist([jobA]),false);
+  assert.equal(h.app.state().writable,false); assert.equal(h.app.state().data.length,0);
+});
+test('storage write exception disables further editing without changing in-memory data', () => {
+  const h=makePersistHarness({setItem:()=>{throw Error('quota')}});
+  assert.equal(h.app.persist([jobA]),false);
+  assert.equal(h.app.state().writable,false); assert.equal(h.app.state().data.length,0);
+});
+test('storage read-back mismatch disables editing and does not report success', () => {
+  const h=makePersistHarness({getItem:(key,store)=>key==='calderform-jobdesk-v1'&&store.has(key)?'tampered':(store.has(key)?store.get(key):null)});
+  assert.equal(h.app.persist([jobA]),false);
+  assert.equal(h.app.state().writable,false); assert.equal(h.app.state().data.length,0);
+});
+test('invalid records are rejected before storage is written', () => {
+  const h=makePersistHarness();
+  assert.equal(h.app.persist([{...jobA,v:[1]}]),false);
+  assert.equal(h.writes,0); assert.equal(h.app.state().writable,true);
+});
+test('a failed storage probe blocks writes before localStorage is touched', () => {
+  const h=makePersistHarness({probeBlocked:true});
+  assert.equal(h.app.persist([jobA]),false);
+  assert.equal(h.writes,0); assert.equal(h.app.state().writable,true);
+});
+
+process.stdout.write('PASS ' + name + '\n'); }
 
 const baseline = [4,20,15,5,10,20];
 test('baseline quote uses margin, not markup', () => {
