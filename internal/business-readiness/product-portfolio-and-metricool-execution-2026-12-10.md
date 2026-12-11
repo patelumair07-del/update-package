@@ -327,3 +327,22 @@ These overlap almost completely with the proposed Calderform Job Review Workbook
 **Updated decision: do not build, publish, price or sell the Job Review Workbook at this stage.** The earlier two-founder-day experiment is paused, not authorised. Keep the existing calculator as the only public product; keep JobDesk private HOLD; keep TaxDesk and ParcelDesk discovery-only.
 
 The next commercial task is to identify a distinct, recurring problem that is not already adequately served by free templates or established suites, using public evidence and genuine inbound signals only. If no defensible gap emerges, do not force a paid product into the portfolio. This is a deliberate no-build decision, not a claim that demand is absent.
+
+
+### Second-pass opportunity search — no-build decision — 11 December 2026
+
+A second public-source research pass reviewed four adjacent workflow candidates: gardener waste-transfer records, domestic-trade scope-change approval, cleaning/property-maintenance photo handover packs, and sole-trader promised-payment follow-up logs.
+
+**None clears the commercial bar.** Each has credible examples of operational friction, but each also has free/manual alternatives or established paid tools, and no evidence establishes a distinct small digital product that Calderform could deliver with low support burden and a defensible reason to pay.
+
+Key examples:
+- Gardener waste-transfer records: practitioner discussions describe repeated ticket/form friction, but the official free waste-transfer-note template, invoice route and free QWTN generator exist; QWTN Solo, DayDone and WTNcloud offer saved records, repeat arrangements or offline features. Compliance interpretation and future digital-waste tracking create disproportionate maintenance risk. Sources: [GOV.UK waste transfer notes](https://www.gov.uk/dispose-business-commercial-waste/waste-transfer-notes), [official template](https://www.gov.uk/government/publications/duty-of-care-waste-transfer-note-template), [QWTN pricing](https://www.qwtn.co.uk/pricing).
+- Scope-change approval: written/email agreement and generic forms are free substitutes; Jotform and specialist variation tools already cover configurable approval workflows. A defensible hosted approval/audit trail would raise legal expectations and support burden. Sources: [Brighton & Hove Trading Standards](https://www.brighton-hove.gov.uk/business-and-trade/trading-standards/get-advice-if-youre-thinking-having-work-done-home), [Jotform pricing](https://www.jotform.com/pricing/).
+- Photo handover packs: CompanyCam and SiteCam already offer photo/report products, including a free SiteCam tier; a local photo-to-PDF tool would inherit device, storage, orientation and privacy support issues. Sources: [SiteCam pricing](https://sitecam.io/pricing/), [CompanyCam UK offer](https://companycam.com/get-started-uk).
+- Promised-payment follow-up: late payment is a real business issue, but email/calendar/spreadsheets and bundled accounting tools are strong substitutes; automated chasing is already served by specialist products. Sources: [DBT late-payments research](https://www.gov.uk/government/publications/late-payments-research-impact-on-the-uk-economy), [FreeAgent pricing](https://www.freeagent.com/pricing/), [Chaser pricing](https://www.chaserhq.com/chaser-pricing).
+
+**Decision: no paid product build is justified by current public evidence.** This supersedes the earlier Job Review Workbook hypothesis and all prior suggestions to spend two founder-days preparing it. Do not build, price, publish, pre-sell or enable checkout for the workbook or these four alternatives.
+
+Reopen a candidate only when all three conditions are supported: (1) repeated independent accounts from the specific UK buyer segment describing the same recurring task and why the named free substitute fails; (2) evidence of a workaround cost or actual purchase for substantially that narrow task; and (3) a small product that fixes the failure without hosted sensitive records, continuing legal interpretation or high support burden.
+
+The portfolio stays: free calculator public; JobDesk private HOLD; TaxDesk and ParcelDesk discovery-only. If no defensible gap emerges, keep the portfolio small. This is a deliberate no-build decision, not proof that no market exists.
