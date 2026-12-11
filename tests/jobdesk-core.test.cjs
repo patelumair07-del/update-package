@@ -171,7 +171,8 @@ test('CSV document includes a UTF-8 BOM and preserves non-ASCII labels', () => {
   assert.equal(out.charCodeAt(0),0xFEFF);
   assert.match(out,/Café — façade/);
   assert.match(out,/\r\n/);
-});\ntest('CSV prefixes formula-like text', () => {
+});
+test('CSV prefixes formula-like text', () => {
   assert.equal(core.csv('=1+1'), '"\'=1+1"');
   assert.equal(core.csv('  @SUM(A1:A2)'), '"\'  @SUM(A1:A2)"');
   assert.equal(core.csv('\t=cmd'), '"\'\t=cmd"');
