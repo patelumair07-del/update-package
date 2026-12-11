@@ -217,3 +217,19 @@ The tracked v0.10 source was fetched again and its pure calculation/data helpers
 - Total assertions in this additional pass: **40,008 passed**.
 
 **Important boundary:** this was isolated V8 execution of extracted pure functions. It did not run the complete Node CLI harness, DOM events, real localStorage, browser refresh/reopen, real file download/import, clipboard permissions, print preview, responsive rendering, keyboard-only navigation or screen-reader tasks. Those remain unverified. No JobDesk source changes, customer access, launch or release approval.
+
+
+### Storage persistence guard coverage — 11 December 2026
+
+The private regression harness now includes six additional tests that execute the actual persist() function against a controlled localStorage double:
+
+- Successful write and read-back updates the in-memory record set only after verification.
+- A concurrent external storage change blocks overwrite and disables editing.
+- A storage write exception disables editing without updating in-memory records.
+- A failed read-back disables editing and is not reported as a successful save.
+- Invalid records are rejected before any storage write.
+- A failed storage probe blocks writes before localStorage is touched.
+
+The six scenarios were also exercised directly against the fetched v0.10 source in a controlled JavaScript simulation: **6/6 passed**. The updated test file was fetched back from GitHub and passed a JavaScript syntax compilation check.
+
+**Boundary:** these are deterministic storage-double simulations. The full Node CLI regression harness has not been run after this addition, and no real browser storage lifecycle, quota, private-browsing, refresh/reopen or cross-tab browser test is claimed. JobDesk remains private HOLD.
