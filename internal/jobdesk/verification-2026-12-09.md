@@ -272,3 +272,25 @@ The actual asynchronous restore event handler was extracted from the fetched v0.
 - Replace confirmation: existing records replaced by the backup; one write.
 
 **7/7 controlled restore-handler scenarios passed.** These simulations exercised the real handler logic but did not use an actual browser File object, file picker, downloaded backup, browser confirmation dialog or real localStorage. Spreadsheet opening, real file round-trip, malformed/oversized file UX, mobile layout and accessibility remain open. No application source changes were needed; JobDesk remains private HOLD.
+
+
+### CSV compatibility and remaining acceptance review — 11 December 2026
+
+A source review found that the CSV download declared UTF-8 but did not include a UTF-8 byte-order mark. Some spreadsheet applications, particularly older Excel configurations, may otherwise mis-detect non-ASCII job labels.
+
+- Added a UTF-8 BOM to the generated CSV document while retaining quoted cells, CRLF row endings and the existing formula-injection prefix guard.
+- Added a regression test covering BOM presence, a non-ASCII label (Café — façade) and CRLF row separation.
+- Re-fetched the exact source and test blobs from the private branch.
+- Complete regression harness: **43/43 passed** in an isolated V8 environment with minimal Node built-in shims.
+- Full inline application JavaScript syntax compilation: passed.
+- Additional direct CSV helper checks passed for ordinary text, formula prefixes (=, +, -, @), leading spaces, tabs, CR/LF, non-breaking space, BOM-prefixed formula text, quotes, commas and multiline cells.
+
+**Responsive source review:** CSS includes a single-column main layout below 700px; one-column input/summary grids at 350px; single-column backup and quote-detail forms below 600px; and responsive report grids. This is a static CSS review only. No real viewport rendering, zoom or touch interaction was tested.
+
+**Accessibility source review:** primary form controls are nested in labels; saved-job actuals inputs are dynamically created inside labels; buttons have visible text; workspace navigation exposes aria-label, aria-controls and aria-pressed; result and status areas use live/status semantics; focus-visible styling exists for buttons, inputs, selects and links. The textarea is not included in the explicit focus-visible selector, although browser-default focus indication may remain. No keyboard-only or screen-reader task was run. These are source observations, not an accessibility conformance claim.
+
+**Print source review:** print CSS hides the app chrome and other main content, displays only the customer estimate, and styles the quote price and scope. Source logic populates customer-facing details using text content and excludes internal cost/margin metrics. No actual browser print preview, PDF output, page-break or printer test was run.
+
+**Still unverified:** opening the downloaded CSV in Excel/LibreOffice/Google Sheets; real browser file download; real mobile rendering and zoom; keyboard-only task completion; screen-reader output; browser print preview/PDF; actual localStorage lifecycle. The BOM is a compatibility improvement, not proof of spreadsheet acceptance.
+
+No production or public files were changed. JobDesk remains private HOLD; no PR merge, deployment, sale or customer access.
