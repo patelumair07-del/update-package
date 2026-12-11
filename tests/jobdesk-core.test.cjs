@@ -63,8 +63,9 @@ function makePersistHarness(overrides = {}) {
   return {app, store, get writes() { return writes; }};
 }
 
+const baseline = [4,20,15,5,10,20];
 let passed = 0;
-function test(name, fn) { fn(); passed++; 
+function test(name, fn) { fn(); passed++; process.stdout.write('PASS ' + name + '\n'); }
 test('storage persistence writes and verifies before updating in-memory data', () => {
   const h=makePersistHarness(), r=h.app.persist([jobA]), state=h.app.state();
   assert.equal(r,true); assert.equal(state.data.length,1);
@@ -81,7 +82,8 @@ test('storage write exception disables further editing without changing in-memor
   assert.equal(h.app.state().writable,false); assert.equal(h.app.state().data.length,0);
 });
 test('storage read-back mismatch disables editing and does not report success', () => {
-  const h=makePersistHarness({getItem:(key,store)=>key==='calderform-jobdesk-v1'&&store.has(key)?'tampered':(store.has(key)?store.get(key):null)});
+  let reads=0;
+  const h=makePersistHarness({getItem:(key,store)=>{if(key!=='calderform-jobdesk-v1')return store.has(key)?store.get(key):null;reads++;return reads===1?store.get(key):'tampered';}});
   assert.equal(h.app.persist([jobA]),false);
   assert.equal(h.app.state().writable,false); assert.equal(h.app.state().data.length,0);
 });
@@ -96,9 +98,7 @@ test('a failed storage probe blocks writes before localStorage is touched', () =
   assert.equal(h.writes,0); assert.equal(h.app.state().writable,true);
 });
 
-process.stdout.write('PASS ' + name + '\n'); }
 
-const baseline = [4,20,15,5,10,20];
 test('baseline quote uses margin, not markup', () => {
   const r = core.calc(baseline);
   assert.equal(r.lab, 8000); assert.equal(r.cont, 1000); assert.equal(r.cost, 11000);
