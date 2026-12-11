@@ -243,3 +243,73 @@ Record source, date, problem, current workaround and whether the signal explicit
 4. Do not add payment integration or publish pricing before there is a specific paid outcome to offer.
 
 **Truth check:** JobDesk has a substantial prototype and passing isolated regression evidence. It does not yet have verified product-market fit, a validated target segment, proven willingness to pay, browser acceptance or approval to launch.
+
+
+### Commercial opportunity reassessment — 11 December 2026
+
+**Decision under consideration:** prioritise one small, one-off paid experiment adjacent to the free Job Pricing Calculator before authorising more JobDesk software development. This supersedes the earlier sequencing that treated JobDesk as the automatic first commercial build. It does not approve a launch, price publication or checkout.
+
+#### What the market check changed
+
+A multi-angle public-source assessment reviewed competitor product/pricing pages, app-store reviews, practitioner discussions, official platform/carrier policies and UK regulatory guidance. Findings are a desk-research snapshot dated 11 December 2026; they are not Calderform customer evidence.
+
+- Free job-costing workbooks already offer planned-versus-actual comparisons, cost breakdowns and margin/markup calculations: [Joqiva](https://www.joqiva.co.uk/resources/job-costing-spreadsheet) and [SoloDesks](https://solodesks.com/templates/job-costing-spreadsheet). Therefore, estimate-versus-actual, simple and low-cost are not defensible differentiators on their own.
+- Paid suites offer broader job-management workflows: [Tradify UK pricing](https://www.tradifyhq.com/uk/pricing) and [Powered Now pricing](https://www.powerednow.com/pricing). This confirms available alternatives, not that users are dissatisfied or that a separate Calderform product is wanted.
+- Tax record preparation is a recognisable workflow, but [FreeAgent](https://www.freeagent.com/pricing/), [Coconut](https://www.getcoconut.com/pricing/) and [QuickFile](https://www.quickfile.co.uk/home/pricing) already provide low-cost or free bookkeeping alternatives. The potential accountant hand-off gap remains unproven.
+- Parcel evidence requirements are real, but official [Royal Mail proof-of-postage guidance](https://help.parcel.royalmail.com/hc/en-gb/articles/360000577953-Generating-proof-of-postage-documents) and [eBay seller-protection policy](https://www.ebay.co.uk/help/policies/selling-policies/payment-dispute-seller-protections?id=5293) show that a seller-created log cannot replace carrier/marketplace evidence or guarantee an outcome.
+
+#### Revised portfolio order
+
+1. **Free Job Pricing Calculator:** retain as the only public product and the entry point.
+2. **Job review workbook — proposed first paid experiment:** a narrow, one-off downloadable tool to compare estimated and actual labour/costs, explain variances, flag missing inputs and help adjust the next estimate. It must be materially easier to use than the free alternatives to justify payment. It is not yet built, priced, approved or available.
+3. **JobDesk:** remain private HOLD. Do not restart or expand software development to chase a feature category already served by free spreadsheets and established suites. Reconsider only if paid use of the narrow review workflow shows repeat demand that a workbook cannot serve.
+4. **TaxDesk:** discovery-only. Do not build tax filing, MTD submission or tax-advice functionality. A record-index / accountant hand-off concept may be reconsidered later, but only after the first offer decision.
+5. **ParcelDesk:** discovery-only. Do not build labels, tracking aggregation or integrations. Evidence organisation alone has not shown a sufficiently strong paid gap.
+
+#### Proposed smallest paid offer (not approved)
+
+**Working name:** Job Review Workbook.
+
+**Buyer hypothesis:** UK owner-operators who quote fixed-price service jobs and want to compare what they expected to spend with what the job actually consumed.
+
+**Single outcome:** make one completed job easier to review and use that learning to improve the next estimate.
+
+**Minimum scope:**
+- One supported workbook format, with a clear instruction sheet.
+- Fictional worked example and editable blank template.
+- Planned vs actual labour, materials, travel and other costs.
+- Variance shown in pounds and percentage, with clear signs and plain-language interpretation.
+- Separate treatment of owner labour and other costs; explicit warning against double-counting.
+- Missing-input checks and a short next-quote adjustment section.
+- Printable one-page job review.
+- No customer database, scheduling, invoicing, tax calculations, bank imports, cloud account, integrations or customisation.
+
+**Price hypothesis:** £15 one-off for a finished downloadable workbook. This is a test price only, not willingness-to-pay evidence. Free alternatives exist, so the offer must demonstrate a materially clearer review process. Do not publish or charge without owner approval and completion of the consumer digital-content, privacy, support, payment and tax checks.
+
+#### 90-day transaction experiment — proposed gates
+
+**Days 1–15 — constrain and verify**
+- Limit preparation to two founder-days, excluding necessary checkout/legal setup.
+- Build and test only the workbook scope above using synthetic data.
+- Test zero hours, zero/negative profit, missing costs, unusually high contingency, owner labour, rounding, VAT-basis consistency and double-counting.
+- Calculate contribution after actual payment fees, applicable taxes, refunds and realistic support time.
+- Stop if the workbook cannot be made clearly more useful than the free substitutes within the time cap.
+
+**Days 16–45 — offer only if approved**
+- Place one owner-approved offer beside the existing calculator or in one relevant marketplace.
+- No interviews, cold outreach, participant recruitment or paid advertising at this stage.
+- Measure only the minimum needed: relevant offer-page visits, completed payments, refunds and support minutes. Do not add invasive tracking or collect customer job records.
+- Exclude founder/friend purchases from commercial evidence.
+
+**Days 46–90 — decide**
+- Initial continuation gate: five independent paying buyers, positive variable contribution, no recurring calculation defect and no dependence on excluded custom services.
+- Expansion gate: ten independent paying buyers by day 90, no more than one refund and average support of 15 minutes or less per buyer.
+- These are small learning gates, not market benchmarks or proof of a sustainable business.
+- If two genuine offer attempts to comparable traffic fail, stop or narrow the offer. If fewer than 100 relevant offer-page visits occur, classify the outcome as distribution-inconclusive, not proof of no demand.
+- Do not start TaxDesk or ParcelDesk paid tests in parallel.
+
+#### What this research does not prove
+
+It does not establish Calderform traffic, conversion, willingness to pay, addressable market, acquisition cost, repeat use, buyer satisfaction or profitability. Competitor feature pages are vendor claims; app reviews and forum posts are self-selected anecdotes; official rules establish constraints rather than product demand. No product-market fit is claimed.
+
+**Owner approval required before:** creating a public offer page, publishing a price, enabling checkout, selling or distributing a paid download. Until approval, this remains an internal commercial recommendation. JobDesk remains private HOLD; no PRs merged and no production deployment or public posting.
