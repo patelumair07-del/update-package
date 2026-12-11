@@ -110,3 +110,10 @@ Release boundary: do not describe this as a live privacy audit, do not infer hos
 A public-market reassessment now favours testing one calculator-adjacent Job Review Workbook before expanding JobDesk. The workbook would be a one-off guided review of estimated versus actual job costs and the next quote adjustment. Free substitutes already exist, so differentiation and paid demand are unproven. A £15 price is only a hypothesis. The workbook is not built, approved, available or authorised for sale.
 
 JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only. The full evidence, competitor sources, scope and proposed 90-day transaction gates are in product-portfolio-and-metricool-execution-2026-12-10.md and first-offer-positioning-brief.md. No interviews, cold outreach, public pricing, checkout, paid advertising or launch.
+
+
+### Commercial decision correction — 11 December 2026
+
+The proposed £15 Job Review Workbook is **paused and not approved for build**. Direct review of [Joqiva's free four-sheet job-costing workbook](https://www.joqiva.co.uk/resources/job-costing-spreadsheet) and [SoloDesks' free planned-versus-actual workbook](https://solodesks.com/templates/job-costing-spreadsheet) found that both already cover most of the proposed scope, including cost breakdowns, owner labour/overheads, variance review and next-quote learning.
+
+Do not build or sell a near-copy. The earlier proposal is superseded. Keep the free calculator as the only public product, JobDesk private HOLD, and TaxDesk/ParcelDesk discovery-only. Continue searching for a distinct problem; if none is supported, do not force a paid offer.
