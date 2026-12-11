@@ -183,3 +183,17 @@ This is a low-cost transaction experiment, not a validated market opportunity. F
 - Keep JobDesk private HOLD. Reconsider software only if paid use demonstrates repeat demand that a workbook cannot serve.
 
 No interviews, cold outreach or participant recruitment. No product launch, public price, checkout or sale is authorised by this internal recommendation. Source links and limitations are recorded in the product portfolio execution document.
+
+
+## Red-team correction — 11 December 2026
+
+The proposed Job Review Workbook is now **paused and not approved for build**. Direct inspection of the two leading free alternatives found that they already provide almost the complete proposed scope:
+
+- Joqiva: four-sheet workbook, up to 50 cost items, labour/materials/overheads, markup/margin, worked example, plan-versus-actual and online PDF/Excel export.
+- SoloDesks: planned-versus-actual costing, owner time, overhead allocation, variance/surplus interpretation and next-quote guidance.
+
+Sources: [Joqiva](https://www.joqiva.co.uk/resources/job-costing-spreadsheet), [SoloDesks](https://solodesks.com/templates/job-costing-spreadsheet), inspected 11 December 2026.
+
+A £15 Calderform workbook with the same outcome would have no demonstrated reason to be purchased over free alternatives. Do not spend the proposed two founder-days, build the workbook, publish a price or enable checkout unless a distinct problem and outcome can first be evidenced.
+
+The earlier proposed workbook scope and transaction gates are retained as history but are superseded by this pause. The next step is further problem/competitor analysis, not implementation. If no defensible gap emerges, keep the portfolio small rather than manufacture a paid offer.
