@@ -4,13 +4,13 @@
 
 ## Current public route
 
-The current website footer contains a mailto link to `patel.umair07@gmail.com`, labelled “Privacy contact”. The FAQ says the feedback route is still being developed. The email address is already exposed publicly, but mailbox ownership, monitoring and response capacity have not been independently verified.
+The website candidate in PR #25 now uses `calderform.digital@gmail.com` as the single contact route for general enquiries, support, calculator feedback, privacy questions and complaints. This is a draft-branch change only; it has not been merged or published. The mailbox has been selected by the operator, but active monitoring and response capacity have not been independently verified.
 
 Do not add a form: the repository's operating instructions explicitly say not to add forms or data collection without an explicit request.
 
 ## Proposed public contact wording
 
-Once the mailbox is confirmed as monitored, use a single email route for:
+The selected mailbox is `calderform.digital@gmail.com`. Before publication, confirm it can be accessed securely and will be checked regularly. Use this single route for:
 - calculator support and accessibility issues;
 - general product questions;
 - privacy requests;
