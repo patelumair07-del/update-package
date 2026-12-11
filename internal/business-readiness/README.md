@@ -42,9 +42,9 @@ The repository's separate `multipage/` calculator prototype includes browser `lo
 
 ## Release blockers to resolve
 
-1. Confirm the legal identity of the operator: individual/sole trader or registered company, and the exact name to display.
+1. Operator structure: owner confirms Calderform operates under their own name, not through a limited company. Working model is an individual sole trader using Calderform as a trading name. Exact full legal name still needs to be inserted into public legal documents.
 2. Confirm a suitable geographical business/contact address for public legal disclosures. Do not publish a private residential address without deciding that deliberately.
-3. Confirm that `calderform.digital@gmail.com` is controlled, actively monitored and suitable for customer support, privacy requests and complaints. The address has been selected, but monitoring has not been verified.
+3. The owner confirms access to `calderform.digital@gmail.com` and can see incoming messages. Agree a realistic checking/response routine before publishing any response-time commitment.
 4. Confirm Netlify account/site settings, server-log access and retention, and the relevant data-processing/privacy terms.
 5. Run a live cookie and third-party request check on production. The repository review alone cannot prove what the deployed hosting layer sets.
 6. Decide and document retention periods for support emails and any complaint records.
