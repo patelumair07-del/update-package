@@ -4,13 +4,13 @@
 
 ## Current public route
 
-The website candidate in PR #25 now uses `calderform.digital@gmail.com` as the single contact route for general enquiries, support, calculator feedback, privacy questions and complaints. This is a draft-branch change only; it has not been merged or published. The owner confirms they can access the mailbox and see incoming messages. A response schedule and service-level commitment have not been agreed; do not promise a response time.
+The website candidate in PR #25 now uses `calderform.digital@gmail.com` as the single contact route for general enquiries, support, calculator feedback, privacy questions and complaints. This is a draft-branch change only; it has not been merged or published. The owner confirms they can access the mailbox and see incoming messages. A regular checking routine and service-level commitment have not been agreed; do not imply continuous monitoring or promise a response time.
 
 Do not add a form: the repository's operating instructions explicitly say not to add forms or data collection without an explicit request.
 
 ## Proposed public contact wording
 
-The selected mailbox is `calderform.digital@gmail.com`. Before publication, confirm it can be accessed securely and will be checked regularly. Use this single route for:
+The selected mailbox is `calderform.digital@gmail.com`. Access is owner-confirmed. Before publication, agree who will check it and how often; do not promise a response time until that routine is in place. Use this single route for:
 - calculator support and accessibility issues;
 - general product questions;
 - privacy requests;
@@ -37,7 +37,8 @@ These are suggested operating targets only. Do not publish them until staffing a
 
 ## Before this can go live
 
-- [ ] Confirm the mailbox is owned/controlled and actively monitored.
+- [x] Owner-confirmed mailbox access and visibility of incoming messages.
+- [ ] Agree and document a realistic mailbox-checking routine.
 - [ ] Confirm who is responsible for handling complaints and privacy requests.
 - [ ] Approve realistic response targets.
 - [ ] Decide what records are kept and for how long.
