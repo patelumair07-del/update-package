@@ -4,26 +4,29 @@
 
 ## Outreach execution
 
-Two individually personalised research invitations were sent from the connected Calderform Gmail account on 9 December 2026:
+Two individually personalised research invitations were recorded as sent on 9 December 2026. A read-only Gmail thread check on 11 December 2026 found one sent message in each thread and no reply in either thread at the time checked.
 
-| Business | Recipient | Subject | Status |
+| Internal reference | Business segment | Subject | Verified status |
 |---|---|---|---|
-| Detail Matters | matt@detailmattersvaleting.co.uk | Quick research question about running a mobile detailing business | Sent |
-| ASM Property Services | handyandyuk@live.co.uk | Short research chat about managing quotes and jobs | Sent |
+| OUTREACH-01 | Mobile detailing | Quick research question about running a mobile detailing business | Sent; no reply found |
+| OUTREACH-02 | Property services | Short research chat about managing quotes and jobs | Sent; no reply found |
+
+**Sender identity correction:** the Gmail message metadata returned for both sent messages shows the sender as the connected personal Gmail address, not `calderform.digital@gmail.com`. The earlier statement that these invitations were sent from the Calderform Gmail account was inaccurate and is withdrawn. Do not describe the Calderform mailbox as the sender for this batch. The mailbox used for future Calderform customer correspondence must be confirmed separately before use.
 
 The messages requested an optional 10–15 minute conversation about existing workflows. They explicitly stated this was research, not a sales pitch, and did not request customer records or confidential information.
 
-No reply is confirmed at the time of this update. A sent message is not a conversation, interview, lead conversion or evidence of demand.
+A sent message is not a conversation, interview, lead conversion or evidence of demand. No reply or completed interview is confirmed for this batch.
 
-Earlier invitations to Fine Finish Auto Detailing, The Kept Home and Daz Valeting were also previously sent. A Gmail search found the outgoing messages, but no confirmed responses. Do not send another message to those three businesses in this outreach batch.
+A prior record refers to three earlier invitations. Their recipient details are deliberately not repeated here; check the original sent threads before considering any follow-up. Do not send duplicate invitations.
 
 ### Follow-up rule
 
-- Wait at least five working days before considering a single brief follow-up.
+- Wait at least five working days from the original message before considering a single brief follow-up.
 - Only follow up if there is no response and the public contact channel permits ordinary business correspondence.
 - Do not follow up after a decline or request not to be contacted.
 - No repeated texts, calls or multi-channel chasing.
 - Log replies and completed interviews separately.
+- Keep recipient names and contact details out of general research notes; use internal references only.
 
 ## Additional practitioner evidence
 
