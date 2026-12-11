@@ -294,3 +294,14 @@ A source review found that the CSV download declared UTF-8 but did not include a
 **Still unverified:** opening the downloaded CSV in Excel/LibreOffice/Google Sheets; real browser file download; real mobile rendering and zoom; keyboard-only task completion; screen-reader output; browser print preview/PDF; actual localStorage lifecycle. The BOM is a compatibility improvement, not proof of spreadsheet acceptance.
 
 No production or public files were changed. JobDesk remains private HOLD; no PR merge, deployment, sale or customer access.
+
+
+### Keyboard focus refinement — 11 December 2026
+
+The source review identified that the optional quote-scope textarea was omitted from the app's explicit focus-visible selector. Added the textarea to the same 3px visible focus outline used by buttons, inputs, selects and links.
+
+- Added a source-level regression test for the complete focus selector.
+- Re-ran the complete regression harness against the exact fetched source and test files: **44/44 passed** in the isolated V8 environment with minimal Node built-in shims.
+- Recompiled the full inline application script: passed.
+- This improves the declared keyboard focus treatment, but does not replace actual keyboard-only or assistive-technology testing.
+- No other application behaviour was changed.
