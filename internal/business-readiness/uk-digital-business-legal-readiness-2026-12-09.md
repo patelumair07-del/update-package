@@ -88,3 +88,13 @@ Regulation 6 of the Electronic Commerce Regulations requires an information-soci
 5. Keep all public legal notices unpublished until the identity and address fields are resolved and the live site is checked.
 
 **Owner instruction:** no customer interviews. The current business-development route must use existing product signals, opt-in feedback, genuine inbound enquiries and public market evidence instead.
+
+### Business-address privacy research — 11 December 2026
+
+The remaining address issue is not solved by the Gmail mailbox. Regulation 6 refers to a geographical establishment address. A PO Box or email-only contact should not be treated as a substitute.
+
+A Trading Standards-backed Business Companion guide for online businesses notes that where a home-based trader does not want to publish their home address, an address of a business they have regular contact with (for example, an accountant or solicitor) may be an acceptable replacement; it warns against PO Boxes and mail-forwarding companies. This is practical guidance, not a guarantee that any commercial address service will qualify: https://www.businesscompanion.info/focus/guidance-for-online-businesses/model-contract-terms.
+
+**Action:** before paying for an address service, investigate whether the owner has a genuine professional/business relationship whose premises can lawfully be used for business correspondence and service of documents, with express permission. Confirm the address is geographic, receives business/legal post reliably, and is appropriate for the actual website/service obligations. Do not use a random virtual office, PO Box or mail-forwarding address on assumption alone.
+
+The ICO's public-register address rules are a separate issue from the website's establishment-address disclosure. An address acceptable for one purpose is not automatically acceptable for the other.
