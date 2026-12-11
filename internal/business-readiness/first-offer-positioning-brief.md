@@ -128,3 +128,31 @@ A small convenience sample can guide the next experiment. It cannot establish UK
 ## Go/no-go rule
 
 Continue with the calculator as a free acquisition and learning tool while it is reliable and useful. Do not rush a paid launch. If interviews show that users already price confidently and do not experience a meaningful recurring problem, accept that evidence and change the target segment or proposition instead of inventing extra features.
+
+## Owner direction update — 11 December 2026
+
+**Operating constraint:** the owner has decided not to conduct customer interviews. Do not keep presenting interviews as the next required action or as a blocker to all business development. This supersedes the interview-led milestones above for the current operating plan.
+
+### Alternative evidence route (no interviews)
+
+Use evidence that can be gathered without arranging or conducting interviews:
+
+1. **Existing product behaviour:** review privacy-safe aggregate calculator usage if reliable analytics already exist. Do not add invasive tracking or collect personal data merely to create metrics. If no trustworthy usage data exists, record that limitation rather than inventing a baseline.
+2. **Inbound signals:** log unsolicited emails, support questions, calculator feedback and genuine requests. Count distinct, relevant enquiries; do not treat likes or generic praise as purchase intent.
+3. **Opt-in feedback:** provide a short, optional feedback route after calculator use. Ask about the task completed, what was unclear and what they did next. Do not require contact details; request an email only if a reply is wanted. Do not imply that the route is live until the deployed page and mailbox have been tested.
+4. **Public market evidence:** compare competitor pricing, product scope, reviews and documented user complaints. Separate vendor claims, individual anecdotes and independently supported facts.
+5. **Organic distribution:** use the Calderform-owned social accounts when established and correctly connected. Assess link clicks, calculator visits, repeat use where privacy-safe, saves and specific product enquiries. Do not publish or schedule without owner approval.
+
+### Evidence and decision rules
+
+- Desk research can reject weak ideas and identify constraints; it cannot prove willingness to pay.
+- Social reach, likes, views and hypothetical survey answers are not revenue evidence.
+- A real inbound request, repeat use or a user independently asking for a paid feature is a stronger signal, but still needs context and follow-through.
+- Keep JobDesk private HOLD until its intended workflow and operational readiness are independently established. Do not convert it into a public paid offer based on competitor research alone.
+- Keep TaxDesk and ParcelDesk discovery-only. No implementation commitment is created by this change.
+- The free Job Pricing Calculator remains the only public offer.
+- Do not add analytics, cookies, accounts or personal-data collection without first documenting the purpose, lawful basis, retention and privacy notice implications.
+
+### Next business-development work
+
+Prioritise the operator/legal identity and public disclosure decision, then verify the deployed contact route and minimum privacy/support process. In parallel, prepare an evidence dashboard from existing public platform metrics and genuine inbound signals. No customer interviews are planned under the current owner direction.
