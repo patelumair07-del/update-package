@@ -198,7 +198,8 @@ test('same ID with identical actuals is counted as identical', () => {
 });
 test('quote details textarea has an explicit keyboard focus indicator', () => {
   assert.match(source,/button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible/);
-});\ntest('job cards explain the meaning of positive cost variance', () => {
+});
+test('job cards explain the meaning of positive cost variance', () => {
   assert.match(source,/Cost variance = actual total cost minus estimated cost/);
   assert.match(source,/Positive values indicate an overrun/);
 });
