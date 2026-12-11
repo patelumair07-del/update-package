@@ -32,7 +32,7 @@ This review covers the current public Calderform website and the free Job Pricin
 - `content-batch-01-2026-12-09.md` — four Calderform educational content drafts; not approved or published.
 - `uk-digital-business-legal-readiness-2026-12-09.md` — official UK digital-business issue-spotting and future paid-product release gates.
 - `ci-runner-failure-workaround-2026-12-09.md` — documented runner workaround, evidence from retries and fallback verification route.
-- `initial-commercial-cost-and-pricing-model-2026-12-09.md` — current Netlify/Stripe cost references and illustrative transaction-fee economics; no product price approved.
+- `initial-commercial-cost-and-pricing-model-2026-12-09.md` — current Netlify/Stripe cost references, hosting-plan caveats and illustrative transaction-fee economics; no product price approved.
 - `sole-trader-operations-and-recordkeeping-runbook-2026-12-11.md` — internal ledger structure, weekly/monthly close, evidence retention, support tracking and sole-trader operating boundaries.
 - `templates/sole-trader-ledger-template.csv` — blank transaction ledger header only; copy it into private storage before recording any real transactions. Never commit completed financial records or receipts.
 
