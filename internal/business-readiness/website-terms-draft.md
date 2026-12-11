@@ -2,7 +2,7 @@
 
 **Status: NOT APPROVED FOR PUBLICATION.** Confirm the legal operator identity and review this draft before linking it from the live site.
 
-Last reviewed: 7 December 2026.
+Last reviewed: 11 December 2026.
 
 ## 1. About this website
 
@@ -36,7 +36,7 @@ Nothing in these terms is intended to exclude or restrict liability where the la
 
 ## 7. Contact
 
-The selected general contact route is [calderform.digital@gmail.com](mailto:calderform.digital@gmail.com). Confirm that the mailbox is monitored and available for support and complaints before publication. The website candidate currently uses this address in an unmerged draft. Add the operator's legal identity and geographical address before this page is made public.
+The selected general contact route is [calderform.digital@gmail.com](mailto:calderform.digital@gmail.com). The owner confirms access to this mailbox and visibility of incoming messages. A regular checking routine has not yet been agreed; do not publish a response-time promise or imply continuous monitoring. The website candidate currently uses this address in an unmerged draft. Add the operator's legal identity and geographical address before this page is made public.
 
 ## 8. Governing law
 
