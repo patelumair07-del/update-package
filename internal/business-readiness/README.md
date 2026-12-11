@@ -88,3 +88,18 @@ Desk research can narrow or reject product hypotheses; it cannot by itself prove
 - The owner confirms access to `calderform.digital@gmail.com` and can see incoming messages. A checking routine and response-time commitment have not been agreed; do not promise an SLA.
 - The exact full legal name and suitable geographical establishment address remain outstanding for public legal disclosures. Do not publish incomplete legal identity details or a residential address without a deliberate decision.
 - JobDesk remains private HOLD. TaxDesk and ParcelDesk remain discovery-only. The free Job Pricing Calculator remains the only public product.
+
+
+## Website candidate source-level privacy review — 11 December 2026
+
+Reviewed the current PR #25 candidate at `public/index.html` on branch `calderform/google-search-console-verification-2026-12-07` (blob SHA `55281cba169836a981f5c2f49c200c76da333418`). This is a static source review, not a live-browser or hosting-provider audit.
+
+Observed in the candidate source:
+- Calculator values are read from the page's input elements and processed by the page's inline JavaScript. The form submit handler calls `preventDefault()`; no form action or remote submission is present.
+- No references were found to `localStorage`, `sessionStorage`, `document.cookie`, `fetch()`, `XMLHttpRequest`, `sendBeacon`, external script sources or external form endpoints.
+- Clipboard access occurs only in the explicit copy-button handler. Printing occurs only in the explicit print-button handler.
+- The candidate states that calculator inputs are not saved or sent and separately acknowledges hosting-provider technical request information. The source supports the first statement for the calculator's own code; it cannot establish what Netlify, CDN, DNS, security or other hosting layers log or process.
+- The candidate links to `calderform.digital@gmail.com` for general enquiries, support, feedback, privacy questions and complaints. No response-time promise is made.
+- The candidate still has no privacy-notice or website-terms link. The internal drafts are not yet approved for publication.
+
+Release boundary: do not describe this as a live privacy audit, do not infer hosting-log retention or cookies from this source review, and do not publish until the legal identity/address and actual processing details are resolved. A production browser check and Netlify configuration/processor review remain outstanding.
