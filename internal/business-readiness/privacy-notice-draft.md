@@ -6,7 +6,7 @@ Last reviewed: 7 December 2026.
 
 ## 1. Who is responsible?
 
-Calderform is the trading name shown on the website. The legal identity of the person or entity operating Calderform has not yet been confirmed for this notice.
+Calderform is the trading name shown on the website. The owner has confirmed that Calderform operates under the owner's own name, not through a limited company. Working model: an individual sole trader using Calderform as a trading name. Insert the exact full legal name and geographical establishment address before publication; do not describe the operator as a company.
 
 **Before publication:** insert the operator's full legal name and an appropriate geographical contact address. The selected contact mailbox is [calderform.digital@gmail.com](mailto:calderform.digital@gmail.com). Confirm that it is controlled, accessible and actively monitored before relying on it. The website candidate change is still a draft and has not been published.
 
