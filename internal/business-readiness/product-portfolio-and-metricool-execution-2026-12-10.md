@@ -313,3 +313,17 @@ A multi-angle public-source assessment reviewed competitor product/pricing pages
 It does not establish Calderform traffic, conversion, willingness to pay, addressable market, acquisition cost, repeat use, buyer satisfaction or profitability. Competitor feature pages are vendor claims; app reviews and forum posts are self-selected anecdotes; official rules establish constraints rather than product demand. No product-market fit is claimed.
 
 **Owner approval required before:** creating a public offer page, publishing a price, enabling checkout, selling or distributing a paid download. Until approval, this remains an internal commercial recommendation. JobDesk remains private HOLD; no PRs merged and no production deployment or public posting.
+
+
+### Red-team correction — workbook offer paused, 11 December 2026
+
+A direct extraction of the competitor pages changed the recommendation above. The free alternatives are not merely generic spreadsheets:
+
+- [Joqiva's free workbook](https://www.joqiva.co.uk/resources/job-costing-spreadsheet) already includes four sheets, up to 50 cost items, labour/materials/subcontractor/other/overhead costs, markup and margin pricing, a completed example, plan-versus-actual review, and an online calculator with PDF/Excel export.
+- [SoloDesks' free workbook](https://solodesks.com/templates/job-costing-spreadsheet) already includes planned-versus-actual job costing, owner time at a target hourly rate, overhead allocation, variance/surplus interpretation, and guidance for adjusting the next quote.
+
+These overlap almost completely with the proposed Calderform Job Review Workbook. The current proposal has no demonstrated differentiation. A £15 price hypothesis is therefore not a sound basis for building or selling it.
+
+**Updated decision: do not build, publish, price or sell the Job Review Workbook at this stage.** The earlier two-founder-day experiment is paused, not authorised. Keep the existing calculator as the only public product; keep JobDesk private HOLD; keep TaxDesk and ParcelDesk discovery-only.
+
+The next commercial task is to identify a distinct, recurring problem that is not already adequately served by free templates or established suites, using public evidence and genuine inbound signals only. If no defensible gap emerges, do not force a paid product into the portfolio. This is a deliberate no-build decision, not a claim that demand is absent.
