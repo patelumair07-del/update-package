@@ -79,3 +79,19 @@ The final published notice should show its effective date and be updated when th
 - [ ] Record lawful basis for each actual processing purpose.
 - [ ] Check whether the operator must pay the ICO data protection fee.
 - [ ] Final review against ICO guidance and actual operations.
+
+## 11. Source-code privacy review — 11 December 2026
+
+A source review was completed against the PR #25 website candidate branch, `calderform/google-search-console-verification-2026-12-07`, using its `index.html`, `scripts/test-calculator.cjs` and `netlify.toml`.
+
+Observed in the candidate source:
+- Calculator values are read from the page's form controls and processed by the page's inline JavaScript.
+- The calculator does not call `fetch`, XMLHttpRequest or a third-party API, and the form has no configured submission endpoint.
+- No calculator use of cookies, localStorage or sessionStorage was found.
+- No external analytics, advertising or third-party JavaScript include was found in the reviewed homepage source.
+- Copy and print actions use the browser clipboard and print interfaces.
+- The contact route is a `mailto:` link, not a website contact form.
+
+This supports the narrow statement that the calculator implementation does not intentionally transmit or persist the entered job figures. It does not establish that the whole deployed service processes no personal data. Netlify delivery/request logs, any platform-injected behaviour, Gmail messages and any account-level integrations remain separate matters to verify.
+
+**Limitations:** this was a source-code inspection of an unmerged candidate, not a live production browser/network inspection. It does not verify the deployed site's cookies, storage, third-party requests, Netlify log contents or retention, Google/Gmail settings, or the actual public site version. No privacy conclusion should be broadened beyond these observations until those checks are completed.
