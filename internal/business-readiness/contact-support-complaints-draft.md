@@ -4,7 +4,7 @@
 
 ## Current public route
 
-The website candidate in PR #25 now uses `calderform.digital@gmail.com` as the single contact route for general enquiries, support, calculator feedback, privacy questions and complaints. This is a draft-branch change only; it has not been merged or published. The mailbox has been selected by the operator, but active monitoring and response capacity have not been independently verified.
+The website candidate in PR #25 now uses `calderform.digital@gmail.com` as the single contact route for general enquiries, support, calculator feedback, privacy questions and complaints. This is a draft-branch change only; it has not been merged or published. The owner confirms they can access the mailbox and see incoming messages. A response schedule and service-level commitment have not been agreed; do not promise a response time.
 
 Do not add a form: the repository's operating instructions explicitly say not to add forms or data collection without an explicit request.
 
