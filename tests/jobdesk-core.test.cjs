@@ -30,7 +30,8 @@ const csvStart = source.indexOf('function csv(x){');
 const csvEnd = source.indexOf("$('export')", csvStart);
 assert.ok(csvStart !== -1 && csvEnd !== -1, 'Missing CSV escape helper');
 const csv = source.slice(csvStart, csvEnd);
-const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv, varianceStats], '({calc,valid,validJob,validList,planMerge,csv,varianceStats})');
+const csvDocumentSource = extract('function csvDocument(rows){', "$('export')");
+const core = evaluate([constants, calc, valid, validJob, validList, sameJob, planMerge, csv, csvDocumentSource, varianceStats], '({calc,valid,validJob,validList,planMerge,csv,csvDocument,varianceStats})');
 
 // Storage-write guard tests: execute the actual persist() function with a controlled
 // localStorage double. These are deterministic simulations, not browser acceptance.
@@ -165,7 +166,7 @@ test('CSV escapes commas, quotes and newlines', () => {
   const cell=core.csv('Detail, "premium"\nsecond line');
   assert.equal(cell, '"Detail, ""premium""\nsecond line"');
 });
-test('CSV prefixes formula-like text', () => {
+test('CSV document includes a UTF-8 BOM and preserves non-ASCII labels', () => {\n  const out=core.csvDocument([['Job','Quoted GBP'],['Café — façade','12.50']]);\n  assert.equal(out.charCodeAt(0),0xFEFF);\n  assert.match(out,/Café — façade/);\n  assert.match(out,/\\r\\n/);\n});\ntest('CSV prefixes formula-like text', () => {
   assert.equal(core.csv('=1+1'), '"\'=1+1"');
   assert.equal(core.csv('  @SUM(A1:A2)'), '"\'  @SUM(A1:A2)"');
   assert.equal(core.csv('\t=cmd'), '"\'\t=cmd"');
