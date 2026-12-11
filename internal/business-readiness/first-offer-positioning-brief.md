@@ -151,3 +151,35 @@ Use evidence that can be gathered without arranging or conducting interviews:
 ### Next business-development work
 
 Prioritise the operator/legal identity and public disclosure decision, then verify the deployed contact route and minimum privacy/support process. In parallel, prepare an evidence dashboard from existing public platform metrics and genuine inbound signals. No customer interviews are planned under the current owner direction.
+
+
+## Commercial reassessment — 11 December 2026
+
+The three offer hypotheses above are no longer being treated as equal next steps. A current UK public-market review found free job-costing spreadsheets that already support planned-versus-actual review, plus paid job-management suites. This weakens the case for immediately expanding JobDesk into another general job-management product.
+
+**Preferred first-revenue experiment:** a calculator-adjacent **Job Review Workbook** for one completed fixed-price job. Its single outcome is to compare estimated and actual labour/costs, explain the variance and help the operator adjust the next estimate.
+
+This is a low-cost transaction experiment, not a validated market opportunity. Free alternatives already exist, so a paid version must be materially easier to follow and more useful than a generic spreadsheet. If that cannot be demonstrated within a two-founder-day preparation cap, do not launch it.
+
+### Proposed scope (not yet built or approved)
+
+- One supported workbook format, clear instructions and a fictional worked example.
+- Planned vs actual labour, materials, travel and other costs.
+- Variance in pounds and percentage with plain-language interpretation.
+- Explicit handling of owner labour, overhead allocation and double-counting.
+- Missing-input checks and a short next-quote adjustment section.
+- Printable one-page job review.
+- No CRM, customer records, scheduling, invoicing, tax calculations, bank imports, integrations, cloud accounts or customisation.
+
+**Price hypothesis:** £15 one-off. This is not evidence of willingness to pay and must not be published until the owner separately approves the offer and the legal/payment/support checks are complete.
+
+### Proposed transaction gates
+
+- Preparation cap: two founder-days, excluding checkout/legal setup.
+- Initial continuation: five independent paying buyers, positive variable contribution, no recurring calculation defect and no dependency on excluded custom services.
+- Expansion: ten independent paying buyers by day 90, no more than one refund and average support at or below 15 minutes per buyer.
+- If fewer than 100 relevant offer-page visits occur, call the result distribution-inconclusive rather than proof of no demand.
+- Do not begin TaxDesk or ParcelDesk paid tests in parallel.
+- Keep JobDesk private HOLD. Reconsider software only if paid use demonstrates repeat demand that a workbook cannot serve.
+
+No interviews, cold outreach or participant recruitment. No product launch, public price, checkout or sale is authorised by this internal recommendation. Source links and limitations are recorded in the product portfolio execution document.
