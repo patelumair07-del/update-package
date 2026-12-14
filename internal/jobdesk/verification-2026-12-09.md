@@ -381,3 +381,17 @@ A further attempt used a reduced Playwright harness for four scenarios: quota wr
 The JobDesk test server started for this attempt was stopped. No JobDesk source or production data was changed by this test attempt. Do not keep retrying browser launches while the shared device is under this level of memory pressure; resume when sufficient memory is available or use a separate isolated test runner.
 
 **Disposition unchanged:** storage fault-injection, screen-reader review and browser storage-clearing recovery remain unverified. JobDesk remains private HOLD.
+
+
+
+### Normal Node CLI regression execution — 14 December 2026
+
+The committed JobDesk regression harness was executed with the system Node.js v24.22.3 runtime against the isolated local copy of the fetched v0.10 source.
+
+- The first invocation used the harness's default repository-relative source path. That path does not exist in the isolated QA directory, so the run exited before tests started. This was a test invocation/path issue, not an application test failure.
+- Re-ran with the explicit source argument:
+  `node /home/patelumzino/Calderform/jobdesk-browser-qa/jobdesk-core.test.cjs /home/patelumzino/Calderform/jobdesk-browser-qa/index.html`
+- **45/45 tests passed**, exit code 0, under Node.js v24.22.3.
+- This is a normal Node CLI execution of the committed harness, stronger than the earlier isolated V8-shim runs. It verifies the harness against the local fetched source copy; it is not a hosted CI run or production test.
+- The four browser storage fault-injection scenarios remain unverified. The latest Playwright attempt stalled before producing scenario results. Do not treat it as a pass.
+- No JobDesk runtime source was changed by this test. No production deployment, PR merge, customer access or sale occurred. JobDesk remains private **HOLD**.
