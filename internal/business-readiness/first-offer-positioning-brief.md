@@ -384,3 +384,36 @@ If no idea passes, continue operating the free calculator and improving business
 ### Evidence limits
 
 This is a public-page review of three additional vendors, not hands-on testing of every workflow, a representative market survey, sales verification or proof of product adoption. Advertised prices and features are vendor claims. No customer interviews, cold outreach, paid sales, or Calderform conversion data were used.
+
+
+## Tenth-pass organic discoverability spot-check — 14 December 2026
+
+A public web search was run for the exact Calderform domain and for the phrase "Calderform Job Pricing Calculator", alongside UK job-pricing calculator searches. The returned result set surfaced several competing tools and guides but did not return Calderform's own domain.
+
+**Interpretation:** this is a limited search-engine spot-check, not proof that the site is absent from Google's index, not a Search Console coverage report, and not a measured ranking position. Search engines personalise, vary and refresh results; no search-volume or impression data was available.
+
+### Results surfaced in the comparison set
+
+- Lead Wave's UK job-pricing calculator describes labour, materials, other job costs, overhead, contingency, margin and VAT, with worked examples and margin/markup education: https://www.leadwave.co.uk/tools/job-price-calculator/ .
+- PriceMyJob advertises AI-assisted estimates, UK supplier pricing, trade coverage, a limited number of free estimates and optional saved/PDF workflows: https://pricemyjob.uk/ .
+- Tradie Business Base advertises free pricing/day-rate/profit/markup tools and a quote/invoice generator, with saved tools in paid plans: https://www.tradiebusinessbase.com/free-tools .
+- WorkAdminHQ combines a free calculator with a wider business administration product: https://workadminhq.co.uk/tools/job-price-calculator .
+- PriceGraft positions around trade-specific estimates, supplier references and structured price guidance: https://pricegraft.co.uk/ .
+- Markus Field's tool library combines calculators with a business health check and other pricing/operations guidance: https://www.markusfield.co.uk/tools .
+- UK Trade Tools continues to position free calculators alongside a mobile job-organisation app and paid workbook: https://uktradetools.com/ .
+
+These are public vendor pages and search-result descriptions. They do not establish independent product quality, active customer counts, conversion or sales.
+
+### Calderform action
+
+1. Do not claim the website is indexed or unindexed based on this spot-check.
+2. The correct next evidence source is the owner's authenticated Google Search Console property, if the property has been verified and data has accrued. Inspect indexing, impressions, clicks, queries and page-level performance; do not invent values.
+3. If Search Console is not accessible or has no data, keep the state as unknown. Do not buy SEO tools or add invasive analytics just to create a dashboard.
+4. Once the exact public candidate is approved and deployed, verify the canonical URL, sitemap, robots file, page title, description and live destination directly. PR #25 is not deployed or approved, and its CI run remains unresolved.
+5. Keep the free calculator narrow. Prioritise one useful, accurate page with clear explanation of its assumptions and limitations over publishing a large set of thin calculator pages.
+
+### Decision
+
+Discoverability is now an evidence gap, not a reason to build another product or add features. The free calculator remains the public entry point; JobDesk stays private HOLD; TaxDesk and ParcelDesk remain discovery-only. No paid offer, price or checkout is approved.
+
+**Evidence limitation:** one public search pass is not a search-performance audit. No Search Console data, authenticated account data, organic traffic, impressions, clicks, conversions or customer demand was accessed in this pass.
