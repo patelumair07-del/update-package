@@ -304,3 +304,33 @@ This is a coherent small workflow, but its advertised capabilities overlap subst
 | Manual backup and restore | Adds user responsibility and data-loss risk compared with cloud services | Material product limitation |
 
 **Decision:** JobDesk v0.10 is a functional prototype, not a defensible paid product. Its current feature set does not justify a launch or a price. Keep the private HOLD. Do not add features to chase the market. Only reopen the proposition if a specific underserved workflow can be identified through public evidence or genuine inbound requests, and if the product can solve it more simply and reliably than existing alternatives. No interviews or cold outreach.
+
+
+## Eighth-pass operator evidence and customer-experience review — 14 December 2026
+
+This pass looked beyond feature lists at public operator discussions and a public review profile. These are individual accounts and must not be treated as representative market research.
+
+### Public operator discussions
+
+- In a UK sole-trader pricing discussion, one operator described using a spreadsheet with checkboxes for job duration, distance, parts, team size, vehicles, tolls, accommodation, equipment and discounts. Another described maintaining an Excel schedule of rates and a quote builder, then making a small desktop tool to reuse standard items and add custom items. A reply explicitly noted that spreadsheets are free. This is evidence that some operators build their own repeatable quoting systems; it is not evidence that they want to buy another generic calculator. Source: https://www.reddit.com/r/smallbusinessuk/comments/1qksuhd/how_do_other_uk_sole_traders_handle_pricing/ (thread inspected 14 December 2026).
+- In a separate small electrical-firm discussion, the owner described quoting in Word/PDF, using WhatsApp for job coordination and Xero for invoicing. Their average quote reportedly took 5–10 minutes, with each quote sufficiently different that templates and fixed item costs had limited value. The thread also contains mixed advice about Xero, spreadsheets, process design, virtual assistants and job-management tools. This illustrates that fragmented workflows are not automatically a problem worth replacing; some existing combinations work adequately. Source: https://www.reddit.com/r/smallbusinessuk/comments/1q8mcat/back_to_doing_invoicing_and_quotes_at_evenings/ (thread inspected 14 December 2026).
+
+### Competitor customer-experience signal
+
+ToolTime UK's Trustpilot profile showed 33 reviews and a 2.2 TrustScore when inspected. The page displayed 4 reviews in the last 12 months and warned that reviews may not be representative because the company had not recently invited reviews. One detailed 2026 one-star review alleged unsuitable sales qualification, onboarding not delivered as expected, difficulty cancelling and a disputed debt-collection process. Other reviews on the same page were positive and described the software as a useful business hub.
+
+Source: https://www.trustpilot.com/review/tooltime.app (inspected 14 December 2026).
+
+**Evidence classification:** this is a single review platform profile with a small sample and a reviewer account of one customer's experience. Allegations are not independently verified facts about the supplier, and the score must not be generalised to the whole software category.
+
+### What this changes — and what it does not
+
+1. **No new product gap is established.** The operator discussions reinforce that spreadsheets, rate libraries, existing accounting software and informal processes can already solve many quoting/admin needs.
+2. **Do not assume automation is wanted.** A workflow that looks fragmented from the outside may be acceptable to the operator. Replacing it adds migration, training and support costs.
+3. **Customer experience is a controllable Calderform standard, not a product moat.** If Calderform later sells software or downloads, use plain-language scope, transparent total price, clear minimum terms, easy-to-find cancellation/refund terms, realistic onboarding promises and responsive support. Never use aggressive sales or pressure.
+4. **Do not market against a named competitor based on one review.** Do not repeat allegations as established facts or claim Calderform is safer, fairer or better supported without evidence.
+5. **Keep the current product decisions unchanged:** free calculator remains narrow; JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only; no paid offer, public price or checkout is approved.
+
+### Evidence limits and next gate
+
+Two Reddit threads and one Trustpilot profile are qualitative signals, not a representative sample, market sizing, independent usability test or proof of willingness to pay. The next research pass should seek independent, repeated evidence around a precisely described workflow before any product build. No customer interviews, cold outreach, recruitment, publishing or sales are part of this plan.
