@@ -268,7 +268,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <div class="calc-actions"><button class="btn btn-dark" type="submit">Calculate my price ↗</button><button class="btn btn-reset" type="reset">Reset example</button></div>
    </form>
    <div class="calc-result" id="result" aria-live="polite">
-    <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£125.00</div><div class="result-sub" id="breakdown">Estimated cost: £100.00 · Estimated surplus: £25.00</div>
+    <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£125.00</div><div class="result-sub" id="breakdown">Estimated cost including reserve: £100.00 · Estimated surplus before tax and unlisted costs: £25.00</div>
     <div class="cost-breakdown"><div class="cost-chip"><span>Labour</span><strong id="labour-cost">£80.00</strong></div><div class="cost-chip"><span>Other costs</span><strong id="other-cost">£20.00</strong></div><div class="cost-chip"><span>Reserve</span><strong id="reserve-cost">£0.00</strong></div></div>
     <div class="result-margin" id="effective">Effective margin: 20.00%</div>
    </div>
@@ -355,7 +355,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   compare();
  }
  function makeSummary(x){
-  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated surplus: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
+  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated surplus before tax and unlisted costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
  }
  function compare(){
   const q=byId('quote'),out=byId('comparison');
@@ -386,7 +386,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   current={H:H,R:R,O:O,M:M,B:B,labour:labour,cost:cost,reserve:reserve,price:price};
   revision++;
   byId('price').textContent=fmt(price);
-  byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus: '+fmt(price-cost);
+  byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus before tax and unlisted costs: '+fmt(price-cost);
   byId('labour-cost').textContent=fmt(labour);
   byId('other-cost').textContent=fmt(O);
   byId('reserve-cost').textContent=fmt(reserve);
