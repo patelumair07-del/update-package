@@ -334,3 +334,53 @@ Source: https://www.trustpilot.com/review/tooltime.app (inspected 14 December 20
 ### Evidence limits and next gate
 
 Two Reddit threads and one Trustpilot profile are qualitative signals, not a representative sample, market sizing, independent usability test or proof of willingness to pay. The next research pass should seek independent, repeated evidence around a precisely described workflow before any product build. No customer interviews, cold outreach, recruitment, publishing or sales are part of this plan.
+
+
+## Ninth-pass UK competitor expansion — 14 December 2026
+
+A fresh search found three additional UK-facing competitors with meaningful overlap beyond standalone calculators. Their public pages were opened and checked on 14 December 2026.
+
+### WrkGenie
+
+WrkGenie advertises 20 free tools for UK service businesses. Its catalogue includes branded quote generation, UK invoice generation, hourly/day-rate calculators, profit margin and markup, mobile mechanic quotes, car-valeting quotes, cleaning quotes and contract pricing. The page says the calculators require no account and run in the browser. It then promotes a wider job/quote/invoice/scheduling system with a 14-day trial and published Core/Pro prices of £19.99/month and £39.99/month respectively.
+
+Source: https://wrkgenie.com/tools (inspected 14 December 2026).
+
+### Own Boss
+
+Own Boss advertises 40 free tools for UK freelancers, sole traders and small businesses, including invoice/quote generators, tax and VAT tools, day-rate and mileage calculators, overhead allocation, profit margin and break-even. It also advertises a £14.99 one-off Business Profit Planner download, including a 24-month planning workbook, example and quick-start guide.
+
+Source: https://www.ownboss.co.uk/ (inspected 14 December 2026).
+
+### UK Trade Tools
+
+UK Trade Tools advertises free job pricing/profit calculators, a mobile web app that saves quotes and organises jobs, and a £9.99 one-off Excel toolkit for pricing, cost recording and profit tracking. Its homepage also has a trade quote generator, builder quote calculator and other trade-specific calculators.
+
+Source: https://uktradetools.com/ (inspected 14 December 2026).
+
+### Commercial implications
+
+1. The competitive set now includes free multi-tool libraries, trade-specific calculators, quote/invoice generators, mobile job organisation and low-cost downloadable workbooks.
+2. A £9.99–£14.99 workbook is not automatically viable just because competitors sell one. The existence of a price proves an offer is listed, not that buyers purchase it or that it is profitable.
+3. A free calculator can still be useful as a narrow entry point, but its existence does not create a meaningful moat or a clear route to revenue.
+4. A generic collection of calculators, quote templates or job trackers is not a credible Calderform differentiation strategy against these examples.
+5. Do not copy their feature breadth, prices, product names or positioning. Their public pages are competitive evidence, not a product specification.
+6. Keep the existing calculator free and focused. Keep JobDesk private HOLD. Keep TaxDesk and ParcelDesk discovery-only. No paid product or public price is approved.
+
+### Updated strategic filter
+
+Any future Calderform product must pass all of these gates before implementation:
+
+- **Specific buyer and trigger:** a clearly bounded UK operator type and a real moment when the problem occurs.
+- **Repeated consequence:** independent public evidence or genuine unsolicited inbound signals showing the problem recurs and has a meaningful cost, risk or delay.
+- **Free-substitute failure:** a precise explanation of why spreadsheets, existing free tools and current software do not adequately solve that exact task.
+- **Small outcome:** one measurable job-to-be-done, not a bundle of unrelated features.
+- **Low operational burden:** no sensitive hosted customer records, legal/tax interpretation, carrier guarantees or integrations that Calderform cannot responsibly support.
+- **Evidence before build:** a written evidence log with dates, source types, sample sizes, contrary evidence and confidence level.
+- **No false validation:** competitor listings, social engagement and desk research alone do not prove Calderform demand or willingness to pay.
+
+If no idea passes, continue operating the free calculator and improving business readiness rather than manufacturing a paid offer.
+
+### Evidence limits
+
+This is a public-page review of three additional vendors, not hands-on testing of every workflow, a representative market survey, sales verification or proof of product adoption. Advertised prices and features are vendor claims. No customer interviews, cold outreach, paid sales, or Calderform conversion data were used.
