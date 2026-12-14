@@ -183,3 +183,12 @@ A further independent reproduction was completed against the exact current PR #2
 - It remains local evidence only. GitHub-hosted Actions still failed before exposing any steps or logs; no Netlify Deploy Preview, hosted build, or production deployment is verified.
 
 The current release gate is unchanged: PR #25 stays draft/unmerged; do not merge or deploy. Resolve hosted CI observability, obtain a genuine preview and inspect it, and close the legal/operator facts listed above before seeking publication approval.
+
+### Hosted runner assignment and Netlify check separation — 14 December 2026
+
+A deeper read of GitHub's job and check-run records for PR #25 head `240f71da744290fb10d24ebea2fe7d7463db5af2` found:
+- Failed Actions job `151788011290` has `runner_id: 0`, empty runner name, empty runner group, and no steps. It started at 15:54:12 UTC and failed at 15:54:14 UTC. This establishes that no hosted runner was assigned and no workflow step executed; it does not identify why runner assignment failed.
+- The connected read-only GitHub access could not retrieve repository Actions permissions, billing state or runner policy. Do not claim the root cause is account billing or permissions without owner-side evidence.
+- Netlify's separate check runs on the same commit report header rules **success**, redirect rules **neutral** (no redirect rules present), and pages changed **neutral** (files already uploaded by a previous deploy with the same commits). These check statuses do not prove a successful build or inspected Deploy Preview.
+
+The evidence and separation of concerns were recorded in PR #25 comment 7706285444. No retry, workflow weakening, merge or deployment was performed. The release gate remains unchanged.
