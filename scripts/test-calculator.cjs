@@ -128,6 +128,10 @@ test("keyboard users receive visible focus indicators", () => {
   assert.match(html, /a:focus-visible,button:focus-visible,input:focus-visible/);
   assert.match(html, /outline:\s*3px solid/);
 });
+test("read-only estimate textarea has a visible keyboard focus indicator", () => {
+  assert.match(html, /textarea:focus-visible/);
+  assert.match(html, /a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible/);
+});
 test("reduced-motion preference disables non-essential animation", () => {
   assert.match(html, /prefers-reduced-motion:\s*reduce/);
   assert.match(html, /animation:none!important/);
