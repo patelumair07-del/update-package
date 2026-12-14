@@ -395,3 +395,26 @@ The committed JobDesk regression harness was executed with the system Node.js v2
 - This is a normal Node CLI execution of the committed harness, stronger than the earlier isolated V8-shim runs. It verifies the harness against the local fetched source copy; it is not a hosted CI run or production test.
 - The four browser storage fault-injection scenarios remain unverified. The latest Playwright attempt stalled before producing scenario results. Do not treat it as a pass.
 - No JobDesk runtime source was changed by this test. No production deployment, PR merge, customer access or sale occurred. JobDesk remains private **HOLD**.
+
+
+### Data-flow and privacy boundary review — 14 December 2026
+
+A static source inspection was completed against the exact private v0.10 HTML source (Git blob `4dbfedbf81c4b3546c4160afdcfd7c2cdc22a3f9`). This is a code-level data-flow review, not a browser network capture, security penetration test, or legal compliance assessment.
+
+**Source findings:**
+- The source contains no `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, external HTTP(S) URL, external script source, iframe, cookie access, IndexedDB or sessionStorage reference.
+- The only persistent application record store found is browser `localStorage`, under `calderform-jobdesk-v1`. There is no application account, server-side record submission, cloud sync or automatic remote backup in this source.
+- Saved job records contain a generated job ID, user-entered job label, estimate inputs and (where recorded) actual revenue and actual cost. The UI asks users to avoid personal details in job labels and warns against client names/contact details.
+- CSV export includes the job label, quoted price, estimated cost, actual revenue and actual cost. JSON backup contains the full supported job records, including IDs and estimate inputs. Both are user-triggered local downloads; they are not encrypted by the application.
+- Optional business name, work scope and expiry details are used to prepare the printable estimate and are not part of the saved job record schema. Print output is intended to omit internal cost and margin values.
+- Individual job deletion updates the local saved list. It does not erase copies already downloaded, browser backups, screenshots, printouts or operating-system/browser recovery copies.
+- The source's lack of network-submission code does not establish how the hosting provider, browser, extensions, device, operating system or user-managed backups behave.
+
+**Operational implications before any customer access:**
+1. Treat browser-local records and exported files as confidential business information. Use a device and browser profile controlled by the operator; do not use a shared/public computer.
+2. Keep exported JSON/CSV backups in an access-controlled location. The app does not encrypt them or verify the destination. Avoid sending backups through ordinary email or sharing links.
+3. Do not enter client names, addresses, phone numbers, email addresses, access codes or sensitive job notes. Use neutral job references.
+4. Explain that deleting a record in the app does not delete exported copies. Establish a separate deletion/retention process for downloaded files and any paper copies.
+5. Before any hosted customer pilot, repeat the review against the exact deployed artifact and inspect actual browser network traffic and hosting configuration. This source scan is not evidence about production delivery or provider logs.
+
+**Disposition:** no source change was required by this review. JobDesk remains private **HOLD**. No customer access, public download, PR merge, deployment or sale is authorised.
