@@ -100,3 +100,36 @@ A Trading Standards-backed Business Companion guide for online businesses notes 
 The ICO's public-register address rules are a separate issue from the website's establishment-address disclosure. An address acceptable for one purpose is not automatically acceptable for the other.
 
 **ICO register clarification — 11 December 2026:** GOV.UK expressly says a home-based business can provide a PO Box or alternative address instead of its home address for the ICO data-protection public register. This is a regulator-register option only; it does not displace the separate geographical establishment-address requirement in Electronic Commerce Regulations regulation 6. Do not treat a PO Box as Calderform's website establishment address. Sources: https://www.gov.uk/data-protection-register-notify-ico-personal-data and https://www.legislation.gov.uk/uksi/2002/2013/regulation/6.
+
+
+## Release-gate status recheck — 14 December 2026
+
+This section supersedes any older checklist wording that could imply these items are already complete. It records the evidence available to the Calderform project; it is not a legal-compliance certification.
+
+| Requirement | Current evidence | Status |
+|---|---|---|
+| Operating structure | Owner confirmed operation under their own name, not through a limited company; working model is sole trader using Calderform as trading name | Confirmed working model |
+| Exact legal name for disclosure | Exact legal spelling has not been explicitly confirmed for publication | **Owner confirmation required** |
+| Geographical establishment address | No approved public address is recorded. The earlier statement about keeping an address did not clearly authorise publishing a residential address | **Unresolved — do not publish** |
+| Contact mailbox | Owner confirmed access to calderform.digital@gmail.com and ability to see incoming messages | Mailbox access owner-confirmed; monitoring cadence and response commitment not agreed |
+| Public contact route | Existing live site inspection found no clearly visible email/contact route | **Not verified as live** |
+| Privacy notice and website terms | Internal drafts/issues exist; not approved or published | **Release blocker** |
+| ICO fee self-assessment | No completed assessment or confirmed exemption/fee tier is recorded | **Owner action required** |
+| Netlify plan and account settings | Public pricing researched, but actual Calderform plan, usage, logs, retention and settings are not verified | **Unverified** |
+| Live privacy/browser audit | Limited homepage inspection only; no complete current-build privacy audit | **Incomplete** |
+| Paid-sales compliance | No checkout, payment account or paid offer approved | Future gate; not required to add a checkout to the current free calculator |
+
+### Decisions that can be made without publishing personal details
+
+1. Keep the current public site unchanged while its release gate is unresolved.
+2. Keep the support mailbox accessible to the owner, but do not advertise a response SLA or claim continuous monitoring.
+3. Keep the legal name and establishment-address fields as placeholders in internal drafts until the owner deliberately confirms them.
+4. Complete the ICO fee self-assessment against the real processing activities and retain its outcome. Do not assume an exemption from sole-trader status.
+5. Verify the actual Netlify account plan and settings from the authenticated owner dashboard; public pricing pages cannot establish the account's plan.
+6. Before a website release, publish accurate privacy and terms pages, provide an effective contact route, and perform a fresh live browser review of the exact candidate build.
+
+### Release decision
+
+**No-go for the next public website release at present.** This is not a finding that the existing site is unlawful; it means the available evidence is insufficient to approve a changed public release. The website candidate also has an unresolved hosted CI failure and no verified deploy preview.
+
+No home address, exact legal name, ICO status, Netlify plan, response SLA or legal-compliance claim is to be invented or published to clear this gate.
