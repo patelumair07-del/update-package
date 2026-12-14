@@ -78,3 +78,21 @@ These are configuration declarations, not proof that the live response currently
 ## 8. Release boundary
 
 This document is internal only. It does not change public HTML, calculator behaviour, Netlify configuration, customer data collection or deployment. The Google verification, canonical URL, Open Graph URL, `robots.txt` and `sitemap.xml` changes remain in draft PR #25 and are not live.
+
+## 9. PR #25 candidate source recheck — 14 December 2026
+
+**Candidate reviewed:** branch `calderform/google-search-console-verification-2026-12-07`, homepage blob SHA `1fc52c0366432bd3412f0882160e4d6004d36997`. Root `index.html` and `public/index.html` resolve to the same blob. This is an unmerged candidate, not the current production site.
+
+Observed in the candidate homepage source:
+- Calculator inputs remain in the page form and JavaScript calculation flow. No `fetch`, `XMLHttpRequest`, `sendBeacon`, `localStorage`, `sessionStorage`, IndexedDB or `document.cookie` usage was found in the reviewed homepage source.
+- No external script include, iframe, analytics tag or advertising tag was found in the reviewed homepage source. This is a source-level observation only.
+- The feedback and general-contact routes are `mailto:` links. The feedback link does not attach or automatically send the calculation; the page explicitly says the visitor's calculation is not attached or sent automatically.
+- The homepage says only the free calculator is available. Other product ideas are described as research/private testing and unavailable to buy. No JobDesk customer-access or paid-product availability claim was found in the reviewed snippets.
+- The candidate's FAQ provides the confirmed Gmail address for general enquiries, support, feedback, privacy questions and complaints, and says no response time is guaranteed.
+- The candidate includes the existing estimate disclosure that the estimated surplus is not take-home pay or guaranteed profit and is before tax and unlisted costs.
+
+Candidate source checks are consistent with the narrow privacy statement that calculator figures are not intentionally transmitted to or persisted by Calderform's homepage code. They do not establish the behaviour of Netlify's delivery/logging layer, Google/Gmail processing, browser extensions or the actual deployed site.
+
+**Publication gap:** the reviewed candidate has no linked privacy notice or website terms page. The internal drafts are not approved for publication and contain unresolved operator identity/address, provider configuration, retention and legal-review items. The candidate also has not been verified in a genuine Netlify Deploy Preview or fresh live browser/network audit.
+
+**Verification boundary:** this recheck is source inspection only. It does not certify legal compliance, security, live cookie behaviour, hosting retention or production equivalence. Keep the public site unchanged and the PR draft/unmerged until the existing release gates are satisfied.
