@@ -46,3 +46,68 @@ These are suggested operating targets only. Do not publish them until staffing a
 - [ ] Add the legal operator identity and geographical contact address to public legal information.
 - [ ] Test the mailto links on desktop and mobile.
 - [ ] Update the homepage FAQ so it no longer says the feedback route is still being developed once the route is operational.
+
+
+## Operational triage sheet — internal use only
+
+Use this sequence when the owner chooses to review the mailbox. It does not create a response-time promise or imply that the mailbox is monitored continuously.
+
+### 1. Classify before replying
+
+| Category | Examples | First action |
+|---|---|---|
+| Product fault | Incorrect calculator result, broken control, page unavailable | Reproduce using fictional/test values; record browser, device, page version and steps |
+| Accessibility barrier | Keyboard trap, unreadable control, layout/zoom issue | Record the affected task and assistive technology details only if volunteered; do not ask for medical information |
+| Privacy request | Access, correction, deletion, objection or other data-rights request | Restrict access to the message; identify what data and systems are actually involved; verify identity proportionately before disclosing or changing personal data |
+| Complaint | Misleading wording, poor experience, unresolved fault | Preserve the original message; record issue, evidence, decision and remedy considered |
+| Security/data incident | Suspected unauthorised access, exposed information, lost records | Stop routine handling; preserve relevant evidence; restrict access where safe; assess promptly under the incident procedure and seek specialist advice where needed |
+| Commercial enquiry | Price, paid feature, availability | Do not imply a product, price or launch date exists unless approved |
+| Other | General question or unrelated message | Reply only if relevant and within Calderform's capability; avoid collecting extra information |
+
+### 2. Minimum internal record
+
+For each item that needs follow-up, record only:
+- Internal reference (for example, CF-2026-001)
+- Date received and date reviewed
+- Category and product/version
+- Priority: routine / time-sensitive / potential incident
+- Short factual summary without unnecessary personal details
+- Next action, owner and current status
+- Date of final response and closure reason
+
+Keep the original email in the restricted mailbox. Do not paste full message threads, customer records, passwords, payment details or identity documents into the general ledger, GitHub issues or public repositories. The register should not become a second copy of the inbox.
+
+### 3. Reproduction and response discipline
+
+- Reproduce faults with fictional inputs wherever possible. Do not ask a customer to send real customer records when a description or redacted screenshot is sufficient.
+- Separate confirmed facts from the sender's account and from internal hypotheses.
+- Do not claim a fix is complete until the relevant behaviour has been retested.
+- If the fault cannot be reproduced, say so plainly and state what additional non-sensitive detail would help.
+- Do not promise compensation, refunds, legal outcomes or delivery dates before checking the actual circumstances and applicable rights.
+- If an issue affects the accuracy of a public calculator result, assess whether the calculator should be temporarily withdrawn or accompanied by a warning. Record the decision and reason.
+- Close only when the response/action is recorded and any promised follow-up is completed.
+
+### 4. Safe first-response structure
+
+A first reply should contain:
+1. Confirmation that the message was received (only after it has actually been reviewed).
+2. A short restatement of the issue to check understanding.
+3. The next step being taken, without promising an unapproved deadline.
+4. A request for only the minimum additional information needed.
+5. A warning not to send passwords, payment-card details or unredacted customer records.
+
+Do not use an automatic acknowledgement unless a real system is configured and tested. Do not say that a case is being monitored if nobody has accepted responsibility for doing so.
+
+### 5. Incident escalation boundary
+
+A suspected personal-data breach or security incident is not an ordinary support ticket. Preserve evidence, limit further exposure where safe, document when the issue was discovered, what information/systems may be affected and what containment has occurred. Assess whether notification to the ICO or affected individuals is legally required within the applicable timeframe; do not assume every incident is reportable or that none is. Seek qualified advice if the assessment is uncertain. Do not publish technical details that could increase exposure.
+
+### 6. Decisions still requiring owner approval
+
+- Mailbox review frequency and named responsibility.
+- Whether any acknowledgement or response target will be adopted.
+- Approved complaint/remedy and refund policy if paid products are later introduced.
+- Retention period for support and complaint records, with legal requirements checked.
+- Incident escalation contact and specialist support route.
+
+Until these are decided, the public wording must remain limited to the working email address and must not promise monitoring or response times.
