@@ -152,6 +152,8 @@ test("generated estimate summary uses real line breaks", () => {
   assert.ok(summary.startsWith("CALDERFORM — JOB PRICE ESTIMATE"));
   assert.ok(summary.includes("\n"), "summary should contain actual line breaks");
   assert.ok(!summary.includes("\\n"), "summary should not contain literal backslash-n text");
+  assert.match(summary, /Estimated surplus before tax and unlisted costs:/);
+  assert.match(elements.breakdown.textContent, /Estimated surplus before tax and unlisted costs:/);
 });
 test("cleaning preset produces £96.80 and updates its pressed state", () => { presetButtons[0].dispatch("click"); assert.equal(elements.price.textContent, "£96.80"); assert.equal(presetButtons[0].attributes["aria-pressed"], "true"); });
 test("detailing preset produces £110.00", () => { presetButtons[1].dispatch("click"); assert.equal(elements.price.textContent, "£110.00"); });
