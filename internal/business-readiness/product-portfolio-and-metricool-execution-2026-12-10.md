@@ -346,3 +346,27 @@ Key examples:
 Reopen a candidate only when all three conditions are supported: (1) repeated independent accounts from the specific UK buyer segment describing the same recurring task and why the named free substitute fails; (2) evidence of a workaround cost or actual purchase for substantially that narrow task; and (3) a small product that fixes the failure without hosted sensitive records, continuing legal interpretation or high support burden.
 
 The portfolio stays: free calculator public; JobDesk private HOLD; TaxDesk and ParcelDesk discovery-only. If no defensible gap emerges, keep the portfolio small. This is a deliberate no-build decision, not proof that no market exists.
+
+### Third-pass UK trade-software screening — 14 December 2026
+
+**Question:** does a narrow, trade-specific quoting tool offer a defensible opening for Calderform, despite the crowded general job-management market?
+
+**Evidence reviewed**
+- A UK flooring contractor publicly described using Excel for quotes and questioned whether a narrow quoting app at around £12/month would be useful. This is one self-selected Reddit post and a hypothetical price question, not a purchase commitment or evidence of repeated demand: https://www.reddit.com/r/Flooring/comments/1rg4a8r/solo_floor_fitters_what_are_you_using_for_quotes/
+- Flooring-specific products already target this exact workflow. PlanIt Flooring advertises room mapping, roll/cut optimisation, branded quotes, CRM, scheduling and profit checks, with its Estimating plan listed at £39 per user/month including VAT: https://planitflooring.com/pricing/
+- QuoteFloor advertises material-specific calculations for carpet and sheet vinyl by roll, LVT/laminate/wood by pack, pattern waste, stairs and preparation, at £49.99/month: https://www.quotefloor.co.uk/flooring-estimating-software
+- Squaro targets UK contractors pricing from drawings, with plans listed from £49/month: https://squaroai.com/uk
+- Other current search results include Esti-Mate, Traddie, ExtraflowDoc and Trade2Base, each describing flooring-specific estimates, quotes or job workflows. Their feature and testimonial claims are vendor-supplied and have not been independently verified: https://www.esti-mateapp.co.uk/ ; https://www.gettraddie.com/for-flooring-fitters ; https://www.extraflowdoc.com/en-gb/estimating-software/flooring ; https://www.trade2base.co.uk/floor-layers
+- Broader UK trade-software comparisons list established alternatives such as Tradify and ServiceM8, with materially different pricing bases (per user versus job volume). Treat third-party comparison prices as dated snapshots and verify vendor pages before any future pricing decision: https://softwarefortradespeople.com/field-service-management-software/
+
+**Assessment**
+1. The flooring post identifies a real-sounding workaround (Excel) but does not establish frequency, severity, buyer count or willingness to pay.
+2. The competitive scan shows that room measurement, material-specific waste/pack/roll calculations, quoting, job tracking and margin checks are already addressed by specialist products.
+3. A Calderform generic trade quote tool would be weaker; a flooring-specific version would enter a specialised category with established vendors and significant domain-specific calculation/support requirements.
+4. A £12/month idea appearing in a Reddit question is not validated pricing. Do not use it in a business case.
+
+**Decision: no flooring estimator build.** Do not expand the Job Pricing Calculator into a flooring-specific product or create another quoting app based on this evidence. Keep the calculator generic and free. JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only.
+
+**Reopen condition:** only reconsider a trade-specific quote product if repeated independent public evidence identifies a narrowly defined trade/workflow gap that the named specialist products do not cover, and there is evidence of a practical workaround cost or genuine unsolicited paid-product enquiry. Do not recruit interviewees or conduct cold outreach. Desk research alone does not prove demand.
+
+**Evidence quality:** vendor pages establish what vendors claim to offer and their published prices; they do not establish customer satisfaction or market share. The Reddit post is a single anecdote. No Calderform sales, traffic, conversion or customer demand data was available in this review.
