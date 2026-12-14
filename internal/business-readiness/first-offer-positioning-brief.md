@@ -245,3 +245,36 @@ That is useful as a simple starting point, but it is not a defensible feature ad
 This is a targeted desk review of five public vendor pages on 14 December 2026. It is not a complete market map, independent product test, market-size estimate or evidence of Calderform customer demand. No customer interviews, cold outreach, sales data or willingness-to-pay evidence were used. The findings can reject weak differentiation claims but cannot prove product-market fit.
 
 **Updated commercial conclusion:** Calderform's current calculator is an entry point and proof of execution, not the business model. Do not monetise the same generic calculation. A future paid product must solve a distinct repeated workflow that free calculators and existing suites do not already address.
+
+
+## Seventh-pass direct competitor and JobDesk threat review — 14 December 2026
+
+A further public search identified more direct competitors than the previous five-vendor screen. This matters because the market now includes free calculators connected to job tracking and quote workflows, not only standalone pricing tools.
+
+### Additional public alternatives inspected
+
+- **Markus Field — Job Pricing Calculator:** a detailed UK trades calculator with separate owner and employee labour, subcontractors, admin time, materials, delivery, wastage, equipment, travel hours/mileage, overhead, contingency, callbacks, margin, discounts, deposits and VAT. It displays break-even, quote, profit, margin, markup and contribution per on-site hour. Public page: https://www.markusfield.co.uk/tools/job-pricing-calculator (reviewed 14 December 2026).
+- **ProfitQuote:** free overhead-per-day and job-profit calculator; links directly to three free guest quotes, then £5 per quote or subscriptions advertised at £19/month and £29/month. Public page: https://profitquote.co.uk/overhead-and-profit-calculator (reviewed 14 December 2026).
+- **UK Trade Tools:** free job-price calculator with labour, materials, other costs, margin/markup choice and VAT; leads to a £9.99 downloadable Excel toolkit. Public page: https://uktradetools.com/calculators/job-price (reviewed 14 December 2026).
+- **MMD Solutions:** free no-signup quote profitability tool separating on-site, travel and admin time, plus materials, team/subcontractors, other costs and overhead allocation; also shows a cost-rise scenario and promotes workflow assistance. Public page: https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/ (reviewed 14 December 2026).
+- **Fixallo:** free no-signup job-profit calculator and advertises ongoing job-profit tracking, costs, labour, materials, notes, reminders, quotes, invoices and voice features inside its free app. Public page: https://fixallo.com/en-gb/calculators/job-profit-calculator (reviewed 14 December 2026).
+
+### Implications for Calderform and JobDesk
+
+1. A basic quote calculator is commoditised. Competitors offer more detailed inputs and explanations without requiring payment.
+2. A basic job register, notes, costs and quote workflow is also not sufficient differentiation by itself. Fixallo advertises overlapping tracking and job-management features at no subscription cost.
+3. JobDesk's private v0.10 feature set must not be treated as a validated paid proposition. Its local-only storage and manual backup model also creates a real reliability trade-off compared with cloud-backed competitors, even though local-only storage reduces server-side data exposure.
+4. Do not respond by adding cloud sync, voice input, AI, invoicing, customer accounts or integrations. That would create cost, privacy, security and support obligations while entering a feature race against free alternatives.
+5. Keep JobDesk on private HOLD. Do not launch, sell or invite customer use. The next meaningful gate is a written competitive teardown of the precise workflows JobDesk claims to improve, with each claimed advantage supported by a repeatable user problem or independently verifiable product behaviour. No customer interviews are to be used, per owner instruction.
+6. If JobDesk cannot identify a narrow workflow competitors do not already solve adequately, retire or repurpose it rather than forcing a paid launch.
+
+### Current strategic position
+
+- **Calculator:** maintain as a free, transparent entry product; improve quality and discoverability, not feature breadth.
+- **JobDesk:** private HOLD; competitive threat is stronger than the earlier screen suggested.
+- **TaxDesk and ParcelDesk:** discovery-only; no build until a defensible unmet workflow is found.
+- **First paid offer:** not selected. No product in the current portfolio has proven willingness-to-pay or product-market fit.
+
+### Evidence limits
+
+This is public-page research, not a hands-on test of every feature, independent security review, user satisfaction study, revenue verification or market-share analysis. Competitor pricing and availability are vendor-published claims. The review can establish that advertised alternatives exist; it cannot prove their quality or adoption. No customer interviews, cold outreach or sales claims are included.
