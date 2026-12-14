@@ -176,3 +176,45 @@ Record date, affected product/version, impact, action taken, whether users need 
 - ICO, [Data protection fee self-assessment and exemptions](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/)
 - GOV.UK, [Trading and property income allowances](https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income)
 - GOV.UK, [Pay a data protection fee — public register address information](https://www.gov.uk/data-protection-register-notify-ico-personal-data)
+
+
+## 11. Monthly commercial scorecard — use only verified figures
+
+Complete this at month end only when the underlying source is available. Leave a field blank and mark it **unknown** when the data cannot be verified; do not enter zero as a substitute for missing data.
+
+| Measure | Definition | Evidence source | Interpretation |
+|---|---|---|---|
+| Gross customer receipts | Money actually received from customers in the period, before refunds | Reconciled ledger and bank/payment evidence | Not the same as profit or bookings |
+| Refunds/reversals | Customer money returned or reversed in the period | Bank/payment evidence | Show separately; do not silently net away |
+| Operating spend | Genuine business expenses paid in the period | Reconciled ledger and receipts | Exclude owner withdrawals |
+| Net operating cash movement | Gross customer receipts minus refunds/reversals minus operating spend | Calculated from reconciled ledger | Cash movement, not taxable profit |
+| Purchase enquiries | Distinct inbound messages explicitly asking to buy, pay, subscribe or access a paid offer | Restricted mailbox; count only | A question about a free tool is not a purchase enquiry |
+| Product questions | Distinct inbound questions about current product use or capability | Restricted mailbox; count only | Do not count automated spam |
+| Support cases | Distinct issues requiring investigation or assistance | Restricted mailbox and minimal case register | Count cases, not every reply in a thread |
+| Complaints | Distinct expressions of dissatisfaction requiring a response | Restricted mailbox and case register | Do not relabel ordinary feedback as a complaint |
+| Feature requests | Distinct unsolicited requests for a product capability | Restricted mailbox; count only | A request is not proof the requester will pay |
+| Product incidents | Confirmed or suspected product/operational incidents opened in the period | Internal incident register | Separate suspected from confirmed |
+| Calculator usage | Only a privacy-safe aggregate figure from an existing, verified source | Existing platform analytics, if available and lawfully configured | If no reliable source exists, mark unavailable; do not add tracking just to fill this cell |
+| Social distribution | Reach, saves, meaningful replies and link clicks for Calderform-owned accounts only | Native platform or Calderform Metricool account analytics | Distribution indicators, not sales or product-market fit |
+
+### Monthly review decisions
+
+At the end of each month, write no more than five short points:
+
+1. **What changed?** State the verified movement in receipts, costs, enquiries and incidents.
+2. **What is the strongest signal?** Identify the clearest genuine inbound request or repeated issue; anonymise it and avoid copying message content.
+3. **What is still unknown?** State missing traffic, conversion, willingness-to-pay or cost information plainly.
+4. **What should stop?** Identify any recurring spend, unsupported product work or activity producing no useful evidence.
+5. **What is the next smallest action?** Choose one operational improvement or evidence check; do not automatically create a new product or feature.
+
+### Evidence and counting rules
+
+- Count one person/request once per distinct issue, not once per email reply. Where identity cannot be established without collecting more data, count conservatively and note that the count may include duplicates.
+- Exclude spam, automated messages, internal tests and the owner's own messages from inbound demand figures.
+- Separate unsolicited paid-product enquiries from requests for free support, general praise, social engagement and hypothetical interest.
+- Never infer a sale from a link click, a download, a social follow or a message asking whether a product exists.
+- Do not record sender names, email addresses, full message bodies or customer job details in the scorecard. Keep any necessary source material in the restricted mailbox.
+- Keep actual figures, estimates and unknowns visibly separate. Record the date and source used for every reported figure.
+- Do not publish this internal scorecard or use it in marketing claims without a separate accuracy and privacy review.
+
+**Current baseline:** no verified Calderform sales, paid customers, conversion rate or product-market fit has been established in this runbook. The scorecard is a measurement template, not evidence that these metrics are currently available.
