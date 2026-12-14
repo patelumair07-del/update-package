@@ -163,3 +163,10 @@ The Trading Standards-backed Business Companion guidance for online businesses s
 Before using an alternative address, obtain express permission from the professional/business, verify that physical legal correspondence can be received and reliably brought to the operator's attention, and obtain qualified advice if the address's suitability is uncertain. The ICO public-register address option is separate and must not be treated as replacing website/business disclosure requirements.
 
 Source checked 14 December 2026: https://www.businesscompanion.info/focus/guidance-for-online-businesses/model-contract-terms. See also Electronic Commerce Regulations 2002, regulation 6: https://www.legislation.gov.uk/uksi/2002/2013/regulation/6.
+
+
+### Hosted CI evidence recheck — 14 December 2026
+
+The latest workflow run associated with PR #25 candidate commit `240f71da744290fb10d24ebea2fe7d7463db5af2` is run #147 (run ID `49327711775`). It completed with failure. GitHub reports one failed job, `Verify SEO metadata and Netlify output` (job ID `151788011290`), but the job exposes an empty step list. The job-log download endpoint returned `BlobNotFound`. This gives no evidence that the calculator tests or SEO checks actually executed and failed; it is consistent with a runner/job initialisation issue, but the root cause remains unproven.
+
+No workflow retry was issued. Do not weaken tests or alter the workflow merely to make the check green. Obtain usable owner-side Actions/billing/runner diagnostics or a meaningful job annotation before changing CI configuration. PR #25 remains draft/unmerged and no deploy preview or production deployment is verified.
