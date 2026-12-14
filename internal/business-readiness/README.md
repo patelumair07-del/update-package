@@ -170,3 +170,16 @@ Source checked 14 December 2026: https://www.businesscompanion.info/focus/guidan
 The latest workflow run associated with PR #25 candidate commit `240f71da744290fb10d24ebea2fe7d7463db5af2` is run #147 (run ID `49327711775`). It completed with failure. GitHub reports one failed job, `Verify SEO metadata and Netlify output` (job ID `151788011290`), but the job exposes an empty step list. The job-log download endpoint returned `BlobNotFound`. This gives no evidence that the calculator tests or SEO checks actually executed and failed; it is consistent with a runner/job initialisation issue, but the root cause remains unproven.
 
 No workflow retry was issued. Do not weaken tests or alter the workflow merely to make the check green. Obtain usable owner-side Actions/billing/runner diagnostics or a meaningful job annotation before changing CI configuration. PR #25 remains draft/unmerged and no deploy preview or production deployment is verified.
+
+
+### Exact PR #25 candidate verification — 14 December 2026, 16:20 UTC
+
+A further independent reproduction was completed against the exact current PR #25 head source in a clean isolated terminal directory (Node v24.22.3; Python 3.13.5).
+
+- The committed Node regression harness passed **36/36** tests using the real Node CLI.
+- **11/11** workflow-equivalent SEO, crawler-file, sitemap, Netlify configuration and simulated publish-output assertions passed.
+- The configured Netlify build command was reproduced locally: tests passed, the homepage was copied into `public/`, and root/publish homepage files compared byte-for-byte identical.
+- This is stronger than the earlier V8-shim evidence and supersedes the earlier 34/34 local count for this exact candidate snapshot.
+- It remains local evidence only. GitHub-hosted Actions still failed before exposing any steps or logs; no Netlify Deploy Preview, hosted build, or production deployment is verified.
+
+The current release gate is unchanged: PR #25 stays draft/unmerged; do not merge or deploy. Resolve hosted CI observability, obtain a genuine preview and inspect it, and close the legal/operator facts listed above before seeking publication approval.
