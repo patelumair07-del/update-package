@@ -1,3 +1,23 @@
+# Current owner decision — 14 December 2026
+
+**This section supersedes the participant-interview, recruitment, survey and outreach steps below.**
+
+The owner has decided that Calderform will not conduct customer interviews. Do not recruit participants, send invitations, run interviews, or use interview-based validation as a prerequisite for product or commercial decisions. The original sections are retained as historical research-design material; they are not the current operating plan.
+
+Use this no-interview evidence route instead:
+
+1. **Existing inbound evidence:** review genuine product enquiries, support messages, complaints and feature requests that arrive through Calderform's owner-accessible mailbox. Count distinct relevant requests, exclude spam/tests/owner messages, and do not treat praise as purchase intent. Do not claim the mailbox is automatically monitored or promise a response time.
+2. **Existing product evidence:** use only reliable, already-available, privacy-safe aggregate usage information. Do not add tracking, cookies, accounts or personal-data collection just to create metrics.
+3. **Public market evidence:** compare live product scope, publicly stated prices, credible reviews and dated operator discussions. Distinguish vendor claims, individual anecdotes and independent evidence. Do not inflate one complaint into a market-wide conclusion.
+4. **Organic distribution evidence:** when Calderform-owned social accounts are separately established, review their platform-native reach and engagement. Do not use personal accounts as Calderform evidence or publish without owner approval. Views and likes are not revenue.
+5. **Observed product friction:** review reproducible issues in the free calculator and support reports. Improve usability only where the evidence supports a change.
+
+Record each item with date, source, evidence type, what it supports, what it does not support, confidence and next decision. Keep actuals, estimates and unknowns separate. Desk research can rule out weak opportunities and shape hypotheses; it cannot by itself prove willingness to pay or product-market fit.
+
+Current decision: no paid offer or new product build is authorised by this guide. JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only. A future paid test requires a separate owner-approved offer, truthful product scope, legal/consumer terms and privacy review.
+
+---
+
 # Calderform — Customer Validation System
 
 **Prepared:** 8 December 2026  
