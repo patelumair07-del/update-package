@@ -142,6 +142,12 @@ test('actual cost variance stays unrecorded for estimate-only jobs', () => {
   const r=core.varianceStats(jobA);
   assert.equal(r.actual,null); assert.equal(r.variance,null); assert.equal(r.estimated,11000);
 });
+test('the primary screen visibly warns that saved jobs are local-only and not auto-backed up', () => {
+  assert.match(source, /aria-label="Important data storage warning"/);
+  assert.match(source, /not backed up automatically/i);
+  assert.match(source, /Clearing browser data or losing this device can permanently erase your records/i);
+});
+
 test('job cards expose actual cost and cost variance labels', () => {
   assert.match(source,/\['Actual cost',variance\.actual\]/);
   assert.match(source,/\['Cost variance',variance\.variance\]/);
