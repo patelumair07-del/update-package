@@ -356,3 +356,15 @@ A targeted static inspection of the exact v0.10 HTML source was completed. This 
 **Release gate:** Keep JobDesk private HOLD. Before any customer access, add and verify a concise data ownership/recovery workflow: explain browser-local storage plainly, prompt an initial JSON backup before real records, recommend a recurring backup cadence, advise storing a copy outside the same device/browser profile, and teach restore verification. Do not add cloud sync or collect customer records as a shortcut. Any backup reminders must not claim that a backup exists unless the user actually downloads and stores one.
 
 **Test status:** Browser fault-injection scenarios for quota failure, malformed stored JSON and browser-denied storage were attempted in the remote Chromium environment, but the remote process stalled before reliable results were captured. These scenarios remain **untested in a completed browser run**. No pass is claimed. No application source was changed in this review.
+
+
+### Visible data-loss warning change — 14 December 2026
+
+A small safety-focused UI change was made to the private v0.10 source. The main screen now displays a persistent, labelled warning that saved jobs are browser-local, are not backed up automatically, and can be permanently erased by clearing browser data or losing the device. It directs users to Saved jobs to download a JSON backup and keep a separate copy.
+
+- Source commit: `8156afac389f8931c229f3602f41cccfcbf0782f`.
+- Regression test commit: `d80069ad3c72d7519e541849dc5744e4b40e870b`.
+- Exact committed Node v24.22.3 test harness rerun against the exact updated source: **45/45 passed**, including a new assertion that the primary screen contains the visible no-auto-backup/data-loss warning.
+- This is a targeted warning, not automatic backup, cloud sync, data recovery or a verified backup. The user must still download and store a copy.
+- The additional real-browser smoke test for initial warning visibility and responsive layout was started but had not produced a reliable completed result at the time of this update; no browser pass is claimed for this new change.
+- No production deployment or PR merge. JobDesk remains private **HOLD**.
