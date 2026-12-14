@@ -111,3 +111,34 @@ A suspected personal-data breach or security incident is not an ordinary support
 - Incident escalation contact and specialist support route.
 
 Until these are decided, the public wording must remain limited to the working email address and must not promise monitoring or response times.
+
+
+## 7. Mailbox security and review controls — internal checklist
+
+Before treating the mailbox as an operational support channel, the owner should verify and record the following in the account itself. These are checks to perform, not claims that the settings are already enabled:
+
+- [ ] Enable and test multi-factor authentication using a method the owner can reliably access.
+- [ ] Review recovery email/phone details and ensure they are controlled by the owner; store recovery codes securely outside the mailbox.
+- [ ] Review signed-in devices/sessions and revoke anything unrecognised or no longer needed.
+- [ ] Review forwarding rules, filters, delegated access, connected apps and app passwords; remove anything unrecognised or unnecessary.
+- [ ] Use a unique password stored in a password manager; never put credentials or recovery codes in GitHub, the business ledger or support case notes.
+- [ ] Restrict access to the mailbox and any case register to the operator; do not forward customer messages to personal or shared accounts without a defined need and appropriate safeguards.
+- [ ] Choose a realistic manual review cadence and record who is responsible. Until this is done, do not describe the mailbox as monitored or promise a response window.
+
+## 8. Personal-data incident decision clock and records
+
+Treat any suspected loss, unauthorised disclosure, alteration, destruction or unauthorised access involving personal data as an urgent escalation, not an ordinary support case. Record when the operator first became aware, preserve relevant evidence, contain exposure where safe, and assess promptly whether a personal-data breach has occurred and the likely risk to individuals.
+
+If a breach is notifiable to the ICO, the controller must report it without undue delay and, where feasible, within 72 hours of becoming aware. If the breach is unlikely to result in a risk to individuals' rights and freedoms, the ICO notification duty does not apply; that conclusion must be reasoned and documented. A high-risk breach may also require communication to affected individuals without undue delay. Record all personal-data breaches, including those not reported to the ICO, with facts, effects, risk assessment, decision and remedial action. Do not wait for a complete forensic investigation before escalating or assessing the reporting deadline; further information may be supplied in phases.
+
+This is an escalation aid, not a substitute for a case-specific legal assessment. If the incident's scope, risk or reporting duty is uncertain, seek qualified advice promptly.
+
+Sources checked 14 December 2026:
+- ICO, [Personal data breaches: a guide](https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/)
+- Data Protection Act 2018, [section 67](https://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.html)
+
+## 9. Retention decision — deliberately not invented
+
+No fixed support/complaint retention period is approved yet. Do not keep all correspondence indefinitely, but do not delete evidence needed for an active complaint, legal claim, security investigation or data-rights request. The owner must set a justified period by record category, document the purpose and review point, and securely delete or anonymise records when no longer needed, subject to applicable legal holds and obligations. Until a schedule is approved, minimise case-register content and review open/closed records regularly rather than copying full emails into another system.
+
+The ICO says the UK GDPR does not prescribe one universal retention period; the controller must justify retention against purpose and regularly review whether the data is still needed. Source: [ICO storage limitation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/).
