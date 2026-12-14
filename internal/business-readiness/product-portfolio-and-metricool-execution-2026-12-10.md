@@ -417,3 +417,37 @@ These are product and commercial principles, not public promises about current f
 - Do not publish a price or enable checkout until a distinct paid outcome has stronger evidence and the legal/support gates are complete.
 
 **Evidence limitation:** this review is self-selected public material from forums and review platforms, with dates ranging from 2019 to December 2026. Vendor pages and review-platform aggregates have their own limitations. It does not establish market size, complaint prevalence, Calderform demand, willingness to pay or product-market fit.
+
+### Fifth-pass job-costing substitute review — 14 December 2026
+
+**Question:** does the current JobDesk estimate-to-actual workflow solve a sufficiently distinct problem when compared with free UK job-costing templates and current trade software?
+
+**Newly reviewed public alternatives**
+
+- **OpenSheets — free UK job-costing template:** advertises Excel and PDF downloads without sign-up. Its job tracker records quoted value, actual labour, materials and other costs, calculates total cost, gross profit and margin, and includes job status and invoiced tracking. Its guidance also explains comparing quoted and actual costs across similar jobs. Source: https://opensheets.co.uk/templates/job-costing-template-uk/
+- **Aligned.tax — free UK job-costing template:** advertises an Excel/Google Sheets tracker for up to 15 jobs, with quoted value, labour, materials and other costs, total cost, gross profit, margin, status and an invoiced flag. The page says the Excel download is free but requires an email address; a Google Sheets copy is also offered. Source: https://aligned.tax/templates/job-costing-template-uk
+- **SME System — UK quote-to-job software:** the vendor advertises estimated profit before quoting, conversion of accepted quotes into jobs, actual labour/material/other cost logging, quoted-versus-recorded cost variance, cost-category reporting and a catalogue. Its page lists £23/month and describes early customer onboarding. It also says invoicing is not yet available and that users should retain their existing invoicing/accounting process. This is vendor-supplied product and pricing information, not independent evidence of adoption, satisfaction or sales. Source: https://smesystem.co.uk/
+- **NorthOps Trades Business Toolkit — Excel workbook:** the vendor advertises a connected quote/job/cost/invoice/payment/profit workbook, with actual costs and earned-per-hour review. The page lists a £59 founding price for the first 10 buyers and £99 thereafter, plus a £249 setup service. Importantly, the page explicitly says checkout is not connected yet, so these are advertised prices and not evidence of completed transactions. It requires desktop Excel 2016+ and does not support Google Sheets, Apple Numbers or phone Excel. Source: https://northops.co.uk/toolkit/
+
+**Direct comparison with JobDesk v0.10**
+
+- JobDesk stores estimated labour, materials, travel/other costs, contingency and target margin, then records actual revenue and a single total actual-cost figure.
+- JobDesk does not currently split actual costs into labour, materials and other categories; it does not record actual hours, supplier/material usage or per-category variance.
+- OpenSheets and Aligned.tax already provide category-level actual-cost tracking and job-level gross profit/margin for free.
+- SME System and NorthOps advertise broader workflows that connect estimates/quotes to actual job costs; both are materially broader than JobDesk.
+- JobDesk's browser-local storage and manual backup are not a clear advantage over a spreadsheet the operator already controls. They create their own recovery burden and must not be presented as superior without evidence.
+
+**Red-team conclusion**
+
+The earlier estimate-to-actual hypothesis is not a defensible paid-product position by itself. Free templates already cover the basic comparison, and paid competitors advertise richer end-to-end workflows. JobDesk's present actuals model is narrower than several free substitutes, not a differentiated improvement.
+
+**Decision: maintain JobDesk private HOLD and do not expand its scope to catch up feature-for-feature.** Do not price, pre-sell, publish or enable checkout for JobDesk. Do not build a new standalone job-costing workbook or clone the listed alternatives. The correct next step is not more feature development: it is to keep the prototype safe, finish its data-loss/accessibility QA when the local browser environment is stable, and wait for a distinct recurring problem to appear through genuine inbound evidence or stronger independent public evidence.
+
+**Evidence quality and limitations**
+- OpenSheets, Aligned.tax, SME System and NorthOps pages establish what each provider currently advertises; they do not independently establish usage, customer satisfaction, revenue or market share.
+- NorthOps explicitly says checkout is not connected yet; the displayed prices are not proof of sales.
+- SME System describes itself as onboarding early customers, but the page does not provide independently verified customer counts or outcomes.
+- The two free template pages provide a concrete substitute that a sole trader can use without buying JobDesk. Aligned.tax's Excel route asks for an email address; OpenSheets says no sign-up is required.
+- No customer interviews, cold outreach, Calderform sales data or willingness-to-pay evidence were used. No product-market fit or market-size claim is made.
+
+**Portfolio effect:** free Job Pricing Calculator remains the only public product; JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only. No production changes, public claims, PR merges or deployments are authorised by this research.
