@@ -95,6 +95,11 @@ test("calculator explicitly prompts users to include regular overheads", () => {
   assert.match(html, /Products, travel, overheads and other costs/);
   assert.match(html, /fair share of regular overheads/);
 });
+test("calculator explains that surplus is not take-home pay or guaranteed profit", () => {
+  assert.match(html, /hourly value of time is treated as a job cost/i);
+  assert.match(html, /estimated surplus is not take-home pay or guaranteed profit/i);
+  assert.match(html, /before tax and any costs you have not included/i);
+});
 test("homepage form controls have associated labels", () => {
   const controls = [...html.matchAll(/<(?:input|textarea|select)\b[^>]*>/gi)].map(match => match[0]);
   const labelTargets = [...html.matchAll(/<label\b[^>]*for="([^"]+)"/gi)].map(match => match[1]);
