@@ -368,3 +368,6 @@ A small safety-focused UI change was made to the private v0.10 source. The main 
 - This is a targeted warning, not automatic backup, cloud sync, data recovery or a verified backup. The user must still download and store a copy.
 - The additional real-browser smoke test for initial warning visibility and responsive layout was started but had not produced a reliable completed result at the time of this update; no browser pass is claimed for this new change.
 - No production deployment or PR merge. JobDesk remains private **HOLD**.
+
+
+**Follow-up browser smoke result:** The updated source was opened directly from the isolated local file in Playwright Chromium. **5/5 checks passed**: warning visible on first load, no-auto-backup statement visible, and no horizontal overflow at 320, 390 or 1365 CSS pixels. This is a focused smoke test of the new notice, not a full rerun of all previous browser workflows or a production test.
