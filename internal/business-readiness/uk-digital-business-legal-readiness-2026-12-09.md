@@ -133,3 +133,16 @@ This section supersedes any older checklist wording that could imply these items
 **No-go for the next public website release at present.** This is not a finding that the existing site is unlawful; it means the available evidence is insufficient to approve a changed public release. The website candidate also has an unresolved hosted CI failure and no verified deploy preview.
 
 No home address, exact legal name, ICO status, Netlify plan, response SLA or legal-compliance claim is to be invented or published to clear this gate.
+
+
+## Alternative establishment-address guidance — rechecked 14 December 2026
+
+The Business Companion online-business guidance (Trading Standards-backed) states that a home-based trader who does not want to publish their home address may be able to use the address of a business with which they have regular contact, such as an accountant or solicitor. It cautions against PO Boxes and mail-forwarding companies. This is practical guidance and does not certify a particular virtual-office or address-provider arrangement.
+
+For Calderform, do not purchase an address service or publish an address based on marketing claims alone. Any proposed alternative should be a real geographical business address, used with express permission, where physical legal/business correspondence can be reliably received and brought to the operator's attention. If that cannot be established, keep the website release on hold and obtain qualified advice. An address option permitted for the ICO public register is a separate question and is not automatically sufficient for website disclosures.
+
+Sources checked 14 December 2026:
+- Business Companion / Trading Standards guidance: https://www.businesscompanion.info/focus/guidance-for-online-businesses/model-contract-terms
+- Electronic Commerce Regulations 2002, regulation 6: https://www.legislation.gov.uk/uksi/2002/2013/regulation/6
+
+No change to the release gate: exact operator name and suitable address remain unconfirmed. This note does not constitute legal advice or a determination that any particular address meets the law.
