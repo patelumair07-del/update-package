@@ -141,3 +141,25 @@ The ninth-pass UK competitor review was added to `first-offer-positioning-brief.
 - Paid offer: none selected or approved. No checkout, public price, pre-sale or sales activity.
 
 **Active business execution:** improve calculator quality/discoverability, resolve the PR #25 hosted CI failure from usable diagnostics, and close factual/legal release blockers. Continue no-interview evidence gathering from public sources and genuine unsolicited inbound signals only. No cold outreach, interviews, publication, PR merge or production deployment without explicit approval.
+
+
+## Website candidate recheck — 14 December 2026
+
+A fresh source review of PR #25 was completed after the latest calculator accessibility change.
+
+- Candidate branch: `calderform/google-search-console-verification-2026-12-07`.
+- Current root and `public/index.html` blob SHA: `1fc52c0366432bd3412f0882160e4d6004d36997` (same blob for both files).
+- The estimate summary is a read-only textarea. Its keyboard focus state is now included in the shared visible-focus selector; a dedicated regression assertion was added.
+- Local Node v24.22.3 suite: 34/34 calculator behaviour tests passed on the updated local candidate. Root and public homepage files were byte-identical.
+- The latest source still has no privacy-notice or website-terms pages in the candidate branch. Internal drafts remain unapproved.
+- PR #25 remains draft/unmerged. No deployment or live-site change was made. Hosted GitHub Actions runner startup remains unresolved; no deploy preview has been verified.
+
+This does not change the release decision. Keep the next public release on hold until the operator's exact legal name and suitable geographical address are confirmed, the ICO fee self-assessment outcome is recorded, hosting/email processing and retention are checked, privacy and terms notices are finalised, and the exact candidate is tested in a deploy preview and live browser review.
+
+### Business-address guidance recheck — 14 December 2026
+
+The Trading Standards-backed Business Companion guidance for online businesses says a home-based trader may be able to use the address of a business they have regular contact with (for example, an accountant or solicitor) as an alternative geographical address, provided the arrangement is genuine and appropriate. It warns against PO Boxes and mail-forwarding companies. This is practical guidance, not a blanket approval of virtual-office services or a guarantee that a particular provider's address meets every applicable disclosure requirement.
+
+Before using an alternative address, obtain express permission from the professional/business, verify that physical legal correspondence can be received and reliably brought to the operator's attention, and obtain qualified advice if the address's suitability is uncertain. The ICO public-register address option is separate and must not be treated as replacing website/business disclosure requirements.
+
+Source checked 14 December 2026: https://www.businesscompanion.info/focus/guidance-for-online-businesses/model-contract-terms. See also Electronic Commerce Regulations 2002, regulation 6: https://www.legislation.gov.uk/uksi/2002/2013/regulation/6.
