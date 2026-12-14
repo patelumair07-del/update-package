@@ -208,3 +208,40 @@ Decision: no paid product build, public price, pre-sale or checkout is justified
 Reopen only when public evidence shows all three: repeated independent accounts from the exact UK buyer segment explaining why free substitutes fail; evidence of an existing workaround cost or actual purchase for that narrow task; and a small product that fixes the gap without high support, sensitive hosted data or ongoing legal interpretation. No interviews, cold outreach or recruitment.
 
 Keep the free calculator public, JobDesk private HOLD, and TaxDesk/ParcelDesk discovery-only. Sources and evidence limitations are recorded in the portfolio execution document.
+
+
+
+## Sixth-pass free calculator competition review — 14 December 2026
+
+**Question:** does Calderform's current free Job Pricing Calculator have a meaningful functional advantage in the UK market, and what should that mean for the first commercial offer?
+
+### Public alternatives inspected
+
+The review checked current public product pages, not private usage, revenue or customer satisfaction:
+
+- **CleanFlo:** its page lists 18 free tools for UK cleaning businesses, including quoting, square-metre pricing, hourly rates, profit margin, VAT, labour costs, time estimates and tender pricing. It states that the tools are free without sign-up and separately advertises a 14-day software trial followed by £19.99/month. Source: https://cleanflo.io/tools/ (reviewed 14 December 2026).
+- **Lead Wave:** its free job-price calculator supports materials, labour by hours or days and team size, itemised job costs, annual or percentage overhead allocation, contingency, target margin, VAT, break-even and a cost/profit breakdown. Source: https://www.leadwave.co.uk/tools/job-price-calculator/ (reviewed 14 December 2026).
+- **Cloudfyre:** its calculator is free and supports labour, materials, markup, VAT and deposits. The vendor gates customer-ready paperwork behind a free account and credit packs, including quotes, invoices, reports and follow-up messages. Published credit packs begin at £5. Source: https://cloudfyre.co.uk/ (reviewed 14 December 2026).
+- **MMD Solutions:** its free calculator separates on-site labour, travel/collection and quoting/admin time, adds materials, subcontractors, other job costs and overhead allocation, and shows estimated profit/margin plus a cost-rise scenario. Source: https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/ (reviewed 14 December 2026).
+- **Gevu:** its free cleaning calculator estimates time from rooms, square metres or tasks, distinguishes one-off and regular contracts and solo operators from employers, and includes pay, employer costs, overheads, travel, products and margin. Its wider platform is advertised from £59/month. Source: https://gevu.co.uk/tools/cleaning-calculator (reviewed 14 December 2026).
+
+### Comparison with Calderform
+
+Calderform currently accepts expected hours, hourly value of time, one combined amount for other costs/overheads, target margin and a contingency percentage. It gives a suggested price, breakdown and comparison against a proposed price, with copy/print summary actions.
+
+That is useful as a simple starting point, but it is not a defensible feature advantage against the examples above. Several competitors provide more detailed cost inputs, sector-specific assumptions, VAT handling, break-even, quote/document workflows or repeat-contract calculations. Competitor pages establish advertised scope only; they do not prove that those tools are accurate, widely used or commercially successful.
+
+### Decision
+
+1. **Do not add features merely to catch up with competitors.** A feature race would increase maintenance and support without evidence that Calderform can win.
+2. **Keep the calculator free and narrow for now.** Its role is a low-friction demonstration of Calderform's practical, transparent approach, not a validated paid offer or a moat.
+3. **Do not claim it is the UK's leading, most complete or uniquely capable calculator.** The public market evidence contradicts any such claim.
+4. **Compete on execution, not feature count:** reliable arithmetic, clear explanation of margin versus markup, honest limits, privacy-minimising behaviour, fast mobile use and dependable copy/print output.
+5. **Treat distribution as the next testable constraint.** Improve discoverability and useful educational content only where it can be done truthfully and without publishing unapproved claims. Measure available platform-native reach and genuine inbound product questions; do not add invasive analytics to manufacture conversion data.
+6. **Keep paid product development paused.** No reviewed competitor gap establishes a sufficiently distinct Calderform paid offer. JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only.
+
+### Evidence limits
+
+This is a targeted desk review of five public vendor pages on 14 December 2026. It is not a complete market map, independent product test, market-size estimate or evidence of Calderform customer demand. No customer interviews, cold outreach, sales data or willingness-to-pay evidence were used. The findings can reject weak differentiation claims but cannot prove product-market fit.
+
+**Updated commercial conclusion:** Calderform's current calculator is an entry point and proof of execution, not the business model. Do not monetise the same generic calculation. A future paid product must solve a distinct repeated workflow that free calculators and existing suites do not already address.
