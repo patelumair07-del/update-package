@@ -146,7 +146,11 @@ function setValues(values) {
 }
 function submit() { form.dispatch("submit"); }
 
-test("default inputs produce £125.00", () => assert.equal(elements.price.textContent, "£125.00"));
+test("default inputs produce £125.00 and show estimated margin after reserve", () => {
+  assert.equal(elements.price.textContent, "£125.00");
+  assert.equal(elements.effective.textContent, "Estimated margin after reserve: 20.00%");
+  assert.match(elements.summarytext.value, /Estimated margin after reserve: 20.00%/);
+});
 test("generated estimate summary uses real line breaks", () => {
   const summary = elements.summarytext.value;
   assert.ok(summary.startsWith("CALDERFORM — JOB PRICE ESTIMATE"));
