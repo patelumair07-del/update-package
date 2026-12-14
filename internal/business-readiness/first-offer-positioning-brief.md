@@ -278,3 +278,29 @@ A further public search identified more direct competitors than the previous fiv
 ### Evidence limits
 
 This is public-page research, not a hands-on test of every feature, independent security review, user satisfaction study, revenue verification or market-share analysis. Competitor pricing and availability are vendor-published claims. The review can establish that advertised alternatives exist; it cannot prove their quality or adoption. No customer interviews, cold outreach or sales claims are included.
+
+
+### JobDesk v0.10 feature-to-market comparison
+
+The current private JobDesk source (internal/jobdesk/jobdesk-v0.10.html, branch calderform/jobdesk-v010-source-baseline-2026-12-09) was inspected directly. Its visible scope includes:
+
+- price a job and calculate a suggested price from labour, materials, other costs, contingency and margin;
+- save and edit job estimates in browser storage;
+- search/filter saved jobs;
+- export CSV;
+- download and restore a JSON backup, with a raw-storage rescue path;
+- print a customer-facing estimate with business name, scope, exclusions and expiry details.
+
+This is a coherent small workflow, but its advertised capabilities overlap substantially with the public alternatives:
+
+| JobDesk capability | Existing market overlap | Assessment |
+|---|---|---|
+| Job price calculation | Lead Wave, Markus Field, UK Trade Tools, MMD Solutions and others | Commodity |
+| Save/search job records | Fixallo advertises ongoing job and cost tracking | No proven advantage |
+| Quote/estimate output | ProfitQuote, Fixallo and Cloudfyre advertise quote/document workflows | No proven advantage |
+| CSV export and JSON backup | Not a strong standalone buyer outcome; often expected in business software | Useful control, weak differentiator |
+| Scope, exclusions and expiry on printed estimate | Could improve clarity, but quote builders already exist | Needs proof of a specific underserved workflow |
+| Browser-local storage/no account | Some competing calculators also state that inputs remain in-browser | Privacy benefit, but not unique |
+| Manual backup and restore | Adds user responsibility and data-loss risk compared with cloud services | Material product limitation |
+
+**Decision:** JobDesk v0.10 is a functional prototype, not a defensible paid product. Its current feature set does not justify a launch or a price. Keep the private HOLD. Do not add features to chase the market. Only reopen the proposition if a specific underserved workflow can be identified through public evidence or genuine inbound requests, and if the product can solve it more simply and reliably than existing alternatives. No interviews or cold outreach.
