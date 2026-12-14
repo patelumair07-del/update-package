@@ -450,3 +450,37 @@ The connected OpenSEO workspace was queried for a project matching `calderform.n
 ### Decision
 
 No new paid offer or product gap passes the evidence gate. Keep the current free calculator narrow, improve its clarity and accuracy only when justified, keep JobDesk private HOLD, and leave TaxDesk and ParcelDesk discovery-only. Do not launch a generic paid template pack or another calculator suite.
+
+
+## Twelfth-pass niche fit review — 14 December 2026
+
+A focused public search checked whether Calderform could defensibly narrow its existing free job-pricing calculator toward cleaning, car detailing/valeting or freelance services, rather than compete as a generic tool. This is a public SERP/product-scope review only: search-result presence is not search volume, traffic, customer adoption or willingness-to-pay evidence.
+
+### Cleaning
+- Dilvon offers job pricing with cleaner count, hours per cleaner, supplies/overheads, margin, optional frequency discount, room split and VAT toggle; it also offers a cleaning profit calculator and monthly cleaner-business model. Its site advertises paid software from £97/month and setup from £397. https://dilvon.com/tools/cleaning-price-calculator/ https://dilvon.com/tools/cleaning-profit-margin-calculator/ https://dilvon.com/cleaning-business-profit-calculator/
+- CleanFlo offers job/contract profit analysis with cleaner-hours, wages, employer on-cost buffer, materials, travel and overhead, plus hourly-rate and break-even tools. https://cleanflo.io/tools/cleaning-profit-margin-calculator/ https://cleanflo.io/tools/cleaning-hourly-rate-calculator/
+- Gevu offers room-, area- or task-based cleaning estimates, time assumptions, staff/owner modes, travel, products, overhead and margin. https://gevu.co.uk/tools/cleaning-calculator
+- TenderAhead offers cleaning contract pricing with holiday cover, employer NI, pension, supervision, materials and overheads, including the April 2027 wage-rise context. https://tenderahead.co.uk/tools/cleaning-contract-price-calculator
+
+**Conclusion:** a cleaning-only calculator would enter an established and increasingly specialised field. The current generic inputs (one labour-hours figure and one hourly value) do not model teams, payroll on-costs, contract pricing or room/task-based time. Adding these would increase legal/maintenance risk and still not create a clear gap. Do not build a cleaning-specific calculator on this evidence.
+
+### Car detailing / valeting
+- SpecOne Auto Labs offers a detailing pricer that calculates diluted product cost per vehicle, other consumables, labour, travel, margin and VAT, with a save/PDF path. https://speconeautolabs.co.uk/tools/detailing-job-pricer
+- General UK trade tools also include product/material, quote and job-cost features. A basic detailing preset is not a defensible niche.
+
+**Conclusion:** do not build product dilution, per-vehicle consumables or detailing workflow features without evidence of a repeated gap. Keep the current detailing preset illustrative only; never imply it contains industry rates or product benchmarks.
+
+### Freelance / independent service work
+- CleanFlo and Clean Start provide rate calculators that work backwards from target take-home/income, billable utilisation, unbillable time, annual overheads and tax/NI planning assumptions. https://cleanflo.io/tools/cleaning-hourly-rate-calculator/ https://cleanstartcalculator.com/calculators/hourly-rate-calculator
+- Xero's UK guide explains hourly, day-rate, project and value-based pricing, including unpaid admin and non-billable time. https://www.xero.com/uk/guides/pricing-freelance-services/
+
+**Conclusion:** Calderform's current calculator estimates a defined job; it does not calculate a sustainable annual charge-out rate or take-home target. That is a different problem, but the public evidence already shows established free tools and content. Do not add income-tax or take-home calculators without a robust scope and specialist review.
+
+### Commercial decision
+1. No niche calculator build passes the differentiation gate.
+2. Keep the existing calculator generic and stable; preserve its explicit assumptions, margin-vs-markup explanation, no-VAT-calculation warning and local-only/no-save privacy claims.
+3. The only low-risk improvement path is educational clarity around the tool's actual calculation: define the hourly labour value, distinguish margin from markup, explain what belongs in other costs, and show one transparent worked example. Do not add unsupported benchmark rates.
+4. Treat platform-specific or trade-specific pages as content experiments only if they answer a distinct question and do not disguise the generic calculator as specialist software. No auto-generated thin SEO pages.
+5. Do not create a paid offer, checkout or new product from this review. JobDesk stays private HOLD; TaxDesk and ParcelDesk remain discovery-only.
+
+This review is desk research, not evidence of demand. No interviews, cold outreach, surveys, customer data collection, publication or deployment were undertaken.
