@@ -218,3 +218,32 @@ At the end of each month, write no more than five short points:
 - Do not publish this internal scorecard or use it in marketing claims without a separate accuracy and privacy review.
 
 **Current baseline:** no verified Calderform sales, paid customers, conversion rate or product-market fit has been established in this runbook. The scorecard is a measurement template, not evidence that these metrics are currently available.
+
+
+## 12. Calderform mailbox security — setup gate, not an account-status claim
+
+Before using the support mailbox as an operational channel, complete and record these checks in the email account:
+
+- [ ] Multi-factor authentication is enabled and successfully tested.
+- [ ] Recovery methods and recovery codes are owner-controlled and stored securely outside the mailbox.
+- [ ] Signed-in devices/sessions have been reviewed; unrecognised sessions revoked.
+- [ ] Forwarding rules, filters, delegated access, connected apps and app passwords have been reviewed; unnecessary or unrecognised access removed.
+- [ ] A unique password is held in a password manager and is not reused.
+- [ ] Mailbox access is limited to the operator; no automatic forwarding to personal/shared inboxes unless a defined need and safeguards exist.
+- [ ] A realistic manual mailbox-review cadence and responsible person are recorded before any monitoring or response promise is made.
+
+These are outstanding owner-side checks. No claim is made here that the Gmail account's security configuration has been inspected or changed.
+
+## 13. Personal-data breach escalation
+
+A suspected personal-data incident must bypass the routine weekly workflow. Record the first-awareness date/time, preserve evidence, contain exposure where safe, and assess the nature of the incident and risk to individuals promptly. Escalate for a decision on whether it is a personal-data breach and whether ICO/individual notification is required.
+
+Where notification to the ICO is required, it must be made without undue delay and, where feasible, within 72 hours of awareness. A breach unlikely to result in risk to individuals' rights and freedoms does not require ICO notification, but the assessment and reasoning should be documented. High-risk breaches may require communication to affected individuals without undue delay. Record all personal-data breaches, whether notified or not, including facts, effects, decisions and remedial action. Do not wait for a complete investigation before escalating; information may be provided in phases where necessary.
+
+Sources checked 14 December 2026: [ICO personal-data breach guide](https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/) and [Data Protection Act 2018, section 67](https://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.html).
+
+## 14. Retention schedule — outstanding owner decision
+
+Do not set arbitrary blanket retention periods. For each record category (tax/accounting records, customer/support correspondence, complaints, security incidents, product analytics and marketing records), identify purpose, applicable legal requirement, minimum information needed, justified retention period or review criteria, access controls and deletion method. Review the schedule periodically and delete/anonymise data when no longer needed, subject to legal holds and active disputes. Until the schedule is approved, minimise records, avoid duplicate case notes and review open/closed support records regularly.
+
+The ICO states that UK GDPR does not prescribe a universal retention period; the controller must justify how long data is needed and regularly review it. Source: [ICO storage limitation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/).
