@@ -110,6 +110,15 @@ test("homepage has unique IDs and no broken in-page links", () => {
   const missing = [...html.matchAll(/href="#([^"]+)"/g)].map(match => match[1]).filter(id => !ids.includes(id));
   assert.deepEqual([...new Set(missing)], [], "in-page links should point to existing IDs");
 });
+test("calculator feedback opens a pre-addressed email without attaching calculation data", () => {
+  assert.match(html, /<a class="small-btn" href="mailto:calderform\.digital@gmail\.com\?subject=Job%20Pricing%20Calculator%20feedback&amp;body=/);
+  assert.match(html, /Email calculator feedback/);
+  assert.match(html, /Your calculation is not attached or sent automatically\./);
+  assert.match(html, /Please%20do%20not%20include%20customer%20records%20or%20sensitive%20information\./);
+  const feedbackLink = html.match(/<a class="small-btn" href="(mailto:[^"]+)"[^>]*>Email calculator feedback<\/a>/);
+  assert.ok(feedbackLink, "feedback link should be a static email link");
+  assert.doesNotMatch(feedbackLink[1], /(?:hours|rate|margin|quote)=/i, "calculation fields must not be encoded into the email link");
+});
 test("keyboard users receive visible focus indicators", () => {
   assert.match(html, /a:focus-visible,button:focus-visible,input:focus-visible/);
   assert.match(html, /outline:\s*3px solid/);
