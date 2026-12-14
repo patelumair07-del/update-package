@@ -86,3 +86,10 @@ This plan produces an internal research guide only. It does not authorise interv
 - No interviews, outreach, surveys, customer-data collection, product instrumentation, JobDesk launch, merge or production deployment occurred.
 - The branch remains PR #25, open, draft and unmerged.
 - Workspace limitation: implementation was applied through the connected GitHub repository interface; no local repository/worktree or hosted test runner was available. Verification therefore covers the fetched Markdown artifact and its acceptance criteria, not a site build or application test suite.
+
+
+## Owner decision update — 14 December 2026
+
+The original plan above records the research-design work completed on 8 December 2026. It is retained as history only. The owner has since explicitly decided **not to conduct customer interviews**. Recruitment, interviews, surveys and outreach are not part of Calderform's current operating plan and must not be scheduled or relied upon.
+
+The active evidence route is now limited to genuine inbound email/support evidence, existing privacy-safe aggregate product evidence where available, dated public competitor/operator research, separately owned organic-distribution metrics when available, and reproducible product-friction reports. These sources must be classified by evidence strength and limitations; desk research alone does not prove willingness to pay. No product build, paid offer, publication, merge or deployment is authorised by this historical plan. JobDesk remains private HOLD.
