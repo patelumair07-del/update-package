@@ -370,3 +370,50 @@ The portfolio stays: free calculator public; JobDesk private HOLD; TaxDesk and P
 **Reopen condition:** only reconsider a trade-specific quote product if repeated independent public evidence identifies a narrowly defined trade/workflow gap that the named specialist products do not cover, and there is evidence of a practical workaround cost or genuine unsolicited paid-product enquiry. Do not recruit interviewees or conduct cold outreach. Desk research alone does not prove demand.
 
 **Evidence quality:** vendor pages establish what vendors claim to offer and their published prices; they do not establish customer satisfaction or market share. The Reddit post is a single anecdote. No Calderform sales, traffic, conversion or customer demand data was available in this review.
+
+
+### Fourth-pass competitor review — customer trust and exit friction — 14 December 2026
+
+**Purpose:** identify whether public complaints about incumbent trade/business software reveal a narrow Calderform product opportunity or, more usefully, standards Calderform should follow when it eventually charges customers. This is public desk research only. No interviews, cold outreach or Calderform customer evidence is implied.
+
+#### Evidence reviewed
+
+- **Electricians Forums, July–August 2022:** a sole trader compared job-management systems and described difficult initial data entry, time-consuming setup, limited quote/invoice customisation, vendor branding on outgoing documents, integration/export concerns, and losing access after cancelling a prepaid month. Another participant described using a free combination of FreeAgent, Trello and a calendar instead of paying for a suite. This is one historical discussion with multiple participants, not a representative survey: https://www.electriciansforums.net/threads/anybody-using-job-management-software.202705/page-2 and https://www.electriciansforums.net/threads/anybody-using-job-management-software.202705/page-3.
+- **UK Plumbers Forums, June 2024:** a small plumbing business described software that felt slow and complicated, glitched, worked poorly offline and integrated weakly with other tools. The same discussion raised 12-month commitment and a £2,000 setup fee as barriers. This is one business's account, not a category-wide finding: https://ukplumbersforums.co.uk/threads/crm-software-your-opinions-on-the-best-few-brands-please.133042/.
+- **Capterra — Powered Now, review dated 12 June 2019:** one director said the product worked well for quoting, invoicing and job records but wanted to record actual costs against an estimate and see profit/loss after completing a job. This is a directly relevant feature request, but it is old, individual and does not establish that current products still lack the capability: https://www.capterra.com/p/148383/Powered-Now/reviews/?page=2.
+- **Capterra — ServiceM8, review dated 9 October 2025:** one electrical contractor described a dispute about a changed add-on price after paying a partner to migrate and configure data, alongside dissatisfaction with customer support. Capterra's page reports a 4.5/5 overall rating from 312 reviews, so this complaint must not be presented as the typical customer experience: https://www.capterra.com/p/110711/ServiceM8/reviews/?page=2.
+- **Trustpilot — Powered Now, current page reviewed 14 December 2026:** 4.7/5 from 574 reviews, with 78 reviews in the last 12 months and 86% five-star / 5% one-star. Recent positive reviews praise onboarding, support and day-to-day usability. The page also contains selected low-rated complaints about price increases, renewals and access to records after cancellation; Trustpilot states it does not fact-check individual review claims. This is counter-evidence against portraying incumbent software as broadly poor: https://www.trustpilot.com/review/powerednow.com.
+- **Trustpilot — QuickBooks UK, current page reviewed 14 December 2026:** the page reports 3.6/5 from 17,019 reviews. Recent individual sole-trader reviews dated 11–13 December 2026 describe a more complicated product transition, difficulty with support and concerns about access to records after cancellation. Trustpilot says it does not fact-check review claims; these are individual experiences, not proof of a universal product defect: https://www.trustpilot.com/review/quickbooks.intuit.com.
+
+#### What the evidence actually supports
+
+1. **Switching and setup costs are real decision factors.** Data migration, template configuration and learning a new system can be more work than the subscription price suggests.
+2. **Data access and portability are trust issues.** Practitioners explicitly raise export, backup and post-cancellation access. A product that stores business records should make export and recovery clear before the customer depends on it.
+3. **Pricing and cancellation clarity matter.** Some users report surprise renewals, price changes or inflexible terms. These reports are not evidence that all competitors behave this way; they are a reason for Calderform to avoid ambiguity in its own future commercial terms.
+4. **Simplicity is contextual.** A full-featured system can be valuable to one operator and burdensome to another. Do not equate a long feature list with customer value.
+5. **Estimate-to-actual job costing remains a plausible workflow gap, but not a validated product opportunity.** One older Powered Now review asked for it; that is not enough to claim a widespread unmet need. Current products and free workbooks may already address it.
+
+#### Calderform operating standard — adopt internally now
+
+These are product and commercial principles, not public promises about current functionality:
+
+- Show the full price, billing frequency, renewal basis and cancellation terms before purchase.
+- Do not use hidden setup charges, forced annual commitments or misleading introductory pricing.
+- For any future recurring service, make cancellation straightforward and state exactly what happens to paid access and customer records.
+- For any product that stores user-created business data, provide a tested export/backup path and explain what remains accessible after cancellation. Never imply cloud backup or recovery if it does not exist.
+- Keep onboarding proportionate to the product's scope. Do not require lengthy migration or configuration for a small single-purpose tool.
+- Provide a working support route and publish a response target only after a real checking routine is agreed and can be met.
+- Keep customer data collection to the minimum needed for the service. Do not collect job records simply to create analytics.
+- Make no public trust, security, export, cancellation or support promise until the implemented behaviour and operating process have been verified.
+
+#### Portfolio decision
+
+**No new product is approved by this research.** The complaints are useful design constraints, not evidence for a standalone data-export, cancellation or support product.
+
+- Free Job Pricing Calculator remains the only public product.
+- JobDesk remains private HOLD. Its local-first approach and CSV/JSON backup work should be tested for reliability, but do not expand scope or claim it solves the wider job-management category.
+- TaxDesk and ParcelDesk remain discovery-only.
+- Do not build a new CRM, data portability utility, complaints tracker or subscription-management product from these anecdotes.
+- Do not publish a price or enable checkout until a distinct paid outcome has stronger evidence and the legal/support gates are complete.
+
+**Evidence limitation:** this review is self-selected public material from forums and review platforms, with dates ranging from 2019 to December 2026. Vendor pages and review-platform aggregates have their own limitations. It does not establish market size, complaint prevalence, Calderform demand, willingness to pay or product-market fit.
