@@ -109,3 +109,23 @@ These checks were run against GitHub-fetched source content in the inspection sc
 ## Runner pin reverted
 
 The pinned ubuntu-22.04 attempt did not change the pre-step failure. The workflow has therefore been returned to the maintained ubuntu-latest image while retaining the startup diagnostic step and 10-minute timeout. This avoids keeping an older runner pin that provided no benefit. The failure remains unresolved.
+
+
+## Diagnostic retry — 14 December 2026
+
+After inspecting the current workflow source, one targeted retry of the failed job was performed to test whether the earlier pre-step failure was transient.
+
+- Commit under test: `57909e25b33de5750a0d4800d6cf28151f2b042b`
+- Workflow run: `48785935117` (run 119)
+- Original job: `149986183156`
+- Retry job: `151679534782`
+- Retry result: completed / failure
+- Retry step list: null
+- Retry logs URL: null
+- Direct job-log retrieval: HTTP 404, Azure Blob `BlobNotFound`
+
+The workflow YAML was fetched and inspected at blob `e33f7f82ab3ad8ec11ba856d5a7578fe2441629f`. It uses `ubuntu-latest`, a 10-minute timeout and a first diagnostic step that should print runner OS/architecture, Node, Python and workspace. No evidence shows that this first step ran.
+
+**Updated assessment:** the targeted retry did not resolve the failure and still produced no step output. This strengthens the assessment that the failure occurs before ordinary workflow steps, but does not identify whether the cause is GitHub runner allocation, repository/account Actions settings, billing/usage, or the connector's reporting path. Do not change application code or rotate runner images based on this result.
+
+**Next useful investigation:** inspect the repository's Actions settings and billing/usage in GitHub's authenticated UI, and obtain an authenticated Netlify Deploy Preview/build log as the independent build path. Do not keep retrying identical jobs. PR #25 remains unmerged and production remains unchanged.
