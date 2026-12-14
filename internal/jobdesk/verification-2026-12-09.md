@@ -305,3 +305,27 @@ The source review identified that the optional quote-scope textarea was omitted 
 - Recompiled the full inline application script: passed.
 - This improves the declared keyboard focus treatment, but does not replace actual keyboard-only or assistive-technology testing.
 - No other application behaviour was changed.
+
+
+### Real-browser acceptance and accessibility follow-up — 14 December 2026
+
+The exact PR #27 v0.10 source was fetched into an isolated local QA directory and served locally on the Chromebook. Playwright Chromium exercised the app. All test data used synthetic job labels and values; no customer or personal records were used.
+
+**Browser acceptance already completed in this session:**
+- **26/26** core browser acceptance checks passed, covering storage self-check, save/reload, job history, JSON backup download/parse, CSV download with UTF-8 BOM and CRLF, delete, JSON merge restore, and restored-record persistence.
+- **4/4** print checks passed. Screen media hides the quote sheet; print media reveals it and hides the app header/navigation; the customer estimate includes its price, scope and expiry date.
+- **9/9** viewport checks passed at 320, 350, 360, 390, 430, 768, 1024, 1365 and 1920 CSS pixels. No horizontal overflow was observed at those widths.
+- **44/44** committed Node regression tests passed against the fetched exact source file using Node v24.22.3.
+- An additional semantic DOM review found one visible H1 in the normal app view, one main landmark, one labelled workspace navigation landmark, no duplicate IDs, all form controls associated with labels, and visible text for the app's buttons. A limited contrast sample using computed foreground/background colours found no sample below 4.5:1. This is a targeted automated review, not a WCAG audit or screen-reader test.
+
+**Further workflow checks attempted:**
+- A browser workflow script for actuals entry/edit and restore conflict/replace handling was started, but the remote process stalled before a reliable completed result could be captured. No pass claim is made for those particular browser scenarios. The existing 44-test Node harness covers the relevant calculation, validation, actuals and merge-conflict logic.
+- The real-browser print test passed after expanding the optional print-details disclosure. This tests CSS and generated quote content, not a physical printer or exported PDF.
+
+**Known boundaries:**
+- Local Chromium only; not production, a Netlify Deploy Preview, or a physical device.
+- No formal screen-reader test, zoom/reflow test, browser storage-clearing recovery test, cross-browser test, or physical PDF/printer test.
+- The local browser tests do not prove long-term data durability, cloud backup or recovery after browser profile loss.
+- No application source was changed during this QA pass.
+
+**Disposition:** The private v0.10 prototype has materially stronger browser evidence, but remains **HOLD**. Before any customer access, perform an independent screen-reader/keyboard review, validate storage-loss recovery instructions, and complete manual cross-browser testing. Do not describe this as accessibility-certified or production-ready. No merge, deployment, sale or customer access is authorised by this test report.
