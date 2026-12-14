@@ -329,3 +329,30 @@ The exact PR #27 v0.10 source was fetched into an isolated local QA directory an
 - No application source was changed during this QA pass.
 
 **Disposition:** The private v0.10 prototype has materially stronger browser evidence, but remains **HOLD**. Before any customer access, perform an independent screen-reader/keyboard review, validate storage-loss recovery instructions, and complete manual cross-browser testing. Do not describe this as accessibility-certified or production-ready. No merge, deployment, sale or customer access is authorised by this test report.
+
+
+### Data-loss and recovery review — 14 December 2026
+
+A targeted static inspection of the exact v0.10 HTML source was completed. This is a source review, not a completed browser fault-injection test.
+
+**Verified from source:**
+- Job records are stored under the browser-local key `calderform-jobdesk-v1`. There is no account, server-side database, cloud sync or automatic remote backup.
+- The app has manual CSV export and a manual JSON backup. The JSON envelope currently uses `version: 1`; restore accepts up to 2 MB and the job list is capped at 1,000 records.
+- The getting-started guidance tells the operator to test save/reopen/backup/restore before relying on the job history and to keep backups in a safe location.
+- The footer warns that moving the file, changing browsers or clearing browser data can make saved jobs unavailable or erase them.
+- A storage write/read probe is temporary and explicitly does not prove long-term persistence.
+- If stored JSON is malformed or fails validation on startup, writes are disabled to avoid overwriting it. The app exposes a raw stored-data rescue action; this downloads the raw string if the browser still permits reading it.
+- If browser storage reads are denied entirely, the raw rescue action cannot read the stored value. The UI reports that it cannot be read.
+- If storage writes fail, the app stops further writes and displays its storage warning. Existing in-memory records may still be exportable while the page remains open.
+- The app listens for cross-tab storage changes and disables writes pending a reload rather than silently overwriting another tab's update.
+
+**Material risks / product implications:**
+1. Clearing site data, losing the browser profile/device, or moving to a different browser can permanently remove the only copy if the operator has not exported a backup.
+2. There is no automatic backup, scheduled reminder, cloud recovery or verified backup destination.
+3. A successful storage probe does not establish persistence after browser closure, OS cleanup, profile migration or device loss.
+4. Raw rescue is a best-effort recovery path, not a substitute for a validated JSON backup. It cannot overcome browser-level denial of storage access.
+5. The current onboarding says “Keep backups in a safe location” but does not define a practical backup cadence, independent storage location, or a restore-verification routine.
+
+**Release gate:** Keep JobDesk private HOLD. Before any customer access, add and verify a concise data ownership/recovery workflow: explain browser-local storage plainly, prompt an initial JSON backup before real records, recommend a recurring backup cadence, advise storing a copy outside the same device/browser profile, and teach restore verification. Do not add cloud sync or collect customer records as a shortcut. Any backup reminders must not claim that a backup exists unless the user actually downloads and stores one.
+
+**Test status:** Browser fault-injection scenarios for quota failure, malformed stored JSON and browser-denied storage were attempted in the remote Chromium environment, but the remote process stalled before reliable results were captured. These scenarios remain **untested in a completed browser run**. No pass is claimed. No application source was changed in this review.
