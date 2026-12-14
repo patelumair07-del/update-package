@@ -417,3 +417,36 @@ These are public vendor pages and search-result descriptions. They do not establ
 Discoverability is now an evidence gap, not a reason to build another product or add features. The free calculator remains the public entry point; JobDesk stays private HOLD; TaxDesk and ParcelDesk remain discovery-only. No paid offer, price or checkout is approved.
 
 **Evidence limitation:** one public search pass is not a search-performance audit. No Search Console data, authenticated account data, organic traffic, impressions, clicks, conversions or customer demand was accessed in this pass.
+
+
+## Eleventh-pass competitor and evidence-access recheck — 14 December 2026
+
+A further public search surfaced additional UK-facing tools that make the generic job-pricing category more crowded than the earlier review suggested.
+
+### Additional products surfaced
+
+- **Lead Wave:** a free job-price calculator that separates materials, labour, other job costs, annual or percentage overheads, contingency, target margin and VAT. It also explains margin versus markup and break-even. https://www.leadwave.co.uk/tools/job-price-calculator/
+- **Markus Field:** a detailed trades calculator covering founder and employee labour, quoting/admin time, travel, materials, wastage, overhead, contingency, callback allowance, margin, discounts, VAT and deposits. It connects the calculator to supporting pricing and quote guidance. https://www.markusfield.co.uk/tools/job-pricing-calculator
+- **MMD Solutions:** a trades-focused job-profit calculator that separates site time, travel/collection, quoting/admin, labour allowance, materials, subcontractors, other costs and overhead, with a cost-rise scenario. https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/
+- **Graft & Ledger:** combines a day-rate/job-pricing calculator with paid trade quote and invoice downloads, including a £9 plus VAT quote/invoice kit and a £34.80 bundle. https://graftandledger.com/day-rate-calculator
+- **Cloudfyre QuickTools:** offers a free UK trades job calculator, then sells usage credits for quote, invoice, report and follow-up paperwork; the page advertises three starter credits and pay-as-you-use packages. https://cloudfyre.co.uk/
+- **Tradie Business Base:** combines job pricing, day-rate, profit-margin and material-markup calculators with a quote/invoice generator, then promotes saved tools in paid plans from £9/month. https://www.tradiebusinessbase.com/free-tools
+- **Pro-cess:** offers a small free tool suite for sole traders, including service pricing, hourly rate, invoice and VAT tools; it states that saved data remains in the browser. https://pro-cess.co.uk/tools/service-pricing-calculator
+
+### What the new comparison changes
+
+1. A free calculator plus a paid paperwork layer is already an established visible offer pattern. Calderform should not copy that model without a distinct workflow and evidence of demand.
+2. Several competitors explain their formulas, assumptions, margin/markup differences and break-even logic in depth. A bare calculator interface is unlikely to differentiate Calderform.
+3. Some competitors bundle the calculator with templates, quote/invoice generation or saved job workflows. This makes generic feature expansion even less attractive.
+4. Competitor prices are advertised prices only. No conversion, revenue, customer counts, retention or independent quality checks were established.
+5. Do not reposition JobDesk as a quote/invoice bundle simply because competitors do so. Its private HOLD remains unchanged.
+
+### Search Console connection check
+
+The connected OpenSEO workspace was queried for a project matching `calderform.netlify.app`; it returned no matching project. Therefore there is currently no project context through which this workflow can read a bound Google Search Console property. This is not proof that the owner has no Google Search Console account or that the site is not verified. No Google account was connected, no project was created, and no Search Console metrics were read.
+
+**Next evidence gate:** if the owner wants Search Console analysis through OpenSEO, first create/select a Calderform project in the OpenSEO dashboard and connect the relevant Google account/property there. Until that is done, impressions, clicks, queries, indexing and organic traffic remain unknown. No subscription or SEO-tool purchase is justified by the evidence currently available.
+
+### Decision
+
+No new paid offer or product gap passes the evidence gate. Keep the current free calculator narrow, improve its clarity and accuracy only when justified, keep JobDesk private HOLD, and leave TaxDesk and ParcelDesk discovery-only. Do not launch a generic paid template pack or another calculator suite.
