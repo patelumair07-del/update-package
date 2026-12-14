@@ -126,3 +126,18 @@ A second search across four adjacent workflow areas (gardener waste records, dom
 **Current decision: no paid product build is justified.** The Job Review Workbook proposal is paused and superseded. Do not build, price, pre-sell or enable checkout for it or the adjacent concepts.
 
 The free Job Pricing Calculator remains the only public product. JobDesk stays private HOLD; TaxDesk and ParcelDesk remain discovery-only. Reopen a candidate only after repeated independent evidence of a narrow gap, evidence of an existing workaround cost/paid behaviour, and a low-support product scope. No interviews or cold outreach.
+
+
+## Latest commercial correction — 14 December 2026
+
+The older commercial reassessment proposing a £15 Job Review Workbook is historical and **superseded** by the red-team pause and subsequent competitor reviews. Do not build, price, publish or sell that workbook. The earlier "JobDesk first" wording in historical records is also superseded: JobDesk is private HOLD, not the active first paid offer.
+
+The ninth-pass UK competitor review was added to `first-offer-positioning-brief.md` in commit `1b4348fc65b0c9de9e2adab00e63c5f80b6241eb`. It records WrkGenie's free 20-tool library and paid software, Own Boss's 40 free tools and £14.99 planner, and UK Trade Tools' free mobile tools and £9.99 workbook. These vendor pages establish advertised scope and prices only, not sales, adoption or demand.
+
+**Active portfolio status:**
+- Free Job Pricing Calculator: only public Calderform product; keep focused and reliable.
+- JobDesk: private HOLD; no customer access, sales or public launch.
+- TaxDesk and ParcelDesk: discovery-only; no build commitment.
+- Paid offer: none selected or approved. No checkout, public price, pre-sale or sales activity.
+
+**Active business execution:** improve calculator quality/discoverability, resolve the PR #25 hosted CI failure from usable diagnostics, and close factual/legal release blockers. Continue no-interview evidence gathering from public sources and genuine unsolicited inbound signals only. No cold outreach, interviews, publication, PR merge or production deployment without explicit approval.
