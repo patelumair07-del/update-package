@@ -371,3 +371,13 @@ A small safety-focused UI change was made to the private v0.10 source. The main 
 
 
 **Follow-up browser smoke result:** The updated source was opened directly from the isolated local file in Playwright Chromium. **5/5 checks passed**: warning visible on first load, no-auto-backup statement visible, and no horizontal overflow at 320, 390 or 1365 CSS pixels. This is a focused smoke test of the new notice, not a full rerun of all previous browser workflows or a production test.
+
+### Browser fault-injection environment diagnosis — 14 December 2026
+
+A further attempt used a reduced Playwright harness for four scenarios: quota write failure, malformed stored JSON, browser-denied storage access, and cleared browser data.
+
+**Outcome:** no scenario completed; no pass is claimed. The local Chromium process launched but did not establish a usable browser session before the 12-second process limit. A subsequent host snapshot showed 2.7 GiB total memory, 2.6 GiB used, 118 MiB free, approximately 152 MiB available and no swap. Other development processes were active on the shared device. This is consistent with resource pressure being a plausible cause of the browser launch failure, but it does not prove the cause.
+
+The JobDesk test server started for this attempt was stopped. No JobDesk source or production data was changed by this test attempt. Do not keep retrying browser launches while the shared device is under this level of memory pressure; resume when sufficient memory is available or use a separate isolated test runner.
+
+**Disposition unchanged:** storage fault-injection, screen-reader review and browser storage-clearing recovery remain unverified. JobDesk remains private HOLD.
