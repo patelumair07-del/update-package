@@ -58,7 +58,11 @@ For email messages and technical hosting data, exact retention periods are not y
 
 ## 9. Your rights and complaints
 
-Depending on the circumstances, people may have rights to access, correct, erase, restrict or object to the use of their personal information, and to data portability. These rights are not absolute and depend on the applicable legal basis and circumstances.
+Depending on the circumstances and the lawful basis used, people may have rights to access, correct, erase or restrict the use of their personal information, and to data portability. These rights are not absolute and do not all apply in every situation. The final notice must describe only the rights that apply to Calderform's actual processing.
+
+**Right to object — assess and explain separately before publication.** If Calderform relies on legitimate interests or another basis that gives people a right to object, explain that right in a distinct, clearly visible statement rather than burying it in a general list of rights. State how a person can exercise it and what happens next. Do not claim that the right applies to every processing purpose without checking the lawful basis for that purpose.
+
+**Right to withdraw consent — if applicable.** If any processing relies on consent, explain how consent can be withdrawn and ensure withdrawal is as easy as giving consent. Do not include a generic consent statement if Calderform does not rely on consent.
 
 Privacy requests should be sent to the confirmed privacy contact address. The final notice should explain that people can complain to the UK Information Commissioner's Office (ICO): [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
 
@@ -78,7 +82,11 @@ The final published notice should show its effective date and be updated when th
 - [ ] Perform live cookie/storage and third-party request inspection.
 - [ ] Decide and record email and complaint retention periods.
 - [ ] Record lawful basis for each actual processing purpose.
+- [ ] Check whether the right to object applies to each purpose and, where it does, explain it clearly and separately.
+- [ ] If any processing relies on consent, explain how consent can be withdrawn and verify withdrawal is as easy as giving it.
+- [ ] State whether providing information is a statutory or contractual requirement where relevant, and explain the consequence of not providing it.
 - [ ] Check whether the operator must pay the ICO data protection fee.
+- [ ] Recheck the ICO privacy-information guidance immediately before approval; the ICO currently flags that guidance as under review following the Data (Use and Access) Act.
 - [ ] Final review against ICO guidance and actual operations.
 
 ## 11. Source-code privacy review — 11 December 2026
@@ -96,3 +104,12 @@ Observed in the candidate source:
 This supports the narrow statement that the calculator implementation does not intentionally transmit or persist the entered job figures. It does not establish that the whole deployed service processes no personal data. Netlify delivery/request logs, any platform-injected behaviour, Gmail messages and any account-level integrations remain separate matters to verify.
 
 **Limitations:** this was a source-code inspection of an unmerged candidate, not a live production browser/network inspection. It does not verify the deployed site's cookies, storage, third-party requests, Netlify log contents or retention, Google/Gmail settings, or the actual public site version. No privacy conclusion should be broadened beyond these observations until those checks are completed.
+
+
+## 12. Privacy-information review update — 15 December 2026
+
+The rights section and publication checklist were tightened after checking the ICO's current guidance on privacy information. The ICO says the right to object must be brought to an individual's attention clearly and separately; it also says the right to withdraw consent should be explained where consent is used, and that statutory or contractual requirements to provide data should be described where applicable. The current ICO guidance page states that it is under review following changes made by the Data (Use and Access) Act.
+
+This is an internal drafting control, not a finding that the current notice is complete. Calderform's lawful bases, actual email/hosting data flows, transfer arrangements and retention periods remain unverified. Recheck the ICO guidance and actual processing before publication.
+
+Source checked 15 December 2026: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/
