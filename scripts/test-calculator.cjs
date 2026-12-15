@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const html = fs.readFileSync("index.html", "utf8");
+const netlifyConfig = fs.readFileSync("netlify.toml", "utf8");
 const open = html.lastIndexOf("<script>");
 const close = html.lastIndexOf("</script>");
 assert.ok(open >= 0 && close > open, "homepage should contain its calculator script");
@@ -84,6 +85,15 @@ vm.runInNewContext(source, { document, navigator, window, Intl, BigInt, Number, 
 
 const tests = [];
 function test(name, fn) { fn(); tests.push(name); }
+test("Netlify deploy config sets a restrictive Content Security Policy", () => {
+  assert.ok(netlifyConfig.includes("Content-Security-Policy ="), "CSP header should be configured");
+  for (const directive of ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'", "form-action 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'", "connect-src 'self'"]) {
+    assert.ok(netlifyConfig.includes(directive), "CSP should include " + directive);
+  }
+});
+test("Netlify deploy config disables unused camera, microphone and location permissions", () => {
+  assert.ok(netlifyConfig.includes('Permissions-Policy = "camera=(), microphone=(), geolocation=()"'));
+});
 test("homepage heading outline does not skip from H1 to H3", () => {
   const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
   const firstH1 = headings.indexOf(1);
