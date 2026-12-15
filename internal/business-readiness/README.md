@@ -204,3 +204,24 @@ Files:
 This is documentation only. The Gmail account's MFA, recovery methods, sessions, forwarding, filters and connected apps have not been inspected or changed. The owner still needs to set a realistic mailbox review cadence and decide the record-retention schedule. No response SLA is approved.
 
 The latest website candidate evidence remains 36/36 local calculator regression tests and 11/11 workflow-equivalent checks, with a locally reproduced build output. This does not replace hosted Actions, a real Netlify Deploy Preview or live release review. PR #25 remains blocked; no merge or deployment is authorised.
+
+
+## Live production and candidate comparison — 15 December 2026
+
+A fresh read-only request was run from the authorised penguin development machine against the live Netlify site. This is a current HTTP/source inspection, not a full browser, accessibility, security or legal-compliance audit.
+
+**Live production observations (15 December 2026):**
+- Homepage: HTTP 200; title remains `Calderform — Practical tools for service businesses`; H1 remains `Make every job add up.`.
+- The live canonical link and Open Graph URL both still point to `https://update-package.netlify.app/`, not the Calderform hostname.
+- Live `/robots.txt`, `/sitemap.xml`, `/privacy.html` and `/terms.html` each return HTTP 404.
+- The live homepage still exposes the older personal Gmail address `patel.umair07@gmail.com` in a mailto privacy-enquiry link. It does not expose the Calderform support mailbox as the contact route in the inspected source.
+- No external script source was present in the inspected homepage HTML. This narrow observation is not a complete network or hosting-layer privacy audit.
+
+**PR #25 candidate comparison:**
+- The candidate `public/index.html` blob remains `1fc52c0366432bd3412f0882160e4d6004d36997`.
+- Its canonical and Open Graph URLs correctly use `https://calderform.netlify.app/`.
+- Its visible mailto routes use `calderform.digital@gmail.com`, not the older personal Gmail address.
+- The candidate still contains no privacy-notice or terms page links, and no `privacy.html` or `terms.html` implementation has been verified in the candidate branch.
+- Candidate crawler files are still not served by production: live `robots.txt` and `sitemap.xml` both return 404.
+
+**Decision:** the production/candidate mismatch is confirmed. Do not merge or deploy PR #25 as a shortcut: its privacy/terms publication gap and the unresolved operator identity/address and hosting/privacy facts remain blockers. Do not leave the older personal email exposed in a future release; resolve the approved business contact and legal-notice wording before publication. No production file, DNS, Netlify setting or Search Console property was changed during this check.
