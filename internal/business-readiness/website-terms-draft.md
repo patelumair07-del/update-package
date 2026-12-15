@@ -91,3 +91,11 @@ This inventory records file identity and technical references only. It does not 
 ### Exact release-output recheck — 15 December 2026
 
 A second read-only check enumerated the configured `public/` publish directory at the same immutable PR #25 commit. It contains exactly the four files listed above. The build copies the root homepage into `public/index.html`; the two hashes matched byte-for-byte. The output contains no privacy, terms or refunds HTML pages. The homepage footer's `All rights reserved` assertion remains subject to rights-holder evidence and approval. This recheck changed documentation only; it did not alter the website candidate or deployment.
+
+### Repository provenance evidence — 15 December 2026
+
+The PR #25 candidate branch history records homepage development through commits attributed to repository account `patelumair07-del`. The favicon file history records `Add Calderform brand favicon`, dated 9 December 2026 and attributed to the same account. The homepage's inline CSS/JavaScript, CSS-generated decorative grid, text wordmark (`calderform` and `c.`), and SVG favicon are traceable to repository changes.
+
+This is provenance evidence, not proof of the human author's identity, originality, contractual rights or absence of third-party material. Git commit attribution can be configured by a committer. The operator must confirm who created or commissioned the name/wordmark, `c.` mark, favicon, copy, layout and code; whether external templates, stock assets, third-party components or other sourced material were used; and whether contributors assigned or licensed their rights. No external fonts, image files or third-party scripts were identified in the exact four-file publish output scan. The font stack uses system fonts and Georgia; the decorative grid is CSS-generated.
+
+**Owner confirmation required before approving the website IP clause:** confirm the human creator(s) and rights holder(s); identify any externally sourced or generated material and review applicable terms; identify any contractor, collaborator or prior-employer contributions and obtain appropriate written rights; and confirm that the footer copyright statement and proposed visitor-use licence are accurate. Until then, keep the IP wording internal and do not treat repository history or the footer notice as legal proof of ownership.
