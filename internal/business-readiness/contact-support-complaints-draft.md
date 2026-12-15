@@ -125,7 +125,25 @@ Before treating the mailbox as an operational support channel, the owner should 
 - [ ] Restrict access to the mailbox and any case register to the operator; do not forward customer messages to personal or shared accounts without a defined need and appropriate safeguards.
 - [ ] Choose a realistic manual review cadence and record who is responsible. Until this is done, do not describe the mailbox as monitored or promise a response window.
 
-## 8. Personal-data incident decision clock and records
+## 8. Suspected support-mailbox compromise — operator response
+
+This procedure applies if the owner sees an unfamiliar sign-in, unexpected password/MFA or recovery change, suspicious forwarding/filter/delegation, messages sent without permission, loss of account access, or another credible sign that the support mailbox may be controlled by someone else. Treat it as an urgent security incident. Do not assume that a suspicious message alone proves account takeover.
+
+1. **Use a trusted device and connection.** Do not follow sign-in or recovery links in an unexpected email or message. Open the provider's account-security page directly using a known address.
+2. **Regain and secure control.** If access remains available, change the account password to a unique password not used elsewhere. Review and correct recovery email/phone details, re-check multi-factor authentication and replace exposed recovery codes. If locked out, use the provider's official account-recovery process from a familiar device/location.
+3. **Revoke unauthorised access.** Review active sessions/devices and sign out anything unrecognised. Review third-party account access, app passwords, delegated access, forwarding addresses, filters and mail rules. Remove unauthorised or unnecessary entries. Check whether an attacker changed recovery or security settings.
+4. **Check mailbox activity.** Review recent security events and sent, draft, archive, spam and trash folders for unauthorised activity. Look for messages or attachments sent to customers, password-reset messages, altered support replies, and rules that hide or redirect incoming mail. Preserve relevant evidence before deleting suspicious items where it is safe to do so.
+5. **Contain business impact.** If control cannot be restored promptly, stop relying on the mailbox for sensitive support or privacy requests. Do not send customer records, credentials or backup files while its integrity is uncertain. Use a separately verified channel only if one already exists; do not invent a replacement address.
+6. **Assess data exposure.** Establish what messages, attachments and personal data may have been accessible, whether messages were read/exported/forwarded/deleted, the earliest plausible access and when the owner became aware. Record known facts separately from assumptions. Consider whether customers or requesters need a safe warning about suspicious messages; do not send a notice until its accuracy and channel are checked.
+7. **Start the personal-data breach assessment.** If personal data may have been accessed, disclosed, altered, lost or destroyed, follow the incident decision clock below immediately. Record the awareness time, risk assessment, containment, notification decision and reasons. Do not wait for complete forensic certainty before escalating.
+8. **Verify recovery.** After securing the account, re-check sessions, recovery methods, MFA, forwarding, filters, delegated access and connected apps. Send a test message from an independent account and confirm it arrives in the inbox and is not redirected. Record the checks and date.
+9. **Close only with evidence.** Record the incident timeline, actions, remaining uncertainty and any follow-up. If the provider cannot confirm account integrity or the scope is unclear, seek appropriate technical or legal support.
+
+Do not publish technical incident details, copy customer messages into GitHub, or store passwords/recovery codes in the incident record. No account inspection or security-setting change is claimed by this procedure; the owner must perform these checks in the provider account.
+
+Provider guidance: [Google — Secure a hacked or compromised Google Account](https://support.google.com/accounts/answer/6294825). For personal-data impact, use the ICO breach guidance linked in the following section.
+
+## 9. Personal-data incident decision clock and records
 
 Treat any suspected loss, unauthorised disclosure, alteration, destruction or unauthorised access involving personal data as an urgent escalation, not an ordinary support case. Record when the operator first became aware, preserve relevant evidence, contain exposure where safe, and assess promptly whether a personal-data breach has occurred and the likely risk to individuals.
 
@@ -137,7 +155,7 @@ Sources checked 14 December 2026:
 - ICO, [Personal data breaches: a guide](https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/)
 - Data Protection Act 2018, [section 67](https://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.html)
 
-## 9. Retention decision — deliberately not invented
+## 10. Retention decision — deliberately not invented
 
 No fixed support/complaint retention period is approved yet. Do not keep all correspondence indefinitely, but do not delete evidence needed for an active complaint, legal claim, security investigation or data-rights request. The owner must set a justified period by record category, document the purpose and review point, and securely delete or anonymise records when no longer needed, subject to applicable legal holds and obligations. Until a schedule is approved, minimise case-register content and review open/closed records regularly rather than copying full emails into another system.
 
