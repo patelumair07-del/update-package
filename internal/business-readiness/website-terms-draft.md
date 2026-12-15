@@ -70,8 +70,24 @@ The selected general contact route is [calderform.digital@gmail.com](mailto:cald
 
 ## 9. Intellectual-property evidence review — 15 December 2026
 
-A read-only inventory was checked against the exact PR #25 website candidate commit `aeb1f32f06e4126b72a0d17727d7ab271ff13e75`. The tracked candidate tree includes the root homepage, the public homepage, a public SVG favicon, two `multipage/` HTML files, the Netlify configuration and test/workflow files. No repository-level `LICENSE`, `LICENCE`, `NOTICE`, `COPYING` or `CREDITS` file was found in that candidate tree. The reviewed root homepage uses inline CSS/JavaScript and a system Georgia font declaration; no remote font, image or third-party script include was found in the root homepage scan. The favicon is an in-repository SVG.
+A read-only inventory was checked against the exact PR #25 website candidate commit `aeb1f32f06e4126b72a0d17727d7ab271ff13e75`. The exact Netlify publish configuration was checked at that commit: `publish = "public"`, with the build command `node scripts/test-calculator.cjs && cp index.html public/index.html`. The tracked `public/` directory contains exactly four files at that commit:
 
-This is not proof of complete ownership or licence compliance. It does not identify every author or rights holder, establish ownership of the brand/name, verify the provenance of code or copy, or replace a full asset-by-asset review. The two tracked `multipage/` HTML files are not the current Netlify publish directory; their references to additional local assets were not treated as evidence that those assets are in the deployed candidate. Recheck the exact build output before any public release.
+| Release output path | SHA-256 | Review note |
+|---|---|---|
+| `public/index.html` | `e7fa3fcfcb98b04b5e81df7bd0523b0a395896a0bdd312a59c3ac32467aa54aa` | Homepage; byte-identical to root `index.html` after the configured copy |
+| `public/favicon.svg` | `fb3736320185571bff43bfd3c4abd9f4d4b3f4387c31ba2603db812508e85698` | In-repository SVG; creator/rights evidence still needed |
+| `public/robots.txt` | `ee3039e4b8c0a391fa98301cd5560c3eea32fa6ca20d9b89056397b162a55718` | Plain-text crawler instructions |
+| `public/sitemap.xml` | `a7d071c0c5c701cef3c2c993f82ba471b14b2dfe24b1281ecd6286814bb7383c` | XML sitemap |
+
+The homepage scan found inline CSS and JavaScript, a system Georgia font declaration, no remote font/image/third-party script include, and `mailto:` links to the support mailbox. No repository-level `LICENSE`, `LICENCE`, `NOTICE`, `COPYING` or `CREDITS` file was found in the candidate tree. The root page includes the footer statement `© 2026 Calderform. All rights reserved.`; the operator has not yet supplied evidence establishing the relevant rights or approved a final IP policy. Treat that statement as requiring owner/legal review, not as proof of ownership.
+
+The tracked `multipage/` HTML files are not in the current Netlify publish directory; their references to additional local assets were not counted as deployed release assets. The exact candidate publish output contains no privacy, terms or refunds page. These pages must not be implied to exist in the release. Recheck the exact build output if the release directory changes.
+
+This inventory records file identity and technical references only. It does not identify every author or rights holder, establish ownership of the brand/name, verify the provenance of code or copy, or replace asset-by-asset permission and licence checks. The operator must record source and rights evidence for the homepage copy/design/code and favicon before approving the IP clause.
 
 **Decision:** the prior generic visitor-use sentence is not approved as a final licence grant. Keep the IP clause conditional until the operator completes and retains the asset register and confirms rights for the release build. No legal ownership or third-party licence certification is made by this source inventory.
+
+
+### Exact release-output recheck — 15 December 2026
+
+A second read-only check enumerated the configured `public/` publish directory at the same immutable PR #25 commit. It contains exactly the four files listed above. The build copies the root homepage into `public/index.html`; the two hashes matched byte-for-byte. The output contains no privacy, terms or refunds HTML pages. The homepage footer's `All rights reserved` assertion remains subject to rights-holder evidence and approval. This recheck changed documentation only; it did not alter the website candidate or deployment.
