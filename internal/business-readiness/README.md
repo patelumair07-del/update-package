@@ -214,7 +214,7 @@ A fresh read-only request was run from the authorised penguin development machin
 - Homepage: HTTP 200; title remains `Calderform — Practical tools for service businesses`; H1 remains `Make every job add up.`.
 - The live canonical link and Open Graph URL both still point to `https://update-package.netlify.app/`, not the Calderform hostname.
 - Live `/robots.txt`, `/sitemap.xml`, `/privacy.html` and `/terms.html` each return HTTP 404.
-- The live homepage still exposes the older personal Gmail address `patel.umair07@gmail.com` in a mailto privacy-enquiry link. It does not expose the Calderform support mailbox as the contact route in the inspected source.
+- The live homepage still exposes the older personal Gmail address an older personal Gmail address in a mailto privacy-enquiry link. It does not expose the Calderform support mailbox as the contact route in the inspected source.
 - No external script source was present in the inspected homepage HTML. This narrow observation is not a complete network or hosting-layer privacy audit.
 
 **PR #25 candidate comparison:**
