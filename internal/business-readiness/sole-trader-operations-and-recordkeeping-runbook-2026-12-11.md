@@ -236,6 +236,8 @@ These are outstanding owner-side checks. No claim is made here that the Gmail ac
 
 ## 13. Personal-data breach escalation
 
+If the suspected incident involves the Calderform support mailbox itself (unfamiliar sign-in, changed recovery details, unauthorised forwarding, or messages sent without permission), use section 8, **Suspected support-mailbox compromise — operator response**, in `contact-support-complaints-draft.md` as the account-containment checklist, then complete the personal-data assessment below. Do not treat regaining mailbox access as proof that no personal data was exposed.
+
 A suspected personal-data incident must bypass the routine weekly workflow. Record the first-awareness date/time, preserve evidence, contain exposure where safe, and assess the nature of the incident and risk to individuals promptly. Escalate for a decision on whether it is a personal-data breach and whether ICO/individual notification is required.
 
 Where notification to the ICO is required, it must be made without undue delay and, where feasible, within 72 hours of awareness. A breach unlikely to result in risk to individuals' rights and freedoms does not require ICO notification, but the assessment and reasoning should be documented. High-risk breaches may require communication to affected individuals without undue delay. Record all personal-data breaches, whether notified or not, including facts, effects, decisions and remedial action. Do not wait for a complete investigation before escalating; information may be provided in phases where necessary.
