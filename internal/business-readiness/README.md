@@ -203,7 +203,7 @@ Files:
 
 This is documentation only. The Gmail account's MFA, recovery methods, sessions, forwarding, filters and connected apps have not been inspected or changed. The owner still needs to set a realistic mailbox review cadence and decide the record-retention schedule. No response SLA is approved.
 
-The latest website candidate evidence remains 36/36 local calculator regression tests and 11/11 workflow-equivalent checks, with a locally reproduced build output. This does not replace hosted Actions, a real Netlify Deploy Preview or live release review. PR #25 remains blocked; no merge or deployment is authorised.
+The latest exact PR #25 head (`aeb1f32f06e4126b72a0d17727d7ab271ff13e75`) has 38/38 local calculator regression tests and 11/11 workflow-equivalent checks passing, with a locally reproduced build output. These results supersede the earlier 36/36 test count. This does not replace hosted Actions, a real Netlify Deploy Preview or live release review. PR #25 remains blocked; no merge or deployment is authorised.
 
 
 ## Live production and candidate comparison — 15 December 2026
@@ -214,7 +214,7 @@ A fresh read-only request was run from the authorised penguin development machin
 - Homepage: HTTP 200; title remains `Calderform — Practical tools for service businesses`; H1 remains `Make every job add up.`.
 - The live canonical link and Open Graph URL both still point to `https://update-package.netlify.app/`, not the Calderform hostname.
 - Live `/robots.txt`, `/sitemap.xml`, `/privacy.html` and `/terms.html` each return HTTP 404.
-- The live homepage still exposes the older personal Gmail address an older personal Gmail address in a mailto privacy-enquiry link. It does not expose the Calderform support mailbox as the contact route in the inspected source.
+- The live homepage still exposes the older personal Gmail address in a `mailto:` privacy-enquiry link. It does not expose the Calderform support mailbox as the contact route in the inspected source.
 - No external script source was present in the inspected homepage HTML. This narrow observation is not a complete network or hosting-layer privacy audit.
 
 **PR #25 candidate comparison:**
@@ -225,3 +225,13 @@ A fresh read-only request was run from the authorised penguin development machin
 - Candidate crawler files are still not served by production: live `robots.txt` and `sitemap.xml` both return 404.
 
 **Decision:** the production/candidate mismatch is confirmed. Do not merge or deploy PR #25 as a shortcut: its privacy/terms publication gap and the unresolved operator identity/address and hosting/privacy facts remain blockers. Do not leave the older personal email exposed in a future release; resolve the approved business contact and legal-notice wording before publication. No production file, DNS, Netlify setting or Search Console property was changed during this check.
+
+
+## Legal-draft and release-output checkpoint — 15 December 2026
+
+The latest internal legal-draft review is recorded in PR #26:
+- `privacy-notice-draft.md` now distinguishes the calculator's client-side handling from unverified Netlify request/log data, Gmail enquiries, live cookies/storage and account-level processing. It retains explicit owner checks for lawful bases, providers/transfers, retention, rights/contact route and the ICO fee self-assessment. Commit `2eaca7a83188f59a06391ef7127c6271c77aba9f`.
+- `website-terms-draft.md` now keeps the intellectual-property licence conditional on asset-level rights evidence, records the four-file candidate publish output, and flags the unresolved legal operator identity/geographical establishment address under the Electronic Commerce Regulations 2002. Latest terms commit at this checkpoint: `cb45495c2894e6ec3123558ba8bd4b265dfdd10c`.
+- Both documents remain internal and NOT APPROVED FOR PUBLICATION. The current live site and candidate still lack published privacy/terms pages. Do not treat these drafting updates as legal approval or compliance certification.
+
+No public website, production configuration, checkout, customer access, merge or deployment was changed by this documentation update.
