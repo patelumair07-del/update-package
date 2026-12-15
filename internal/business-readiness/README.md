@@ -150,7 +150,7 @@ A fresh source review of PR #25 was completed after the latest calculator access
 - Candidate branch: `calderform/google-search-console-verification-2026-12-07`.
 - Current root and `public/index.html` blob SHA: `1fc52c0366432bd3412f0882160e4d6004d36997` (same blob for both files).
 - The estimate summary is a read-only textarea. Its keyboard focus state is now included in the shared visible-focus selector; a dedicated regression assertion was added.
-- Local Node v24.22.3 suite: 34/34 calculator behaviour tests passed on the updated local candidate. Root and public homepage files were byte-identical.
+- Historical local Node v24.22.3 result at that earlier snapshot: 34/34 calculator behaviour tests passed. This count is superseded by the later exact-head verification below (36/36). Root and public homepage files were byte-identical.
 - The latest source still has no privacy-notice or website-terms pages in the candidate branch. Internal drafts remain unapproved.
 - PR #25 remains draft/unmerged. No deployment or live-site change was made. Hosted GitHub Actions runner startup remains unresolved; no deploy preview has been verified.
 
@@ -192,3 +192,15 @@ A deeper read of GitHub's job and check-run records for PR #25 head `240f71da744
 - Netlify's separate check runs on the same commit report header rules **success**, redirect rules **neutral** (no redirect rules present), and pages changed **neutral** (files already uploaded by a previous deploy with the same commits). These check statuses do not prove a successful build or inspected Deploy Preview.
 
 The evidence and separation of concerns were recorded in PR #25 comment 7706285444. No retry, workflow weakening, merge or deployment was performed. The release gate remains unchanged.
+
+## Operational control checkpoint — 15 December 2026
+
+The internal support and sole-trader runbooks now include a specific response sequence for suspected compromise of the Calderform support mailbox. The procedure covers trusted-device account recovery, password/MFA and recovery-method checks, revoking unrecognised sessions and connected access, reviewing forwarding/filter rules and mailbox activity, preserving evidence, assessing possible personal-data exposure, and verifying recovery. The sole-trader runbook points to that procedure and makes clear that account recovery does not establish that no data was exposed.
+
+Files:
+- `contact-support-complaints-draft.md` — internal support procedure, mailbox security checklist, suspected mailbox-compromise response, personal-data breach escalation and retention decision.
+- `sole-trader-operations-and-recordkeeping-runbook-2026-12-11.md` — internal operating controls and cross-reference to the mailbox incident procedure.
+
+This is documentation only. The Gmail account's MFA, recovery methods, sessions, forwarding, filters and connected apps have not been inspected or changed. The owner still needs to set a realistic mailbox review cadence and decide the record-retention schedule. No response SLA is approved.
+
+The latest website candidate evidence remains 36/36 local calculator regression tests and 11/11 workflow-equivalent checks, with a locally reproduced build output. This does not replace hosted Actions, a real Netlify Deploy Preview or live release review. PR #25 remains blocked; no merge or deployment is authorised.
