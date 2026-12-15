@@ -113,3 +113,24 @@ The rights section and publication checklist were tightened after checking the I
 This is an internal drafting control, not a finding that the current notice is complete. Calderform's lawful bases, actual email/hosting data flows, transfer arrangements and retention periods remain unverified. Recheck the ICO guidance and actual processing before publication.
 
 Source checked 15 December 2026: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/
+
+## 13. Release-gate data map — 15 December 2026
+
+This is a factual validation checklist, not a completed data protection assessment.
+
+| Data flow | What the current source review establishes | What must be verified before publication |
+|---|---|---|
+| Calculator entries and results | The reviewed static candidate calculates in page JavaScript; no application account or server-side calculator submission is implemented in the source. | Confirm with a live deployed browser/network check that values are not transmitted, stored in browser storage, or sent to third parties. Recheck after any code or hosting change. |
+| Website request data | The site is served by Netlify. | Identify actual logs, fields, access roles, retention, support access, subprocessors and international transfer safeguards from the account configuration and applicable terms. |
+| Email enquiries | Visitors initiate a `mailto:` message to the Gmail support address; no site form posts message content to Calderform. | Confirm Google account configuration, recipients/processors, access controls, recovery, retention, deletion and any relevant transfers. |
+| Cookies and browser storage | Static source review found no deliberate analytics, advertising, cookie or browser-storage integration in the candidate source reviewed. | Verify the actual production response and browser behaviour; check host/platform features and any injected scripts or cookies. Do not turn a source scan into a blanket no-cookies claim. |
+| Security and incidents | Internal procedures exist for mailbox and personal-data incidents. | Verify actual account security controls and operational practice; policy documents do not prove controls are enabled. |
+
+The ICO's current privacy-information guidance says the notice must accurately explain the controller identity/contact details, purposes, lawful basis, recipients, applicable transfers, retention, rights and complaint route. The right to object must be clearly and separately brought to attention where applicable. ICO guidance is marked as under review following the Data (Use and Access) Act; recheck immediately before publication. Do not fill gaps with generic vendor assumptions.
+
+Official references checked 15 December 2026:
+- ICO, *What privacy information should we provide?*: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/
+- ICO, *Checklists*: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/checklists/
+- ICO, *How should we draft our privacy information?*: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/how-should-we-draft-our-privacy-information/
+
+**Release gate:** no public privacy notice until the operator identity/address, actual processing purposes and lawful bases, Netlify and Google data flows, retention criteria, transfer details (if applicable), rights/contact route, and ICO fee position have been checked and approved.
