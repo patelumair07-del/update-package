@@ -26,9 +26,20 @@ The current calculator is designed to calculate entries in the visitor's browser
 
 The website and calculator may be updated, suspended or withdrawn to maintain, improve or protect the service. The operator should take reasonable care when making changes, but should not promise uninterrupted availability.
 
-## 5. Intellectual property
+## 5. Intellectual property — publication review required
 
-The website's original text, design and software are made available for ordinary personal and business use of the calculator. Visitors must not misrepresent the site or attempt to disrupt, compromise or misuse it. Confirm ownership and any third-party licences before publishing a detailed intellectual-property clause.
+Do not publish a licence grant or make a blanket claim that every part of the website is owned by Calderform until the operator has checked the ownership and licence position for the actual release build.
+
+Before publication, create a short asset register covering at least:
+- original copy, illustrations, layout and branding, including who created or supplied each item and whether any assignment or permission is needed;
+- source code and any code copied, adapted or generated from external examples, templates or tools;
+- fonts, icons, photographs, illustrations, logos and other media, including embedded or data-URI assets;
+- libraries, frameworks, snippets and other third-party components, with the applicable licence, attribution and redistribution conditions;
+- any customer-supplied or platform-provided material and any restrictions on its use.
+
+For each item, record its source, rights holder where known, licence or permission, required attribution, modification status and the evidence location. Check that the licence permits the actual commercial use, hosting, modification and distribution planned. Do not assume that an asset being publicly accessible or generated with a tool makes it unrestricted.
+
+Once the inventory is complete, write a narrow and accurate statement explaining what visitors may do with Calderform's original material and what third-party terms continue to apply. Visitors must not misrepresent the site or attempt to disrupt, compromise or misuse it. Any restriction must remain consistent with third-party licences and applicable law.
 
 ## 6. Liability and statutory rights
 
@@ -47,8 +58,20 @@ The selected general contact route is [calderform.digital@gmail.com](mailto:cald
 ## Publication checklist
 
 - [ ] Confirm the legal operator and business address.
-- [ ] Confirm ownership/licences for site copy, design and code.
+- [ ] Build an asset register for the exact release build, covering copy, design, branding, code, fonts, icons, images, embedded assets and third-party components.
+- [ ] Record source, rights holder, licence/permission, attribution and modification conditions for each item; retain evidence.
+- [ ] Confirm any code adapted from external examples/templates and check that its licence permits the intended commercial use and distribution.
+- [ ] Only then approve a narrow intellectual-property statement and visitor licence; do not claim blanket ownership or grant rights over third-party material.
 - [ ] Confirm intended audience and governing-law position.
 - [ ] Check that all product availability statements match the live site.
 - [ ] Review liability and consumer-rights language with a qualified UK adviser.
 - [ ] Add effective date and a clear contact route.
+
+
+## 9. Intellectual-property evidence review — 15 December 2026
+
+A read-only inventory was checked against the exact PR #25 website candidate commit `aeb1f32f06e4126b72a0d17727d7ab271ff13e75`. The tracked candidate tree includes the root homepage, the public homepage, a public SVG favicon, two `multipage/` HTML files, the Netlify configuration and test/workflow files. No repository-level `LICENSE`, `LICENCE`, `NOTICE`, `COPYING` or `CREDITS` file was found in that candidate tree. The reviewed root homepage uses inline CSS/JavaScript and a system Georgia font declaration; no remote font, image or third-party script include was found in the root homepage scan. The favicon is an in-repository SVG.
+
+This is not proof of complete ownership or licence compliance. It does not identify every author or rights holder, establish ownership of the brand/name, verify the provenance of code or copy, or replace a full asset-by-asset review. The two tracked `multipage/` HTML files are not the current Netlify publish directory; their references to additional local assets were not treated as evidence that those assets are in the deployed candidate. Recheck the exact build output before any public release.
+
+**Decision:** the prior generic visitor-use sentence is not approved as a final licence grant. Keep the IP clause conditional until the operator completes and retains the asset register and confirms rights for the release build. No legal ownership or third-party licence certification is made by this source inventory.
