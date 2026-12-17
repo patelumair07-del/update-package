@@ -40,31 +40,23 @@ The product must call results “recorded surplus” or “contribution after en
 - Reuse JobDesk's local-first and exportable approach only if users value it.
 - Keep all calculations transparent and allow users to inspect/export the source records.
 
-## Discovery questions
+## Evidence route under the current no-contact decision
 
-Ask owners to describe:
-- the last time they reviewed several completed jobs together;
-- how they group jobs or service types today;
-- which cost categories they can reliably record;
-- what decision they made from the comparison;
-- what their spreadsheet/accounting tool already does;
-- where they still have to calculate manually;
-- how often the gap occurs and what it costs them;
-- what would make a separate tool unnecessary.
+The owner has decided not to conduct interviews, surveys, observation sessions, recruitment or outreach. Do not treat the former interview questions or thresholds as active tasks.
 
-Do not ask whether they like this concept or whether they would buy it before establishing an actual recent problem.
+Permitted evidence is limited to:
+- existing JobDesk behaviour and privacy-safe aggregate usage data, only if reliable data already exists;
+- genuine unsolicited inbound feedback;
+- independent public operator discussions describing a recent cross-job review and the decision it affected;
+- public competitor documentation and independent reviews showing what current products already provide;
+- clear negative evidence, including spreadsheets or accounting tools that already solve the task adequately.
+
+Public anecdotes are not representative research. Do not infer prevalence, savings, demand or willingness to pay from them. Do not add analytics or collect personal data to manufacture evidence.
 
 ## Go/no-go gate
 
-Do not implement a separate product unless:
-- at least five relevant owners have been interviewed;
-- at least three independently describe the same recurring cross-job review problem;
-- at least two can demonstrate their current workaround with anonymised examples;
-- existing tools do not already solve the problem adequately;
-- a narrow workflow can be tested without duplicating JobDesk or expanding into accounting.
-
-If the evidence points to a feature inside JobDesk, keep it inside JobDesk instead of fragmenting the portfolio.
+Keep Service Margin Review discovery-only. Do not build or add it to JobDesk unless multiple independent sources demonstrate the same specific cross-job review failure, the current workaround and consequence are clear, and the gap is not adequately covered by existing tools. Any further build requires a separate owner decision. If the capability is naturally part of JobDesk, prefer one coherent workflow over a separate product, but do not add it without evidence.
 
 ## Current decision
 
-**Explore through interviews; do not build yet.** JobDesk remains the main product engineering priority. The existing Job Cost Review worksheet is a prototype/preview, not proof of demand or a released product.
+**Discovery-only; no build and no customer contact.** JobDesk remains private HOLD, not an active commercial launch priority. The existing Job Cost Review worksheet is a prototype/preview, not proof of demand or a released product.
