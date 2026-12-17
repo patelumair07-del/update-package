@@ -526,3 +526,14 @@ This review is desk research, not evidence of demand. No interviews, cold outrea
 This is a search-led review of publicly visible vendor pages on 17 December 2026. It is not a hands-on functional test of each product, independent validation of vendor claims, market-size estimate, traffic/revenue check or proof of customer demand. Search-result descriptions may omit product limitations or change. No interviews, cold outreach, surveys, Calderform customer data or willingness-to-pay evidence were used.
 
 **Updated conclusion:** no new build is justified. The next useful work remains closing the existing public website's legal and operational release gates, then improving the free calculator only where a specific reliability or usability defect is evidenced.
+
+
+### Direct page inspection correction — 17 December 2026
+
+The search-led notes above were followed by direct inspection of three competitor pages:
+
+- **MMD Solutions' job-profit calculator:** the page explicitly separates on-site hours, travel/collection hours and quoting/admin hours; includes owner labour allowance, materials, team/subcontractors, other costs and overhead allocation; explains margin versus markup; shows a 10% cost-rise scenario; and offers print/save-to-PDF. It states that the calculator is free, requires no signup and keeps figures in the browser tab without saving or sending them. This is a particularly close functional comparison to Calderform's current tool. Source: https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/ (direct page inspection, 17 December 2026).
+- **UK Trade Tools:** its job-price calculator includes labour, materials, other job costs, target margin or markup, VAT and a breakdown; the page promotes a quote generator, builder quote calculator, mobile web app and a £9.99 one-off Excel toolkit. The page states that the calculator's figures remain in the browser and are not saved. Source: https://uktradetools.com/calculators/job-price (direct page inspection, 17 December 2026).
+- **CleanFlo:** its current page states **18** free tools (not 17 as the earlier search snippet showed), including quoting, price-per-square-metre, hourly-rate, VAT, profit-margin, invoice, staffing-cost, holiday-entitlement, time-estimation, chemical-dilution and tender calculators. It advertises a separate 14-day software trial followed by £19.99/month. Source: https://cleanflo.io/tools/ (direct page inspection, 17 December 2026).
+
+**Correction:** the earlier row's CleanFlo count is updated from 17 to 18 to match the directly inspected page. Competitor feature and price statements remain descriptions of vendor advertising, not independent verification of accuracy, adoption or sales.
