@@ -320,9 +320,9 @@ No public website, production configuration, checkout, customer access, merge or
 
 
 ### JobDesk private QA follow-up — 17 December 2026
-- The existing JobDesk core regression harness was re-executed against the fetched v0.10 source in isolated V8 with minimal Node compatibility shims: 45/45 passed. The prior 14 December native Node CLI run also recorded 45/45.
-- Added and executed 20 static privacy/recovery/usability checks: 20/20 passed. Coverage includes local-only storage, no external/network dependencies or dynamic HTML sinks, label associations, storage read-back/cross-tab guards, raw rescue, backup/import validation, CSV formula protection and print-data separation.
-- These are source/harness checks, not a substitute for browser storage fault injection, data-clearing recovery, screen-reader or mobile/visual acceptance. JobDesk remains private HOLD. No customer access or launch.
+- The exact JobDesk v0.10 artifact and both test harnesses were fetched into a separate QA workspace and executed on the connected Linux machine with native Node v24.22.3: core regression **45/45 passed**; static privacy/recovery/usability **20/20 passed**. The first native static-harness run caught a missing `node:assert/strict` import; the test harness was corrected, fetched again and rerun successfully. The app source was not changed.
+- Coverage includes local-only storage, no external/network dependencies or dynamic HTML sinks, label associations, storage read-back/cross-tab guards, raw rescue, backup/import validation, CSV formula protection and print-data separation.
+- These are native Node source/harness checks, not a substitute for browser storage fault injection, data-clearing recovery, screen-reader or mobile/visual acceptance. JobDesk remains private HOLD. No customer access or launch.
 
 
 ### Native website build and production drift — 17 December 2026
