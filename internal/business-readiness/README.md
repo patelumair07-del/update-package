@@ -3,6 +3,37 @@
 Status: internal working draft — not published and not legal advice.
 Prepared: 7 December 2026.
 
+## Current operating decision — 17 December 2026
+
+**This section supersedes older conflicting plans in this document and linked historical records.**
+
+### Approved operating boundaries
+- **Public product:** the free Job Pricing Calculator is the only product currently available.
+- **JobDesk:** private v0.10 prototype, HOLD. No customer access, pilot, sale, public deployment or promotion.
+- **TaxDesk / ParcelDesk:** discovery-only. No active build or paid offer.
+- **Paid offer:** none selected or approved. No checkout, public pricing, pre-sale, paid advertising or revenue claims.
+- **Customer validation:** no interviews, cold outreach, surveys, recruitment or prospect follow-up. Older guides, prospect lists and outreach drafts are archive-only and must not be used.
+- **Permitted evidence:** privacy-safe existing product behaviour if reliable aggregate evidence already exists; genuine unsolicited inbound enquiries; public competitor pricing/scope/reviews with vendor claims and anecdotes clearly labelled; and aggregate metrics from verified Calderform-owned social accounts. Do not add invasive tracking or collect contact details to manufacture evidence.
+- **Publishing:** no merge, production deployment, public content, social scheduling or paid activity without explicit owner approval.
+
+### Current website release position
+- PR #25 remains a draft candidate and is not deployed. Its current homepage candidate uses `calderform.digital@gmail.com` and the canonical Calderform hostname.
+- A 17 December source read-back confirms the candidate homepage still has no privacy-notice or website-terms link. Do not claim those pages exist or are approved.
+- The live production site was last directly checked on 15 December 2026: homepage HTTP 200; `/calculator.html`, `/privacy.html`, `/terms.html`, `/robots.txt` and `/sitemap.xml` returned HTTP 404; the live homepage still exposed the older personal Gmail address. Recheck before any release decision because this is a dated observation.
+- The exact PR #25 candidate previously passed 38/38 local calculator tests and 11/11 workflow-equivalent checks. These are local results, not hosted CI or browser verification. GitHub Actions was separately confirmed to be blocked before job steps by an account billing/spending-limit restriction. Do not retry or alter billing; owner must inspect GitHub Billing & plans and resolve it safely.
+- No Netlify Deploy Preview or fresh real-browser acceptance has been verified. Keep the release on HOLD.
+
+### Owner decisions still required
+1. Confirm the exact legal operator name for public notices.
+2. Decide a suitable geographical establishment address. Do not publish a residential address without explicit owner approval; do not substitute a PO Box or unverified mail-forwarding address.
+3. Confirm actual Netlify and email processing, access and retention facts needed to finalise the privacy notice.
+4. Complete the ICO data-protection-fee self-assessment and record its outcome.
+5. Agree a realistic mailbox-checking routine before publishing any response-time promise.
+6. Resolve GitHub Actions billing restriction from the account owner side, without increasing limits or changing payment details blindly.
+
+**Decision:** maintain the production site unchanged, keep PR #25 unmerged, keep marketing promotion on hold, and do not force a paid product. The next commercial work is evidence-led improvement of the existing free calculator and closure of factual release blockers—not another product build or infrastructure expansion.
+
+
 ## Scope
 
 This review covers the current public Calderform website and the free Job Pricing Calculator. It deliberately does not open JobDesk for sale, add a contact form, add analytics, collect calculator entries, or change the live website.
