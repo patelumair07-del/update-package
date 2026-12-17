@@ -25,7 +25,7 @@ Prepared: 7 December 2026.
 
 ### Owner decisions still required
 1. Confirm the exact legal operator name for public notices.
-2. Decide a suitable geographical establishment address. Do not publish a residential address without explicit owner approval; do not substitute a PO Box or unverified mail-forwarding address.
+2. Keep the residential address private by default. First investigate only an existing accountant/solicitor relationship that could genuinely provide an appropriate geographical establishment address and handle correspondence; no provider contact or purchase is authorised. Do not assume an ICO-register PO Box/alternative address also satisfies the separate website Regulation 6 requirement.
 3. Confirm actual Netlify and email processing, access and retention facts needed to finalise the privacy notice.
 4. Complete the ICO data-protection-fee self-assessment and record its outcome.
 5. Agree a realistic mailbox-checking routine before publishing any response-time promise.
