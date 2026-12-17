@@ -418,3 +418,21 @@ A static source inspection was completed against the exact private v0.10 HTML so
 5. Before any hosted customer pilot, repeat the review against the exact deployed artifact and inspect actual browser network traffic and hosting configuration. This source scan is not evidence about production delivery or provider logs.
 
 **Disposition:** no source change was required by this review. JobDesk remains private **HOLD**. No customer access, public download, PR merge, deployment or sale is authorised.
+
+
+### Supplemental static privacy, recovery and usability checks — 17 December 2026
+
+A new dependency-free static regression harness was added at `tests/jobdesk-static-review.test.cjs`. It checks the private v0.10 source for:
+- absence of third-party scripts/frames, external HTTP resources, network submission APIs and dynamic HTML injection sinks;
+- localStorage-only persistence and no sessionStorage, IndexedDB or cookie API use;
+- unique element IDs and form controls nested within labels;
+- clear local-only/no-automatic-backup and no-client-personal-details warnings;
+- cross-tab write protection and read-back verification before in-memory state is advanced;
+- raw stored-data rescue, versioned JSON backup, import size/schema/record validation and safe merge conflict behaviour;
+- CSV formula-injection neutralisation and user-triggered local exports;
+- customer-facing print output that omits internal cost/profit/margin fields;
+- keyboard focus and live status semantics.
+
+**Execution:** the exact committed static harness was executed against the fetched v0.10 source in an isolated V8 runtime with minimal Node assert/fs shims: **20/20 passed**. This is a static source check, not a native Node CLI run or browser acceptance. The existing core regression harness was also re-executed in an isolated V8 runtime with minimal Node assert/fs/vm/path/process shims: **45/45 passed**. The prior 14 December normal Node CLI result of 45/45 remains the stronger native-runtime evidence.
+
+**Limitations unchanged:** browser storage fault-injection in an actual browser, storage-clearing recovery, screen-reader review, clipboard/download behaviour and visual/mobile acceptance remain unverified. Do not promote this private v0.10 artifact to customer access. JobDesk remains private **HOLD**; no runtime source change, merge, deployment or sale occurred in this supplemental pass.
