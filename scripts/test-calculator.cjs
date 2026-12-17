@@ -180,6 +180,11 @@ test("zero-cost and zero-margin boundary produces £0.00", () => {
   setValues({ hours: 0, rate: 0, other: 0, margin: 0, buffer: 0 }); submit();
   assert.equal(elements.price.textContent, "£0.00");
 });
+test("zero-price estimate summary reports a not-applicable margin instead of NaN", () => {
+  setValues({ hours: 0, rate: 0, other: 0, margin: 0, buffer: 0 }); submit();
+  assert.match(elements.summarytext.value, /Estimated margin after reserve: not applicable/);
+  assert.doesNotMatch(elements.summarytext.value, /NaN/);
+});
 test("one-penny cost rounds correctly", () => {
   setValues({ hours: 0, rate: 0, other: 0.01, margin: 0, buffer: 0 }); submit();
   assert.equal(elements.price.textContent, "£0.01");
