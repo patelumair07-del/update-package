@@ -2,6 +2,7 @@
 // Static safety and usability regression checks for the private JobDesk v0.10 artifact.
 // Usage: node tests/jobdesk-static-review.test.cjs [path/to/jobdesk-v0.10.html]
 const fs = require('node:fs');
+const assert = require('node:assert/strict');
 const sourcePath = process.argv[2] || 'internal/jobdesk/jobdesk-v0.10.html';
 const html = fs.readFileSync(sourcePath, 'utf8');
 const tests = [];
