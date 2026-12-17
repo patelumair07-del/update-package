@@ -96,3 +96,28 @@ Candidate source checks are consistent with the narrow privacy statement that ca
 **Publication gap:** the reviewed candidate has no linked privacy notice or website terms page. The internal drafts are not approved for publication and contain unresolved operator identity/address, provider configuration, retention and legal-review items. The candidate also has not been verified in a genuine Netlify Deploy Preview or fresh live browser/network audit.
 
 **Verification boundary:** this recheck is source inspection only. It does not certify legal compliance, security, live cookie behaviour, hosting retention or production equivalence. Keep the public site unchanged and the PR draft/unmerged until the existing release gates are satisfied.
+
+## PR #25 candidate source recheck — 17 December 2026
+
+A fresh read-only inspection was performed against `public/index.html` on branch `calderform/google-search-console-verification-2026-12-07`. Retrieved Git blob SHA: `1fc52c0366432bd3412f0882160e4d6004d36997`.
+
+### Observed source facts
+
+- One HTML form exists: `<form id="calc">`. It has no configured server submission action in the opening tag.
+- One inline script block; no external script source.
+- No iframe found.
+- No source references found for `fetch()`, `XMLHttpRequest`, `sendBeacon`, `localStorage`, `sessionStorage`, IndexedDB or `document.cookie`.
+- No matches found for common analytics/advertising integrations checked: Google Analytics/gtag/Tag Manager, Meta Pixel, Hotjar or Microsoft Clarity.
+- Three `mailto:` links use `calderform.digital@gmail.com`: calculator feedback and two general contact links. The feedback template asks users not to include customer records or sensitive information.
+- No privacy-notice or terms link found in the candidate homepage source.
+- Candidate source contains the business mailbox, not the older personal Gmail address.
+
+### Interpretation and limits
+
+This supports only a narrow statement about the inspected HTML source: the calculator is client-side in this candidate and no obvious analytics or calculator-data network submission integration was found in the scanned source. It does not prove that the deployed site is identical, that the hosting provider processes no technical data, that email-provider processing is absent, or that browser extensions/network infrastructure do not process information. It is not a live browser/network/cookie audit, penetration test, legal compliance assessment or deploy-preview check.
+
+The email feedback path is visitor-initiated and opens the visitor's email client. Do not describe it as a monitored support service or promise a response time until an owner-controlled checking routine is agreed.
+
+### Release consequence
+
+The source privacy scan does not clear the publication gate. The candidate still lacks linked privacy and terms pages, and the public release output still does not contain those internal drafts. The operator identity/geographical address, hosting and email processing/retention, ICO fee self-assessment and hosted/browser verification remain unresolved. Keep PR #25 draft/unmerged and do not deploy.
