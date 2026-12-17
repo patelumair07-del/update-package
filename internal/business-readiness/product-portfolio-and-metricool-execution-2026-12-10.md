@@ -1,3 +1,7 @@
+> **HISTORICAL WORKING RECORD — READ THE CURRENT DECISION BELOW (17 December 2026).** The opening 10 December product order (“JobDesk first”, “TaxDesk second”, “ParcelDesk third”) is superseded. Do not treat it as an active build queue. Current approved portfolio: free Job Pricing Calculator only public product; JobDesk private HOLD; TaxDesk and ParcelDesk discovery-only; no paid offer selected or approved. No customer interviews, cold outreach, surveys, recruitment or follow-up. No product expansion or promotion is authorised by this historical record. Later red-team and commercial-decision sections in this document record why JobDesk and adjacent paid-product concepts remain on hold; the current controlling operating policy is in `internal/business-readiness/README.md`.
+
+---
+
 ## Calderform product and go-to-market execution
 
 Owner priority from 10 December 2026: actively progress JobDesk, TaxDesk, ParcelDesk and the wider product portfolio while completing business readiness and validating demand.
