@@ -1,0 +1,104 @@
+name: Calderform site checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "calderform/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-site:
+    name: Verify SEO metadata and Netlify output
+    # Keep the maintained GitHub-hosted Ubuntu image; pinning 22.04 did not change the pre-step failure.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Diagnose runner startup
+        run: |
+          echo "Runner: $RUNNER_OS / $RUNNER_ARCH"
+          echo "Node: $(node --version)"
+          echo "Python: $(python3 --version)"
+          echo "Workspace: $GITHUB_WORKSPACE"
+
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Run calculator regression tests
+        run: node scripts/test-calculator.cjs
+
+      - name: Verify SEO metadata, crawler files and Netlify output
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from shutil import copyfile
+          import xml.etree.ElementTree as ET
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          token = "ireZITM-MMCBAZOg8Dya2YoMDPuk_fFQBYx1ywiMygE"
+          expected_home = "https://calderform.netlify.app/"
+          checks = {
+              "Google verification token appears exactly once": html.count(token) == 1,
+              "Exact Google verification meta tag is present": html.count(
+                  '<meta name="google-site-verification" content="' + token + '" />'
+              ) == 1,
+              "Canonical URL points to Calderform": html.count(
+                  '<link rel="canonical" href="' + expected_home + '">'
+              ) == 1,
+              "Open Graph URL points to Calderform": html.count(
+                  '<meta property="og:url" content="' + expected_home + '">'
+              ) == 1,
+              "Old hostname is absent from the HTML": "https://update-package.netlify.app/" not in html,
+          }
+
+          robots_path = Path("public/robots.txt")
+          sitemap_path = Path("public/sitemap.xml")
+          checks["Public robots.txt exists"] = robots_path.is_file()
+          checks["Public sitemap.xml exists"] = sitemap_path.is_file()
+
+          if robots_path.is_file():
+              robots = robots_path.read_text(encoding="utf-8")
+              checks["robots.txt points to the Calderform sitemap"] = (
+                  "Sitemap: https://calderform.netlify.app/sitemap.xml" in robots
+              )
+
+          if sitemap_path.is_file():
+              try:
+                  sitemap = ET.parse(sitemap_path).getroot()
+                  namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+                  locations = [
+                      node.text for node in sitemap.findall(f"{namespace}url/{namespace}loc")
+                  ]
+                  checks["Sitemap is valid XML and lists only the canonical homepage"] = (
+                      sitemap.tag == namespace + "urlset" and locations == [expected_home]
+                  )
+              except ET.ParseError:
+                  checks["Sitemap is valid XML and lists only the canonical homepage"] = False
+
+          for label, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + label)
+          if not all(checks.values()):
+              raise SystemExit(1)
+
+          config = Path("netlify.toml").read_text(encoding="utf-8")
+          if 'publish = "public"' not in config or "node scripts/test-calculator.cjs && cp index.html public/index.html" not in config:
+              raise SystemExit("FAIL: Netlify publish/copy configuration does not match expected build")
+          print("PASS: Netlify build runs calculator regression tests before publishing public/")
+
+          with TemporaryDirectory() as temp:
+              output = Path(temp) / "public"
+              output.mkdir()
+              copyfile("index.html", output / "index.html")
+              copyfile(robots_path, output / "robots.txt")
+              copyfile(sitemap_path, output / "sitemap.xml")
+              deployed = (output / "index.html").read_text(encoding="utf-8")
+              if deployed != html or deployed.count(token) != 1:
+                  raise SystemExit("FAIL: simulated Netlify homepage differs from verified source")
+              if not (output / "robots.txt").is_file() or not (output / "sitemap.xml").is_file():
+                  raise SystemExit("FAIL: simulated Netlify output is missing crawler files")
+          print("PASS: simulated Netlify output includes homepage, robots.txt and sitemap.xml")
+          PY

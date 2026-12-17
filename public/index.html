@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+<meta name="google-site-verification" content="ireZITM-MMCBAZOg8Dya2YoMDPuk_fFQBYx1ywiMygE" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Straightforward digital tools for independent UK service businesses. Start with Calderform's free job pricing calculator.">
@@ -8,8 +9,13 @@
 <meta property="og:title" content="Calderform — Make every job add up">
 <meta property="og:description" content="Practical tools to help independent service businesses price jobs and understand their costs.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://update-package.netlify.app/">
-<link rel="canonical" href="https://update-package.netlify.app/">
+<meta property="og:url" content="https://calderform.netlify.app/">
+<meta property="og:site_name" content="Calderform">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calderform — Make every job add up">
+<meta name="twitter:description" content="Practical tools to help independent service businesses price jobs and understand their costs.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://calderform.netlify.app/">
 <title>Calderform — Practical tools for service businesses</title>
 <style>
 :root{--ink:#122c26;--ink-2:#25483e;--muted:#62736b;--paper:#f5f5ef;--white:#fffefa;--line:#dce2d8;--lime:#d8f27b;--lime-2:#eaf7bb;--orange:#e78354;--shadow:0 18px 50px rgba(18,44,38,.09);--radius:22px;--max:1160px}
@@ -19,7 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-s
 a{color:inherit}
 button,input{font:inherit}
 button,a,input{touch-action:manipulation}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .skip-link{position:absolute;z-index:50;top:-60px;left:14px;padding:10px 14px;border-radius:8px;background:var(--lime);color:var(--ink);font-weight:850;text-decoration:none}.skip-link:focus{top:12px}
 .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#627a68}
@@ -58,7 +64,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .price-card{position:relative;width:min(100%,350px);background:var(--white);color:var(--ink);padding:25px;border-radius:19px;box-shadow:0 30px 80px rgba(0,0,0,.28);transform:rotate(2deg)}
 .price-card-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7b71}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#7d9b4e;display:inline-block;margin-right:6px}
-.price-card h3{font-size:17px;margin:22px 0 5px}
+.price-card-title{font-size:17px;font-weight:750;margin:22px 0 5px}
 .price-card .sample-label{font-size:10px;color:#78877c;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
 .price-figure{font-size:47px;font-weight:850;letter-spacing:-.06em;line-height:1.2;margin:2px 0 18px}
 .mini-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #e5e9df;font-size:12px;color:#617167}
@@ -220,7 +226,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
    <div class="visual-orbit" aria-hidden="true"></div>
    <div class="price-card">
     <div class="price-card-top"><span>Calderform / Pricing</span><span><i class="live-dot"></i>Example</span></div>
-    <h3>A clearer view of the job.</h3><div class="sample-label">Illustrative selling price</div><div class="price-figure">£125.00</div>
+    <p class="price-card-title">A clearer view of the job.</p><div class="sample-label">Illustrative selling price</div><div class="price-figure">£125.00</div>
     <div class="mini-row"><span>Labour allowance</span><strong>£80.00</strong></div><div class="mini-row"><span>Other costs</span><strong>£20.00</strong></div><div class="mini-row"><span>Target margin</span><strong>20%</strong></div>
     <div class="price-card-foot">Example figures only. Your result depends on your own costs and choices.</div>
    </div>
@@ -253,21 +259,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <div class="fields">
      <div class="field"><label for="hours">Time on the job (hours)</label><input id="hours" type="number" min="0" max="10000" step="0.01" value="4" required><small class="field-help">How long you expect the work to take.</small></div>
      <div class="field"><label for="rate">Value of your time (£ / hour)</label><input id="rate" type="number" min="0" max="100000" step="0.01" value="20" required><small class="field-help">The hourly amount you want your working time to cover.</small></div>
-     <div class="field"><label for="other">Products, travel and other costs (£)</label><input id="other" type="number" min="0" max="1000000" step="0.01" value="20" required><small class="field-help">Job expenses, excluding your own labour.</small></div>
+     <div class="field"><label for="other">Products, travel, overheads and other costs (£)</label><input id="other" type="number" min="0" max="1000000" step="0.01" value="20" required><small class="field-help">Include job expenses and a fair share of regular overheads, excluding your own labour.</small></div>
      <div class="field"><label for="margin">Target profit margin (%)</label><input id="margin" type="number" min="0" max="90" step="0.01" value="20" required><small class="field-help">Share of the final price left after estimated costs, not a markup.</small></div>
      <div class="field field-full"><label for="buffer">Extra allowance for unexpected costs (%)</label><input id="buffer" type="number" min="0" max="100" step="0.01" value="0" required><small class="field-help">Optional reserve added to estimated costs before calculating the price.</small></div>
     </div>
     <p class="calc-explain">All figures are estimates in pounds sterling. The calculator does not determine VAT or tax obligations.</p>
+    <p class="field-help">Your hourly value of time is treated as a job cost. The estimated surplus is not take-home pay or guaranteed profit; it is before tax and any costs you have not included.</p>
     <div class="calc-actions"><button class="btn btn-dark" type="submit">Calculate my price ↗</button><button class="btn btn-reset" type="reset">Reset example</button></div>
    </form>
    <div class="calc-result" id="result" aria-live="polite">
-    <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£125.00</div><div class="result-sub" id="breakdown">Estimated cost: £100.00 · Estimated surplus: £25.00</div>
+    <div class="result-label">Suggested selling price · based on your inputs</div><div class="result-price" id="price">£125.00</div><div class="result-sub" id="breakdown">Estimated cost including reserve: £100.00 · Estimated surplus before tax and unlisted costs: £25.00</div>
     <div class="cost-breakdown"><div class="cost-chip"><span>Labour</span><strong id="labour-cost">£80.00</strong></div><div class="cost-chip"><span>Other costs</span><strong id="other-cost">£20.00</strong></div><div class="cost-chip"><span>Reserve</span><strong id="reserve-cost">£0.00</strong></div></div>
-    <div class="result-margin" id="effective">Effective margin: 20.00%</div>
+    <div class="result-margin" id="effective">Estimated margin after reserve: 20.00%</div>
    </div>
    <p id="calcstatus" class="status" role="status"></p>
    <div class="compare-box"><h4>Already have a price in mind?</h4><p>Compare a proposed quote with your estimated costs and target margin.</p><div class="field"><label for="quote">Your proposed price (£)</label><input id="quote" type="number" min="0" max="25000000000" step="0.01" placeholder="e.g. 150"></div><div class="compare-output" id="comparison" role="status" aria-live="polite">Enter a proposed price to compare.</div></div>
    <div class="summary-tools"><h4>Keep a copy of your estimate</h4><p>Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly>Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
+   <div class="summary-tools"><h4>Help improve this calculator</h4><p>Was something unclear, missing or incorrect? Send feedback by email. Your calculation is not attached or sent automatically.</p><div class="small-actions"><a class="small-btn" href="mailto:calderform.digital@gmail.com?subject=Job%20Pricing%20Calculator%20feedback&amp;body=What%20were%20you%20trying%20to%20price%3F%0A%0AWhat%20worked%20well%3F%0A%0AWhat%20was%20unclear%2C%20missing%20or%20incorrect%3F%0A%0APlease%20do%20not%20include%20customer%20records%20or%20sensitive%20information.">Email calculator feedback</a></div></div>
    <p class="field-help">This tool provides an estimate, not financial, accounting or tax advice. It does not save your job details.</p>
   </div>
  </div>
@@ -278,15 +286,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
  </div>
 </section>
 <section class="section product-section" id="tools">
- <div class="wrap"><div class="section-head"><span class="eyebrow">The Calderform toolkit</span><h2>Useful tools, built one problem at a time.</h2><p>We are developing a small range of practical products. We will only describe something as available when customers can actually use or buy it.</p></div>
+ <div class="wrap"><div class="section-head"><span class="eyebrow">Available from Calderform</span><h2>Start with a clearer job price.</h2><p>We focus on practical tools that solve a defined problem. The free Job Pricing Calculator is currently our only public product.</p></div>
   <div class="product-grid">
-   <article class="product-card featured"><span class="product-label">Available now · Free</span><h3>Job Pricing Calculator</h3><p>Estimate a selling price from your working time, job expenses and target profit margin. Use it straight from your browser, with no account.</p><span class="availability">Ready to use ↗</span></article>
-   <article class="product-card"><span class="product-label">Private testing</span><h3>Calderform JobDesk</h3><p>A browser-based job toolkit being tested for estimates, saved job records and estimated-versus-actual cost tracking. Local browser storage; not cloud accounting software.</p><span class="availability">Not available to buy</span></article>
-   <article class="product-card"><span class="product-label">Early research</span><h3>Job Scope &amp; Change Pack</h3><p>A practical way to set out what a job includes, record assumptions and note additional work requested along the way.</p><span class="availability">Research prototype · Not a legal document</span></article>
-   <article class="product-card"><span class="product-label">Idea stage</span><h3>Quote Follow-up Tracker</h3><p>A lightweight way to keep track of outstanding quotes and when you may want to follow up. We are still checking whether it solves a real problem.</p><span class="availability">Concept only</span></article>
-   <article class="product-card"><span class="product-label">Private testing</span><h3>Job Cost Review Sheet</h3><p>Compare planned and actual labour, materials, travel and other job costs in a simple worksheet.</p><span class="availability">Not publicly available</span></article>
+   <article class="product-card featured"><span class="product-label">Available now · Free</span><h3>Job Pricing Calculator</h3><p>Estimate a selling price from your working time, job expenses and target profit margin. Use it straight from your browser, with no account.</p><a class="availability" href="#calculator">Open the free calculator ↗</a></article>
   </div>
-  <p class="product-footnote">Only the free Job Pricing Calculator is currently available. No paid products or purchases are open.</p>
+  <p class="product-footnote">Other product ideas remain in research or private testing. They are not available to buy, and we will only announce them when they are ready.</p>
  </div>
 </section>
 <section class="section" id="for-businesses">
@@ -313,18 +317,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <div class="faq-list">
    <details><summary>Is the job pricing calculator free?</summary><p>Yes. The calculator is free to use on this page and does not require an account.</p></details>
    <details><summary>Does the calculator save or send my figures?</summary><p>No. The calculator works in your browser and does not save or submit the figures you enter. Hosting providers may process technical request information to deliver the website.</p></details>
-   <details><summary>Can I buy JobDesk or the other products?</summary><p>Not yet. JobDesk and the other tools are still in private testing, research or concept development. No paid products are currently available.</p></details>
-   <details><summary>Is JobDesk cloud-based accounting software?</summary><p>No. The current JobDesk concept is a browser-based job toolkit using local browser storage. It is not cloud-synchronised accounting software, tax software or a replacement for professional advice.</p></details>
+   <details><summary>Can I buy other Calderform products?</summary><p>Not yet. The free Job Pricing Calculator is currently the only product available. Any future products will be announced only when they are ready.</p></details>
    <details><summary>Are the example prices recommendations?</summary><p>No. Examples use fictional figures to demonstrate the calculator. Your own price depends on your costs, work, customers and market.</p></details>
    <details><summary>Does the calculator include VAT or tax?</summary><p>No. It works with the figures you enter and does not determine whether VAT applies or calculate your tax obligations.</p></details>
-   <details><summary>How can I give feedback?</summary><p>We are still developing the best feedback route. Do not submit customer records, personal data or confidential financial information through informal channels.</p></details>
+   <details><summary>How can I contact Calderform or give feedback?</summary><p>For general enquiries, product support, calculator feedback, privacy questions or complaints, email <a href="mailto:calderform.digital@gmail.com?subject=Calderform%20enquiry">calderform.digital@gmail.com</a>. Please do not include passwords, payment details, customer records or other sensitive information unless it is genuinely necessary. No response time is guaranteed.</p></details>
   </div>
  </div>
 </section>
 <section class="section section-tight"><div class="wrap"><div class="final-cta"><div><span class="eyebrow">Start with one job</span><h2>Take a clearer look at what your work costs.</h2><p>Try the free calculator. Change the example figures to match a real job.</p></div><a class="btn btn-dark" href="#calculator">Open the free calculator ↗</a></div></div></section>
 </main>
 <footer class="site-footer">
- <div class="wrap"><div class="footer-top"><div><a class="brand footer-brand" href="#"><span class="brand-mark">c.</span><span>calderform</span></a><p class="footer-copy">Practical digital tools for independent UK service businesses. Built around clarity, useful work and honest trade.</p></div><div class="footer-links"><a href="#calculator">Free calculator</a><a href="#tools">Our tools</a><a href="#principles">Our principles</a><a href="#faq">FAQs</a><a href="mailto:patel.umair07@gmail.com?subject=Calderform%20privacy%20enquiry">Privacy contact</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Calderform. All rights reserved.</span><span>Public beta 0.20 · Only the free calculator is available.</span></div></div>
+ <div class="wrap"><div class="footer-top"><div><a class="brand footer-brand" href="#"><span class="brand-mark">c.</span><span>calderform</span></a><p class="footer-copy">Practical digital tools for independent UK service businesses. Built around clarity, useful work and honest trade.</p></div><div class="footer-links"><a href="#calculator">Free calculator</a><a href="#tools">Our tools</a><a href="#principles">Our principles</a><a href="#faq">FAQs</a><a href="mailto:calderform.digital@gmail.com?subject=Calderform%20enquiry">Contact Calderform</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Calderform. All rights reserved.</span><span>Public beta 0.20 · Only the free calculator is available.</span></div></div>
 </footer>
 <script>
 'use strict';
@@ -352,7 +355,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   compare();
  }
  function makeSummary(x){
-  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated surplus: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
+  const margin=x.price===0n?'not applicable':(Number(x.price-x.cost)/Number(x.price)*100).toFixed(2)+'%';
+  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated margin after reserve: '+margin,'Estimated surplus before tax and unlisted costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
  }
  function compare(){
   const q=byId('quote'),out=byId('comparison');
@@ -383,11 +387,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   current={H:H,R:R,O:O,M:M,B:B,labour:labour,cost:cost,reserve:reserve,price:price};
   revision++;
   byId('price').textContent=fmt(price);
-  byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus: '+fmt(price-cost);
+  byId('breakdown').textContent='Estimated cost including reserve: '+fmt(cost)+' · Estimated surplus before tax and unlisted costs: '+fmt(price-cost);
   byId('labour-cost').textContent=fmt(labour);
   byId('other-cost').textContent=fmt(O);
   byId('reserve-cost').textContent=fmt(reserve);
-  byId('effective').textContent=price===0n?'Effective margin: not applicable':'Effective margin: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
+  byId('effective').textContent=price===0n?'Estimated margin after reserve: not applicable':'Estimated margin after reserve: '+(Number(price-cost)/Number(price)*100).toFixed(2)+'%';
   byId('calcstatus').textContent='Estimate updated. Costs and suggested price are rounded up to the nearest penny.';
   byId('summarytext').value=makeSummary(current);
   byId('copyestimate').disabled=false;byId('printestimate').disabled=false;
@@ -402,7 +406,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   byId('quote').value='';
   calculate();
  }
- form.addEventListener('input',function(){setStale()});
+ form.addEventListener('input',function(){document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});setStale()});
  form.addEventListener('submit',function(event){event.preventDefault();calculate()});
  form.addEventListener('reset',function(event){event.preventDefault();ids.forEach(function(id){byId(id).value=byId(id).defaultValue});document.querySelectorAll('[data-preset]').forEach(function(button){button.setAttribute('aria-pressed','false')});byId('quote').value='';calculate()});
  byId('quote').addEventListener('input',compare);
