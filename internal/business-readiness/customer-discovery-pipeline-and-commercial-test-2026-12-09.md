@@ -1,3 +1,7 @@
+> **ARCHIVED — NO OUTREACH OR RECRUITMENT AUTHORISED (17 December 2026).** This document is preserved as a record of earlier research only. The prospect shortlist, business contact details, outreach drafts and interview plan below must **not** be used, sent, refreshed or treated as an active pipeline. Current owner instruction prohibits customer interviews, cold outreach, surveys and recruitment. Do not contact or follow up with any business listed here. Use only privacy-safe existing product evidence, genuine unsolicited inbound enquiries, public competitor/review evidence and approved aggregate organic metrics. No customer demand, conversion or willingness-to-pay conclusion is established here.
+
+---
+
 # Calderform — customer discovery pipeline and commercial test
 **Prepared:** 9 December 2026  
 **Status:** Internal research only. No contact has been made with the prospects below. No product build or public release is approved.
