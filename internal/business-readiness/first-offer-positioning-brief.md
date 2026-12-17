@@ -484,3 +484,45 @@ A focused public search checked whether Calderform could defensibly narrow its e
 5. Do not create a paid offer, checkout or new product from this review. JobDesk stays private HOLD; TaxDesk and ParcelDesk remain discovery-only.
 
 This review is desk research, not evidence of demand. No interviews, cold outreach, surveys, customer data collection, publication or deployment were undertaken.
+
+
+## Thirteenth-pass competitor check — 17 December 2026
+
+**Purpose:** recheck whether the current free Job Pricing Calculator has a defensible feature or positioning advantage, and whether the public market now shows a specific paid-product gap.
+
+### Newly surfaced UK-facing alternatives
+
+| Competitor | Publicly advertised scope observed | What this means for Calderform |
+|---|---|---|
+| [UK Trade Tools](https://uktradetools.com/) | Free job-pricing and profit calculators, quote generator, trade-specific tools and a mobile web app for organising jobs. | A free calculator can already be part of a broader free trade-tool ecosystem. |
+| [MMD Solutions](https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/) | Free job-profit calculator separating on-site time, travel/collection and quoting/admin time; labour allowance, materials, subcontractors, other costs and overhead; target margin and cost-rise scenario. | The more detailed time/cost breakdown is already available free. |
+| [PriceMyJob](https://pricemyjob.uk/) | Free UK job estimates, advertised UK supplier pricing, 15+ trade categories, limited monthly estimates and optional saved/PDF/photo features. | Do not claim supplier-priced or trade-specific estimate uniqueness. Vendor claims not independently verified. |
+| [CleanFlo](https://cleanflo.io/tools/) | 17 free UK cleaning-business calculators/tools spanning quoting, rates, time, VAT, staffing costs and tender pricing; wider software trial advertised separately. | A cleaning-specific expansion would face a specialist tool library, not just one calculator. |
+| [Cloudfyre](https://cloudfyre.co.uk/) | Free job calculator for labour, materials, markup, VAT and deposits, with paid usage credits for paperwork. | The calculator-to-paid-paperwork model is already visible; do not copy it without a distinct unmet need. |
+| [Markus Field](https://www.markusfield.co.uk/tools/job-pricing-calculator) | Free calculator covering owner and employee labour, subcontractors, travel/admin, overhead, contingency, callbacks, margin, discounts, VAT and deposits. | More feature breadth is not a defensible direction for a small operator. |
+| [Trustmark Trades](https://marketing.trustmarktrades.com/tools/quote-calculator/) | Free quote calculator with cost-first inputs, choice of markup or gross-margin calculation, VAT and print breakdown; explicitly avoids suggesting trade rates. | Clear explanation and transparent calculations are credible quality standards, but not unique claims. |
+| [Tradapt](https://www.tradapt.com/) | Advertises free pricing tools, regional day-rate benchmarks, quote builder, invoice generator and payment follow-up workflows. | A broad quote-to-cash toolset is already offered at no stated price on its public page. |
+| [Systemise Your Trade](https://systemiseyourtrade.com/job-profit-checker/) | Free job-profit checker with quoted price, total time, labour cost, other job costs, margin and discount impact. | Price-review and discount-impact tools are already available free. |
+
+### Competitive findings
+
+1. **The generic calculator category is saturated.** There are now multiple no-sign-up tools with labour, materials, travel, overhead, margin/markup, VAT, quote or profit-review features.
+2. **A narrow interface is not automatically differentiation.** Some competitors already combine detailed calculations with plain-language explanations, privacy statements, printable outputs and free educational material.
+3. **Do not add VAT, payroll, supplier-price, trade-benchmark, team, quote/invoice, saved-job or AI-estimation features to chase the market.** Each creates additional correctness, maintenance, privacy or support obligations without evidence that Calderform users need it.
+4. **Do not infer competitor success from advertised scope or price.** These pages do not disclose verified sales, active usage, retention or profitability. Vendor descriptions and pricing are not independent performance evidence.
+5. **No paid product gap is established.** The reviewed pages weaken the case for a generic paid workbook, quote generator, job tracker or calculator bundle. They do not establish that a particular competitor workflow is failing for a reachable Calderform buyer.
+
+### Calderform decision
+
+- Keep the Job Pricing Calculator free, stable and deliberately narrow.
+- Compete only on execution standards Calderform can verify: correct arithmetic, clear margin-versus-markup explanation, transparent assumptions, accessible mobile controls, reliable copy/print behaviour, and honest limits.
+- Keep the calculator's existing disclosure that hourly time is treated as a job cost and estimated surplus is before tax and unlisted costs.
+- Do not add benchmark rates, supplier data, VAT calculations, tax advice, annual-income planning or sector-specific claims.
+- Treat the calculator as a public demonstration and educational entry point, not a moat or proven revenue funnel.
+- Keep JobDesk private HOLD; TaxDesk and ParcelDesk discovery-only. No paid offer, price, checkout, customer pilot or launch is approved.
+
+### Evidence limits
+
+This is a search-led review of publicly visible vendor pages on 17 December 2026. It is not a hands-on functional test of each product, independent validation of vendor claims, market-size estimate, traffic/revenue check or proof of customer demand. Search-result descriptions may omit product limitations or change. No interviews, cold outreach, surveys, Calderform customer data or willingness-to-pay evidence were used.
+
+**Updated conclusion:** no new build is justified. The next useful work remains closing the existing public website's legal and operational release gates, then improving the free calculator only where a specific reliability or usability defect is evidenced.
