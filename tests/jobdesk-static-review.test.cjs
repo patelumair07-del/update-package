@@ -64,7 +64,7 @@ test('backup import enforces file-size, schema and record validation', () => {
   assert.match(html, /!validList\(b\.jobs\)/);
 });
 test('merge is the default import mode and conflicting IDs are preserved', () => {
-  assert.match(html, /<option value="merge" selected>Merge/);
+  assert.match(html, /<select id="restoreMode"><option value="merge">Merge/);
   assert.match(html, /conflicts\+\+/);
   assert.match(html, /conflicting \(kept current\)/);
 });
