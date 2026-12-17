@@ -53,17 +53,19 @@ This is not a Node CLI run, real browser acceptance, mobile visual test, print-p
 
 The prototype should not be merged into JobDesk until user evidence demonstrates that the workflows are naturally used together. Do not fragment the product portfolio without evidence either.
 
-## Discovery gate
+## Evidence gate under the current no-contact decision
 
-Before any public release or paid offer:
-1. Interview at least five operators across two or more service segments.
-2. Ask for a recent real example of scope changes, exclusions or additional work.
-3. Identify the current record-keeping method and consequence of ambiguity.
-4. Observe at least three operators completing a scope/change record using the prototype.
-5. Check whether an existing quote template, accounting tool or job-management system already solves the problem.
-6. Record negative evidence and whether users return to the tool for a second job.
+Customer interviews, observation sessions, surveys, recruitment and outreach are not authorised. Do not use the historical interview targets as active tasks.
 
-If fewer than three independent operators describe a recurring meaningful problem, stop or redesign rather than adding features.
+Before reconsidering this prototype, use only permitted evidence:
+1. Find multiple independent public examples describing a recent scope-change or exclusion problem, not generic opinions about the idea.
+2. Record the actual workaround and the stated consequence where the source provides one.
+3. Compare the workflow with free quote templates, spreadsheet tools and existing job-management products.
+4. Separate independent operator accounts from vendor marketing, affiliate content and self-promotion.
+5. Record negative evidence and cases where an existing tool already handles the task.
+6. Treat unsolicited inbound feedback as optional evidence; do not prompt for personal or customer data.
+
+A few anecdotes do not establish prevalence or willingness to pay. Do not build further, publish or offer this prototype unless a narrow, repeated gap is evidenced and the owner separately approves the next step.
 
 ## Current decision
 
