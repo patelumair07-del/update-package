@@ -436,3 +436,14 @@ A new dependency-free static regression harness was added at `tests/jobdesk-stat
 **Execution:** the exact committed static harness was executed against the fetched v0.10 source in an isolated V8 runtime with minimal Node assert/fs shims: **20/20 passed**. This is a static source check, not a native Node CLI run or browser acceptance. The existing core regression harness was also re-executed in an isolated V8 runtime with minimal Node assert/fs/vm/path/process shims: **45/45 passed**. The prior 14 December normal Node CLI result of 45/45 remains the stronger native-runtime evidence.
 
 **Limitations unchanged:** browser storage fault-injection in an actual browser, storage-clearing recovery, screen-reader review, clipboard/download behaviour and visual/mobile acceptance remain unverified. Do not promote this private v0.10 artifact to customer access. JobDesk remains private **HOLD**; no runtime source change, merge, deployment or sale occurred in this supplemental pass.
+
+
+### Native Node execution follow-up — 17 December 2026
+
+The exact committed JobDesk v0.10 HTML, core regression harness and static review harness were fetched from this branch into a separate QA workspace and executed on the connected Linux machine with Node v24.22.3.
+
+- Core regression harness: **45/45 passed under native Node**.
+- Static privacy/recovery/usability harness: its first native run exposed a harness defect (missing import of `node:assert/strict`). Added the missing import, re-fetched the committed test file and reran: **20/20 passed under native Node**.
+- The source artifact was not changed. The correction is limited to the new static test harness.
+- This closes the earlier limitation about only running the static test in an isolated V8 shim. It does not close actual browser acceptance, storage-fault injection, screen-reader, download/print or mobile checks.
+- JobDesk remains private **HOLD**. No runtime change, customer access, merge or deployment.
