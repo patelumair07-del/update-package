@@ -1,3 +1,7 @@
+> **SUPERSEDED — DO NOT USE TO CONTACT OR RECRUIT ANYONE (17 December 2026).** This is retained solely as historical research material. Calderform's current operating instruction is **no customer interviews, no cold outreach, no surveys, no recruitment and no prospect follow-up**. Do not use the conversation script, participant workflow, follow-up-permission fields or pilot suggestions below. They are not authorised activities. Current validation is limited to privacy-safe existing product behaviour where genuinely available, unsolicited inbound enquiries, public competitor/review evidence and owner-approved aggregate organic metrics. No product demand or willingness to pay is established by this historical guide.
+
+---
+
 # Customer discovery and validation guide
 
 **Status:** Internal working document  
