@@ -1,3 +1,7 @@
+> **HISTORICAL RECORD ONLY — NO FURTHER OUTREACH AUTHORISED (17 December 2026).** This file records earlier messages and public discussion research. It is not an active outreach plan, customer pipeline or permission to contact anyone. Do not follow up with the two businesses, send further invitations, recruit interview participants or use any contact details from related prospect lists. The owner’s current instruction prohibits interviews, cold outreach, surveys, recruitment and prospect follow-up. The recorded messages were sent from a personal Gmail account, not the Calderform business mailbox; do not represent them as Calderform business correspondence. No completed interviews or demand evidence are established by this record. Current evidence rules are in `internal/business-readiness/README.md`.
+
+---
+
 # Calderform — outreach and workflow evidence update
 **Prepared:** 9 December 2026  
 **Status:** Internal operating record. No public release.
