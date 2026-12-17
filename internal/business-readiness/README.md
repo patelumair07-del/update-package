@@ -332,6 +332,15 @@ No public website, production configuration, checkout, customer access, merge or
 
 ## Legal readiness recheck — 17 December 2026
 
+## Website UX and verification — 17 December 2026
+
+- Added `website-single-product-layout-2026-12-17.md` recording the responsive single-product layout improvement in draft PR #33.
+- Native Node v24.22.3 regression suite passed 41/41; root/published homepage parity confirmed.
+- GitHub Actions run #160 failed without steps/logs on retry; cause remains unknown.
+- Browser/mobile visual acceptance remains outstanding because no browser automation/runtime is available in the connected environment.
+- PR #33 remains draft; no merge or deployment.
+
+
 - Added `legal-readiness-recheck-2026-12-17.md` with current ICO fee-assessment guidance and online-provider address/identity requirements.
 - Business email remains confirmed; legal provider name and geographic establishment address remain unresolved and private.
 - ICO fee self-assessment remains outstanding; neither payment nor exemption is claimed.
