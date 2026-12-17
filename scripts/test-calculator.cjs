@@ -310,12 +310,12 @@ test("reset clears a previously entered proposed quote", () => {
 });
 
 test("single public product is presented in a balanced responsive grid", () => {
-  assert.match(html, /\.product-grid\\{display:grid;grid-template-columns:repeat\\(auto-fit,minmax\\(min\\(100%,340px\\),1fr\\)\\);gap:16px;max-width:760px\\}/);
-  assert.match(html, /<h3>Job Pricing Calculator<\\/h3>/);
-  assert.match(html, /currently our only public product/);
+  assert.ok(html.includes(".product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;max-width:760px}"));
+  assert.ok(html.includes("<h3>Job Pricing Calculator</h3>"));
+  assert.ok(html.includes("currently our only public product"));
 });
 test("product grid can expand naturally when more products become available", () => {
-  assert.match(html, /repeat\\(auto-fit,minmax\\(min\\(100%,340px\\),1fr\\)\\)/);
+  assert.ok(html.includes("repeat(auto-fit,minmax(min(100%,340px),1fr))"));
 });
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));
