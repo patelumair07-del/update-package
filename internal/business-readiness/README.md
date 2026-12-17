@@ -57,11 +57,11 @@ This review covers the current public Calderform website and the free Job Pricin
 - `contact-support-complaints-draft.md` — contact and complaint-handling procedure.
 - `technical-privacy-audit.md` — source-level review of the current public calculator, Netlify configuration and separate unpublished prototypes.
 - `jobdesk-pilot-readiness.md` — internal evidence gate for any future JobDesk pilot; JobDesk remains on HOLD.
-- `customer-discovery-guide.md` — retained historical research material only; interview-led validation is not part of the active plan.
+- `customer-discovery-guide.md` — archive-only; no interviews, surveys, recruitment or participant follow-up are authorised.
 - `first-offer-positioning-brief.md` — current product promise, unvalidated customer-segment hypotheses, offer directions and marketing claim guardrails.
-- `product-portfolio-and-metricool-execution-2026-12-10.md` — product priorities and decision gates for JobDesk, TaxDesk and ParcelDesk; current no-interview commercial evidence route; separate Calderform social-account operating rules and unpublished content drafts.
-- `customer-discovery-pipeline-and-commercial-test-2026-12-09.md` — retained historical research; prospect outreach is not an active workstream.
-- `outreach-and-workflow-evidence-update-2026-12-09.md` — historical record of earlier invitations and practitioner evidence; do not continue interview recruitment.
+- `product-portfolio-and-metricool-execution-2026-12-10.md` — historical portfolio research. Its opening JobDesk/TaxDesk/ParcelDesk priority order is superseded; a prominent archive banner points to the current one-product/HOLD decision. Do not use it as an active build queue.
+- `customer-discovery-pipeline-and-commercial-test-2026-12-09.md` — archive-only; prospect list, contact details and outreach drafts are not authorised for use.
+- `outreach-and-workflow-evidence-update-2026-12-09.md` — archive-only record of earlier messages; no follow-up or further contact is authorised. The file records that two earlier messages were sent from a personal Gmail account, not the Calderform mailbox.
 - `content-batch-01-2026-12-09.md` — four Calderform educational content drafts; not approved or published.
 - `uk-digital-business-legal-readiness-2026-12-09.md` — official UK digital-business issue-spotting and future paid-product release gates.
 - `ci-runner-failure-workaround-2026-12-09.md` — documented runner workaround, evidence from retries and fallback verification route.
