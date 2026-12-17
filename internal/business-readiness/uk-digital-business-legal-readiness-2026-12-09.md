@@ -172,3 +172,70 @@ The IPO's published fee schedule reviewed on 17 December 2026 lists a standard o
 https://www.gov.uk/government/publications/trade-mark-forms-and-fees/trade-mark-forms-and-fees
 
 **Current decision:** keep Calderform as the working trading name, but mark formal brand clearance as outstanding. Do not claim the name is trade-mark registered, legally protected, exclusive or cleared. No application or paid search has been authorised.
+
+
+## Official-source recheck and release-scope correction — 17 December 2026
+
+This addendum records a fresh read of the official sources on 17 December 2026. It is an issue-spotting update, not legal advice or owner approval.
+
+### 1. Current free website: provider information is a distinct release gate
+
+The latest available text of the Electronic Commerce (EC Directive) Regulations 2002, Regulation 6, requires an information-society-service provider to make specified information easily, directly and permanently accessible. The text includes:
+- the service provider's name;
+- the geographical address at which the provider is established; and
+- contact details, including an email address, that allow rapid and direct/effective communication.
+
+Official source: https://www.legislation.gov.uk/uksi/2002/2013/regulation/6
+
+The legislation site also exposes an amended text dated 7 May 2026. The search result continues to show the Regulation 6 provider-name, geographical-address and contact-details requirements. Do not confuse the 2026 omission of Regulation 5 with removal of Regulation 6. Recheck the consolidated legislation and obtain qualified advice if the application to this particular service or a proposed address is uncertain.
+
+**Practical consequence:** a working email alone does not resolve the known candidate gap. The candidate still needs the actual legal operator name and a suitable geographical establishment address, with the information accessible from the public site. Do not invent the name, publish a residential address without explicit owner approval, or assume a PO Box/mail-forwarding address satisfies the establishment-address requirement.
+
+### 2. Privacy notice: minimum information must match real processing
+
+The ICO's current privacy-information page was checked on 17 December 2026. It says the required information includes controller identity/contact details, purposes, lawful basis, retention periods or criteria, applicable individual rights (with the right to object clearly and separately where relevant), and the right to complain to the supervisory authority. Other items apply depending on the actual processing, including recipients, international transfers, legitimate interests, consent withdrawal and statutory/contractual requirements.
+
+Official source: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/
+
+**Important currency warning:** the ICO page expressly says this guidance is under review following changes made by the Data (Use and Access) Act. Recheck the live guidance and applicable law immediately before approval. The current draft correctly leaves several facts unresolved rather than inventing providers, transfers, lawful bases or retention periods.
+
+### 3. ICO data-protection fee: complete the self-assessment, do not guess
+
+The ICO's current self-assessment page says organisations, including sole traders, that use personal information need to pay the fee unless exempt. The self-assessment determines whether a fee is due and the amount.
+
+Official source: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/
+
+No Calderform exemption, fee tier, payment or registration is established by this research. The operator must complete the assessment for the real processing and retain its outcome. Do not claim registration or exemption until verified.
+
+### 4. Paid-sale rules: future gate, not current calculator work
+
+GOV.UK's current online-selling guidance describes requirements before an online order is placed, including trader and contact information, product/service description, price and contract/order information. It separately describes additional steps for paid digital downloads or streaming, including express agreement to immediate supply and acknowledgement of the cancellation-right consequence where applicable.
+
+Official source: https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling
+
+Calderform currently has no checkout, payment, paid download or subscription. Do not build payment/cancellation flows now or describe them as current release blockers. Re-open this gate before any paid offer is approved.
+
+### 5. Evidence-based candidate review
+
+The PR #25 changed-file list was checked on 17 December 2026. Its tracked public output currently consists of:
+- `public/index.html`
+- `public/favicon.svg`
+- `public/robots.txt`
+- `public/sitemap.xml`
+
+The candidate homepage source uses `calderform.digital@gmail.com`, but its footer/source does not currently link to a privacy notice or website terms. The two legal drafts remain in the separate internal PR #26 branch and are not release assets. This is a source/repository observation, not a live-site test.
+
+The live production site must remain unchanged until the owner has approved the operator identity/address and the factual privacy-notice inputs, the exact public output includes approved notices and accessible provider details, hosted CI has completed successfully, a deploy preview is available, and real-browser checks have been completed.
+
+### 6. Release decision
+
+**NO-GO remains in force.** This is a business release-control decision, not a legal conclusion that the current live site is unlawful.
+
+Do not:
+- merge PR #25 or publish the legal drafts;
+- add placeholder legal identity or address details;
+- claim that the ICO fee has been paid or that an exemption applies;
+- add payment, checkout, subscription or digital-download cancellation functionality;
+- promote the calculator through the new campaign while the website release hold remains.
+
+Owner decisions remain: exact legal operator name; approved geographical establishment address; actual Netlify/Gmail processing and retention facts; ICO fee self-assessment result; and a realistic mailbox-checking routine. Hosted GitHub Actions remains blocked by the previously confirmed account billing/spending-limit restriction and requires owner-side review.
