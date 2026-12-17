@@ -146,3 +146,29 @@ Sources checked 14 December 2026:
 - Electronic Commerce Regulations 2002, regulation 6: https://www.legislation.gov.uk/uksi/2002/2013/regulation/6
 
 No change to the release gate: exact operator name and suitable address remain unconfirmed. This note does not constitute legal advice or a determination that any particular address meets the law.
+
+## Calderform name and trade-mark clearance — 17 December 2026
+
+**Status: NOT CLEARED. No application submitted and no registration claimed.**
+
+A preliminary public-web search for the exact word “Calderform” did not produce a reliable, register-backed result that establishes whether the name is available. The official UK Intellectual Property Office search service was located, but an exact-name and similar-mark register search has not been completed or recorded. Do not interpret the absence of useful general-search results as evidence that the name is clear.
+
+The official GOV.UK service allows searches by keyword, phrase or image and is the correct starting point for UK registered and pending trade marks:
+- Search for a trade mark: https://www.gov.uk/search-for-trademark
+- Direct IPO keyword/phrase search: https://trademarks.ipo.gov.uk/ipo-tmtext/start
+
+Before investing further in the brand or applying to register it:
+1. Search the exact word **Calderform**.
+2. Search close spellings, phonetic equivalents, spacing variants and visually similar marks.
+3. Review the goods and services descriptions and relevant classes for software, downloadable tools, business services and any future products actually intended; do not select classes solely from a generic list.
+4. Check each potentially relevant result's current status, owner, filing/priority dates and exact goods/services. Include pending applications and comparable UK rights.
+5. Search for unregistered use of similar names in the relevant market. A register search cannot identify every unregistered right or passing-off risk.
+6. Record the date, search terms, relevant results and official record links. Escalate a material conflict to a UK trade-mark attorney before committing to the name or filing.
+
+The UK government's business guidance says a search should cover identical or similar marks in relevant goods/services and warns that unregistered marks may also be protected through passing off. A search is a risk check, not a guarantee of availability:
+https://www.nibusinessinfo.co.uk/content/how-search-trade-marks
+
+The IPO's published fee schedule reviewed on 17 December 2026 lists a standard online UK trade-mark application at £205; the IPO search service is free. This is a cost reference only, not a recommendation to apply before clearance and class selection:
+https://www.gov.uk/government/publications/trade-mark-forms-and-fees/trade-mark-forms-and-fees
+
+**Current decision:** keep Calderform as the working trading name, but mark formal brand clearance as outstanding. Do not claim the name is trade-mark registered, legally protected, exclusive or cleared. No application or paid search has been authorised.
