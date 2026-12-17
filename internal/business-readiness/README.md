@@ -317,3 +317,9 @@ No public website, production configuration, checkout, customer access, merge or
 4. Finalise factual privacy information and terms/IP position only after the above inputs and asset-rights evidence are confirmed.
 5. Obtain an actual Netlify Deploy Preview and inspect the built output. Then run the 39-case suite under native Node, inspect desktop/mobile browser behaviour, keyboard, clipboard and print.
 6. Keep PR #25 draft/unmerged and production unchanged until explicit release approval.
+
+
+### JobDesk private QA follow-up — 17 December 2026
+- The existing JobDesk core regression harness was re-executed against the fetched v0.10 source in isolated V8 with minimal Node compatibility shims: 45/45 passed. The prior 14 December native Node CLI run also recorded 45/45.
+- Added and executed 20 static privacy/recovery/usability checks: 20/20 passed. Coverage includes local-only storage, no external/network dependencies or dynamic HTML sinks, label associations, storage read-back/cross-tab guards, raw rescue, backup/import validation, CSV formula protection and print-data separation.
+- These are source/harness checks, not a substitute for browser storage fault injection, data-clearing recovery, screen-reader or mobile/visual acceptance. JobDesk remains private HOLD. No customer access or launch.
