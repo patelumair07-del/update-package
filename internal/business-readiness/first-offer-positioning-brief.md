@@ -117,6 +117,7 @@ Avoid:
 ## Historical validation milestones — superseded
 
 The interview-led milestones previously listed here are retained in the document history but are not part of the active Calderform plan. The owner has decided not to conduct customer interviews. Do not recruit interviewees or make interviews a prerequisite for business development.
+
 The active no-interview evidence route is set out in the owner direction update below. It relies on public market evidence, existing privacy-safe product signals and genuine unsolicited inbound contact. This can inform decisions but cannot establish willingness to pay on its own.
 
 ## Go/no-go rule
@@ -236,7 +237,8 @@ That is useful as a simple starting point, but it is not a defensible feature ad
 2. **Keep the calculator free and narrow for now.** Its role is a low-friction demonstration of Calderform's practical, transparent approach, not a validated paid offer or a moat.
 3. **Do not claim it is the UK's leading, most complete or uniquely capable calculator.** The public market evidence contradicts any such claim.
 4. **Compete on execution, not feature count:** reliable arithmetic, clear explanation of margin versus markup, honest limits, privacy-minimising behaviour, fast mobile use and dependable copy/print output.
-5. **Treat distribution as the next testable constraint.** Improve discoverability and useful educational content only where it can be done truthfully and without publishing unapproved claims. Measure available platform-native reach and genuine inbound product questions; do not add invasive analytics to manufacture conversion data.6. **Keep paid product development paused.** No reviewed competitor gap establishes a sufficiently distinct Calderform paid offer. JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only.
+5. **Treat distribution as the next testable constraint.** Improve discoverability and useful educational content only where it can be done truthfully and without publishing unapproved claims. Measure available platform-native reach and genuine inbound product questions; do not add invasive analytics to manufacture conversion data.
+6. **Keep paid product development paused.** No reviewed competitor gap establishes a sufficiently distinct Calderform paid offer. JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only.
 
 ### Evidence limits
 
@@ -355,6 +357,7 @@ Source: https://www.ownboss.co.uk/ (inspected 14 December 2026).
 UK Trade Tools advertises free job pricing/profit calculators, a mobile web app that saves quotes and organises jobs, and a £9.99 one-off Excel toolkit for pricing, cost recording and profit tracking. Its homepage also has a trade quote generator, builder quote calculator and other trade-specific calculators.
 
 Source: https://uktradetools.com/ (inspected 14 December 2026).
+
 ### Commercial implications
 
 1. The competitive set now includes free multi-tool libraries, trade-specific calculators, quote/invoice generators, mobile job organisation and low-cost downloadable workbooks.
@@ -475,6 +478,65 @@ A focused public search checked whether Calderform could defensibly narrow its e
 
 ### Commercial decision
 1. No niche calculator build passes the differentiation gate.
+2. Keep the existing calculator generic and stable; preserve its explicit assumptions, margin-vs-markup explanation, no-VAT-calculation warning and local-only/no-save privacy claims.
+3. The only low-risk improvement path is educational clarity around the tool's actual calculation: define the hourly labour value, distinguish margin from markup, explain what belongs in other costs, and show one transparent worked example. Do not add unsupported benchmark rates.
+4. Treat platform-specific or trade-specific pages as content experiments only if they answer a distinct question and do not disguise the generic calculator as specialist software. No auto-generated thin SEO pages.
+5. Do not create a paid offer, checkout or new product from this review. JobDesk stays private HOLD; TaxDesk and ParcelDesk remain discovery-only.
+
+This review is desk research, not evidence of demand. No interviews, cold outreach, surveys, customer data collection, publication or deployment were undertaken.
+
+
+## Thirteenth-pass competitor check — 17 December 2026
+
+**Purpose:** recheck whether the current free Job Pricing Calculator has a defensible feature or positioning advantage, and whether the public market now shows a specific paid-product gap.
+
+### Newly surfaced UK-facing alternatives
+
+| Competitor | Publicly advertised scope observed | What this means for Calderform |
+|---|---|---|
+| [UK Trade Tools](https://uktradetools.com/) | Free job-pricing and profit calculators, quote generator, trade-specific tools and a mobile web app for organising jobs. | A free calculator can already be part of a broader free trade-tool ecosystem. |
+| [MMD Solutions](https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/) | Free job-profit calculator separating on-site time, travel/collection and quoting/admin time; labour allowance, materials, subcontractors, other costs and overhead; target margin and cost-rise scenario. | The more detailed time/cost breakdown is already available free. |
+| [PriceMyJob](https://pricemyjob.uk/) | Free UK job estimates, advertised UK supplier pricing, 15+ trade categories, limited monthly estimates and optional saved/PDF/photo features. | Do not claim supplier-priced or trade-specific estimate uniqueness. Vendor claims not independently verified. |
+| [CleanFlo](https://cleanflo.io/tools/) | 18 free UK cleaning-business calculators/tools spanning quoting, rates, time, VAT, staffing costs and tender pricing; wider software trial advertised separately. | A cleaning-specific expansion would face a specialist tool library, not just one calculator. |
+| [Cloudfyre](https://cloudfyre.co.uk/) | Free job calculator for labour, materials, markup, VAT and deposits, with paid usage credits for paperwork. | The calculator-to-paid-paperwork model is already visible; do not copy it without a distinct unmet need. |
+| [Markus Field](https://www.markusfield.co.uk/tools/job-pricing-calculator) | Free calculator covering owner and employee labour, subcontractors, travel/admin, overhead, contingency, callbacks, margin, discounts, VAT and deposits. | More feature breadth is not a defensible direction for a small operator. |
+| [Trustmark Trades](https://marketing.trustmarktrades.com/tools/quote-calculator/) | Free quote calculator with cost-first inputs, choice of markup or gross-margin calculation, VAT and print breakdown; explicitly avoids suggesting trade rates. | Clear explanation and transparent calculations are credible quality standards, but not unique claims. |
+| [Tradapt](https://www.tradapt.com/) | Advertises free pricing tools, regional day-rate benchmarks, quote builder, invoice generator and payment follow-up workflows. | A broad quote-to-cash toolset is already offered at no stated price on its public page. |
+| [Systemise Your Trade](https://systemiseyourtrade.com/job-profit-checker/) | Free job-profit checker with quoted price, total time, labour cost, other job costs, margin and discount impact. | Price-review and discount-impact tools are already available free. |
+
+### Competitive findings
+
+1. **The generic calculator category is saturated.** There are now multiple no-sign-up tools with labour, materials, travel, overhead, margin/markup, VAT, quote or profit-review features.
+2. **A narrow interface is not automatically differentiation.** Some competitors already combine detailed calculations with plain-language explanations, privacy statements, printable outputs and free educational material.
+3. **Do not add VAT, payroll, supplier-price, trade-benchmark, team, quote/invoice, saved-job or AI-estimation features to chase the market.** Each creates additional correctness, maintenance, privacy or support obligations without evidence that Calderform users need it.
+4. **Do not infer competitor success from advertised scope or price.** These pages do not disclose verified sales, active usage, retention or profitability. Vendor descriptions and pricing are not independent performance evidence.
+5. **No paid product gap is established.** The reviewed pages weaken the case for a generic paid workbook, quote generator, job tracker or calculator bundle. They do not establish that a particular competitor workflow is failing for a reachable Calderform buyer.
+
+### Calderform decision
+
+- Keep the Job Pricing Calculator free, stable and deliberately narrow.
+- Compete only on execution standards Calderform can verify: correct arithmetic, clear margin-versus-markup explanation, transparent assumptions, accessible mobile controls, reliable copy/print behaviour, and honest limits.
+- Keep the calculator's existing disclosure that hourly time is treated as a job cost and estimated surplus is before tax and unlisted costs.
+- Do not add benchmark rates, supplier data, VAT calculations, tax advice, annual-income planning or sector-specific claims.
+- Treat the calculator as a public demonstration and educational entry point, not a moat or proven revenue funnel.
+- Keep JobDesk private HOLD; TaxDesk and ParcelDesk discovery-only. No paid offer, price, checkout, customer pilot or launch is approved.
+
+### Evidence limits
+
+This is a search-led review of publicly visible vendor pages on 17 December 2026. It is not a hands-on functional test of each product, independent validation of vendor claims, market-size estimate, traffic/revenue check or proof of customer demand. Search-result descriptions may omit product limitations or change. No interviews, cold outreach, surveys, Calderform customer data or willingness-to-pay evidence were used.
+
+**Updated conclusion:** no new build is justified. The next useful work remains closing the existing public website's legal and operational release gates, then improving the free calculator only where a specific reliability or usability defect is evidenced.
+
+
+### Direct page inspection correction — 17 December 2026
+
+The search-led notes above were followed by direct inspection of three competitor pages:
+
+- **MMD Solutions' job-profit calculator:** the page explicitly separates on-site hours, travel/collection hours and quoting/admin hours; includes owner labour allowance, materials, team/subcontractors, other costs and overhead allocation; explains margin versus markup; shows a 10% cost-rise scenario; and offers print/save-to-PDF. It states that the calculator is free, requires no signup and keeps figures in the browser tab without saving or sending them. This is a particularly close functional comparison to Calderform's current tool. Source: https://mmd-solutions.co.uk/tools/trade-job-profit-calculator/ (direct page inspection, 17 December 2026).
+- **UK Trade Tools:** its job-price calculator includes labour, materials, other job costs, target margin or markup, VAT and a breakdown; the page promotes a quote generator, builder quote calculator, mobile web app and a £9.99 one-off Excel toolkit. The page states that the calculator's figures remain in the browser and are not saved. Source: https://uktradetools.com/calculators/job-price (direct page inspection, 17 December 2026).
+- **CleanFlo:** its current page states **18** free tools (not 17 as the earlier search snippet showed), including quoting, price-per-square-metre, hourly-rate, VAT, profit-margin, invoice, staffing-cost, holiday-entitlement, time-estimation, chemical-dilution and tender calculators. It advertises a separate 14-day software trial followed by £19.99/month. Source: https://cleanflo.io/tools/ (direct page inspection, 17 December 2026).
+
+**Correction:** the earlier row's CleanFlo count is updated from 17 to 18 to match the directly inspected page. Competitor feature and price statements remain descriptions of vendor advertising, not independent verification of accuracy, adoption or sales.
 
 
 ## Fourteenth-pass operator complaint and workflow evidence — 17 December 2026
@@ -483,30 +545,30 @@ A focused public search checked whether Calderform could defensibly narrow its e
 
 ### Public sources inspected
 
-- **Window Cleaning Forums — Squeegee alternative discussion (20 November 2018):** one operator reported invoice/reminder emails remaining pending or failing, customer confusion about whether invoices had arrived, and a lack of alerts for failed messages. The author also described manually checking sends and considering alternatives. Source: https://windowcleaningforums.co.uk/threads/need-an-alternative-to-the-squeegee-app.27964/
-- **Window Cleaning Forums — Cleaner Planner SMS feature (18 January 2020):** one operator valued reusable, personalised SMS templates with customer-name and outstanding-balance fields, while describing the quote/job/invoice flow as confusing and the SMS feature in an alternative as too basic. Replies also described support/chat and performance frustrations. Source: https://windowcleaningforums.co.uk/threads/cleaner-planner-sms-feature.31236/
-- **Window Cleaning Forums — Best Software recommendations (23 March 2020):** the discussion includes operators returning to spreadsheets after software issues, and one operator valuing historic quotes, transaction history and the date a customer's price last changed. Other contributors described the importance of route mapping and active/inactive customer migration. Source: https://windowcleaningforums.co.uk/threads/best-software-recomendations.31774/
-- **Window Cleaning Forums — Anyone for new software? (5 February 2025):** one contributor described a feature-heavy system as difficult to teach staff, with many functions cluttering the workflow. The wider thread includes requests around holiday blocking, calendar conflicts, route optimisation and visibility of sent customer messages. Source: https://windowcleaningforums.co.uk/threads/anyone-for-new-software.39868/
+- **Window Cleaning Forums — Squeegee alternative discussion (20 November 2018):** one operator reported invoice/reminder emails remaining pending or failing, customer confusion about whether invoices had arrived, and a lack of alerts for failed messages. Source: https://windowcleaningforums.co.uk/threads/need-an-alternative-to-the-squeegee-app.27964/
+- **Window Cleaning Forums — Cleaner Planner SMS feature (18 January 2020):** one operator valued reusable, personalised SMS templates with customer-name and outstanding-balance fields, while describing the quote/job/invoice flow as confusing and the SMS feature in an alternative as too basic. Source: https://windowcleaningforums.co.uk/threads/cleaner-planner-sms-feature.31236/
+- **Window Cleaning Forums — Best Software recommendations (23 March 2020):** the discussion includes operators returning to spreadsheets after software issues, and one operator valuing historic quotes, transaction history and the date a customer's price last changed. Source: https://windowcleaningforums.co.uk/threads/best-software-recomendations.31774/
+- **Window Cleaning Forums — Anyone for new software? (5 February 2025):** one contributor described a feature-heavy system as difficult to teach staff; the wider thread includes requests around holiday blocking, calendar conflicts, route optimisation and visibility of sent customer messages. Source: https://windowcleaningforums.co.uk/threads/anyone-for-new-software.39868/
 - **Window Cleaning Forums — Squeegee/GoCardless/Stripe advice (24 June 2025):** one operator described a spreadsheet-based workflow becoming burdensome with several hundred customers; replies were mixed, including users who valued automation and others who disliked payment matching or text-message costs. Source: https://windowcleaningforums.co.uk/threads/squeegee-gocardless-stripe-advice-please.40251/
-- **Apple App Store — Tradify reviews:** individual reviews from 2021 describe setup friction, unreliable outgoing estimates/enquiries and limited offline access; another reviewer requested supplier-price-list import and other integrations. These are dated, individual app-store reports, not a current functional audit. Source: https://apps.apple.com/gb/app/tradify-quote-invoice-tool/id984378901
+- **Apple App Store — Tradify reviews:** individual reviews from 2021 describe setup friction, unreliable outgoing estimates/enquiries and limited offline access. These are dated, individual reports, not a current functional audit. Source: https://apps.apple.com/gb/app/tradify-quote-invoice-tool/id984378901
 
 ### Repeated themes and confidence
 
 | Theme | What the public evidence supports | Confidence |
 |---|---|---|
 | Outgoing communication visibility | More than one discussion raises uncertainty or friction around whether messages/invoices were sent, received or visible in history. | Low–moderate signal; small, self-selected forum sample |
-| Historical customer/job records | Historic quote, payment and price-change history is valued by at least one operator; migration accuracy appears in the wider discussions. | Low signal; specific anecdotes |
+| Historical customer/job records | Historic quote, payment and price-change history is valued by at least one operator; migration accuracy appears in wider discussions. | Low signal; specific anecdotes |
 | Workflow simplicity | Several contributors describe confusing or feature-heavy software and prefer simpler workflows or spreadsheets. | Low–moderate signal; subjective and segment-specific |
 | Reusable message templates | One detailed discussion values customisable SMS templates and reusable tokens. | Low signal; one detailed thread |
 | Calendar/route coordination | Requests appear around holiday blocks, calendar conflicts and route ordering. | Low signal; not a demonstrated unmet market gap |
 
 ### Commercial interpretation
 
-1. **Do not build another CRM, scheduler, messaging platform or invoicing system.** The requirements would create integrations, delivery guarantees, customer-data processing and support obligations that are not appropriate for a solo-founder first offer.
-2. **Do not infer a stand-alone product from message-delivery complaints.** Reliable delivery depends on third-party email/SMS infrastructure and provider status. A Calderform product could not honestly guarantee delivery without integration and monitoring that it does not currently have.
+1. **Do not build another CRM, scheduler, messaging platform or invoicing system.** These would create integrations, delivery guarantees, customer-data processing and support obligations that are not appropriate for a solo-founder first offer.
+2. **Do not infer a stand-alone product from message-delivery complaints.** Reliable delivery depends on third-party email/SMS infrastructure. Calderform cannot guarantee delivery without integrations and monitoring it does not currently have.
 3. **Historical records and migration are not automatically a product gap.** The discussions show that history matters to some operators, but they do not show that a small standalone tool can replace existing records safely or that buyers would pay for it.
 4. **Simplicity is a design constraint, not a unique selling point.** A small tool should solve one clearly bounded task without recreating an all-in-one suite.
-5. **The most useful follow-up research question is narrower:** when an operator disputes whether a customer communication or price change happened, what evidence do they currently retain, where is it stored, and what practical consequence follows? Public evidence is not yet sufficient to answer this.
+5. **The most useful follow-up research question is narrower:** when an operator disputes whether a customer communication or price change happened, what evidence do they currently retain, where is it stored, and what practical consequence follows?
 6. **No build decision follows.** JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only; no paid offer or price is approved.
 
 ### Next research filter
@@ -520,6 +582,6 @@ Only reopen an opportunity if independent, recent sources establish all of the f
 
 ### Evidence limitations
 
-The sources span 2018–2025, are self-selected discussions and individual app-store reviews, and may describe issues that vendors have since fixed. They are not representative samples, current hands-on product tests, proof of market size, proof of customer churn or evidence of willingness to pay. Positive and contrary experiences are present in the same discussions. No Calderform customers were contacted, no survey was run, and no product was built or launched as a result.
+The sources span 2018–2025, are self-selected discussions and individual app-store reviews, and may describe issues vendors have since fixed. They are not representative samples, current hands-on product tests, proof of market size, proof of churn or evidence of willingness to pay. No Calderform customers were contacted and no survey was run.
 
 **Decision:** use these findings to guide further evidence review only. Do not turn them into marketing claims or a product specification.
