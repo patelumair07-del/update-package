@@ -355,7 +355,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   compare();
  }
  function makeSummary(x){
-  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated margin after reserve: '+(Number(x.price-x.cost)/Number(x.price)*100).toFixed(2)+'%','Estimated surplus before tax and unlisted costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
+  const margin=x.price===0n?'not applicable':(Number(x.price-x.cost)/Number(x.price)*100).toFixed(2)+'%';
+  return ['CALDERFORM — JOB PRICE ESTIMATE','Working time: '+(Number(x.H)/100)+' hours','Hourly value of time: '+fmt(x.R),'Labour allowance: '+fmt(x.labour),'Other job costs: '+fmt(x.O),'Contingency reserve: '+fmt(x.reserve),'Estimated total cost: '+fmt(x.cost),'Target profit margin: '+(Number(x.M)/100)+'%','Suggested selling price: '+fmt(x.price),'Estimated margin after reserve: '+margin,'Estimated surplus before tax and unlisted costs: '+fmt(x.price-x.cost),'','Illustrative estimate only. Not an invoice, binding quote, accounting or tax advice. GBP; VAT and taxes are not calculated.'].join('\n');
  }
  function compare(){
   const q=byId('quote'),out=byId('comparison');
