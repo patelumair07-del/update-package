@@ -585,3 +585,44 @@ Only reopen an opportunity if independent, recent sources establish all of the f
 The sources span 2018–2025, are self-selected discussions and individual app-store reviews, and may describe issues vendors have since fixed. They are not representative samples, current hands-on product tests, proof of market size, proof of churn or evidence of willingness to pay. No Calderform customers were contacted and no survey was run.
 
 **Decision:** use these findings to guide further evidence review only. Do not turn them into marketing claims or a product specification.
+
+
+## Solo-founder commercial filter and research priority — 17 December 2026
+
+This section applies the current owner direction: Calderform is operated by one founder, with no planned cold outreach, interviews, surveys or recruitment. The business model must be supportable without a team or paid infrastructure.
+
+### Operating model Calderform should prefer
+
+- **One clear buyer and one job-to-be-done.** Avoid broad platforms and multi-role workflows.
+- **Self-serve delivery.** A buyer should be able to understand, purchase (if later approved), use and recover the product without a scheduled onboarding call.
+- **Low data responsibility.** Prefer tools that process locally or handle minimal business data. Avoid storing customer, payment, health, tax or identity records unless there is a compelling and properly funded reason.
+- **No third-party delivery dependency.** Avoid products whose core promise depends on sending email/SMS, synchronising calendars, processing payments or guaranteeing carrier events.
+- **Bounded support.** Clear scope, instructions, known limitations and a support route that can be handled asynchronously. Do not promise instant support or an SLA that one person cannot reliably meet.
+- **Low fixed cost.** No paid APIs, mandatory subscriptions or infrastructure commitments before a real customer problem and a contribution model are established.
+- **A measurable outcome.** The product should save a defined amount of time, reduce a repeated error, or make a decision materially clearer. Feature count is not the outcome.
+- **No recurring subscription by default.** A subscription requires recurring value and ongoing support. A one-off product may be more appropriate if the job is occasional, but only if it offers a clear advantage over free alternatives.
+
+### Research-priority ranking from the fourteenth pass
+
+| Research theme | Evidence observed | Delivery burden for a solo founder | Current decision |
+|---|---|---|---|
+| Communication visibility and proof | Appears in more than one public discussion, but reports are old and context-specific. | High if integrations/delivery monitoring are required; lower only if a narrow manual workflow is proven useful. | Investigate the exact consequence only; do not build a messaging product. |
+| Historic price/job records and migration | Some operators value history and describe migration issues. | High reliability and data-integrity expectations; strong existing software overlap. | Do not build a CRM or migration tool on current evidence. |
+| Workflow simplicity | Appears across multiple discussions, but is subjective and varies by operator. | Low as a design principle; high as a standalone product claim. | Apply to every Calderform tool; do not sell "simple" without a concrete outcome. |
+| Reusable message templates | One detailed discussion gives a specific use case. | Low technical burden, but templates are easy to copy and already built into competing tools. | Not a paid-product candidate without a stronger distinct workflow. |
+| Calendar, route and holiday coordination | Several feature requests appear in public discussions. | Very high integration and ongoing support burden. | Reject for Calderform's first paid offer. |
+
+### Current commercial decision
+
+No research theme currently meets the evidence threshold for a product build. The communication-record theme is the only one worth keeping on a narrow research watchlist, because the problem is described in more than one discussion. That is not a recommendation to build it: the evidence is dated, the sample is self-selected, and the likely integration burden is high.
+
+The business should therefore continue with this model:
+
+1. Keep the free Job Pricing Calculator as the public demonstration product.
+2. Use educational content to explain pricing decisions and demonstrate the existing tool, without claiming unique capability or proven savings.
+3. Record only real aggregate distribution metrics and unsolicited inbound enquiries when available.
+4. Continue public-source research on one narrowly defined operational problem at a time.
+5. Build nothing paid until a small, supportable outcome passes the evidence gate and its unit economics can be calculated from real operating assumptions.
+
+**Solo-founder rule:** if a product needs constant customer support, multiple external integrations, sensitive hosted records or frequent manual intervention to deliver its core promise, it is not an acceptable first Calderform offer unless the commercial case clearly funds that burden.
+
