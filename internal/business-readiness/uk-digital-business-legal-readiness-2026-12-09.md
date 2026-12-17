@@ -252,3 +252,29 @@ Sources checked 17 December 2026:
 This is guidance, not a blanket guarantee that any virtual office, registered-office package or mail service is acceptable for Regulation 6. The operator would need permission, a genuine regular relationship where relying on this guidance, and a reliable process ensuring legal correspondence is received and brought to the operator's attention. Confirm the exact arrangement with a qualified adviser if uncertain.
 
 **Practical owner decision:** if the operator does not want a residential address displayed, first check whether an existing accountant or solicitor is willing to provide an appropriate address and handle correspondence. Do not buy a virtual-office or mail-forwarding service on the assumption that it solves this requirement. No address provider has been selected or contacted by Calderform.
+
+
+## Address decision — privacy-preserving default, 17 December 2026
+
+**Operating decision:** do not publish the owner's residential address by default. Do not purchase an address service or contact a third party without explicit owner approval. This is a privacy preference and investigation route, not a claim that the website's legal address requirement has been met.
+
+### Distinguish the two address questions
+
+1. **Website / service-provider disclosure:** Regulation 6(1)(b) of the Electronic Commerce Regulations requires the geographical address at which the service provider is established to be easily, directly and permanently accessible. Business Companion's Trading Standards-backed guidance says a home-based trader may be able to use the address of a business with which they have regular contact (for example, an accountant or solicitor); it says PO Boxes and mail-forwarding companies should not be used. This is guidance, not a statutory safe harbour or guarantee that a virtual-office product qualifies.
+2. **ICO public register:** GOV.UK's ICO fee guidance says a home-based business that does not want its home address on the ICO public register may provide a PO Box or alternative address. That is an ICO-register privacy option; it does **not** establish that the same address meets Regulation 6 for the public website.
+
+Sources rechecked 17 December 2026:
+- Regulation 6 consolidated legislation: https://www.legislation.gov.uk/uksi/2002/2013/body/2026-05-07
+- Business Companion, consumer contracts / distance sales: https://www.businesscompanion.info/en/quick-guides/distance-sales/consumer-contracts-distance-sales
+- Business Companion, model contract terms: https://www.businesscompanion.info/focus/guidance-for-online-businesses/model-contract-terms
+- GOV.UK, pay the data protection fee / public register address: https://www.gov.uk/data-protection-register-notify-ico-personal-data
+
+### Order of investigation — no purchase or contact authorised
+
+1. Check whether the owner already has a genuine, regular professional relationship with an accountant or solicitor who is willing to provide an appropriate geographical address and handle official correspondence.
+2. If such a relationship exists, verify permission, the exact address format, physical receipt of legal correspondence, forwarding/notification arrangements, and whether the arrangement is appropriate for the operator's actual establishment and service. Obtain qualified advice if uncertain.
+3. If no existing professional relationship qualifies, pause and obtain advice on lawful alternatives before paying for any virtual office or address product. Do not assume a registered-office-only service, PO Box, mail drop or mail-forwarding provider is suitable.
+4. Separately, when completing the ICO fee self-assessment, decide what address may be used for the ICO public register under the ICO/GOV.UK process. Do not copy that choice into the website footer without separately checking Regulation 6.
+5. Until a suitable website address and the operator's exact legal name are verified, keep the website release on HOLD and do not publish placeholder details.
+
+No accountant, solicitor, address provider or regulator has been contacted by this work. No address service has been purchased. No owner address has been inserted into public or repository content.
