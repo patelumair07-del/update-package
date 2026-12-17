@@ -274,7 +274,7 @@ No public website, production configuration, checkout, customer access, merge or
 - PR #25 remains draft, unmerged and undeployed. Production has not been changed.
 - Fixed a real zero-cost edge case in the candidate calculator: the generated estimate summary previously divided by a zero suggested price and could show `NaN%`, even though the on-screen result correctly said the margin was not applicable.
 - The candidate now writes `not applicable` for a zero suggested price. The root homepage and `public/index.html` are byte-identical at the Git blob level.
-- Added a 39th regression case asserting that the zero-price summary reports `not applicable` and never `NaN`. Source and test are read back from GitHub; the new test has not been executed because the hosted Actions job is blocked before steps and the connected terminal did not return a result in this pass.
+- Added a 39th regression case asserting that the zero-price summary reports `not applicable` and never `NaN`. The exact committed 39-case harness was subsequently executed against the fetched candidate homepage in an isolated V8 runtime with minimal `assert`/`fs`/`vm` shims: **39/39 passed**. This is stronger than a source-only review but is **not** a native Node CLI run, hosted GitHub Actions run or Netlify build.
 - The existing release blockers remain: no approved public privacy/terms pages, legal operator identity/address unresolved, hosting/email retention facts incomplete, ICO fee self-assessment not recorded, no verified Deploy Preview, and no current real-browser/mobile acceptance.
 
 ### Product portfolio
@@ -288,3 +288,32 @@ No public website, production configuration, checkout, customer access, merge or
 2. Obtain a real Deploy Preview and inspect its built output.
 3. Run the full 39-case suite and browser/mobile/keyboard/copy/print acceptance when a permitted execution route is available.
 4. Keep all candidate changes unmerged and production unchanged until explicit release approval.
+
+
+## Release-gate recheck — 17 December 2026 (continued)
+
+### Candidate source and regression evidence
+- Re-fetched PR #25 root `index.html`, `public/index.html`, `scripts/test-calculator.cjs` and `netlify.toml` from the candidate branch.
+- Root and publish homepage are byte-identical: both Git blob SHA `fa79112be9e439a3af813e5f740b1b983c5c1e1d`.
+- The committed regression harness contains 39 named cases (test blob SHA `f4808fe60985fea54dcf60370004002e3e47c9eb`). The exact harness was executed against the fetched homepage and Netlify config in an isolated V8 runtime using minimal compatibility shims for Node's `assert/strict`, `fs.readFileSync` and `vm.runInNewContext`: **39/39 passed**. This includes the zero-price summary regression, the CSP and Permissions-Policy configuration assertions, accessibility source checks, presets, rounding boundaries, invalid inputs, stale-result handling and proposed-price comparisons.
+- This is **not** a native Node CLI execution, hosted GitHub Actions run, Netlify build or real-browser/mobile acceptance. The latest hosted run on the candidate head remains run `50033203108` / #155, failed before any steps were returned. Do not report hosted CI as passing.
+- A separate 9-point source/configuration check passed for the exact Google verification tag, canonical and Open Graph URLs, old-hostname removal, crawler-file contents, sitemap homepage entry, Netlify publish directory and test-before-copy build command. These are source/config checks, not proof that the live service serves those files.
+- Source inspection found no external script URLs, `fetch`, `XMLHttpRequest`, `sendBeacon`, browser storage APIs or direct `document.cookie` use in the candidate homepage. The calculator form has no submission endpoint. This does not establish hosting-layer request-log fields/retention, injected platform behaviour, Gmail processing or actual deployed network behaviour.
+- The candidate FAQ provides a mailto contact route for general enquiries, product support, calculator feedback, privacy questions and complaints. It does not establish a mailbox monitoring frequency or response-time commitment. The candidate has no published privacy-notice or terms page in its four-file `public/` output; privacy/terms drafts remain internal and unapproved.
+- Attempts to fetch the production site and conventional PR preview URL through the available web inspection path returned inaccessible responses. No current preview or production status is asserted from those failed fetches. The last recorded production inspection remains the 15 December audit above.
+
+### Current legal and data-protection issue spotting
+- Regulation 6 of the Electronic Commerce (EC Directive) Regulations 2002 requires covered service providers to make the provider's name, geographical establishment address and effective contact details easily, directly and permanently accessible. The current candidate's trading name and business email do not resolve the missing legal operator identity and geographical address. The 7 May 2026 consolidated text was checked: https://www.legislation.gov.uk/uksi/2002/2013/body/2026-05-07
+- Do not publish a home address, substitute PO Box or invent a business address to clear this gate. Keep the address unresolved until the owner chooses a lawful, accurate and privacy-acceptable solution. Do not publish any personal residential information without explicit approval.
+- ICO guidance says businesses and sole traders processing personal data as controllers generally need to pay the data protection fee unless an exemption applies. The fee exemptions apply only where personal data is processed solely for the listed exempt purposes; the ICO self-assessment is the route to determine the position. Calderform's support mailbox may receive identifiable enquiries or complaint information, so no exemption should be assumed from the fact that calculator inputs remain in-browser. Complete the factual self-assessment before deciding; no payment or registration action was performed. Sources: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/ and https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee/exemptions
+- The GOV.UK fee page says the public register includes organisation name and address and provides an alternative-address route for home-based businesses that do not want a residential address shown. That does not itself solve the separate website geographical-establishment-address requirement; assess the two requirements separately: https://www.gov.uk/data-protection-register-notify-ico-personal-data
+- Added an internal solo-founder complaints/support handling draft at `internal/business-readiness/complaints-and-support-handling-draft-2026-12-17.md`. It sets a minimal triage and recordkeeping process without a CRM or invented SLA. It is not a published policy and needs owner approval.
+- Privacy notice, terms, retention schedule, legal operator identity/address, ICO fee position and support checking routine remain unresolved. No public release is authorised.
+
+### Immediate sequence
+1. Owner confirms the real legal operator name and decides whether an appropriate geographical establishment address can be disclosed without exposing a private residence.
+2. Owner completes the ICO fee self-assessment against actual mailbox and other processing; determine fee/exemption before making any claim.
+3. Verify actual Netlify request/log settings, retention and access; verify Gmail mailbox security/access/retention. Do not fill these from generic vendor assumptions.
+4. Finalise factual privacy information and terms/IP position only after the above inputs and asset-rights evidence are confirmed.
+5. Obtain an actual Netlify Deploy Preview and inspect the built output. Then run the 39-case suite under native Node, inspect desktop/mobile browser behaviour, keyboard, clipboard and print.
+6. Keep PR #25 draft/unmerged and production unchanged until explicit release approval.
