@@ -20,7 +20,7 @@ Prepared: 7 December 2026.
 - PR #25 remains a draft candidate and is not deployed. Its current homepage candidate uses `calderform.digital@gmail.com` and the canonical Calderform hostname.
 - A 17 December source read-back confirms the candidate homepage still has no privacy-notice or website-terms link. Do not claim those pages exist or are approved.
 - The live production site was last directly checked on 15 December 2026: homepage HTTP 200; `/calculator.html`, `/privacy.html`, `/terms.html`, `/robots.txt` and `/sitemap.xml` returned HTTP 404; the live homepage still exposed the older personal Gmail address. Recheck before any release decision because this is a dated observation.
-- The exact PR #25 candidate previously passed 38/38 local calculator tests and 11/11 workflow-equivalent checks. These are local results, not hosted CI or browser verification. GitHub Actions was separately confirmed to be blocked before job steps by an account billing/spending-limit restriction. Do not retry or alter billing; owner must inspect GitHub Billing & plans and resolve it safely.
+- The PR #25 candidate's last recorded successful exact-head local run (15 December) passed 38/38 calculator tests and 11/11 workflow-equivalent checks. On 17 December, a zero-price summary defect was corrected in both homepage copies and a 39th regression test was added. The new case has not yet been executed. The resulting hosted Actions run #155 failed with no job steps or retrievable logs; the account billing/spending-limit restriction was previously confirmed as the cause of runner non-start. Do not retry or alter billing; the owner must inspect GitHub Billing & plans and resolve it safely. Do not describe the new 39-test suite as passing.
 - No Netlify Deploy Preview or fresh real-browser acceptance has been verified. Keep the release on HOLD.
 
 ### Owner decisions still required
@@ -266,3 +266,25 @@ The latest internal legal-draft review is recorded in PR #26:
 - Both documents remain internal and NOT APPROVED FOR PUBLICATION. The current live site and candidate still lack published privacy/terms pages. Do not treat these drafting updates as legal approval or compliance certification.
 
 No public website, production configuration, checkout, customer access, merge or deployment was changed by this documentation update.
+
+
+## Parallel execution update — 17 December 2026
+
+### Website candidate
+- PR #25 remains draft, unmerged and undeployed. Production has not been changed.
+- Fixed a real zero-cost edge case in the candidate calculator: the generated estimate summary previously divided by a zero suggested price and could show `NaN%`, even though the on-screen result correctly said the margin was not applicable.
+- The candidate now writes `not applicable` for a zero suggested price. The root homepage and `public/index.html` are byte-identical at the Git blob level.
+- Added a 39th regression case asserting that the zero-price summary reports `not applicable` and never `NaN`. Source and test are read back from GitHub; the new test has not been executed because the hosted Actions job is blocked before steps and the connected terminal did not return a result in this pass.
+- The existing release blockers remain: no approved public privacy/terms pages, legal operator identity/address unresolved, hosting/email retention facts incomplete, ICO fee self-assessment not recorded, no verified Deploy Preview, and no current real-browser/mobile acceptance.
+
+### Product portfolio
+- The 17 December opportunity triage rejects late-payment chasing, generic job-profit tracking, cash-flow forecasting, MTD/tax software, quote follow-up and broad admin-suite ideas as first paid products because the basic workflows are already covered by free or established alternatives and the evidence does not establish Calderform demand.
+- Free Job Pricing Calculator remains the only public product.
+- JobDesk remains private HOLD; TaxDesk and ParcelDesk remain discovery-only; Scope & Change Record and Service Margin Review remain private discovery artifacts. No price, paid offer or launch is approved.
+- Updated the two private product briefs so they no longer instruct interviews or treat JobDesk as an active commercial launch priority. They now follow the no-contact evidence route.
+
+### Next gates
+1. Resolve the factual legal/privacy inputs without publishing personal residential information.
+2. Obtain a real Deploy Preview and inspect its built output.
+3. Run the full 39-case suite and browser/mobile/keyboard/copy/print acceptance when a permitted execution route is available.
+4. Keep all candidate changes unmerged and production unchanged until explicit release approval.
