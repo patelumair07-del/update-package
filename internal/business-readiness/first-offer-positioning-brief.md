@@ -626,3 +626,18 @@ The business should therefore continue with this model:
 
 **Solo-founder rule:** if a product needs constant customer support, multiple external integrations, sensitive hosted records or frequent manual intervention to deliver its core promise, it is not an acceptable first Calderform offer unless the commercial case clearly funds that burden.
 
+
+
+## 17 December 2026 — current opportunity decision
+
+The latest UK opportunity triage supersedes the earlier offer hypotheses above as active build suggestions. Those hypotheses remain historical discovery context, not a queue of products to build.
+
+- Do not select a paid offer from the current evidence. No validated buyer segment, willingness to pay, or distinct product gap has been established.
+- Reject quote-follow-up trackers/message generators, late-payment chasing, generic job-profit trackers, cash-flow templates/apps, MTD/tax software and broad back-office suites as first offers. Public alternatives already cover the basic workflows; adding a similar tool would create support and compliance obligations without a demonstrated advantage.
+- Keep the free Job Pricing Calculator as the only public product and improve its accuracy, clarity, reliability and release quality.
+- Keep JobDesk private HOLD. Do not turn it into a public product, add customer contact workflows or promote it.
+- Keep TaxDesk and ParcelDesk discovery-only. Do not build MTD submission, tax calculation, carrier aggregation or parcel-tracking integrations from the present evidence.
+- Treat local processing and minimal data collection as quality requirements, not unique market differentiation.
+- Do not use interviews, surveys, recruitment or outreach. Permitted evidence remains existing privacy-safe product behaviour, genuine unsolicited inbound feedback and carefully qualified public competitor/operator evidence.
+
+**Current decision: one free public utility; no paid product selected.** The next product work is defect correction and release readiness, not portfolio expansion for its own sake.
