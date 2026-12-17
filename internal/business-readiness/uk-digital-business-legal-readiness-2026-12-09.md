@@ -239,3 +239,16 @@ Do not:
 - promote the calculator through the new campaign while the website release hold remains.
 
 Owner decisions remain: exact legal operator name; approved geographical establishment address; actual Netlify/Gmail processing and retention facts; ICO fee self-assessment result; and a realistic mailbox-checking routine. Hosted GitHub Actions remains blocked by the previously confirmed account billing/spending-limit restriction and requires owner-side review.
+
+
+### 7. Address privacy: evidence-based alternative to publishing a home address
+
+Business Companion's current Trading Standards-backed guidance says the geographical address requirement remains, but where a business is run from home it is likely that the address of a business with which the trader has regular contact (for example, an accountant or solicitor) may be an acceptable replacement. It specifically says PO Boxes and mail-forwarding companies should not be used.
+
+Sources checked 17 December 2026:
+- https://www.businesscompanion.info/en/quick-guides/distance-sales/consumer-contracts-distance-sales
+- https://www.businesscompanion.info/focus/guidance-for-online-businesses/model-contract-terms
+
+This is guidance, not a blanket guarantee that any virtual office, registered-office package or mail service is acceptable for Regulation 6. The operator would need permission, a genuine regular relationship where relying on this guidance, and a reliable process ensuring legal correspondence is received and brought to the operator's attention. Confirm the exact arrangement with a qualified adviser if uncertain.
+
+**Practical owner decision:** if the operator does not want a residential address displayed, first check whether an existing accountant or solicitor is willing to provide an appropriate address and handle correspondence. Do not buy a virtual-office or mail-forwarding service on the assumption that it solves this requirement. No address provider has been selected or contacted by Calderform.
