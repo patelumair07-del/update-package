@@ -328,3 +328,11 @@ No public website, production configuration, checkout, customer access, merge or
 ### Native website build and production drift — 17 December 2026
 - Added internal/business-readiness/website-production-drift-2026-12-17.md with exact source hashes, native Node/build evidence, read-only production checks, protected preview result and release decision.
 - Production remains unchanged. Do not deploy or merge until the actual Netlify production source is identified and legal/privacy/browser gates are complete.
+
+
+## Legal readiness recheck — 17 December 2026
+
+- Added `legal-readiness-recheck-2026-12-17.md` with current ICO fee-assessment guidance and online-provider address/identity requirements.
+- Business email remains confirmed; legal provider name and geographic establishment address remain unresolved and private.
+- ICO fee self-assessment remains outstanding; neither payment nor exemption is claimed.
+- No legal details published, no address service purchased, and no paid checkout or offer approved.
