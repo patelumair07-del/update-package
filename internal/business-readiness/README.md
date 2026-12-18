@@ -345,3 +345,11 @@ No public website, production configuration, checkout, customer access, merge or
 - Business email remains confirmed; legal provider name and geographic establishment address remain unresolved and private.
 - ICO fee self-assessment remains outstanding; neither payment nor exemption is claimed.
 - No legal details published, no address service purchased, and no paid checkout or offer approved.
+
+## Hosted CI runner diagnosis — 18 December 2026
+
+The PR33 candidate (`calderform/single-product-layout-2026-12-17`, head `e2bb687b685d71261d3035d2c69b282d1e0010b9`) was rechecked on the connected Penguin terminal using the exact candidate snapshot. Native Node v24.22.3 calculator regression tests passed **41/41**. The Netlify build configuration checks passed: `public/` is the publish directory and the build command runs the regression suite before copying `index.html` into `public/`. Root/public homepage parity passed. The workflow's SEO checks passed for the single Google verification token and exact meta tag, canonical URL, Open Graph URL, absence of the former hostname, `robots.txt` sitemap target, and valid sitemap XML containing only the canonical homepage. A simulated publish directory contained the verified homepage and both crawler files.
+
+The active workflow is `.github/workflows/calderform-site-checks.yml`. It runs on GitHub-hosted `ubuntu-latest`; its first step is a runner diagnostic, followed by checkout, Node regression tests, and SEO/Netlify-output checks. Push run **50038605120**, attempt 2, completed as failure. Its sole job (**154256930802**) reports `runner_id: 0`, an empty runner name, and `steps: []`. The job therefore did not reach its first diagnostic step, checkout, or any project test. This is consistent with a GitHub-hosted runner assignment/startup failure; it does not establish a source-code or test failure. The job-log endpoint returned no usable log. Do not repeatedly rerun without new evidence or attribute the failure to billing or repository code.
+
+Browser-based visual, mobile, keyboard, screen-reader, and real clipboard/print acceptance remain unverified because the QA machine has no Chromium, Chrome, Firefox, Playwright, Puppeteer, or jsdom installed. No production deployment, merge, public release, or business commitment was made. PR33 remains open, draft, and unmerged.
