@@ -156,13 +156,18 @@ The isolated worktree `/home/patelumzino/projects/calderform-week-20261229` was 
 This dated addendum supersedes earlier branch-head and CI references above where they differ. Earlier entries are retained as historical records of the work performed at those points.
 
 - PR 33 remains **open, draft and unmerged**. The GitHub PR API currently reports the branch as mergeable; this is a GitHub mergeability signal, not release approval.
-- Current branch head at this review: `fd757de37e3d6587e1a0166daa0233bcd8edf37b`. It contains the candidate code plus README-only evidence corrections.
+- Current branch head at this review: `060f1caa47eeef3deb4a74d1cce746c2389bbadb` before the final README evidence refresh. The candidate code itself is unchanged.
 - Latest candidate code commit with hosted checks: `98b5f64b2614f92da4d3af961e9dea2f66e09bf3`, GitHub Actions run #174 / 52489284169, conclusion **success**.
-- Latest documentation-only branch head was also checked by GitHub Actions run #176 / 52490816990, conclusion **success**. The workflow still contains only the SEO, calculator regression and Netlify-output verification job.
+- Latest documentation-only branch head was also checked by GitHub Actions run #178 / 52491834914, conclusion **success**. The workflow still contains only the SEO, calculator regression and Netlify-output verification job.
 - The attempted workflow extension to run Playwright/Chromium in hosted CI was blocked and was **not committed**. No browser acceptance is claimed. Local Playwright and browser binaries remain unavailable.
 - README now distinguishes the latest branch head from the last code-bearing commit with hosted verification evidence.
-- GitHub reports the PR branch is 19 commits ahead and 0 behind its base. No merge or deployment was performed.
+- GitHub reports the PR branch is 22 commits ahead and 0 behind its base. No merge or deployment was performed.
 
 ### Current release decision
 
 **NO-GO remains unchanged.** The PR's mergeable flag does not resolve the missing authorised Netlify preview, real-browser acceptance, legal operator/address, hosting/mailbox data map, privacy/complaints handling or ICO fee self-assessment. Production remains unchanged. No provider was contacted; no paid service, payment, public legal disclosure or customer commitment was made.
+
+
+### Final documentation refresh
+
+The README was refreshed again after run #178 to record branch head `060f1caa47eeef3deb4a74d1cce746c2389bbadb` and CI run #178. This is documentation-only; candidate source files and workflow are unchanged. The refresh itself creates a new commit and will trigger the existing lightweight CI workflow. The browser suite remains unexecuted.
