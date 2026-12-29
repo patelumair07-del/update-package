@@ -24,7 +24,7 @@ The suite currently contains 52 named checks, including 10,000 deterministic ari
 - The single-product responsive homepage is a draft candidate in PR 33 and is not production.
 - The public Netlify homepage was freshly checked on 29 December 2026 and still serves older product catalogue copy, an outdated personal privacy-contact mailto and incorrect canonical/Open Graph metadata.
 - Hosted GitHub Actions CI passed for PR 33 candidate source commit `1bccd028e7d61d1b4603bae023f45247a6143ee2` (run 52480843180, run number 166). Its single job and all listed steps completed successfully. This does not identify or change the production Netlify deployment.
-- The production Netlify deployment source/commit remains unidentified. Do not assume main or a candidate PR branch is the production source.
+- A fresh source trace on 29 December found that the live authored homepage matches `origin/main:index.html` exactly, apart from Netlify-injected markup. This strongly suggests the production page uses the current `main` content, but the exact deployed commit and Netlify production-branch setting remain unverified. See [Production Source Trace](internal/CALDERFORM_PRODUCTION_SOURCE_TRACE_2026-12-29.md).
 - No paid sales, checkout, payment links, customer access or product purchases are open.
 - Do not merge, deploy, alter Netlify settings, add data collection or make customer-facing commitments without explicit owner approval.
 - Public legal readiness remains incomplete: legal operator/public establishment details, privacy notice, terms/complaints route and ICO fee assessment need resolution before release.

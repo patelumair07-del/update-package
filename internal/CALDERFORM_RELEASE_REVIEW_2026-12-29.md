@@ -116,3 +116,12 @@ A 52nd named regression check now protects the public statements about local-onl
 ## Commercial readiness update — 29 December 2026
 
 Added [Calderform Commercial Landscape Brief](CALDERFORM_COMMERCIAL_LANDSCAPE_BRIEF_2026-12-29.md) and a noindex HTML reading copy. Current public calculator competitors include MMD Solutions, Tradie Business Base and Buff CRM; broader cleaning/service suites include Cleenie and ServiceM8. The scan confirms that free/no-signup job calculators are not unique and that the calculator should remain an honest acquisition utility, not be treated as a defensible standalone business. No segment preference, demand, pricing or willingness to pay is established. No customer interviews/outreach were performed; the 8 December owner decision restricting evidence sources remains in force. JobDesk remains HOLD.
+
+
+## Production source trace update — 29 December 2026
+
+A read-only comparison of the live homepage against GitHub source materially narrowed the provenance question. The live authored HTML matches `origin/main:index.html` line-for-line; the 755-byte difference consists only of Netlify-injected hosting comment, Open Graph image metadata and HUD script. The current `main` commit is `c943fc0c99c8ed84432319d47347aa4e0df64e53`, and its root and `public/index.html` share blob SHA `2e42d035006bccf1a21856263d2cf1f4187233d9`. `main`'s Netlify build command only copies the homepage and does not run the candidate's 52-check regression gate.
+
+GitHub's deployments API returned no records. A Netlify App check on PR 25's head identifies the Netlify project as `calderform` and links to deploy ID `6b23bb473dcbe9898f7aa20f`, but the linked deploy/PR 25 preview requires Netlify login (HTTP 401); PR 33's conventional preview remains HTTP 404. PR 33's latest head has successful GitHub Actions CI but no Netlify check. Therefore the live content's match to `main` is strong evidence, not proof of the exact deployed commit or production-branch configuration. No access-control bypass was attempted.
+
+The full evidence and limitations are recorded in [Production Source Trace](CALDERFORM_PRODUCTION_SOURCE_TRACE_2026-12-29.md). The release blocker is now narrower: obtain authorised Netlify site/deploy access to verify production branch, exact commit and build log, then obtain an authorised PR 33 preview for browser acceptance. Production remains unchanged; PR 33 remains draft/unmerged.
