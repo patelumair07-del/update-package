@@ -91,3 +91,24 @@ The current PR 33 candidate source was inspected on 29 December 2026. This is a 
 ## 7. Decision
 
 **Legal/privacy readiness remains incomplete.** The candidate source has a low-data design, but source inspection alone cannot establish full compliance. The two highest-impact unresolved dependencies are (1) the provider identity/address decision and (2) verified hosting/mailbox processing details. The ICO fee outcome also remains unknown. Do not publish this register or treat it as a customer-facing privacy notice.
+
+## 8. Address decision evidence added on 29 December 2026
+
+The Trading Standards-backed Business Companion guide was rechecked on 29 December 2026. Its December 2026 update explicitly clarifies the address requirement for online traders:
+
+- The Electronic Commerce Regulations require the provider's geographical establishment address and full operator identity to be accessible.
+- For a home-based business that does not want to publish its home address, Business Companion says an address belonging to a business with which the operator has regular contact (giving an accountant or solicitor as examples) is likely to be an acceptable replacement.
+- The same guidance says PO Boxes and mail-forwarding companies should not be used for this purpose.
+- Business Companion notes that its material is guidance, not a substitute for a court's authoritative interpretation.
+
+A separate Business Companion guide on business names says a sole trader using a trading name other than their own surname must disclose the proprietor's full name and an address at which the business can be contacted and legal documents formally served. It lists business websites, invoices, receipts, letters and written orders among the disclosure locations.
+
+**Practical conclusion:** the first route to investigate is a genuine professional relationship with an accountant or solicitor who expressly agrees in writing that their physical business address may be used for Calderform's relevant legal disclosures and service of documents. This is not an assumption that any accountant's address qualifies: permission, actual service arrangements and the precise legal scope must be confirmed. A generic PO Box, mail-forwarding subscription or virtual-office marketing claim is not sufficient evidence. Do not purchase any service, approach a provider, publish an address or disclose a home address as part of this research.
+
+**Current status remains BLOCKED.** No professional adviser/address arrangement has been identified or approved. The owner must decide whether to establish such a relationship, use a suitable business premises address, or obtain tailored legal advice before publication. Calderform's public site and PR 33 remain unchanged.
+
+### Additional sources checked 29 December 2026
+
+9. [Business Companion — Consumer contracts: distance sales, especially Electronic commerce regulations](https://www.businesscompanion.info/en/quick-guides/distance-sales/consumer-contracts-distance-sales) — December 2026 update; guidance on an address belonging to a business with which the operator has regular contact, and warning against PO Boxes and mail-forwarding companies. See the Electronic commerce regulations section.
+10. [Business Companion — Company and business names](https://www.businesscompanion.info/en/quick-guides/miscellaneous/company-and-business-names) — sole-trader disclosure requirements when trading under a business name, including full proprietor name and an address where legal documents can be served.
+11. [Electronic Commerce (EC Directive) Regulations 2002, regulation 6](https://www.legislation.gov.uk/uksi/2002/2013/regulation/6) — primary legislation requiring provider name, geographical establishment address and effective contact details to be easily, directly and permanently accessible.
