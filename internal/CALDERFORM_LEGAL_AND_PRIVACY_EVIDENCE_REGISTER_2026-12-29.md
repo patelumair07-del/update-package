@@ -112,3 +112,20 @@ A separate Business Companion guide on business names says a sole trader using a
 9. [Business Companion — Consumer contracts: distance sales, especially Electronic commerce regulations](https://www.businesscompanion.info/en/quick-guides/distance-sales/consumer-contracts-distance-sales) — December 2026 update; guidance on an address belonging to a business with which the operator has regular contact, and warning against PO Boxes and mail-forwarding companies. See the Electronic commerce regulations section.
 10. [Business Companion — Company and business names](https://www.businesscompanion.info/en/quick-guides/miscellaneous/company-and-business-names) — sole-trader disclosure requirements when trading under a business name, including full proprietor name and an address where legal documents can be served.
 11. [Electronic Commerce (EC Directive) Regulations 2002, regulation 6](https://www.legislation.gov.uk/uksi/2002/2013/regulation/6) — primary legislation requiring provider name, geographical establishment address and effective contact details to be easily, directly and permanently accessible.
+
+
+## 9. Address provider research update — 29 December 2026
+
+A further public-source scan identified several local or nearby possibilities. This is a shortlist only; no provider was contacted, no terms were negotiated, and no address arrangement is approved.
+
+- **Titan Business Centres, Central House, Victoria Court, Cleckheaton BD19 5DN:** Titan's official website advertises virtual offices for small businesses operating from home. Instant Offices describes a physical business address, mailing, reception and ad-hoc meeting rooms and currently lists £50/month. The price is third-party indicative evidence, not a Titan quote. The legal suitability of the package for a sole trader's geographical establishment address and service of formal documents remains unconfirmed.
+- **Regus Cleckheaton:** the official page advertises business-address and virtual-office products, optional mail handling/forwarding, and says a centre can be used as a business address. It displays prices from £3/day. The exact package, billing basis, physical address, and suitability for sole-trader website/legal disclosures and formal service remain unconfirmed.
+- **CJA Accountants Limited, 56 Westgate, Cleckheaton BD19 5HB:** business listing describes sole-trader and start-up accountancy support. No address-use offer or price was found.
+- **TaxAssist Accountants Cleckheaton, Titan Business Centre, 8–9 Central Arcade, Cleckheaton BD19 5DN:** official practice page says it supports sole traders and offers an initial consultation. No address-use offer or price was found.
+- **HUB26, Hunsworth Lane, Cleckheaton BD19 4LN:** workspace/coworking option. Previously published coworking prices from £175 + VAT/month make it poor value if the only requirement is an address; current terms and legal suitability need confirmation.
+
+**Assessment:** a genuine ongoing professional relationship with an accountant or solicitor remains the route most closely aligned with the Business Companion guidance. A virtual-office product may be commercially useful, but its label or physical mailing address alone does not prove it meets Calderform's legal requirement. Ask providers to confirm the exact intended use and formal-document handling in writing. Do not assume a virtual office, mail-forwarding package or Companies House registered-office service is sufficient.
+
+**Updated research note:** see [CALDERFORM_ADDRESS_OPTIONS_2026-12-29.md](CALDERFORM_ADDRESS_OPTIONS_2026-12-29.md). Public sources include Business Companion's electronic-commerce guidance, Titan's official website, Instant Offices' Titan listing, Regus' official Cleckheaton page, and official TaxAssist/HUB26 pages. No outreach, appointment, contract or payment was made.
+
+**Status remains BLOCKED.** The public legal operator name and establishment address remain unresolved. Do not publish the residential address, invent a substitute, or update the public site until the legal position and provider permission are verified and the owner explicitly approves.

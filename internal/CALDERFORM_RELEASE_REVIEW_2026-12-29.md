@@ -133,3 +133,19 @@ Added `internal/CALDERFORM_LEGAL_AND_PRIVACY_EVIDENCE_REGISTER_2026-12-29.md`. I
 Official ICO pages checked on 29 December confirm that sole traders using personal information generally need to pay the data protection fee unless an exemption applies, and that the self-assessment is the route to determine the outcome. No exemption or payment is assumed. The ICO privacy notice generator records a general-business update on 7 July 2026; the ICO's SME privacy and cookie guidance pages say they remain under review following the Data (Use and Access) Act 2025.
 
 No legal identity/address was invented or published; no residential address was exposed; no ICO declaration/payment, hosting change, mailbox change, public copy change or production deployment was made. Legal/privacy readiness remains a release blocker.
+
+
+## 10. Latest candidate verification — 29 December 2026
+
+The isolated worktree `/home/patelumzino/projects/calderform-week-20261229` was rechecked against the current PR 33 head `ed9d93fac6aa282fa7022d816e8c6f98afdc88d1`.
+
+- Git worktree started clean on local branch `calderform/website-content-correction-2026-12-29`, tracking the PR 33 head.
+- Local regression suite: **52/52 passed**, including 10,000 deterministic integer-pence arithmetic cases.
+- Re-ran the Netlify build sequence: regression suite passed, canonical homepage copied to `public/index.html`, root/public parity passed.
+- `git diff --check`: passed.
+- The dedicated legacy `scripts/browser-smoke.mjs` is not runnable in this environment: its Playwright package is unavailable, no Chromium/Chrome/Firefox binary is installed, and its page list targets the older multipage prototype rather than the current single-page candidate. It was not run or represented as passing.
+- PR 33 remains open, draft and unmerged. Exact head: `ed9d93fac6aa282fa7022d816e8c6f98afdc88d1`.
+- GitHub Actions run **#170 / 52485074224** completed successfully for that exact head. Its single job and regression/SEO/crawler/Netlify-output steps passed.
+- No production deploy, Netlify configuration change, merge, public legal disclosure, customer access, payment or paid service was made.
+
+**Remaining technical gate:** obtain an authorised preview and run browser/mobile/keyboard/clipboard/print acceptance. The current environment cannot provide real-browser acceptance. The release decision remains **NO-GO**.
