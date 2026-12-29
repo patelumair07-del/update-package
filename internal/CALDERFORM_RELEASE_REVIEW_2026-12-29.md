@@ -41,11 +41,11 @@ Status: internal candidate review. Production remains unchanged.
 - Syntax check: passed.
 - The original 41 functional/layout tests remain included.
 - Real browser binaries, Playwright, Puppeteer, jsdom and happy-dom were not available in this environment. No interactive browser or accessibility acceptance is claimed.
-- GitHub Actions run 52480467106 (run 163, event `push`) completed with conclusion `success` for the exact PR 33 head `0fe279f2864377109b3feb3315c4ffece6646867`. Its single job, `Verify SEO metadata and Netlify output`, completed successfully; the runner-startup diagnostic, checkout, regression-test step and SEO/crawler/Netlify-output verification step all passed. This confirms hosted GitHub Actions CI, not a Netlify deployment or browser acceptance.
+- GitHub Actions run 52480843180 (run 166, event `push`) completed with conclusion `success` for the exact PR 33 head `1bccd028e7d61d1b4603bae023f45247a6143ee2`. Its single job, `Verify SEO metadata and Netlify output`, completed successfully; the runner-startup diagnostic, checkout, regression-test step and SEO/crawler/Netlify-output verification step all passed. This confirms hosted GitHub Actions CI, not a Netlify deployment or browser acceptance.
 
 ## Preview and hosted CI availability
 
-- Hosted CI: **PASS** — [GitHub Actions run 52480467106](https://github.com/patelumair07-del/update-package/actions/runs/52480467106), run 163, completed successfully for candidate commit `0fe279f2864377109b3feb3315c4ffece6646867`. The only job and all listed steps passed.
+- Hosted CI: **PASS** — [GitHub Actions run 52480843180](https://github.com/patelumair07-del/update-package/actions/runs/52480843180), run 166, completed successfully for candidate commit `1bccd028e7d61d1b4603bae023f45247a6143ee2`. The only job and all listed steps passed.
 
 - PR 33 preview URL checked: https://deploy-preview-33--calderform.netlify.app/ returned HTTP 404 with Netlify “Site not found”; no rendered candidate preview was available.
 - The latest exact-head GitHub Actions run is confirmed successful. The separate legacy commit-status endpoint may still report zero status entries; use the completed Actions run/job as the hosted CI evidence.
@@ -111,3 +111,8 @@ These remain release blockers. No paid launch, customer account, payment flow or
 ## Additional disclosure regression guard
 
 A 52nd named regression check now protects the public statements about local-only calculator processing, hosting request logs, VAT/tax scope, the approved contact mailbox, and the absence of a promised response time. It verifies the public enquiry and calculator-feedback routes all use the approved Calderform mailbox.
+
+
+## Commercial readiness update — 29 December 2026
+
+Added [Calderform Commercial Landscape Brief](CALDERFORM_COMMERCIAL_LANDSCAPE_BRIEF_2026-12-29.md) and a noindex HTML reading copy. Current public calculator competitors include MMD Solutions, Tradie Business Base and Buff CRM; broader cleaning/service suites include Cleenie and ServiceM8. The scan confirms that free/no-signup job calculators are not unique and that the calculator should remain an honest acquisition utility, not be treated as a defensible standalone business. No segment preference, demand, pricing or willingness to pay is established. No customer interviews/outreach were performed; the 8 December owner decision restricting evidence sources remains in force. JobDesk remains HOLD.

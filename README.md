@@ -17,18 +17,23 @@ Run the regression suite from the repository root:
 
     node scripts/test-calculator.cjs
 
-The suite currently contains 52 named checks, including 10,000 deterministic arithmetic cases. The tested candidate source at commit `0385bcfeaa0dd638727184157fcedc5b63ff74f5` passed hosted GitHub Actions run [52480709524](https://github.com/patelumair07-del/update-package/actions/runs/52480709524), including the regression suite and SEO/crawler/Netlify-output checks. Hosted CI is not a substitute for real-browser, keyboard, screen-reader or production acceptance.
+The suite currently contains 52 named checks, including 10,000 deterministic arithmetic cases. The tested candidate source at commit `1bccd028e7d61d1b4603bae023f45247a6143ee2` passed hosted GitHub Actions run [52480843180](https://github.com/patelumair07-del/update-package/actions/runs/52480843180), including the regression suite and SEO/crawler/Netlify-output checks. Hosted CI is not a substitute for real-browser, keyboard, screen-reader or production acceptance.
 
 ## Release status and controls
 
 - The single-product responsive homepage is a draft candidate in PR 33 and is not production.
 - The public Netlify homepage was freshly checked on 29 December 2026 and still serves older product catalogue copy, an outdated personal privacy-contact mailto and incorrect canonical/Open Graph metadata.
-- Hosted GitHub Actions CI passed for PR 33 candidate source commit `0385bcfeaa0dd638727184157fcedc5b63ff74f5` (run 52480709524, run number 165). Its single job and all listed steps completed successfully. This does not identify or change the production Netlify deployment.
+- Hosted GitHub Actions CI passed for PR 33 candidate source commit `1bccd028e7d61d1b4603bae023f45247a6143ee2` (run 52480843180, run number 166). Its single job and all listed steps completed successfully. This does not identify or change the production Netlify deployment.
 - The production Netlify deployment source/commit remains unidentified. Do not assume main or a candidate PR branch is the production source.
 - No paid sales, checkout, payment links, customer access or product purchases are open.
 - Do not merge, deploy, alter Netlify settings, add data collection or make customer-facing commitments without explicit owner approval.
 - Public legal readiness remains incomplete: legal operator/public establishment details, privacy notice, terms/complaints route and ICO fee assessment need resolution before release.
 - Internal plans and release evidence belong in internal/ and must not be presented as public product claims.
+
+## Internal commercial research
+
+- [Commercial Landscape Brief — 29 December 2026](internal/CALDERFORM_COMMERCIAL_LANDSCAPE_BRIEF_2026-12-29.md) — current competitor scan, positioning boundaries, segment decisions and zero-spend execution priorities. The companion HTML brief is internal-only and marked noindex.
+- The brief is desk research, not evidence of customer demand, revenue, conversion or willingness to pay.
 
 ## Safe update procedure
 
