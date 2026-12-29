@@ -23,7 +23,7 @@ An optional real-browser acceptance suite is provided at `scripts/browser-smoke.
 ## Candidate and hosted CI
 
 - The single-product responsive homepage is a draft candidate in [PR 33](https://github.com/patelumair07-del/update-package/pull/33); it is not production.
-- Current PR 33 head: `98b5f64b2614f92da4d3af961e9dea2f66e09bf3` (29 December 2026).
+- Latest candidate code commit with hosted CI evidence: `98b5f64b2614f92da4d3af961e9dea2f66e09bf3` (29 December 2026). The current PR branch also contains a subsequent README-only correction.
 - Latest hosted GitHub Actions run: [run 174 / 52489284169](https://github.com/patelumair07-del/update-package/actions/runs/52489284169), **success** for the exact head above. Its single job completed setup, checkout, calculator regression tests and SEO/crawler/Netlify-output verification.
 - Hosted CI does not establish a Netlify deployment, real-browser acceptance or production provenance.
 - A fresh production source trace found that the live authored homepage matches `origin/main:index.html` line-for-line, apart from Netlify-injected markup. This strongly suggests production uses current `main` content, but the exact deployed commit and Netlify production-branch setting remain unverified. See [Production Source Trace](internal/CALDERFORM_PRODUCTION_SOURCE_TRACE_2026-12-29.md).
