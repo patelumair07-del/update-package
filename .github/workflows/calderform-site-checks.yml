@@ -24,7 +24,7 @@ jobs:
           echo "Workspace: $GITHUB_WORKSPACE"
 
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Run calculator regression tests
         run: node scripts/test-calculator.cjs
