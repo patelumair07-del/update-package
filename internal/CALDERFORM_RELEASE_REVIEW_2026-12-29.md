@@ -41,15 +41,15 @@ Status: internal candidate review. Production remains unchanged.
 - Syntax check: passed.
 - The original 41 functional/layout tests remain included.
 - Real browser binaries, Playwright, Puppeteer, jsdom and happy-dom were not available in this environment. No interactive browser or accessibility acceptance is claimed.
-- GitHub Actions run 52478739276 (run 162, event `push`) completed with conclusion `success` for the exact PR 33 head `cd428624fc09e303e3525e88470e2412ca6bfc08`. Its single job, `Verify SEO metadata and Netlify output`, completed successfully; the runner-startup diagnostic, checkout, regression-test step and SEO/crawler/Netlify-output verification step all passed. This confirms hosted GitHub Actions CI, not a Netlify deployment or browser acceptance.
+- GitHub Actions run 52480467106 (run 163, event `push`) completed with conclusion `success` for the exact PR 33 head `0fe279f2864377109b3feb3315c4ffece6646867`. Its single job, `Verify SEO metadata and Netlify output`, completed successfully; the runner-startup diagnostic, checkout, regression-test step and SEO/crawler/Netlify-output verification step all passed. This confirms hosted GitHub Actions CI, not a Netlify deployment or browser acceptance.
 
 ## Preview and hosted CI availability
 
-- Hosted CI: **PASS** — [GitHub Actions run 52478739276](https://github.com/patelumair07-del/update-package/actions/runs/52478739276), run 162, completed successfully for candidate commit `cd428624fc09e303e3525e88470e2412ca6bfc08`. The only job and all listed steps passed.
+- Hosted CI: **PASS** — [GitHub Actions run 52480467106](https://github.com/patelumair07-del/update-package/actions/runs/52480467106), run 163, completed successfully for candidate commit `0fe279f2864377109b3feb3315c4ffece6646867`. The only job and all listed steps passed.
 
 - PR 33 preview URL checked: https://deploy-preview-33--calderform.netlify.app/ returned HTTP 404 with Netlify “Site not found”; no rendered candidate preview was available.
 - The latest exact-head GitHub Actions run is confirmed successful. The separate legacy commit-status endpoint may still report zero status entries; use the completed Actions run/job as the hosted CI evidence.
-- The public production page was reachable, but the authenticated Netlify deploy/source configuration remains unavailable through the connected tools.
+- A second direct read-only HTTP audit at 08:19 UTC on 29 December 2026 returned HTTP 200 and reconfirmed the old catalogue, old personal privacy mailbox, and incorrect canonical hostname. The conventional PR 33 preview still returned HTTP 404. The authenticated Netlify deploy/source configuration remains unavailable through the connected tools.
 
 ## Release blockers
 
