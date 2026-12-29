@@ -17,7 +17,7 @@ Run the regression suite from the repository root:
 
     node scripts/test-calculator.cjs
 
-The suite currently contains 51 named checks, including 10,000 deterministic arithmetic cases. The latest candidate commit `0fe279f2864377109b3feb3315c4ffece6646867` passed hosted GitHub Actions run [52480467106](https://github.com/patelumair07-del/update-package/actions/runs/52480467106), including the regression suite and SEO/crawler/Netlify-output checks. Hosted CI is not a substitute for real-browser, keyboard, screen-reader or production acceptance.
+The suite currently contains 52 named checks, including 10,000 deterministic arithmetic cases. The latest candidate commit `0fe279f2864377109b3feb3315c4ffece6646867` passed hosted GitHub Actions run [52480467106](https://github.com/patelumair07-del/update-package/actions/runs/52480467106), including the regression suite and SEO/crawler/Netlify-output checks. Hosted CI is not a substitute for real-browser, keyboard, screen-reader or production acceptance.
 
 ## Release status and controls
 

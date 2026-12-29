@@ -408,5 +408,16 @@ test("10,000 deterministic input combinations preserve exact penny-rounding inva
     assert.equal(displayedPence(), expected, "formula mismatch at deterministic case " + i);
   }
 });
+test("public privacy, tax-scope and complaints disclosures remain explicit", () => {
+  assert.match(html, /does not determine VAT or tax obligations/i);
+  assert.match(html, /does not save or send your job details/i);
+  assert.match(html, /Hosting providers may process technical request information/i);
+  assert.match(html, /not financial, accounting or tax advice/i);
+  assert.match(html, /privacy questions or complaints/i);
+  assert.match(html, /No response time is guaranteed/i);
+  const mailboxes = [...html.matchAll(/mailto:([^?" ]+)/g)].map(match => match[1]);
+  assert.ok(mailboxes.length >= 3, "enquiry and calculator-feedback routes should remain available");
+  assert.ok(mailboxes.every(address => address === "calderform.digital@gmail.com"), "all public mail routes must use the approved business mailbox");
+});
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));

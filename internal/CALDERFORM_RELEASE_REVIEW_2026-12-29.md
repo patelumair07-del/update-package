@@ -8,7 +8,7 @@ Status: internal candidate review. Production remains unchanged.
 - Found 35 tracked files staged as deletions in the old clone at /home/patelumzino/Calderform/pr25-live-head-20261215. Its staged state was left untouched; no reset, checkout or cleanup was run.
 - Fetched PR 33 and created an isolated worktree from its exact head commit e2bb687b685d71261d3035d2c69b282d1e0010b9.
 - Confirmed the isolated worktree starts clean and the existing 41-test regression suite passes.
-- Expanded scripts/test-calculator.cjs from 41 to 51 named checks, including WCAG AA contrast coverage.
+- Expanded scripts/test-calculator.cjs from 41 to 52 named checks, including WCAG AA contrast coverage.
 - Added checks for root/published homepage parity, canonical and Open Graph hostnames, robots.txt and sitemap.xml contents, favicon publication, one public product only, removal of internal product names, approved Calderform contact mailbox, absence of browser storage/network submission, and mobile single-column fallback.
 - Added 10,000 deterministic combinations that independently verify the BigInt penny-rounding formula against the calculator output.
 
@@ -32,7 +32,7 @@ Status: internal candidate review. Production remains unchanged.
 
 ## Verification results
 
-- Node.js v24.22.3 regression suite: 51/51 passed.
+- Node.js v24.22.3 regression suite: 52/52 passed.
 - Included in the suite: 10,000 deterministic arithmetic combinations; all matched the independently calculated integer-pence result.
 - Root/published homepage parity: passed after the homepage contrast update.
 - WCAG AA small-text contrast checks: 11 foreground/background pairs verified at 4.5:1 or higher; low-contrast labels and the dark-section eyebrow were corrected.
@@ -106,3 +106,8 @@ The calculator's entered figures are processed locally and are not submitted by 
 - Complaints/support handling and response process: not finalised.
 
 These remain release blockers. No paid launch, customer account, payment flow or deployment is authorised by this review.
+
+
+## Additional disclosure regression guard
+
+A 52nd named regression check now protects the public statements about local-only calculator processing, hosting request logs, VAT/tax scope, the approved contact mailbox, and the absence of a promised response time. It verifies the public enquiry and calculator-feedback routes all use the approved Calderform mailbox.
