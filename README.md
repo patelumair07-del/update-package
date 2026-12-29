@@ -17,12 +17,13 @@ Run the regression suite from the repository root:
 
     node scripts/test-calculator.cjs
 
-The suite currently contains 51 named checks, including 10,000 deterministic arithmetic cases. A passing local run is not a substitute for hosted build, real-browser, keyboard, screen-reader or production acceptance.
+The suite currently contains 51 named checks, including 10,000 deterministic arithmetic cases. The latest candidate commit `a3903499536e84db0cb98ceb419052870c13aabe` also passed the hosted GitHub Actions workflow (run 52477635876). Hosted CI is not a substitute for real-browser, keyboard, screen-reader or production acceptance.
 
 ## Release status and controls
 
 - The single-product responsive homepage is a draft candidate in PR 33 and is not production.
 - The public Netlify homepage was freshly checked on 29 December 2026 and still serves older product catalogue copy, an outdated personal privacy-contact mailto and incorrect canonical/Open Graph metadata.
+- Hosted GitHub Actions CI passed for PR 33 candidate commit `a3903499536e84db0cb98ceb419052870c13aabe` (run 52477635876). This does not identify or change the production Netlify deployment.
 - The production Netlify deployment source/commit remains unidentified. Do not assume main or a candidate PR branch is the production source.
 - No paid sales, checkout, payment links, customer access or product purchases are open.
 - Do not merge, deploy, alter Netlify settings, add data collection or make customer-facing commitments without explicit owner approval.

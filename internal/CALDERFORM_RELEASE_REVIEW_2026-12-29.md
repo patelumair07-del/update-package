@@ -24,7 +24,7 @@ Status: internal candidate review. Production remains unchanged.
 
 ## Candidate state
 
-- Base: PR 33 head e2bb687b685d71261d3035d2c69b282d1e0010b9.
+- Base worktree was created from PR 33 head e2bb687b685d71261d3035d2c69b282d1e0010b9; the reviewed and pushed candidate is now a3903499536e84db0cb98ceb419052870c13aabe.
 - Candidate homepage root and public copy were identical at baseline; both were updated together for the contrast improvements and parity was rechecked after the change.
 - Candidate source already presents the free calculator as the only public product, uses the approved Calderform business mailbox, and has the Calderform canonical and Open Graph URLs.
 - Candidate crawler files point to the Calderform homepage and candidate Netlify config runs the regression suite before copying the homepage.
@@ -41,12 +41,14 @@ Status: internal candidate review. Production remains unchanged.
 - Syntax check: passed.
 - The original 41 functional/layout tests remain included.
 - Real browser binaries, Playwright, Puppeteer, jsdom and happy-dom were not available in this environment. No interactive browser or accessibility acceptance is claimed.
-- PR 33 currently has no workflow runs or combined status entries attached to its recorded head commit. Do not describe this as hosted CI success.
+- GitHub Actions run 52477635876 (run 161, event `push`) completed with conclusion `success` for the exact PR 33 head `a3903499536e84db0cb98ceb419052870c13aabe`. Its single job, `Verify SEO metadata and Netlify output`, completed successfully; both the regression-test step and SEO/crawler/Netlify-output verification step passed. The run is linked to PR 33. This confirms hosted GitHub Actions CI, not a Netlify deployment or browser acceptance.
 
 ## Preview and hosted CI availability
 
+- Hosted CI: **PASS** — [GitHub Actions run 52477635876](https://github.com/patelumair07-del/update-package/actions/runs/52477635876), run 161, completed successfully for candidate commit `a3903499536e84db0cb98ceb419052870c13aabe`. The only job and all listed steps passed.
+
 - PR 33 preview URL checked: https://deploy-preview-33--calderform.netlify.app/ returned HTTP 404 with Netlify “Site not found”; no rendered candidate preview was available.
-- GitHub workflow-run query and combined commit-status query for the recorded PR 33 head returned no runs and no statuses. This is not a CI pass.
+- GitHub Actions run 52477635876 is now confirmed successful on the exact candidate head. The separate legacy commit-status endpoint still reports zero status entries; use the completed Actions run/job as the hosted CI evidence.
 - The public production page was reachable, but the authenticated Netlify deploy/source configuration remains unavailable through the connected tools.
 
 ## Release blockers
