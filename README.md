@@ -1,22 +1,39 @@
 # Calderform — Public Beta 0.20
 
-Calderform's pre-launch website for independent UK service businesses. The only currently available tool is the free Job Pricing Calculator. JobDesk and the other paid products remain private testing, research or concept work; no paid products or purchases are open.
+Calderform is a digital-tools business for independent UK service businesses. The free Job Pricing Calculator is the only public product. No paid products or purchases are open. Internal prototypes and research are not customer-facing offers.
 
-## Canonical source and publishing
-- `index.html` is the canonical site source on the `main` branch.
-- `netlify.toml` publishes the `public/` directory and copies the canonical root `index.html` into `public/index.html` during the Netlify build.
-- At the 29 November 2026 source audit, root `index.html` and `public/index.html` had identical Git blob SHA `2e42d035006bccf1a21856263d2cf1f4187233d9`.
-- The site is static HTML/CSS/vanilla JavaScript with one inline calculator script and no external JavaScript dependencies.
-- The calculator uses BigInt integer-pence arithmetic and runs locally in the browser. It does not save calculator inputs or submit feedback.
+## Source and publishing
 
-## Run locally
-Open `index.html` in a browser. For a local server, use a trusted static file server. No framework or build step is required for local review.
+- The root index.html is the canonical homepage source.
+- Netlify publishes the public directory. Its build command runs the calculator regression suite and then copies the canonical root homepage into public/index.html.
+- The regression suite checks root/public parity, crawler files, favicon, canonical and Open Graph metadata, product availability, contact links, local-only calculator behaviour and arithmetic.
+- The site is static HTML, CSS and vanilla JavaScript. It has no external JavaScript runtime dependencies.
+- The calculator uses BigInt integer-pence arithmetic and rounds required amounts up to the next penny.
+- Entered calculator figures are processed in the browser and are not saved or submitted by the calculator. The feedback link opens a pre-addressed email in the visitor email client; it does not send automatically or attach calculator data.
 
-## Updating
-Keep the canonical root `index.html` as the source of truth. If preparing a candidate, preserve the current known-good file, run the calculator arithmetic and interaction regression suite, inspect mobile and keyboard behaviour, and verify the exact candidate hash before any production deployment. Do not add forms, analytics, payment links or data collection without explicit approval and a privacy review.
+## Local verification
 
-## Release controls
-- No paid sales are open.
-- Do not change Payhip, banking, payment settings or production deployment without the required explicit approval.
-- Source parity does not prove live deployment parity; check the actual Netlify deployment separately.
-- Internal plans and release evidence live in `internal/` and are not public product claims.
+Run the regression suite from the repository root:
+
+    node scripts/test-calculator.cjs
+
+The suite currently contains 51 named checks, including 10,000 deterministic arithmetic cases. A passing local run is not a substitute for hosted build, real-browser, keyboard, screen-reader or production acceptance.
+
+## Release status and controls
+
+- The single-product responsive homepage is a draft candidate in PR 33 and is not production.
+- The public Netlify homepage was freshly checked on 29 December 2026 and still serves older product catalogue copy, an outdated personal privacy-contact mailto and incorrect canonical/Open Graph metadata.
+- The production Netlify deployment source/commit remains unidentified. Do not assume main or a candidate PR branch is the production source.
+- No paid sales, checkout, payment links, customer access or product purchases are open.
+- Do not merge, deploy, alter Netlify settings, add data collection or make customer-facing commitments without explicit owner approval.
+- Public legal readiness remains incomplete: legal operator/public establishment details, privacy notice, terms/complaints route and ICO fee assessment need resolution before release.
+- Internal plans and release evidence belong in internal/ and must not be presented as public product claims.
+
+## Safe update procedure
+
+1. Inspect the current source and preserve the existing production state.
+2. Make changes on an isolated candidate branch.
+3. Run the full regression suite and verify the exact candidate hashes.
+4. Review crawler outputs and metadata.
+5. Perform real browser/mobile/keyboard acceptance when a supported browser is available.
+6. Confirm production deploy provenance and obtain explicit release approval before merging or deploying.

@@ -1,0 +1,106 @@
+# Calderform release review — 29 December 2026
+
+Status: internal candidate review. Production remains unchanged.
+
+## Work completed
+
+- Reconnected to the authorised Penguin terminal and inspected the existing local Calderform clone.
+- Found 35 tracked files staged as deletions in the old clone at /home/patelumzino/Calderform/pr25-live-head-20261215. Its staged state was left untouched; no reset, checkout or cleanup was run.
+- Fetched PR 33 and created an isolated worktree from its exact head commit e2bb687b685d71261d3035d2c69b282d1e0010b9.
+- Confirmed the isolated worktree starts clean and the existing 41-test regression suite passes.
+- Expanded scripts/test-calculator.cjs from 41 to 51 named checks, including WCAG AA contrast coverage.
+- Added checks for root/published homepage parity, canonical and Open Graph hostnames, robots.txt and sitemap.xml contents, favicon publication, one public product only, removal of internal product names, approved Calderform contact mailbox, absence of browser storage/network submission, and mobile single-column fallback.
+- Added 10,000 deterministic combinations that independently verify the BigInt penny-rounding formula against the calculator output.
+
+## Fresh production observation
+
+- Public URL: https://calderform.netlify.app/
+- Fresh fetch on 29 December 2026 returned HTTP 200.
+- The public page still lists JobDesk, Job Scope & Change Pack, Quote Follow-up Tracker and Job Cost Review Sheet in its product catalogue.
+- The public footer still links to the old personal privacy-contact mailbox.
+- Canonical and Open Graph URL metadata still point to update-package.netlify.app.
+- The FAQ still says the feedback route is being developed.
+- The fetched mobile viewport was 390 by 844 pixels. Content and metadata were reviewed; this was not interactive browser or manual visual acceptance.
+
+## Candidate state
+
+- Base: PR 33 head e2bb687b685d71261d3035d2c69b282d1e0010b9.
+- Candidate homepage root and public copy were identical at baseline; both were updated together for the contrast improvements and parity was rechecked after the change.
+- Candidate source already presents the free calculator as the only public product, uses the approved Calderform business mailbox, and has the Calderform canonical and Open Graph URLs.
+- Candidate crawler files point to the Calderform homepage and candidate Netlify config runs the regression suite before copying the homepage.
+- None of these candidate corrections are live merely because they exist in a branch.
+
+## Verification results
+
+- Node.js v24.22.3 regression suite: 51/51 passed.
+- Included in the suite: 10,000 deterministic arithmetic combinations; all matched the independently calculated integer-pence result.
+- Root/published homepage parity: passed after the homepage contrast update.
+- WCAG AA small-text contrast checks: 11 foreground/background pairs verified at 4.5:1 or higher; low-contrast labels and the dark-section eyebrow were corrected.
+- Local static HTTP smoke: homepage, robots.txt, sitemap.xml and favicon.svg each returned HTTP 200; an unknown path returned HTTP 404.
+- Sitemap XML parsed successfully and robots.txt referenced the canonical sitemap.
+- Syntax check: passed.
+- The original 41 functional/layout tests remain included.
+- Real browser binaries, Playwright, Puppeteer, jsdom and happy-dom were not available in this environment. No interactive browser or accessibility acceptance is claimed.
+- PR 33 currently has no workflow runs or combined status entries attached to its recorded head commit. Do not describe this as hosted CI success.
+
+## Preview and hosted CI availability
+
+- PR 33 preview URL checked: https://deploy-preview-33--calderform.netlify.app/ returned HTTP 404 with Netlify “Site not found”; no rendered candidate preview was available.
+- GitHub workflow-run query and combined commit-status query for the recorded PR 33 head returned no runs and no statuses. This is not a CI pass.
+- The public production page was reachable, but the authenticated Netlify deploy/source configuration remains unavailable through the connected tools.
+
+## Release blockers
+
+1. Identify the actual Netlify production deploy and exact source commit.
+2. Obtain an authorised, inspectable deploy preview and run real browser, mobile, keyboard, clipboard and print acceptance.
+3. Resolve legal operator/public establishment details without exposing a residential address without approval.
+4. Complete and approve accurate privacy, terms, complaints and support information.
+5. Complete the ICO data-protection-fee self-assessment and record the outcome.
+6. Confirm the public contact mailbox operating process without promising an unapproved response time.
+
+## Release decision
+
+**NO-GO.** Keep production unchanged. PR 33 remains draft/unmerged. No merge, deploy, billing change, customer access, payment or public commitment was made during this pass.
+
+## Fresh UK legal-readiness source check — 29 December 2026
+
+This is a source check for release planning, not legal advice or a completed compliance assessment.
+
+### Electronic Commerce Regulations
+
+Regulation 6 of the Electronic Commerce (EC Directive) Regulations 2002 requires an information-society service provider to make its name, geographical establishment address and effective contact details (including an email address) easily, directly and permanently accessible. The current legislation page shows the provision as amended on 7 May 2026.
+
+- Official source: https://www.legislation.gov.uk/uksi/2002/2013/regulation/6
+- Current amended text: https://www.legislation.gov.uk/uksi/2002/2013/body/2026-05-07
+
+The business email is confirmed, but the public legal operator name and geographical establishment address are unresolved. A privacy/contact email alone does not complete this requirement. Do not publish a residential address or invent a substitute address.
+
+### ICO data protection fee
+
+The ICO says organisations, including sole traders, that use personal information generally need to pay the data protection fee unless an exemption applies. The ICO's self-assessment determines whether a fee is due and which tier applies. Its current guide lists three fee tiers; the micro-organisation tier is £52, but Calderform's exemption and tier have not been assessed or recorded.
+
+- Self-assessment: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/
+- Exemptions: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee/exemptions
+- Fee guide: https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee/
+
+Do not claim that Calderform is exempt, registered or paid. Complete the official self-assessment and retain the result before making a public compliance statement.
+
+### Privacy information
+
+The ICO's small-organisation guidance says a privacy notice should explain the organisation's contact details, personal-data categories, sources, purposes, lawful bases, recipients, retention, individual rights and complaint route. The ICO also says a website privacy notice is needed where the website is mainly how clients and customers find the organisation. The relevant guidance notes that it is under review following the Data (Use and Access) Act, so recheck it before final publication.
+
+- Privacy notice content: https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/how-to-write-a-privacy-notice-and-what-goes-in-it/
+- Website privacy notice guidance: https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/cookies-and-privacy-notices-in-detail
+
+The calculator's entered figures are processed locally and are not submitted by the calculator. That does not establish that the website operator processes no personal data: hosting request logs and any email enquiries may involve personal information. The final notice must describe the real hosting and mailbox arrangements, purposes, recipients and retention rather than making a blanket “we collect no data” claim.
+
+### Current legal-readiness decision
+
+- Business contact email: confirmed for public contact.
+- Legal operator name and geographical establishment address: unresolved.
+- ICO fee self-assessment: not recorded complete.
+- Hosting-provider logging, retention and controller/processor facts: require confirmation.
+- Privacy notice and terms: internal drafts only; not approved or published.
+- Complaints/support handling and response process: not finalised.
+
+These remain release blockers. No paid launch, customer account, payment flow or deployment is authorised by this review.

@@ -4,6 +4,10 @@ const vm = require("node:vm");
 
 const html = fs.readFileSync("index.html", "utf8");
 const netlifyConfig = fs.readFileSync("netlify.toml", "utf8");
+const publishedHtml = fs.readFileSync("public/index.html", "utf8");
+const robots = fs.readFileSync("public/robots.txt", "utf8");
+const sitemap = fs.readFileSync("public/sitemap.xml", "utf8");
+const favicon = fs.readFileSync("public/favicon.svg", "utf8");
 const open = html.lastIndexOf("<script>");
 const close = html.lastIndexOf("</script>");
 assert.ok(open >= 0 && close > open, "homepage should contain its calculator script");
@@ -316,6 +320,93 @@ test("single public product is presented in a balanced responsive grid", () => {
 });
 test("product grid can expand naturally when more products become available", () => {
   assert.ok(html.includes("repeat(auto-fit,minmax(min(100%,340px),1fr))"));
+});
+test("published homepage matches the canonical source exactly", () => {
+  assert.equal(publishedHtml, html, "public/index.html must be generated from the tested root source");
+});
+test("canonical and Open Graph URLs use the Calderform hostname", () => {
+  assert.equal([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].length, 1);
+  assert.match(html, /<link rel="canonical" href="https:\/\/calderform\.netlify\.app\/">/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/calderform\.netlify\.app\/">/);
+  assert.doesNotMatch(html, /update-package\.netlify\.app/);
+});
+test("robots and sitemap publish one canonical homepage", () => {
+  assert.match(robots, /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/calderform\.netlify\.app\/sitemap\.xml\n$/);
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 1);
+  assert.match(sitemap, /<loc>https:\/\/calderform\.netlify\.app\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /update-package\.netlify\.app/);
+});
+test("published favicon is validly referenced", () => {
+  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
+  assert.match(favicon, /<svg\b/);
+  assert.match(favicon, /<\/svg>/);
+});
+test("public catalogue contains only the free calculator, not internal concepts", () => {
+  const section = html.match(/<section class="section product-section" id="tools">([\s\S]*?)<\/section>/);
+  assert.ok(section, "public product section should exist");
+  assert.equal([...section[1].matchAll(/<article class="product-card\b/g)].length, 1);
+  assert.match(section[1], /<h3>Job Pricing Calculator<\/h3>/);
+  assert.doesNotMatch(html, /\b(?:JobDesk|Job Scope & Change Pack|Quote Follow-up Tracker|Job Cost Review Sheet|TaxDesk|ParcelDesk)\b/i);
+});
+test("public contact links use the approved Calderform mailbox only", () => {
+  assert.match(html, /mailto:calderform\.digital@gmail\.com/);
+  assert.doesNotMatch(html, /patel\.umair07@gmail\.com/i);
+});
+test("calculator source does not store or transmit entered figures", () => {
+  assert.doesNotMatch(source, /\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\b/);
+  assert.doesNotMatch(html, /<form\b[^>]*\baction=/i);
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
+});
+test("single-product layout has a one-column mobile fallback", () => {
+  assert.match(html, /@media\s*\(max-width:\s*680px\)[\s\S]*?\.product-grid\{grid-template-columns:1fr\}/);
+});
+test("small text colour pairs meet WCAG AA contrast in their intended backgrounds", () => {
+  const linear = value => { const channel = parseInt(value, 16) / 255; return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4); };
+  const luminance = hex => { const value = hex.replace("#", ""); return 0.2126 * linear(value.slice(0,2)) + 0.7152 * linear(value.slice(2,4)) + 0.0722 * linear(value.slice(4,6)); };
+  const contrast = (foreground, background) => { const values = [luminance(foreground), luminance(background)].sort((a,b) => b-a); return (values[0] + 0.05) / (values[1] + 0.05); };
+  const pairs = [
+    ["eyebrow on page paper", "#526d58", "#f5f5ef"],
+    ["eyebrow on calculator section", "#526d58", "#e9eee4"],
+    ["eyebrow on product section", "#526d58", "#f0f0e8"],
+    ["point number on white", "#596c60", "#fffefa"],
+    ["field help on white", "#65766a", "#fffefa"],
+    ["price-card label on white", "#596c60", "#fffefa"],
+    ["sample label on white", "#65766a", "#fffefa"],
+    ["product availability on white", "#596c60", "#fffefa"],
+    ["math arrow on white", "#596c60", "#fffefa"],
+    ["principles eyebrow on dark", "#d8f27b", "#122c26"],
+    ["featured product availability on dark", "#d8f27b", "#122c26"]
+  ];
+  for (const [name, foreground, background] of pairs) assert.ok(contrast(foreground, background) >= 4.5, name + " is below 4.5:1");
+  assert.match(html, /\.eyebrow\{[^}]*color:#526d58\}/);
+  assert.match(html, /\.principles \.eyebrow\{color:var\(--lime\)\}/);
+  assert.match(html, /\.point-num\{[^}]*color:#596c60/);
+  assert.match(html, /\.field-help\{[^}]*color:#65766a/);
+  assert.match(html, /\.price-card-top\{[^}]*color:#596c60/);
+  assert.match(html, /\.price-card \.sample-label\{[^}]*color:#65766a/);
+  assert.match(html, /\.product-card \.availability\{[^}]*color:#596c60/);
+  assert.match(html, /\.math-arrow\{color:#596c60\}/);
+});
+test("10,000 deterministic input combinations preserve exact penny-rounding invariants", () => {
+  let state = 0x5eed1234;
+  const next = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state; };
+  const ceil = (a, b) => (a + b - 1n) / b;
+  const displayedPence = () => BigInt(elements.price.textContent.replace(/[^0-9]/g, ""));
+  for (let i = 0; i < 10000; i++) {
+    const H = BigInt(1 + (next() % 1000000));
+    const R = BigInt(next() % 10000001);
+    const O = BigInt(next() % 100000001);
+    const M = BigInt(next() % 9001);
+    const B = BigInt(next() % 10001);
+    const labour = ceil(H * R, 100n);
+    const base = labour + O;
+    const cost = ceil(base * (10000n + B), 10000n);
+    const expected = ceil(cost * 10000n, 10000n - M);
+    setValues({ hours: Number(H) / 100, rate: Number(R) / 100, other: Number(O) / 100, margin: Number(M) / 100, buffer: Number(B) / 100 });
+    submit();
+    assert.equal(displayedPence(), expected, "formula mismatch at deterministic case " + i);
+  }
 });
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));

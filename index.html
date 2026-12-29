@@ -28,7 +28,7 @@ button,a,input{touch-action:manipulation}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .skip-link{position:absolute;z-index:50;top:-60px;left:14px;padding:10px 14px;border-radius:8px;background:var(--lime);color:var(--ink);font-weight:850;text-decoration:none}.skip-link:focus{top:12px}
 .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#627a68}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#526d58}
 .eyebrow:before{content:"";width:19px;height:2px;background:var(--orange)}
 .site-header{position:sticky;top:0;z-index:20;background:rgba(245,245,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(18,44,38,.08)}
 .header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -62,10 +62,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .visual-orbit:before,.visual-orbit:after{content:"";position:absolute;border:1px solid rgba(216,242,123,.2);border-radius:50%;inset:25px;transform:rotate(38deg)}
 .visual-orbit:after{inset:57px;transform:rotate(-60deg)}
 .price-card{position:relative;width:min(100%,350px);background:var(--white);color:var(--ink);padding:25px;border-radius:19px;box-shadow:0 30px 80px rgba(0,0,0,.28);transform:rotate(2deg)}
-.price-card-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7b71}
+.price-card-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#596c60}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#7d9b4e;display:inline-block;margin-right:6px}
 .price-card-title{font-size:17px;font-weight:750;margin:22px 0 5px}
-.price-card .sample-label{font-size:10px;color:#78877c;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.price-card .sample-label{font-size:10px;color:#65766a;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
 .price-figure{font-size:47px;font-weight:850;letter-spacing:-.06em;line-height:1.2;margin:2px 0 18px}
 .mini-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #e5e9df;font-size:12px;color:#617167}
 .mini-row strong{color:var(--ink)}
@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .intro-copy{color:var(--muted);font-size:17px}
 .intro-points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .point{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
-.point-num{font-size:12px;font-weight:900;color:#87967e;letter-spacing:.1em}
+.point-num{font-size:12px;font-weight:900;color:#596c60;letter-spacing:.1em}
 .point h3{font-size:17px;margin:10px 0 5px}
 .point p{font-size:13px;color:var(--muted);margin:0}
 .calculator-section{background:#e9eee4}
@@ -111,7 +111,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .field label{display:block;font-size:12px;font-weight:800;color:#31483c;margin-bottom:6px}
 .field input{width:100%;height:47px;border:1px solid #cbd5ca;background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink);font-size:16px;font-weight:650}
 .field input:focus{border-color:var(--ink);outline:3px solid rgba(216,242,123,.6)}
-.field-help{display:block;font-size:11px;line-height:1.45;color:#78877d;margin-top:6px}
+.field-help{display:block;font-size:11px;line-height:1.45;color:#65766a;margin-top:6px}
 .field-full{grid-column:1/-1}
 .calc-explain{font-size:12px;color:var(--muted);margin:18px 0}
 .calc-actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -152,7 +152,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .product-card.featured p{color:#c4d1c8}
 .product-card h3{font-size:22px;letter-spacing:-.04em;margin:17px 0 8px}
 .product-card p{font-size:14px;color:var(--muted);margin:0 0 18px}
-.product-card .availability{margin-top:auto;font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#71806f}
+.product-card .availability{margin-top:auto;font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#596c60}
 .product-card.featured .availability{color:var(--lime)}
 .product-label{display:inline-flex;align-self:flex-start;padding:6px 10px;border-radius:999px;background:#edf1e7;color:#536a54;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .featured .product-label{background:rgba(216,242,123,.13);color:var(--lime)}
@@ -169,8 +169,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .guide-card p{font-size:14px;color:var(--muted);margin:0}
 .guide-math{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .math-chip{padding:9px 12px;border-radius:10px;background:#edf2e7;font-size:13px;font-weight:800}
-.math-arrow{color:#8b9b8c}
-.principles{background:var(--ink);color:white}
+.math-arrow{color:#596c60}
+.principles{background:var(--ink);color:white}.principles .eyebrow{color:var(--lime)}
 .principles .section-head p{color:#bfcdc3}
 .principle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .principle{padding:19px;border:1px solid rgba(255,255,255,.15);border-radius:15px}
