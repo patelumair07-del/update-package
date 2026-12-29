@@ -114,7 +114,7 @@ try {
     await page.goto(base + '/#calculator');
     await page.getByRole('button', { name: 'Cleaning', exact: true }).click();
     await page.getByRole('button', { name: 'Copy summary' }).click();
-    await page.locator('#summarystatus').waitFor();
+    await page.waitForFunction(() => /copied|Automatic copying is unavailable/i.test(document.querySelector('#summarystatus')?.textContent || ''), null, { timeout: 5000 });
     const status = await page.locator('#summarystatus').textContent();
     assert.match(status, /copied|Automatic copying is unavailable/i);
     if (/unavailable/i.test(status)) {
