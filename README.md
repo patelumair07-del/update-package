@@ -23,8 +23,8 @@ An optional real-browser acceptance suite is provided at `scripts/browser-smoke.
 ## Candidate and hosted CI
 
 - The single-product responsive homepage is a draft candidate in [PR 33](https://github.com/patelumair07-del/update-package/pull/33); it is not production.
-- Latest candidate code commit with hosted CI evidence: `98b5f64b2614f92da4d3af961e9dea2f66e09bf3` (29 December 2026). Current PR 33 branch head: `060f1caa47eeef3deb4a74d1cce746c2389bbadb` (documentation-only follow-ups).
-- Latest hosted GitHub Actions run: [run 178 / 52491834914](https://github.com/patelumair07-del/update-package/actions/runs/52491834914), **success** for the current documentation-only branch head. Its single job completed setup, checkout, calculator regression tests and SEO/crawler/Netlify-output verification. The latest code-bearing candidate commit with the same checks passing is `98b5f64b2614f92da4d3af961e9dea2f66e09bf3` (run 174 / 52489284169).
+- Current PR 33 branch head: `f5182e44ef746385098d79543d8ecd3143466d72` (29 December 2026).
+- Latest hosted GitHub Actions run: [run 181 / 52492402091](https://github.com/patelumair07-del/update-package/actions/runs/52492402091), **success** on the current candidate head. Its single job completed runner setup, checkout, calculator regression tests and SEO/crawler/Netlify-output verification. This does not establish real-browser acceptance or a Netlify deployment.
 - Hosted CI does not establish a Netlify deployment, real-browser acceptance or production provenance.
 - A fresh production source trace found that the live authored homepage matches `origin/main:index.html` line-for-line, apart from Netlify-injected markup. This strongly suggests production uses current `main` content, but the exact deployed commit and Netlify production-branch setting remain unverified. See [Production Source Trace](internal/CALDERFORM_PRODUCTION_SOURCE_TRACE_2026-12-29.md).
 - The conventional PR 33 deploy-preview URL returned HTTP 404. The authenticated Netlify deploy detail requires access that is not currently available.
