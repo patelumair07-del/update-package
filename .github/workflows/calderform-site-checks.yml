@@ -2,7 +2,7 @@ name: Calderform site checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "calderform/**"]
   push:
     branches: [main, "calderform/**"]
 
