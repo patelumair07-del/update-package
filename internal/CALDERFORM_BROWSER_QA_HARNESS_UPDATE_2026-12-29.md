@@ -1,14 +1,14 @@
-# Browser QA harness correction — 29 December 2026
+# Browser QA harness correction — 30 December 2026
 
 Status: internal QA tooling update. No product or production behaviour changed.
 
 ## Problem found
 
-The existing `scripts/browser-smoke.mjs` was still a test runner for an older 14-page multipage prototype. It expected routes such as `products.html`, `privacy.html`, `terms.html` and `cleaning-quote-checklist.html`, and tested local-storage-based worksheet functionality. The current PR 33 candidate is a single-page homepage at `index.html`; its public calculator intentionally does not save entered figures. The old runner therefore no longer represented the release candidate and could produce misleading failures or test the wrong product if someone later installed Playwright.
+The previous `scripts/browser-smoke.mjs` was a test runner for an older 14-page multipage prototype. It expected routes such as `products.html`, `privacy.html`, `terms.html` and `cleaning-quote-checklist.html`, and tested local-storage-based worksheet functionality. The current PR 33 candidate is a single-page homepage at `index.html`; its public calculator intentionally does not save entered figures. The old runner therefore no longer represented the release candidate.
 
 ## Correction made
 
-Replaced the obsolete multipage smoke runner with a Playwright suite aimed at the current root `index.html`. The new suite covers:
+Replaced the obsolete multipage smoke runner with a Playwright suite aimed at the current root `index.html`. The suite covers:
 
 - Homepage HTTP load, page title and calculator presence.
 - Desktop layout and horizontal overflow at 1440px.
@@ -21,19 +21,17 @@ Replaced the obsolete multipage smoke runner with a Playwright suite aimed at th
 - Empty local/session storage and cookies after loading the page.
 - No third-party requests or uncaught browser JavaScript errors.
 
-The suite is deliberately optional and is not added to the Netlify build: Playwright and Chromium are not dependencies of this static production site.
+The suite is not part of the Netlify production build. Playwright and Chromium are installed only in the GitHub Actions QA job, not as dependencies of the static production site.
 
 ## Verification and limits
 
-- `node --check scripts/browser-smoke.mjs`: PASS.
-- `node scripts/test-calculator.cjs`: PASS, 52/52 checks (run separately on the same candidate source).
-- Netlify build sequence: PASS; root homepage copied to `public/index.html` and byte parity confirmed.
-- Static publish HTTP smoke: PASS; homepage, robots, sitemap and favicon returned HTTP 200; unknown path returned HTTP 404.
-- `git diff --check`: PASS.
-- Playwright package resolution: unavailable.
-- Chromium, Chrome and Firefox binaries: unavailable.
-- The new browser suite was not executed. No browser, visual, mobile-interaction, keyboard, clipboard, print or screen-reader acceptance is claimed from this tooling update.
+- Hosted GitHub Actions push run [#185](https://github.com/patelumair07-del/update-package/actions/runs/52710145879): PASS on candidate head `7045686e6c34458db65020bbe41878dd74c91a48`.
+- Hosted GitHub Actions pull-request run [#186](https://github.com/patelumair07-del/update-package/actions/runs/52710150546): PASS on the same candidate head.
+- Both runs completed calculator regression, SEO/crawler/Netlify-output checks, Playwright installation, Chromium installation and the browser suite.
+- Browser suite: 10/10 checks passed in both hosted jobs.
+- The browser suite is headless automated acceptance. It does not establish manual visual review, screen-reader acceptance, production-preview acceptance or live deployment.
+- The earlier local QA environment lacked Playwright and a usable Chromium runtime; that local limitation is superseded for automated browser checks by the successful hosted runs, not by a local browser execution.
 
 ## Release impact
 
-This fixes a QA-maintenance defect: future browser testing now targets the actual single-page candidate instead of a retired multipage prototype. It does not close the browser-acceptance release gate. An authorised inspectable candidate preview and a working browser runtime are still required. PR 33 remains draft/unmerged; production remains unchanged. No deployment, merge, payment, customer access or public commitment occurred.
+This closes the automated headless-browser acceptance gap for the candidate at the recorded commit. It does not close manual visual/accessibility review, production preview, legal/privacy or deployment-provenance gates. PR 33 remains draft/unmerged; production remains unchanged. No deployment, merge, payment, customer access or public commitment occurred.
