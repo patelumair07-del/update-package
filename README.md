@@ -28,7 +28,7 @@ The suite now contains **60 named checks**, including 10,000 deterministic integ
 - Hosted publishing checks also validate the Google verification token, canonical/Open Graph URLs, robots.txt, sitemap.xml, favicon and simulated Netlify output.
 - The calculator now explains its cost, contingency, margin and rounding method in an expandable disclosure. Numeric fields and the estimate-summary textarea reference their explanatory help text with aria-describedby. The explanation is hidden in print output.
 - This is automated headless-browser acceptance. It does not establish manual visual review, screen-reader acceptance, production-preview acceptance or live deployment.
-- Subsequent documentation-only commits add the operating playbook and quality matrix. Their exact latest head must receive a fresh CI run before its own checks are described as passed.
+- Documentation-only updates through branch head 19f3cec5d7e38703e81f49801834415c3f1bcb75 also passed fresh push run [#250](https://github.com/patelumair07-del/update-package/actions/runs/52925497027) and PR run [#251](https://github.com/patelumair07-del/update-package/actions/runs/52925502860); both again show 60/60 deterministic checks and 11/11 browser checks passed.
 
 ## Release status and controls
 
