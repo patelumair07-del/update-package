@@ -119,6 +119,9 @@ try {
     assert.notEqual(outline, 'none');
     for (const id of ['hours', 'rate', 'other', 'margin', 'buffer', 'quote', 'summarytext']) {
       assert.equal(await page.locator(`label[for="${id}"]`).count(), 1, `${id} must have one associated label`);
+      const describedBy = await page.locator('#' + id).getAttribute('aria-describedby');
+      assert.ok(describedBy, `${id} must reference explanatory help text`);
+      assert.ok(await page.locator('#' + describedBy).count() === 1, `${id} help text target must exist`);
     }
   });
 
