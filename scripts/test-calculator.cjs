@@ -471,8 +471,8 @@ test("calculator explains its cost, contingency and target-margin method", () =>
 });
 test("calculator numeric inputs reference explanatory help text", () => {
   for (const id of ["hours", "rate", "other", "margin", "buffer", "quote", "summarytext"]) {
-    const field = html.match(new RegExp('<input\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
-    assert.ok(field, id + " input should exist");
+    const field = html.match(new RegExp('<(?:input|textarea)\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
+    assert.ok(field, id + " control should exist");
     const describedBy = (field[0].match(/aria-describedby="([^"]+)"/) || [])[1];
     assert.ok(describedBy, id + " should reference help text");
     const help = html.match(new RegExp('<(?:small|p)\\b(?=[^>]*\\bid="' + describedBy + '")[^>]*>([\\s\\S]*?)<\\/(?:small|p)>'));
