@@ -51,3 +51,17 @@ The exact code commit 20fc8415d246320f6631b4d953f208de648a4088 passed:
 - Hosted pull-request run [#196](https://github.com/patelumair07-del/update-package/actions/runs/52924606674).
 
 Both logs show 58/58 deterministic checks, all 10 browser checks, and zero browser smoke failures. The browser suite still does not constitute manual visual, screen-reader or production-preview acceptance. Later commits on the branch add documentation only; the current PR head should be checked independently before describing its checks as passed.
+
+## Final 31 December candidate acceptance
+
+The candidate was further improved with:
+- A native expandable explanation of the pricing method, including cost, contingency, margin versus markup and penny rounding.
+- Print styling that hides the method explanation while preserving the estimate.
+- aria-describedby links from all six calculator numeric inputs and the read-only estimate-summary textarea to explanatory help text.
+- Static regression coverage for all seven help associations.
+
+The earlier browser run exposed that the summary textarea was included in the browser help-association check but had not yet been given its own help text. The missing association was added, then the static matcher was corrected to recognise both input and textarea controls. The final exact code commit 2c935b498e14c8e409ecc346c295b71a6fe1e136 passed:
+- Push run [#236](https://github.com/patelumair07-del/update-package/actions/runs/52925197500).
+- Pull-request run [#237](https://github.com/patelumair07-del/update-package/actions/runs/52925204225).
+
+Both logs show **60/60 deterministic checks passed**, **11/11 Playwright checks passed**, and zero browser smoke failures. The browser checks include pricing-method disclosure interaction and accessible field-help associations. Manual visual review, screen-reader acceptance and production-preview acceptance remain separate gates.
