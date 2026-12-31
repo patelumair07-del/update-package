@@ -461,5 +461,13 @@ test("homepage title, description and language metadata are present", () => {
   assert.match(html, /<title>Calderform — Practical tools for service businesses<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]{50,}">/);
 });
+test("calculator explains its cost, contingency and target-margin method", () => {
+  assert.match(html, /How the estimate is calculated/);
+  assert.match(html, /Labour allowance is your hours multiplied by the hourly value of your time/);
+  assert.match(html, /contingency percentage is applied to create an estimated cost/);
+  assert.match(html, /estimated cost divided by one minus your target profit margin/);
+  assert.match(html, /rounded up to the next penny/);
+  assert.match(html, /not a markup on cost/);
+});
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));
