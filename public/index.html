@@ -113,7 +113,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .field input:focus{border-color:var(--ink);outline:3px solid rgba(216,242,123,.6)}
 .field-help{display:block;font-size:11px;line-height:1.45;color:#65766a;margin-top:6px}
 .field-full{grid-column:1/-1}
-.calc-explain{font-size:12px;color:var(--muted);margin:18px 0}
+.calc-explain{font-size:12px;color:var(--muted);margin:18px 0}.calc-method{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#f8f9f4}.calc-method summary{cursor:pointer;font-size:13px;font-weight:800;color:#31483c}.calc-method p{font-size:12px;color:var(--muted);margin:9px 0 0}.calc-method p+p{margin-top:6px}
 .calc-actions{display:flex;gap:10px;flex-wrap:wrap}
 .calc-actions .btn{min-height:45px}
 .btn-reset{background:transparent;border:1px solid #cbd5ca;color:#53665d}
@@ -264,6 +264,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
      <div class="field field-full"><label for="buffer">Extra allowance for unexpected costs (%)</label><input id="buffer" type="number" min="0" max="100" step="0.01" value="0" required><small class="field-help">Optional reserve added to estimated costs before calculating the price.</small></div>
     </div>
     <p class="calc-explain">All figures are estimates in pounds sterling. The calculator does not determine VAT or tax obligations.</p>
+    <details class="calc-method"><summary>How the estimate is calculated</summary><p>Labour allowance is your hours multiplied by the hourly value of your time. Other job costs are added, then the contingency percentage is applied to create an estimated cost.</p><p>The suggested price is estimated cost divided by one minus your target profit margin. A margin is the share of the final selling price left after estimated costs, not a markup on cost.</p><p>Required cost and price amounts are rounded up to the next penny. Results depend on the figures you enter and any costs you leave out.</p></details>
     <p class="field-help">Your hourly value of time is treated as a job cost. The estimated surplus is not take-home pay or guaranteed profit; it is before tax and any costs you have not included.</p>
     <div class="calc-actions"><button class="btn btn-dark" type="submit">Calculate my price ↗</button><button class="btn btn-reset" type="reset">Reset example</button></div>
    </form>
