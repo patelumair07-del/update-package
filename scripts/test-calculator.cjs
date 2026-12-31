@@ -431,8 +431,8 @@ test("calculator fields retain explicit numeric constraints and required state",
     ["hours", "0", "10000"], ["rate", "0", "100000"], ["other", "0", "1000000"],
     ["margin", "0", "90"], ["buffer", "0", "100"]
   ]) {
-    const field = html.match(new RegExp('<input\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
-    assert.ok(field, id + " input should exist");
+    const field = html.match(new RegExp('<(?:input|textarea)\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
+    assert.ok(field, id + " control should exist");
     assert.match(field[0], /type="number"/);
     assert.match(field[0], /required/);
     assert.match(field[0], new RegExp('min="' + min + '"'));
