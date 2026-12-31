@@ -151,3 +151,14 @@ Do not claim these checks are complete from static source inspection or headless
 ## 9. Release decision
 
 **Automated QA is a strong candidate signal, not a release approval.** Legal identity/address, standalone privacy notice, hosting/mailbox data map, ICO fee assessment, manual visual/screen-reader acceptance, preview access, production provenance and explicit owner approval remain separate gates.
+
+## Transparent calculation explanation — 31 December 2026
+
+The calculator UI now includes a native, keyboard-operable disclosure titled “How the estimate is calculated”. It explains:
+- Labour allowance from hours multiplied by the hourly value of time.
+- Addition of other costs and application of the contingency reserve.
+- Suggested selling price as estimated cost divided by one minus the target profit margin.
+- The difference between margin and markup.
+- Upward penny rounding and the fact that omitted costs affect the result.
+
+This is explanatory copy, not a new accounting feature. The arithmetic is unchanged. A new deterministic assertion and a new Playwright browser check verify the disclosure content and its open/closed interaction. The expected suite totals are now 59 named deterministic checks and 11 browser checks; these new totals must be confirmed from the fresh hosted run logs before being described as passed.
