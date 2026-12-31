@@ -419,5 +419,47 @@ test("public privacy, tax-scope and complaints disclosures remain explicit", () 
   assert.ok(mailboxes.length >= 3, "enquiry and calculator-feedback routes should remain available");
   assert.ok(mailboxes.every(address => address === "calderform.digital@gmail.com"), "all public mail routes must use the approved business mailbox");
 });
+
+test("homepage has one H1 and complete semantic page landmarks", () => {
+  assert.equal([...html.matchAll(/<h1\\b/gi)].length, 1, "homepage should have exactly one H1");
+  assert.match(html, /<header\\b[^>]*class="site-header"/);
+  assert.match(html, /<main\\b[^>]*id="main-content"/);
+  assert.match(html, /<footer\\b[^>]*class="site-footer"/);
+});
+test("calculator fields retain explicit numeric constraints and required state", () => {
+  for (const [id, min, max] of [
+    ["hours", "0", "10000"], ["rate", "0", "100000"], ["other", "0", "1000000"],
+    ["margin", "0", "90"], ["buffer", "0", "100"]
+  ]) {
+    const field = html.match(new RegExp('<input\\\\b(?=[^>]*\\\\bid="' + id + '")[^>]*>'));
+    assert.ok(field, id + " input should exist");
+    assert.match(field[0], /type="number"/);
+    assert.match(field[0], /required/);
+    assert.match(field[0], new RegExp('min="' + min + '"'));
+    assert.match(field[0], new RegExp('max="' + max + '"'));
+    assert.match(field[0], /step="0\\.01"/);
+  }
+});
+test("Netlify security headers include anti-framing and referrer protections", () => {
+  assert.match(netlifyConfig, /X-Content-Type-Options = "nosniff"/);
+  assert.match(netlifyConfig, /Referrer-Policy = "strict-origin-when-cross-origin"/);
+  assert.match(netlifyConfig, /X-Frame-Options = "DENY"/);
+  assert.match(netlifyConfig, /frame-ancestors 'none'/);
+});
+test("public site has no payment, checkout or account infrastructure", () => {
+  assert.doesNotMatch(html, /stripe|paypal|checkout|payment link|subscription portal/i);
+  assert.doesNotMatch(html, /<form\\b[^>]*\\baction=/i);
+  assert.doesNotMatch(html, /<input\\b[^>]*type="password"/i);
+});
+test("candidate does not embed analytics, advertising pixels or third-party scripts", () => {
+  assert.doesNotMatch(html, /googletagmanager|google-analytics|gtag\\s*\\(|hotjar|clarity\\.ms|mixpanel|segment\\.com|posthog|facebook\\.net\\/en_US\\/fbevents/i);
+  assert.doesNotMatch(html, /<script\\b[^>]*\\bsrc=/i);
+  assert.doesNotMatch(html, /<iframe\\b/i);
+});
+test("homepage title, description and language metadata are present", () => {
+  assert.match(html, /<html lang="en-GB">/);
+  assert.match(html, /<title>Calderform — Practical tools for service businesses<\\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]{50,}">/);
+});
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));
