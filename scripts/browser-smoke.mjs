@@ -99,6 +99,18 @@ try {
     assert.match(await page.locator('#comparison').textContent(), /Calculate your updated estimate/);
   });
 
+  await check('pricing method disclosure opens and explains margin versus markup', async () => {
+    await page.goto(base + '/#calculator');
+    const disclosure = page.locator('.calc-method');
+    assert.equal(await disclosure.locator('summary').textContent(), 'How the estimate is calculated');
+    await disclosure.locator('summary').click();
+    assert.equal(await disclosure.evaluate(el => el.open), true);
+    const explanation = await disclosure.textContent();
+    assert.match(explanation, /contingency percentage is applied/);
+    assert.match(explanation, /not a markup on cost/);
+    assert.match(explanation, /rounded up to the next penny/);
+  });
+
   await check('keyboard skip link and focus indicators are usable', async () => {
     await page.goto(base + '/');
     await page.keyboard.press('Tab');
