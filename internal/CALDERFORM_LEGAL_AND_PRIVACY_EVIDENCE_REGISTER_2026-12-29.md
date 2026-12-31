@@ -142,7 +142,7 @@ The candidate homepage and its automated checks were re-reviewed after the 30 De
 - Netlify candidate configuration contains CSP, anti-framing, nosniff, referrer and restricted device-permission headers.
 - The candidate's six calculator inputs and estimate-summary textarea now reference explanatory help text with aria-describedby.
 
-**Hosted automated evidence:** On 31 December 2026, the prior candidate code commit 287006a22318c9a8cc826e81b97d076eeadcc424 passed the 59-check regression suite and 11-check Playwright suite in both hosted push and PR runs. A later accessibility change adds the estimate-summary help association and is being reverified on the latest commit.
+**Hosted automated evidence:** On 31 December 2026, candidate code commit 2c935b498e14c8e409ecc346c295b71a6fe1e136 passed the 60-check regression suite and 11-check Playwright suite in both hosted push and PR runs. The logs show 60/60 deterministic checks and 11/11 browser checks, with zero browser smoke failures. All six calculator numeric inputs and the estimate-summary textarea have explanatory help associations.
 
 **Limits remain:** Playwright runs against a local static server in GitHub Actions, not the live Netlify origin. The no-cookie/no-storage/no-third-party-request observations therefore apply to the tested candidate page in that test environment. They do not establish Netlify host/CDN logs, injected runtime behaviour on the production domain, Google Search Console account settings, Gmail processing, retention or international transfer details. Do not turn these checks into a blanket “we collect no data” or “no cookies anywhere” statement.
 
