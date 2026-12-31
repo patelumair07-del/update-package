@@ -144,6 +144,7 @@ try {
     assert.equal(await page.locator('.site-header').evaluate(el => getComputedStyle(el).display), 'none');
     assert.notEqual(await page.locator('.calc-result').evaluate(el => getComputedStyle(el).display), 'none');
     assert.equal(await page.locator('.summary-tools').first().evaluate(el => getComputedStyle(el).display), 'none');
+    assert.equal(await page.locator('.calc-method').evaluate(el => getComputedStyle(el).display), 'none');
     await page.emulateMedia({ media: 'screen' });
   });
 
