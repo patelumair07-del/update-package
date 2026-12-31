@@ -129,3 +129,21 @@ A further public-source scan identified several local or nearby possibilities. T
 **Updated research note:** see [CALDERFORM_ADDRESS_OPTIONS_2026-12-29.md](CALDERFORM_ADDRESS_OPTIONS_2026-12-29.md). Public sources include Business Companion's electronic-commerce guidance, Titan's official website, Instant Offices' Titan listing, Regus' official Cleckheaton page, and official TaxAssist/HUB26 pages. No outreach, appointment, contract or payment was made.
 
 **Status remains BLOCKED.** The public legal operator name and establishment address remain unresolved. Do not publish the residential address, invent a substitute, or update the public site until the legal position and provider permission are verified and the owner explicitly approves.
+
+## 10. Candidate privacy/security source recheck — 31 December 2026
+
+The candidate homepage and its automated checks were re-reviewed after the 30 December evidence capture.
+
+**Candidate-source findings:**
+- The page contains no embedded analytics or advertising pixel implementation identified by the static checks.
+- The page contains no external script or iframe reference.
+- The calculator does not use browser local/session storage and has no calculator submission endpoint.
+- The contact/feedback links use mailto drafts. The feedback link does not encode calculator input fields.
+- Netlify candidate configuration contains CSP, anti-framing, nosniff, referrer and restricted device-permission headers.
+- The candidate's six calculator inputs and estimate-summary textarea now reference explanatory help text with aria-describedby.
+
+**Hosted automated evidence:** On 31 December 2026, the prior candidate code commit 287006a22318c9a8cc826e81b97d076eeadcc424 passed the 59-check regression suite and 11-check Playwright suite in both hosted push and PR runs. A later accessibility change adds the estimate-summary help association and is being reverified on the latest commit.
+
+**Limits remain:** Playwright runs against a local static server in GitHub Actions, not the live Netlify origin. The no-cookie/no-storage/no-third-party-request observations therefore apply to the tested candidate page in that test environment. They do not establish Netlify host/CDN logs, injected runtime behaviour on the production domain, Google Search Console account settings, Gmail processing, retention or international transfer details. Do not turn these checks into a blanket “we collect no data” or “no cookies anywhere” statement.
+
+The standalone privacy notice, verified operator/address, hosting/mailbox data map, retention schedule and ICO fee self-assessment remain unresolved. No public privacy or legal copy is approved by this recheck.
