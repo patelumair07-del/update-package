@@ -469,5 +469,16 @@ test("calculator explains its cost, contingency and target-margin method", () =>
   assert.match(html, /rounded up to the next penny/);
   assert.match(html, /not a markup on cost/);
 });
+test("calculator numeric inputs reference explanatory help text", () => {
+  for (const id of ["hours", "rate", "other", "margin", "buffer", "quote"]) {
+    const field = html.match(new RegExp('<input\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
+    assert.ok(field, id + " input should exist");
+    const describedBy = (field[0].match(/aria-describedby="([^"]+)"/) || [])[1];
+    assert.ok(describedBy, id + " should reference help text");
+    const help = html.match(new RegExp('<(?:small|p)\\b(?=[^>]*\\bid="' + describedBy + '")[^>]*>([\\s\\S]*?)<\\/(?:small|p)>'));
+    assert.ok(help, id + " help target should exist");
+    assert.ok(help[1].trim().length > 0, id + " help text should not be empty");
+  }
+});
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));
