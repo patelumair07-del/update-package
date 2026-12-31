@@ -16,16 +16,17 @@ Run the deterministic regression suite from the repository root:
 
     node scripts/test-calculator.cjs
 
-The suite now contains **58 named checks**, including 10,000 deterministic integer-pence calculations. The six latest additions check semantic page landmarks, all five numeric input constraints, security headers, absence of payment/account infrastructure, absence of analytics/third-party scripts and core metadata.
+The suite now contains **60 named checks**, including 10,000 deterministic integer-pence calculations. Coverage includes semantic page landmarks, numeric input constraints, security headers, product/payment boundaries, no analytics/third-party scripts, core metadata, the pricing-method explanation and accessible help-text associations.
 
 ## Candidate and hosted CI
 
 - The single-product responsive homepage is a draft candidate in [PR 33](https://github.com/patelumair07-del/update-package/pull/33); it is not production.
-- The 58-check suite and browser acceptance were verified on candidate code commit 20fc8415d246320f6631b4d953f208de648a4088.
-- Hosted GitHub Actions push run [#195](https://github.com/patelumair07-del/update-package/actions/runs/52924600998) and pull-request run [#196](https://github.com/patelumair07-del/update-package/actions/runs/52924606674) both completed successfully.
-- Both logs explicitly show **58/58 deterministic checks passed**, followed by **10/10 Playwright browser checks passed** and zero browser smoke failures.
-- Browser coverage includes page load; desktop overflow; tablet/mobile overflow at 1024, 768, 390, 375 and 320px; presets and recalculation; proposed-price comparison; keyboard skip link/focus/labels; clipboard copy/manual fallback; print output isolation; no browser storage/cookies; and no third-party requests or uncaught browser errors.
+- The 60-check suite and 11-check browser acceptance were verified on candidate code commit 2c935b498e14c8e409ecc346c295b71a6fe1e136.
+- Hosted GitHub Actions push run [#236](https://github.com/patelumair07-del/update-package/actions/runs/52925197500) and pull-request run [#237](https://github.com/patelumair07-del/update-package/actions/runs/52925204225) both completed successfully.
+- Both logs explicitly show **60/60 deterministic checks passed**, followed by **11/11 Playwright browser checks passed** and zero browser smoke failures.
+- Browser coverage includes page load; desktop overflow; tablet/mobile overflow at 1024, 768, 390, 375 and 320px; presets and recalculation; proposed-price comparison; pricing-method disclosure; keyboard skip link/focus/labels and field-help associations; clipboard copy/manual fallback; print output isolation; no browser storage/cookies; and no third-party requests or uncaught browser errors.
 - Hosted publishing checks also validate the Google verification token, canonical/Open Graph URLs, robots.txt, sitemap.xml, favicon and simulated Netlify output.
+- The calculator now explains its cost, contingency, margin and rounding method in an expandable disclosure. Numeric fields and the estimate-summary textarea reference their explanatory help text with aria-describedby. The explanation is hidden in print output.
 - This is automated headless-browser acceptance. It does not establish manual visual review, screen-reader acceptance, production-preview acceptance or live deployment.
 - Subsequent documentation-only commits add the operating playbook and quality matrix. Their exact latest head must receive a fresh CI run before its own checks are described as passed.
 
