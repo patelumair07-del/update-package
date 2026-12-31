@@ -40,7 +40,7 @@ This is an estimate model, not accounting policy. Users must decide which job co
 
 ## 3. Deterministic regression coverage
 
-The test runner currently contains the original 52 checks plus six additional static/product-boundary checks. The expected total is 58 once the latest exact commit has passed CI. The six added checks cover:
+The test runner now contains **60 named checks**. Additions cover:
 
 1. Exactly one H1 and semantic header/main/footer landmarks.
 2. Explicit numeric constraints and required state on all five calculator input fields.
@@ -83,9 +83,9 @@ The Playwright suite has 10 named browser checks:
 | Tablet/mobile | No horizontal overflow at 1024, 768, 390, 375 and 320px; one-column hero at mobile widths | Touch ergonomics across all devices or real-device performance. |
 | Presets/recalculation | Default output, cleaning preset, stale result and recalculation | Every possible browser input method. |
 | Quote comparison | Proposed price comparison and stale messaging | Commercial suitability of any price. |
-| Keyboard basics | Skip link, focus indicator and labels | Full WCAG conformance or screen-reader quality. |
+| Keyboard and field help | Skip link, focus indicator, labels and explanatory help associations | Full WCAG conformance or screen-reader quality. |
 | Copy | Clipboard copy or manual fallback | Clipboard behaviour in every browser/security context. |
-| Print | Estimate remains visible; non-estimate summary tools hidden | Physical printer output on every device. |
+| Print | Estimate remains visible; non-estimate summary tools and method disclosure hidden | Physical printer output on every device. |
 | Browser storage | No local/session storage and no document cookies | Hosting-provider logs, network infrastructure or server-side processing. |
 | Network/runtime | No third-party requests or uncaught page errors | Security of hosting account, DNS or email service. |
 
@@ -128,11 +128,11 @@ Prior exact candidate revisions have passed:
 - 10/10 headless Playwright browser checks.
 - Hosted push and pull-request CI.
 
-The expanded six-check suite was committed on 31 December 2026. Its exact head is 20fc8415d246320f6631b4d953f208de648a4088. Do not call the expanded suite passed until the corresponding push and pull-request workflows finish successfully. The current CI run links are:
-- [Push run 195](https://github.com/patelumair07-del/update-package/actions/runs/52924600998)
-- [Pull-request run 196](https://github.com/patelumair07-del/update-package/actions/runs/52924606674)
+The expanded suite and the additional formula/accessibility checks were committed on 31 December 2026. Exact candidate code commit 2c935b498e14c8e409ecc346c295b71a6fe1e136 passed both hosted workflows:
+- [Push run 236](https://github.com/patelumair07-del/update-package/actions/runs/52925197500): PASS.
+- [Pull-request run 237](https://github.com/patelumair07-del/update-package/actions/runs/52925204225): PASS.
 
-When these runs finish, update this record with their exact result and the final check count. If either fails, fix the test or application issue and rerun before changing the status.
+Both workflow logs explicitly show **60/60 deterministic checks passed**, **11/11 browser checks passed**, and zero browser smoke failures. The workflow also passed crawler/SEO/publish-output validation and Playwright/Chromium installation.
 
 ## 8. Manual acceptance still required
 
@@ -162,3 +162,10 @@ The calculator UI now includes a native, keyboard-operable disclosure titled “
 - Upward penny rounding and the fact that omitted costs affect the result.
 
 This is explanatory copy, not a new accounting feature. The arithmetic is unchanged. A new deterministic assertion and a new Playwright browser check verify the disclosure content and its open/closed interaction. The expected suite totals are now 59 named deterministic checks and 11 browser checks; these new totals must be confirmed from the fresh hosted run logs before being described as passed.
+
+## Accessibility and regression corrections — 31 December 2026
+
+- All six calculator numeric inputs and the read-only estimate-summary textarea now reference explanatory help text using aria-describedby.
+- The pricing-method disclosure explains the cost/contingency/margin formula and is suppressed in print mode to keep printed output focused on the estimate.
+- The test runner's help-association check accepts both input and textarea elements. An initial test-harness failure occurred because the summary field is a textarea, not an input; the matcher was corrected and the final 60-check suite passed.
+- The published homepage copy was synchronised with the root homepage after the formula disclosure was added. The existing byte-parity test caught the mismatch before the copy was corrected. Current root and public homepage content hashes match.
