@@ -161,7 +161,7 @@ The calculator UI now includes a native, keyboard-operable disclosure titled “
 - The difference between margin and markup.
 - Upward penny rounding and the fact that omitted costs affect the result.
 
-This is explanatory copy, not a new accounting feature. The arithmetic is unchanged. A new deterministic assertion and a new Playwright browser check verify the disclosure content and its open/closed interaction. The expected suite totals are now 59 named deterministic checks and 11 browser checks; these new totals must be confirmed from the fresh hosted run logs before being described as passed.
+This is explanatory copy, not a new accounting feature. The arithmetic is unchanged. A new deterministic assertion and a new Playwright browser check verify the disclosure content and its open/closed interaction. The final suite totals are **60 named deterministic checks and 11 browser checks**. Both totals were confirmed in the hosted push and pull-request logs listed above.
 
 ## Accessibility and regression corrections — 31 December 2026
 
