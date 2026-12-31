@@ -111,13 +111,23 @@ The best next evidence is not another opinion poll or interview. The current own
 | Dimension | Status | Meaning |
 |---|---|---|
 | Public product exists | Confirmed in source and public production, but live deployment is outdated | One free calculator is the only public offer. |
-| Candidate technical regression suite | 58/58 deterministic checks passed in hosted push run #195 and PR run #196 on code commit 20fc8415d246320f6631b4d953f208de648a4088 | Covers calculation, input boundaries, product scope, metadata, security configuration and 10,000 deterministic integer-pence cases. |
-| Real browser acceptance | 10/10 headless Playwright checks passed in hosted push run #195 and PR run #196 | Manual visual review and screen-reader acceptance remain open; headless CI is not production-preview acceptance. |
+| Candidate technical regression suite | 60/60 deterministic checks passed in hosted push run #236 and PR run #237 on code commit 2c935b498e14c8e409ecc346c295b71a6fe1e136 | Covers calculation, input boundaries, product scope, metadata, security configuration, accessible help associations and 10,000 deterministic integer-pence cases. |
+| Real browser acceptance | 11/11 headless Playwright checks passed in hosted push run #236 and PR run #237 | Includes formula disclosure, keyboard and field-help checks; manual visual review and screen-reader acceptance remain open. |
 | Production/candidate parity | Not achieved | Live site still serves older catalogue/contact/SEO content; PR preview returned 404. |
 | Customer demand | Unknown | No customer interviews or outreach; no reliable usage data available. |
 | Revenue/willingness to pay | Unknown | No sales, paid offer or price validation. |
 | Legal readiness | Incomplete | Operator details, public address, ICO fee assessment and approved legal pages unresolved. |
 | JobDesk commercial readiness | HOLD | Private only; no launch or sale. |
+
+## Technical readiness update — 31 December 2026
+
+- The deterministic suite now contains **60 named checks**, including 10,000 deterministic integer-pence calculations.
+- Hosted push run [#236](https://github.com/patelumair07-del/update-package/actions/runs/52925197500) and pull-request run [#237](https://github.com/patelumair07-del/update-package/actions/runs/52925204225) both passed on code commit 2c935b498e14c8e409ecc346c295b71a6fe1e136.
+- Both logs show 60/60 deterministic checks and 11/11 headless browser checks passed, with zero browser smoke failures.
+- The calculator now explains its cost, contingency, target-margin and penny-rounding method. All six numeric fields and the estimate-summary textarea are linked to explanatory help text for assistive technology.
+- The print stylesheet hides the formula disclosure so the printed output stays focused on the estimate.
+- The root homepage and published public/index.html are synchronised; the byte-parity regression check verifies this.
+- These are technical improvements only. They do not validate demand, customer adoption, revenue or willingness to pay.
 
 ## Decision
 
