@@ -194,8 +194,8 @@ A product idea does not become approved because a prototype exists.
 
 ## 11. Current priority order
 
-1. Verify the expanded 58-check deterministic suite on the exact latest candidate commit.
-2. Record fresh push and pull-request CI outcomes, including the 10-check browser suite.
+1. Verify the 60-check deterministic suite on the exact latest candidate commit.
+2. Record fresh push and pull-request CI outcomes, including the 11-check browser suite.
 3. Reconcile README, PR description and internal QA records with the latest exact commit.
 4. Continue the legal/privacy evidence map without inventing missing facts.
 5. Obtain authorised Netlify access and a working candidate preview when the owner is ready to provide access.
@@ -208,7 +208,7 @@ A product idea does not become approved because a prototype exists.
 As of 31 December 2026:
 - Repository visibility is public.
 - PR 33 is open, draft and unmerged.
-- The latest recorded head at the time this playbook was written is 20fc8415d246320f6631b4d953f208de648a4088.
+- The latest recorded application-code head at the time of this update is 2c935b498e14c8e409ecc346c295b71a6fe1e136; it passed 60 deterministic checks and 11 hosted browser checks in both push and PR CI.
 - The candidate remains separate from production.
 - No deployment, merge, payment, customer access, customer outreach or public commitment is authorised by this playbook.
 - The exact latest expanded-test CI result must be read from GitHub Actions before claiming it passed.
