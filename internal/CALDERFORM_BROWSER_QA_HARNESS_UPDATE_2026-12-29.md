@@ -35,3 +35,19 @@ The suite is not part of the Netlify production build. Playwright and Chromium a
 ## Release impact
 
 This closes the automated headless-browser acceptance gap for the candidate at the recorded commit. It does not close manual visual/accessibility review, production preview, legal/privacy or deployment-provenance gates. PR 33 remains draft/unmerged; production remains unchanged. No deployment, merge, payment, customer access or public commitment occurred.
+
+## Expanded regression and hosted verification — 31 December 2026
+
+The deterministic suite was expanded from 52 to **58 named checks**. The six additional checks verify:
+- Exactly one H1 and semantic header/main/footer landmarks.
+- Explicit numeric constraints and required state for all five calculator fields.
+- Anti-framing and referrer security-header configuration.
+- No public payment, checkout or account infrastructure.
+- No embedded analytics, advertising pixels or third-party scripts.
+- Title, description and English (UK) language metadata.
+
+The exact code commit 20fc8415d246320f6631b4d953f208de648a4088 passed:
+- Hosted push run [#195](https://github.com/patelumair07-del/update-package/actions/runs/52924600998).
+- Hosted pull-request run [#196](https://github.com/patelumair07-del/update-package/actions/runs/52924606674).
+
+Both logs show 58/58 deterministic checks, all 10 browser checks, and zero browser smoke failures. The browser suite still does not constitute manual visual, screen-reader or production-preview acceptance. Later commits on the branch add documentation only; the current PR head should be checked independently before describing its checks as passed.
