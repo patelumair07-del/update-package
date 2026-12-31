@@ -111,8 +111,8 @@ The best next evidence is not another opinion poll or interview. The current own
 | Dimension | Status | Meaning |
 |---|---|---|
 | Public product exists | Confirmed in source and public production, but live deployment is outdated | One free calculator is the only public offer. |
-| Candidate technical regression suite | 52/52 local checks; hosted CI run 166 passed for the latest PR head at time of review | Good source-level evidence; not browser acceptance. |
-| Real browser acceptance | Not complete | Mobile interaction, keyboard, clipboard, print and screen-reader review remain open. |
+| Candidate technical regression suite | 58/58 deterministic checks passed in hosted push run #195 and PR run #196 on code commit 20fc8415d246320f6631b4d953f208de648a4088 | Covers calculation, input boundaries, product scope, metadata, security configuration and 10,000 deterministic integer-pence cases. |
+| Real browser acceptance | 10/10 headless Playwright checks passed in hosted push run #195 and PR run #196 | Manual visual review and screen-reader acceptance remain open; headless CI is not production-preview acceptance. |
 | Production/candidate parity | Not achieved | Live site still serves older catalogue/contact/SEO content; PR preview returned 404. |
 | Customer demand | Unknown | No customer interviews or outreach; no reliable usage data available. |
 | Revenue/willingness to pay | Unknown | No sales, paid offer or price validation. |
