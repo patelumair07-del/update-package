@@ -28,7 +28,7 @@ button,a,input{touch-action:manipulation}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .skip-link{position:absolute;z-index:50;top:-60px;left:14px;padding:10px 14px;border-radius:8px;background:var(--lime);color:var(--ink);font-weight:850;text-decoration:none}.skip-link:focus{top:12px}
 .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#627a68}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#526d58}
 .eyebrow:before{content:"";width:19px;height:2px;background:var(--orange)}
 .site-header{position:sticky;top:0;z-index:20;background:rgba(245,245,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(18,44,38,.08)}
 .header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -62,10 +62,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .visual-orbit:before,.visual-orbit:after{content:"";position:absolute;border:1px solid rgba(216,242,123,.2);border-radius:50%;inset:25px;transform:rotate(38deg)}
 .visual-orbit:after{inset:57px;transform:rotate(-60deg)}
 .price-card{position:relative;width:min(100%,350px);background:var(--white);color:var(--ink);padding:25px;border-radius:19px;box-shadow:0 30px 80px rgba(0,0,0,.28);transform:rotate(2deg)}
-.price-card-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7b71}
+.price-card-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#596c60}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#7d9b4e;display:inline-block;margin-right:6px}
 .price-card-title{font-size:17px;font-weight:750;margin:22px 0 5px}
-.price-card .sample-label{font-size:10px;color:#78877c;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.price-card .sample-label{font-size:10px;color:#65766a;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
 .price-figure{font-size:47px;font-weight:850;letter-spacing:-.06em;line-height:1.2;margin:2px 0 18px}
 .mini-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #e5e9df;font-size:12px;color:#617167}
 .mini-row strong{color:var(--ink)}
@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .intro-copy{color:var(--muted);font-size:17px}
 .intro-points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .point{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
-.point-num{font-size:12px;font-weight:900;color:#87967e;letter-spacing:.1em}
+.point-num{font-size:12px;font-weight:900;color:#596c60;letter-spacing:.1em}
 .point h3{font-size:17px;margin:10px 0 5px}
 .point p{font-size:13px;color:var(--muted);margin:0}
 .calculator-section{background:#e9eee4}
@@ -111,9 +111,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .field label{display:block;font-size:12px;font-weight:800;color:#31483c;margin-bottom:6px}
 .field input{width:100%;height:47px;border:1px solid #cbd5ca;background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink);font-size:16px;font-weight:650}
 .field input:focus{border-color:var(--ink);outline:3px solid rgba(216,242,123,.6)}
-.field-help{display:block;font-size:11px;line-height:1.45;color:#78877d;margin-top:6px}
+.field-help{display:block;font-size:11px;line-height:1.45;color:#65766a;margin-top:6px}
 .field-full{grid-column:1/-1}
-.calc-explain{font-size:12px;color:var(--muted);margin:18px 0}
+.calc-explain{font-size:12px;color:var(--muted);margin:18px 0}.calc-method{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#f8f9f4}.calc-method summary{cursor:pointer;font-size:13px;font-weight:800;color:#31483c}.calc-method p{font-size:12px;color:var(--muted);margin:9px 0 0}.calc-method p+p{margin-top:6px}
 .calc-actions{display:flex;gap:10px;flex-wrap:wrap}
 .calc-actions .btn{min-height:45px}
 .btn-reset{background:transparent;border:1px solid #cbd5ca;color:#53665d}
@@ -146,13 +146,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .step h3{font-size:19px;margin:19px 0 7px;letter-spacing:-.03em}
 .step p{color:var(--muted);font-size:14px;margin:0}
 .product-section{background:#f0f0e8}
-.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;max-width:760px}
 .product-card{position:relative;display:flex;flex-direction:column;min-height:230px;padding:25px;border:1px solid var(--line);border-radius:18px;background:var(--white)}
 .product-card.featured{background:var(--ink);color:white;border-color:var(--ink)}
 .product-card.featured p{color:#c4d1c8}
 .product-card h3{font-size:22px;letter-spacing:-.04em;margin:17px 0 8px}
 .product-card p{font-size:14px;color:var(--muted);margin:0 0 18px}
-.product-card .availability{margin-top:auto;font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#71806f}
+.product-card .availability{margin-top:auto;font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#596c60}
 .product-card.featured .availability{color:var(--lime)}
 .product-label{display:inline-flex;align-self:flex-start;padding:6px 10px;border-radius:999px;background:#edf1e7;color:#536a54;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .featured .product-label{background:rgba(216,242,123,.13);color:var(--lime)}
@@ -169,8 +169,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .guide-card p{font-size:14px;color:var(--muted);margin:0}
 .guide-math{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .math-chip{padding:9px 12px;border-radius:10px;background:#edf2e7;font-size:13px;font-weight:800}
-.math-arrow{color:#8b9b8c}
-.principles{background:var(--ink);color:white}
+.math-arrow{color:#596c60}
+.principles{background:var(--ink);color:white}.principles .eyebrow{color:var(--lime)}
 .principles .section-head p{color:#bfcdc3}
 .principle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .principle{padding:19px;border:1px solid rgba(255,255,255,.15);border-radius:15px}
@@ -199,7 +199,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:680px){.wrap{width:min(var(--max),calc(100% - 32px))}.header-inner{height:auto;min-height:68px;align-items:flex-start;flex-direction:column;gap:8px;padding:13px 0}.brand{font-size:21px}.nav{width:100%;overflow-x:auto;gap:19px;padding:3px 0 8px;white-space:nowrap}.nav a{font-size:12px}.nav .nav-cta{padding:8px 13px}.hero{padding:55px 0 48px}.hero-grid{grid-template-columns:1fr;gap:18px}.hero h1{font-size:clamp(43px,12vw,62px)}.hero-copy{font-size:16px}.hero-visual{min-height:300px;margin-top:4px}.visual-orbit{width:270px;height:270px}.price-card{width:min(82%,320px)}.float-tag{right:0;bottom:7px}.trust-inner{justify-content:flex-start;padding:17px 0;gap:13px 22px}.trust-item{font-size:11px}.section{padding:68px 0}.section-tight{padding:54px 0}.intro-grid{grid-template-columns:1fr;gap:25px}.intro-points{grid-template-columns:1fr 1fr}.calc-panel{padding:19px;border-radius:19px}.fields{gap:13px}.field input{height:45px}.cost-breakdown{gap:6px}.cost-chip{padding:8px}.cost-chip strong{font-size:12px}.steps-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr}.product-card{min-height:0}.sector-grid{grid-template-columns:1fr}.guide-grid{grid-template-columns:1fr}.principle-grid{grid-template-columns:1fr 1fr}.final-cta{padding:29px;align-items:flex-start;flex-direction:column}.footer-top{flex-direction:column}.footer-links{gap:14px}}
 @media(max-width:390px){.fields{grid-template-columns:1fr}.field-full{grid-column:auto}.hero-actions .btn{width:100%}.intro-points{grid-template-columns:1fr}.principle-grid{grid-template-columns:1fr}.cost-breakdown{grid-template-columns:1fr 1fr}.cost-chip:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-@media print{.site-header,.hero,.trust-strip,.section:not(.calculator-section),.site-footer,.examples,.calc-actions,.compare-box,.summary-tools,.calculator-intro{display:none!important}.calculator-section{padding:0;background:white}.calculator-shell{display:block}.calc-panel{border:0;box-shadow:none;padding:0}.calc-result{background:white;color:#111;border:1px solid #bbb}.result-price,.result-sub,.result-label,.cost-chip strong,.result-margin{color:#111}.cost-chip{background:#eee}.field input{border:0;padding:0;height:auto}.calc-explain{display:none}}
+@media print{.site-header,.hero,.trust-strip,.section:not(.calculator-section),.site-footer,.examples,.calc-actions,.compare-box,.summary-tools,.calculator-intro{display:none!important}.calculator-section{padding:0;background:white}.calculator-shell{display:block}.calc-panel{border:0;box-shadow:none;padding:0}.calc-result{background:white;color:#111;border:1px solid #bbb}.result-price,.result-sub,.result-label,.cost-chip strong,.result-margin{color:#111}.cost-chip{background:#eee}.field input{border:0;padding:0;height:auto}.calc-explain,.calc-method{display:none!important}}
 </style>
 </head>
 <body>
@@ -257,13 +257,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    <div class="examples"><strong>Try an example first</strong><p>Choose a type of work, then adjust the figures to match your own job.</p><div class="preset-row" aria-label="Example jobs"><button class="preset" type="button" data-preset="cleaning" aria-pressed="false">Cleaning</button><button class="preset" type="button" data-preset="detailing" aria-pressed="false">Car detailing</button><button class="preset" type="button" data-preset="freelance" aria-pressed="false">Freelance</button></div></div>
    <form id="calc">
     <div class="fields">
-     <div class="field"><label for="hours">Time on the job (hours)</label><input id="hours" type="number" min="0" max="10000" step="0.01" value="4" required><small class="field-help">How long you expect the work to take.</small></div>
-     <div class="field"><label for="rate">Value of your time (£ / hour)</label><input id="rate" type="number" min="0" max="100000" step="0.01" value="20" required><small class="field-help">The hourly amount you want your working time to cover.</small></div>
-     <div class="field"><label for="other">Products, travel, overheads and other costs (£)</label><input id="other" type="number" min="0" max="1000000" step="0.01" value="20" required><small class="field-help">Include job expenses and a fair share of regular overheads, excluding your own labour.</small></div>
-     <div class="field"><label for="margin">Target profit margin (%)</label><input id="margin" type="number" min="0" max="90" step="0.01" value="20" required><small class="field-help">Share of the final price left after estimated costs, not a markup.</small></div>
-     <div class="field field-full"><label for="buffer">Extra allowance for unexpected costs (%)</label><input id="buffer" type="number" min="0" max="100" step="0.01" value="0" required><small class="field-help">Optional reserve added to estimated costs before calculating the price.</small></div>
+     <div class="field"><label for="hours">Time on the job (hours)</label><input id="hours" type="number" min="0" max="10000" step="0.01" value="4" required aria-describedby="hours-help"><small class="field-help" id="hours-help">How long you expect the work to take.</small></div>
+     <div class="field"><label for="rate">Value of your time (£ / hour)</label><input id="rate" type="number" min="0" max="100000" step="0.01" value="20" required aria-describedby="rate-help"><small class="field-help" id="rate-help">The hourly amount you want your working time to cover.</small></div>
+     <div class="field"><label for="other">Products, travel, overheads and other costs (£)</label><input id="other" type="number" min="0" max="1000000" step="0.01" value="20" required aria-describedby="other-help"><small class="field-help" id="other-help">Include job expenses and a fair share of regular overheads, excluding your own labour.</small></div>
+     <div class="field"><label for="margin">Target profit margin (%)</label><input id="margin" type="number" min="0" max="90" step="0.01" value="20" required aria-describedby="margin-help"><small class="field-help" id="margin-help">Share of the final price left after estimated costs, not a markup.</small></div>
+     <div class="field field-full"><label for="buffer">Extra allowance for unexpected costs (%)</label><input id="buffer" type="number" min="0" max="100" step="0.01" value="0" required aria-describedby="buffer-help"><small class="field-help" id="buffer-help">Optional reserve added to estimated costs before calculating the price.</small></div>
     </div>
     <p class="calc-explain">All figures are estimates in pounds sterling. The calculator does not determine VAT or tax obligations.</p>
+    <details class="calc-method"><summary>How the estimate is calculated</summary><p>Labour allowance is your hours multiplied by the hourly value of your time. Other job costs are added, then the contingency percentage is applied to create an estimated cost.</p><p>The suggested price is estimated cost divided by one minus your target profit margin. A margin is the share of the final selling price left after estimated costs, not a markup on cost.</p><p>Required cost and price amounts are rounded up to the next penny. Results depend on the figures you enter and any costs you leave out.</p></details>
     <p class="field-help">Your hourly value of time is treated as a job cost. The estimated surplus is not take-home pay or guaranteed profit; it is before tax and any costs you have not included.</p>
     <div class="calc-actions"><button class="btn btn-dark" type="submit">Calculate my price ↗</button><button class="btn btn-reset" type="reset">Reset example</button></div>
    </form>
@@ -273,8 +274,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="result-margin" id="effective">Estimated margin after reserve: 20.00%</div>
    </div>
    <p id="calcstatus" class="status" role="status"></p>
-   <div class="compare-box"><h4>Already have a price in mind?</h4><p>Compare a proposed quote with your estimated costs and target margin.</p><div class="field"><label for="quote">Your proposed price (£)</label><input id="quote" type="number" min="0" max="25000000000" step="0.01" placeholder="e.g. 150"></div><div class="compare-output" id="comparison" role="status" aria-live="polite">Enter a proposed price to compare.</div></div>
-   <div class="summary-tools"><h4>Keep a copy of your estimate</h4><p>Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly>Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
+   <div class="compare-box"><h4>Already have a price in mind?</h4><p>Compare a proposed quote with your estimated costs and target margin.</p><div class="field"><label for="quote">Your proposed price (£)</label><input id="quote" type="number" min="0" max="25000000000" step="0.01" placeholder="e.g. 150" aria-describedby="quote-help"><small class="field-help" id="quote-help">Enter a proposed selling price in pounds to compare against the latest estimate.</small></div><div class="compare-output" id="comparison" role="status" aria-live="polite">Enter a proposed price to compare.</div></div>
+   <div class="summary-tools"><h4>Keep a copy of your estimate</h4><p id="summary-help">Copy or print the figures for your own records. This is not an invoice or a binding customer quote.</p><label class="field-help" for="summarytext">Estimate summary</label><textarea id="summarytext" readonly aria-describedby="summary-help">Calculate your estimate to create a summary.</textarea><div class="small-actions"><button class="small-btn" type="button" id="copyestimate" disabled>Copy summary</button><button class="small-btn" type="button" id="printestimate" disabled>Print summary</button></div><p class="status" id="summarystatus" role="status"></p></div>
    <div class="summary-tools"><h4>Help improve this calculator</h4><p>Was something unclear, missing or incorrect? Send feedback by email. Your calculation is not attached or sent automatically.</p><div class="small-actions"><a class="small-btn" href="mailto:calderform.digital@gmail.com?subject=Job%20Pricing%20Calculator%20feedback&amp;body=What%20were%20you%20trying%20to%20price%3F%0A%0AWhat%20worked%20well%3F%0A%0AWhat%20was%20unclear%2C%20missing%20or%20incorrect%3F%0A%0APlease%20do%20not%20include%20customer%20records%20or%20sensitive%20information.">Email calculator feedback</a></div></div>
    <p class="field-help">This tool provides an estimate, not financial, accounting or tax advice. It does not save your job details.</p>
   </div>

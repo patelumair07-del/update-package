@@ -2,7 +2,7 @@ name: Calderform site checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "calderform/**"]
   push:
     branches: [main, "calderform/**"]
 
@@ -11,10 +11,9 @@ permissions:
 
 jobs:
   verify-site:
-    name: Verify SEO metadata and Netlify output
-    # Keep the maintained GitHub-hosted Ubuntu image; pinning 22.04 did not change the pre-step failure.
+    name: Verify SEO metadata, calculator and browser behaviour
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Diagnose runner startup
         run: |
@@ -24,7 +23,7 @@ jobs:
           echo "Workspace: $GITHUB_WORKSPACE"
 
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Run calculator regression tests
         run: node scripts/test-calculator.cjs
@@ -102,3 +101,12 @@ jobs:
                   raise SystemExit("FAIL: simulated Netlify output is missing crawler files")
           print("PASS: simulated Netlify output includes homepage, robots.txt and sitemap.xml")
           PY
+
+      - name: Install Playwright for browser acceptance
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run real-browser acceptance suite
+        run: node scripts/browser-smoke.mjs .

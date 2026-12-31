@@ -4,6 +4,10 @@ const vm = require("node:vm");
 
 const html = fs.readFileSync("index.html", "utf8");
 const netlifyConfig = fs.readFileSync("netlify.toml", "utf8");
+const publishedHtml = fs.readFileSync("public/index.html", "utf8");
+const robots = fs.readFileSync("public/robots.txt", "utf8");
+const sitemap = fs.readFileSync("public/sitemap.xml", "utf8");
+const favicon = fs.readFileSync("public/favicon.svg", "utf8");
 const open = html.lastIndexOf("<script>");
 const close = html.lastIndexOf("</script>");
 assert.ok(open >= 0 && close > open, "homepage should contain its calculator script");
@@ -309,5 +313,172 @@ test("reset clears a previously entered proposed quote", () => {
   assert.equal(elements.price.textContent, "£125.00");
 });
 
+test("single public product is presented in a balanced responsive grid", () => {
+  assert.ok(html.includes(".product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;max-width:760px}"));
+  assert.ok(html.includes("<h3>Job Pricing Calculator</h3>"));
+  assert.ok(html.includes("currently our only public product"));
+});
+test("product grid can expand naturally when more products become available", () => {
+  assert.ok(html.includes("repeat(auto-fit,minmax(min(100%,340px),1fr))"));
+});
+test("published homepage matches the canonical source exactly", () => {
+  assert.equal(publishedHtml, html, "public/index.html must be generated from the tested root source");
+});
+test("canonical and Open Graph URLs use the Calderform hostname", () => {
+  assert.equal([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].length, 1);
+  assert.match(html, /<link rel="canonical" href="https:\/\/calderform\.netlify\.app\/">/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/calderform\.netlify\.app\/">/);
+  assert.doesNotMatch(html, /update-package\.netlify\.app/);
+});
+test("robots and sitemap publish one canonical homepage", () => {
+  assert.match(robots, /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/calderform\.netlify\.app\/sitemap\.xml\n$/);
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 1);
+  assert.match(sitemap, /<loc>https:\/\/calderform\.netlify\.app\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /update-package\.netlify\.app/);
+});
+test("published favicon is validly referenced", () => {
+  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
+  assert.match(favicon, /<svg\b/);
+  assert.match(favicon, /<\/svg>/);
+});
+test("public catalogue contains only the free calculator, not internal concepts", () => {
+  const section = html.match(/<section class="section product-section" id="tools">([\s\S]*?)<\/section>/);
+  assert.ok(section, "public product section should exist");
+  assert.equal([...section[1].matchAll(/<article class="product-card\b/g)].length, 1);
+  assert.match(section[1], /<h3>Job Pricing Calculator<\/h3>/);
+  assert.doesNotMatch(html, /\b(?:JobDesk|Job Scope & Change Pack|Quote Follow-up Tracker|Job Cost Review Sheet|TaxDesk|ParcelDesk)\b/i);
+});
+test("public contact links use the approved Calderform mailbox only", () => {
+  assert.match(html, /mailto:calderform\.digital@gmail\.com/);
+  assert.doesNotMatch(html, /patel\.umair07@gmail\.com/i);
+});
+test("calculator source does not store or transmit entered figures", () => {
+  assert.doesNotMatch(source, /\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\b/);
+  assert.doesNotMatch(html, /<form\b[^>]*\baction=/i);
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
+});
+test("single-product layout has a one-column mobile fallback", () => {
+  assert.match(html, /@media\s*\(max-width:\s*680px\)[\s\S]*?\.product-grid\{grid-template-columns:1fr\}/);
+});
+test("small text colour pairs meet WCAG AA contrast in their intended backgrounds", () => {
+  const linear = value => { const channel = parseInt(value, 16) / 255; return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4); };
+  const luminance = hex => { const value = hex.replace("#", ""); return 0.2126 * linear(value.slice(0,2)) + 0.7152 * linear(value.slice(2,4)) + 0.0722 * linear(value.slice(4,6)); };
+  const contrast = (foreground, background) => { const values = [luminance(foreground), luminance(background)].sort((a,b) => b-a); return (values[0] + 0.05) / (values[1] + 0.05); };
+  const pairs = [
+    ["eyebrow on page paper", "#526d58", "#f5f5ef"],
+    ["eyebrow on calculator section", "#526d58", "#e9eee4"],
+    ["eyebrow on product section", "#526d58", "#f0f0e8"],
+    ["point number on white", "#596c60", "#fffefa"],
+    ["field help on white", "#65766a", "#fffefa"],
+    ["price-card label on white", "#596c60", "#fffefa"],
+    ["sample label on white", "#65766a", "#fffefa"],
+    ["product availability on white", "#596c60", "#fffefa"],
+    ["math arrow on white", "#596c60", "#fffefa"],
+    ["principles eyebrow on dark", "#d8f27b", "#122c26"],
+    ["featured product availability on dark", "#d8f27b", "#122c26"]
+  ];
+  for (const [name, foreground, background] of pairs) assert.ok(contrast(foreground, background) >= 4.5, name + " is below 4.5:1");
+  assert.match(html, /\.eyebrow\{[^}]*color:#526d58\}/);
+  assert.match(html, /\.principles \.eyebrow\{color:var\(--lime\)\}/);
+  assert.match(html, /\.point-num\{[^}]*color:#596c60/);
+  assert.match(html, /\.field-help\{[^}]*color:#65766a/);
+  assert.match(html, /\.price-card-top\{[^}]*color:#596c60/);
+  assert.match(html, /\.price-card \.sample-label\{[^}]*color:#65766a/);
+  assert.match(html, /\.product-card \.availability\{[^}]*color:#596c60/);
+  assert.match(html, /\.math-arrow\{color:#596c60\}/);
+});
+test("10,000 deterministic input combinations preserve exact penny-rounding invariants", () => {
+  let state = 0x5eed1234;
+  const next = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state; };
+  const ceil = (a, b) => (a + b - 1n) / b;
+  const displayedPence = () => BigInt(elements.price.textContent.replace(/[^0-9]/g, ""));
+  for (let i = 0; i < 10000; i++) {
+    const H = BigInt(1 + (next() % 1000000));
+    const R = BigInt(next() % 10000001);
+    const O = BigInt(next() % 100000001);
+    const M = BigInt(next() % 9001);
+    const B = BigInt(next() % 10001);
+    const labour = ceil(H * R, 100n);
+    const base = labour + O;
+    const cost = ceil(base * (10000n + B), 10000n);
+    const expected = ceil(cost * 10000n, 10000n - M);
+    setValues({ hours: Number(H) / 100, rate: Number(R) / 100, other: Number(O) / 100, margin: Number(M) / 100, buffer: Number(B) / 100 });
+    submit();
+    assert.equal(displayedPence(), expected, "formula mismatch at deterministic case " + i);
+  }
+});
+test("public privacy, tax-scope and complaints disclosures remain explicit", () => {
+  assert.match(html, /does not determine VAT or tax obligations/i);
+  assert.match(html, /does not save or send your job details/i);
+  assert.match(html, /Hosting providers may process technical request information/i);
+  assert.match(html, /not financial, accounting or tax advice/i);
+  assert.match(html, /privacy questions or complaints/i);
+  assert.match(html, /No response time is guaranteed/i);
+  const mailboxes = [...html.matchAll(/mailto:([^?" ]+)/g)].map(match => match[1]);
+  assert.ok(mailboxes.length >= 3, "enquiry and calculator-feedback routes should remain available");
+  assert.ok(mailboxes.every(address => address === "calderform.digital@gmail.com"), "all public mail routes must use the approved business mailbox");
+});
+
+test("homepage has one H1 and complete semantic page landmarks", () => {
+  assert.equal([...html.matchAll(/<h1\b/gi)].length, 1, "homepage should have exactly one H1");
+  assert.match(html, /<header\b[^>]*class="site-header"/);
+  assert.match(html, /<main\b[^>]*id="main-content"/);
+  assert.match(html, /<footer\b[^>]*class="site-footer"/);
+});
+test("calculator fields retain explicit numeric constraints and required state", () => {
+  for (const [id, min, max] of [
+    ["hours", "0", "10000"], ["rate", "0", "100000"], ["other", "0", "1000000"],
+    ["margin", "0", "90"], ["buffer", "0", "100"]
+  ]) {
+    const field = html.match(new RegExp('<(?:input|textarea)\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
+    assert.ok(field, id + " control should exist");
+    assert.match(field[0], /type="number"/);
+    assert.match(field[0], /required/);
+    assert.match(field[0], new RegExp('min="' + min + '"'));
+    assert.match(field[0], new RegExp('max="' + max + '"'));
+    assert.match(field[0], /step="0\.01"/);
+  }
+});
+test("Netlify security headers include anti-framing and referrer protections", () => {
+  assert.match(netlifyConfig, /X-Content-Type-Options = "nosniff"/);
+  assert.match(netlifyConfig, /Referrer-Policy = "strict-origin-when-cross-origin"/);
+  assert.match(netlifyConfig, /X-Frame-Options = "DENY"/);
+  assert.match(netlifyConfig, /frame-ancestors 'none'/);
+});
+test("public site has no payment, checkout or account infrastructure", () => {
+  assert.doesNotMatch(html, /stripe|paypal|checkout|payment link|subscription portal/i);
+  assert.doesNotMatch(html, /<form\b[^>]*\baction=/i);
+  assert.doesNotMatch(html, /<input\b[^>]*type="password"/i);
+});
+test("candidate does not embed analytics, advertising pixels or third-party scripts", () => {
+  assert.doesNotMatch(html, /googletagmanager|google-analytics|gtag\s*\(|hotjar|clarity\.ms|mixpanel|segment\.com|posthog|facebook\.net\/en_US\/fbevents/i);
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
+  assert.doesNotMatch(html, /<iframe\b/i);
+});
+test("homepage title, description and language metadata are present", () => {
+  assert.match(html, /<html lang="en-GB">/);
+  assert.match(html, /<title>Calderform — Practical tools for service businesses<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]{50,}">/);
+});
+test("calculator explains its cost, contingency and target-margin method", () => {
+  assert.match(html, /How the estimate is calculated/);
+  assert.match(html, /Labour allowance is your hours multiplied by the hourly value of your time/);
+  assert.match(html, /contingency percentage is applied to create an estimated cost/);
+  assert.match(html, /estimated cost divided by one minus your target profit margin/);
+  assert.match(html, /rounded up to the next penny/);
+  assert.match(html, /not a markup on cost/);
+});
+test("calculator numeric inputs reference explanatory help text", () => {
+  for (const id of ["hours", "rate", "other", "margin", "buffer", "quote", "summarytext"]) {
+    const field = html.match(new RegExp('<(?:input|textarea)\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
+    assert.ok(field, id + " control should exist");
+    const describedBy = (field[0].match(/aria-describedby="([^"]+)"/) || [])[1];
+    assert.ok(describedBy, id + " should reference help text");
+    const help = html.match(new RegExp('<(?:small|p)\\b(?=[^>]*\\bid="' + describedBy + '")[^>]*>([\\s\\S]*?)<\\/(?:small|p)>'));
+    assert.ok(help, id + " help target should exist");
+    assert.ok(help[1].trim().length > 0, id + " help text should not be empty");
+  }
+});
 console.log("PASS: " + tests.length + " calculator behaviour tests");
 tests.forEach(name => console.log(" - " + name));
